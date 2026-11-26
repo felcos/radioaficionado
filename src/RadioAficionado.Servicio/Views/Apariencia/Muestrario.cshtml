@@ -1,0 +1,90 @@
+@inject IStringLocalizer<RecursoApariencia> LAp
+@{
+    ViewData["Title"] = LAp["Apa_Muestrario_Titulo"].Value;
+    ViewData["Seccion"] = "Apariencia";
+}
+@section Estilos {
+    <link rel="stylesheet" href="~/css/apariencia.css" />
+}
+@section Scripts {
+    <script src="~/js/muestrario.js"></script>
+}
+<div class="pagina-panel acc-pagina" id="mue-raiz">
+    <div class="pagina-panel-header">
+        <h2>@LAp["Apa_Muestrario_Titulo"]</h2>
+    </div>
+    <div class="pagina-panel-body">
+        <p class="acc-ayuda">@LAp["Apa_Muestrario_Intro"]</p>
+
+        <section class="acc-seccion" aria-labelledby="mue-h-botones">
+            <h3 id="mue-h-botones">@LAp["Apa_Muestrario_Botones"]</h3>
+            <div class="acc-fila">
+                <button type="button" class="btn btn-sm btn-primary">@LAp["Apa_Muestrario_Primario"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light">@LAp["Apa_Muestrario_Secundario"]</button>
+                <button type="button" class="btn btn-sm btn-secondary" disabled>@LAp["Apa_Muestrario_Secundario"]</button>
+            </div>
+            <div class="acc-fila">
+                <label for="mue-campo">@LAp["Apa_Muestrario_Campo"]</label>
+                <input type="text" id="mue-campo" class="form-control form-control-sm" style="width:12rem" />
+                <label for="mue-lista">@LAp["Apa_Muestrario_Lista"]</label>
+                <select id="mue-lista" class="form-select form-select-sm" style="width:auto">
+                    <option>20 m</option>
+                    <option>40 m</option>
+                </select>
+                <input type="checkbox" id="mue-marca" class="form-check-input" />
+                <label for="mue-marca">@LAp["Apa_Muestrario_Marca"]</label>
+            </div>
+        </section>
+
+        <section class="acc-seccion" aria-labelledby="mue-h-avisos">
+            <h3 id="mue-h-avisos">@LAp["Apa_Muestrario_Avisos"]</h3>
+            <div class="ra-aviso" role="status"><span class="ra-aviso-icono" aria-hidden="true">i</span><span>@LAp["Apa_Muestrario_AvisoInfo"]</span></div>
+            <div class="ra-aviso ra-aviso-correcto mt-2" role="status"><span class="ra-aviso-icono" aria-hidden="true">&#10003;</span><span>@LAp["Apa_Muestrario_AvisoCorrecto"]</span></div>
+            <div class="ra-aviso ra-aviso-aviso mt-2" role="status"><span class="ra-aviso-icono" aria-hidden="true">!</span><span>@LAp["Apa_Muestrario_AvisoAviso"]</span></div>
+            <div class="ra-aviso ra-aviso-error mt-2" role="status"><span class="ra-aviso-icono" aria-hidden="true">&#215;</span><span>@LAp["Apa_Muestrario_AvisoError"]</span></div>
+        </section>
+
+        <section class="acc-seccion" aria-labelledby="mue-h-estados">
+            <h3 id="mue-h-estados">@LAp["Apa_Muestrario_Estados"]</h3>
+            <div id="mue-estado-vacio" class="mb-2"></div>
+            <div id="mue-estado-carga" class="mb-2"></div>
+            <div id="mue-estado-error"></div>
+        </section>
+
+        <section class="acc-seccion" aria-labelledby="mue-h-tabla">
+            <h3 id="mue-h-tabla">@LAp["Apa_Muestrario_Tabla"]</h3>
+            <table class="ra-tabla" aria-labelledby="mue-h-tabla">
+                <thead>
+                    <tr>
+                        <th scope="col">@LAp["Apa_Muestrario_ColIndicativo"]</th>
+                        <th scope="col">@LAp["Apa_Muestrario_ColBanda"]</th>
+                        <th scope="col">@LAp["Apa_Muestrario_ColModo"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">EA4XYZ</th><td>20 m</td><td>FT8</td></tr>
+                    <tr><th scope="row">W1AW</th><td>40 m</td><td>CW</td></tr>
+                    <tr><th scope="row">JA1ABC</th><td>15 m</td><td>SSB</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="acc-seccion" aria-labelledby="mue-h-tarjeta">
+            <h3 id="mue-h-tarjeta">@LAp["Apa_Muestrario_Tarjeta"]</h3>
+            <div class="ra-tarjeta">
+                <p>@LAp["Apa_Muestrario_TarjetaTexto"]</p>
+                <p class="text-muted mb-0">@LAp["Apa_Muestrario_TarjetaTexto"]</p>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script id="mue-textos" type="application/json">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, string>
+{
+    ["vacioTitulo"] = LAp["Apa_Comp_VacioTitulo"].Value,
+    ["vacioMensaje"] = LAp["Apa_Comp_VacioMensaje"].Value,
+    ["cargando"] = LAp["Apa_Comp_Cargando"].Value,
+    ["errorTitulo"] = LAp["Apa_Comp_ErrorTitulo"].Value,
+    ["errorMensaje"] = LAp["Apa_Comp_ErrorMensaje"].Value,
+    ["reintentar"] = LAp["Apa_Comp_Reintentar"].Value
+}))</script>

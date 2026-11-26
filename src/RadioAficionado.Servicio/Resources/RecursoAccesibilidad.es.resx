@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Acc_Anuncio_Resumen" xml:space="preserve"><value>{0} novedades más</value></data>
+  <data name="Acc_Apariencia_Ayuda" xml:space="preserve"><value>Los cambios se aplican al instante y se recuerdan en las próximas sesiones.</value></data>
+  <data name="Acc_Apariencia_Titulo" xml:space="preserve"><value>Tamaño del texto, densidad y movimiento</value></data>
+  <data name="Acc_Atajo_Ayuda_Titulo" xml:space="preserve"><value>Atajos de teclado</value></data>
+  <data name="Acc_Atajo_Col_Accion" xml:space="preserve"><value>Acción</value></data>
+  <data name="Acc_Atajo_Col_Atajo" xml:space="preserve"><value>Atajo</value></data>
+  <data name="Acc_Atajo_Configurar" xml:space="preserve"><value>Cambiar atajos</value></data>
+  <data name="Acc_Atajo_Paleta_Filtro" xml:space="preserve"><value>Escribe para filtrar los comandos</value></data>
+  <data name="Acc_Atajo_Paleta_Titulo" xml:space="preserve"><value>Paleta de comandos</value></data>
+  <data name="Acc_Atajo_Paleta_Vacia" xml:space="preserve"><value>Ningún comando coincide</value></data>
+  <data name="Acc_Atajo_Parada" xml:space="preserve"><value>Transmisión detenida</value></data>
+  <data name="Acc_Atajo_Secuencia" xml:space="preserve"><value>{0}, esperando la segunda tecla</value></data>
+  <data name="Acc_Atajo_Sin" xml:space="preserve"><value>Sin atajo</value></data>
+  <data name="Acc_Atajos_Ayuda" xml:space="preserve"><value>Reasigna cualquier acción. Un atajo es una tecla (F1, Escape), una combinación (Ctrl+K) o dos teclas seguidas (g o). El esquema de fábrica no se modifica: crea uno propio, por ejemplo para concursos. Pulsa ? en cualquier pantalla para ver los atajos.</value></data>
+  <data name="Acc_Atajos_Cambiar" xml:space="preserve"><value>Capturar</value></data>
+  <data name="Acc_Atajos_Col_Acciones" xml:space="preserve"><value>Acciones</value></data>
+  <data name="Acc_Atajos_Conflictos" xml:space="preserve"><value>Conflictos del esquema</value></data>
+  <data name="Acc_Atajos_Eliminar" xml:space="preserve"><value>Eliminar esquema</value></data>
+  <data name="Acc_Atajos_Escribir" xml:space="preserve"><value>Escribir el atajo</value></data>
+  <data name="Acc_Atajos_Esquema" xml:space="preserve"><value>Esquema</value></data>
+  <data name="Acc_Atajos_Exportar" xml:space="preserve"><value>Exportar</value></data>
+  <data name="Acc_Atajos_Fabrica" xml:space="preserve"><value>Es el esquema de fábrica y no se puede modificar. Pulsa «Nuevo esquema» para crear una copia editable.</value></data>
+  <data name="Acc_Atajos_Importar" xml:space="preserve"><value>Importar</value></data>
+  <data name="Acc_Atajos_Nuevo" xml:space="preserve"><value>Nuevo esquema</value></data>
+  <data name="Acc_Atajos_Quitar" xml:space="preserve"><value>Quitar</value></data>
+  <data name="Acc_Atajos_Restaurar" xml:space="preserve"><value>Restaurar valores de fábrica</value></data>
+  <data name="Acc_Atajos_Titulo" xml:space="preserve"><value>Atajos de teclado</value></data>
+  <data name="Acc_Captura_Aceptar" xml:space="preserve"><value>Aceptar</value></data>
+  <data name="Acc_Captura_Ayuda" xml:space="preserve"><value>Pulsa la tecla o la combinación (hasta dos seguidas) en el recuadro. Tabulador y Escape no se capturan: para asignar Escape, escríbelo en la tabla.</value></data>
+  <data name="Acc_Captura_Cancelar" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Acc_Captura_Titulo" xml:space="preserve"><value>Capturar atajo</value></data>
+  <data name="Acc_Cargando" xml:space="preserve"><value>Cargando las preferencias…</value></data>
+  <data name="Acc_Cerrar" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Acc_Conflicto_Cancelar" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Acc_Conflicto_Sustituir" xml:space="preserve"><value>Sustituir</value></data>
+  <data name="Acc_Conflicto_Titulo" xml:space="preserve"><value>Atajo en conflicto</value></data>
+  <data name="Acc_Consumo_Activar" xml:space="preserve"><value>Activar el perfil de bajo consumo</value></data>
+  <data name="Acc_Consumo_Ayuda" xml:space="preserve"><value>El perfil de bajo consumo sirve a portátiles con batería y a equipos modestos.</value></data>
+  <data name="Acc_Consumo_Detalle" xml:space="preserve"><value>Con el perfil activo: gráficos a {0} fotogramas por segundo como máximo, consultas periódicas {1} veces más espaciadas, sin animaciones ni desenfoques.</value></data>
+  <data name="Acc_Consumo_Titulo" xml:space="preserve"><value>Rendimiento</value></data>
+  <data name="Acc_Densidad_Comoda" xml:space="preserve"><value>Cómoda</value></data>
+  <data name="Acc_Densidad_Compacta" xml:space="preserve"><value>Compacta</value></data>
+  <data name="Acc_Densidad_Etiqueta" xml:space="preserve"><value>Densidad de la interfaz</value></data>
+  <data name="Acc_Estado_Aviso" xml:space="preserve"><value>Aviso</value></data>
+  <data name="Acc_Estado_Conectado" xml:space="preserve"><value>Radio conectada</value></data>
+  <data name="Acc_Estado_Correcto" xml:space="preserve"><value>Correcto</value></data>
+  <data name="Acc_Estado_Desconectado" xml:space="preserve"><value>Radio desconectada: {0}</value></data>
+  <data name="Acc_Estado_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Acc_Estado_Info" xml:space="preserve"><value>Información</value></data>
+  <data name="Acc_Estado_Recepcion" xml:space="preserve"><value>Recepción</value></data>
+  <data name="Acc_Estado_Transmitiendo" xml:space="preserve"><value>Transmitiendo</value></data>
+  <data name="Acc_Intro" xml:space="preserve"><value>Opciones para operar con teclado, lector de pantalla, voz y equipos modestos. Todo se guarda en este equipo.</value></data>
+  <data name="Acc_Js_AccionPara" xml:space="preserve"><value>Atajo de la acción {0}</value></data>
+  <data name="Acc_Js_Asignado" xml:space="preserve"><value>{0}: atajo {1}.</value></data>
+  <data name="Acc_Js_Capturando" xml:space="preserve"><value>Pulsa las teclas del atajo.</value></data>
+  <data name="Acc_Js_ConfirmarEliminar" xml:space="preserve"><value>¿Eliminar el esquema «{0}»?</value></data>
+  <data name="Acc_Js_Conflicto" xml:space="preserve"><value>El atajo {0} ya lo usa: {1}. ¿Quieres quitárselo y asignarlo aquí?</value></data>
+  <data name="Acc_Js_ConflictoConDetalle" xml:space="preserve"><value>{0} y {1} comparten {2}</value></data>
+  <data name="Acc_Js_ErrorGuardar" xml:space="preserve"><value>No se pudo guardar.</value></data>
+  <data name="Acc_Js_ErrorRed" xml:space="preserve"><value>No hay conexión con el servicio local.</value></data>
+  <data name="Acc_Js_EsquemaCreado" xml:space="preserve"><value>Esquema «{0}» creado y activado.</value></data>
+  <data name="Acc_Js_EsquemaEliminado" xml:space="preserve"><value>Esquema «{0}» eliminado.</value></data>
+  <data name="Acc_Js_Fabrica" xml:space="preserve"><value>El esquema de fábrica no se puede modificar: crea un esquema nuevo.</value></data>
+  <data name="Acc_Js_Guardado" xml:space="preserve"><value>Guardado.</value></data>
+  <data name="Acc_Js_Igual" xml:space="preserve"><value>el mismo atajo</value></data>
+  <data name="Acc_Js_ImportErrorFormato" xml:space="preserve"><value>El fichero no tiene un formato válido; no se cambió nada.</value></data>
+  <data name="Acc_Js_ImportErrorTamano" xml:space="preserve"><value>El fichero es demasiado grande (máximo 64 KB).</value></data>
+  <data name="Acc_Js_ImportErrorVersion" xml:space="preserve"><value>El fichero es de una versión posterior de la aplicación.</value></data>
+  <data name="Acc_Js_Importado" xml:space="preserve"><value>Importados {0} esquemas; {1} atajos ignorados; {2} avisos de conflicto.</value></data>
+  <data name="Acc_Js_Invalido" xml:space="preserve"><value>El atajo no es válido. Ejemplos: F2, Ctrl+K, g o.</value></data>
+  <data name="Acc_Js_NombreEsquema" xml:space="preserve"><value>Nombre del esquema nuevo (por ejemplo, Concurso):</value></data>
+  <data name="Acc_Js_Prefijo" xml:space="preserve"><value>una es el comienzo de la otra</value></data>
+  <data name="Acc_Js_PruebaAnuncio" xml:space="preserve"><value>Esto es una prueba de anuncio para el lector de pantalla.</value></data>
+  <data name="Acc_Js_PruebaVoz" xml:space="preserve"><value>Prueba de voz de RadioAficionado.</value></data>
+  <data name="Acc_Js_Quitado" xml:space="preserve"><value>{0}: sin atajo.</value></data>
+  <data name="Acc_Js_Reservado" xml:space="preserve"><value>Ese atajo lo reservan el navegador o el sistema y no se puede capturar.</value></data>
+  <data name="Acc_Js_Restaurado" xml:space="preserve"><value>Valores de fábrica restaurados.</value></data>
+  <data name="Acc_Lector_Anuncios" xml:space="preserve"><value>Anunciar los cambios de estado</value></data>
+  <data name="Acc_Lector_Ayuda" xml:space="preserve"><value>Anuncia los cambios importantes (conexión, errores, llamadas, decodificaciones). Si llegan muchos seguidos se resumen.</value></data>
+  <data name="Acc_Lector_Probar" xml:space="preserve"><value>Probar un anuncio</value></data>
+  <data name="Acc_Lector_Titulo" xml:space="preserve"><value>Lector de pantalla</value></data>
+  <data name="Acc_Movimiento_Ayuda" xml:space="preserve"><value>Reducir quita las animaciones y las transiciones; es útil con mareos o con sensibilidad al movimiento.</value></data>
+  <data name="Acc_Movimiento_Etiqueta" xml:space="preserve"><value>Movimiento y animaciones</value></data>
+  <data name="Acc_Movimiento_Normal" xml:space="preserve"><value>Normal siempre</value></data>
+  <data name="Acc_Movimiento_Reducir" xml:space="preserve"><value>Reducir siempre</value></data>
+  <data name="Acc_Movimiento_Sistema" xml:space="preserve"><value>Según el sistema</value></data>
+  <data name="Acc_Nav" xml:space="preserve"><value>Accesibilidad</value></data>
+  <data name="Acc_Navegacion_Principal" xml:space="preserve"><value>Navegación principal</value></data>
+  <data name="Acc_Revision_Manual" xml:space="preserve"><value>Revisión manual pendiente: recorrer las pantallas con un lector de pantalla real (NVDA, Narrador, VoiceOver) y confirmar que el orden y los anuncios son comprensibles.</value></data>
+  <data name="Acc_SaltarAlContenido" xml:space="preserve"><value>Saltar al contenido principal</value></data>
+  <data name="Acc_Tema_Ayuda" xml:space="preserve"><value>Los temas (azul claro, oscuro, suaves para los ojos, alto contraste y daltonismo) se eligen en el selector de la barra lateral.</value></data>
+  <data name="Acc_Tema_Cambiado" xml:space="preserve"><value>Tema: {0}</value></data>
+  <data name="Acc_Texto_Etiqueta" xml:space="preserve"><value>Tamaño del texto</value></data>
+  <data name="Acc_Titulo" xml:space="preserve"><value>Accesibilidad</value></data>
+  <data name="Acc_Voz_Activar" xml:space="preserve"><value>Activar los avisos por voz</value></data>
+  <data name="Acc_Voz_AlertaDx" xml:space="preserve"><value>Alerta DX: {0}</value></data>
+  <data name="Acc_Voz_Ayuda" xml:space="preserve"><value>Usa la voz del sistema operativo, sin servicios en línea. Siempre queda también un aviso visual.</value></data>
+  <data name="Acc_Voz_Evento_AlertaDx" xml:space="preserve"><value>Alerta de DX</value></data>
+  <data name="Acc_Voz_Evento_Llamada" xml:space="preserve"><value>Llamada recibida</value></data>
+  <data name="Acc_Voz_Evento_Mensaje" xml:space="preserve"><value>Mensaje recibido</value></data>
+  <data name="Acc_Voz_Evento_Transmision" xml:space="preserve"><value>Cambio a transmisión y a recepción</value></data>
+  <data name="Acc_Voz_Eventos" xml:space="preserve"><value>Eventos que se anuncian</value></data>
+  <data name="Acc_Voz_Llamada" xml:space="preserve"><value>Llamada de {0}</value></data>
+  <data name="Acc_Voz_Mensaje" xml:space="preserve"><value>Mensaje recibido: {0}</value></data>
+  <data name="Acc_Voz_NoDisponible" xml:space="preserve"><value>Este navegador no ofrece síntesis de voz: solo se mostrarán los avisos visuales.</value></data>
+  <data name="Acc_Voz_Probar" xml:space="preserve"><value>Probar la voz</value></data>
+  <data name="Acc_Voz_Titulo" xml:space="preserve"><value>Avisos por voz</value></data>
+  <data name="Acc_Waterfall_Etiqueta" xml:space="preserve"><value>Cascada de espectro (waterfall): intensidad de la señal por frecuencia a lo largo del tiempo</value></data>
+  <data name="Acc_Waterfall_Resumen" xml:space="preserve"><value>Rango de {0} a {1} kHz. Señal más fuerte cerca de {2} kHz, nivel {3} de 255.</value></data>
+  <data name="Cmd_AyudaAtajos" xml:space="preserve"><value>Mostrar atajos de teclado</value></data>
+  <data name="Cmd_CambiarTema" xml:space="preserve"><value>Cambiar de tema</value></data>
+  <data name="Cmd_IrActivaciones" xml:space="preserve"><value>Ir a POTA/SOTA</value></data>
+  <data name="Cmd_IrContest" xml:space="preserve"><value>Ir a Concursos</value></data>
+  <data name="Cmd_IrDxCluster" xml:space="preserve"><value>Ir a DX Cluster</value></data>
+  <data name="Cmd_IrDxcc" xml:space="preserve"><value>Ir a DXCC</value></data>
+  <data name="Cmd_IrEspectro" xml:space="preserve"><value>Ir a Espectro</value></data>
+  <data name="Cmd_IrHerramientas" xml:space="preserve"><value>Ir a Herramientas</value></data>
+  <data name="Cmd_IrLogbook" xml:space="preserve"><value>Ir a Logbook</value></data>
+  <data name="Cmd_IrMapa" xml:space="preserve"><value>Ir al Mapa de QSOs</value></data>
+  <data name="Cmd_IrOperacion" xml:space="preserve"><value>Ir a Operación</value></data>
+  <data name="Cmd_IrPropagacion" xml:space="preserve"><value>Ir a Propagación</value></data>
+  <data name="Cmd_IrSatelites" xml:space="preserve"><value>Ir a Satélites</value></data>
+  <data name="Cmd_PaletaComandos" xml:space="preserve"><value>Abrir la paleta de comandos</value></data>
+  <data name="Cmd_PararTx" xml:space="preserve"><value>Parar la transmisión</value></data>
+  <data name="Cmd_TxMensaje1" xml:space="preserve"><value>Transmitir mensaje 1</value></data>
+  <data name="Cmd_TxMensaje2" xml:space="preserve"><value>Transmitir mensaje 2</value></data>
+  <data name="Cmd_TxMensaje3" xml:space="preserve"><value>Transmitir mensaje 3</value></data>
+  <data name="Cmd_TxMensaje4" xml:space="preserve"><value>Transmitir mensaje 4</value></data>
+  <data name="Cmd_TxMensaje5" xml:space="preserve"><value>Transmitir mensaje 5</value></data>
+  <data name="Cmd_TxMensaje6" xml:space="preserve"><value>Transmitir mensaje 6</value></data>
+</root>

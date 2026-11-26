@@ -24,9 +24,9 @@ public sealed class PrediccionBandaMobileVm
     public string Nivel { get; init; } = string.Empty;
 
     /// <summary>
-    /// Color asociado al nivel de propagación (#hex).
+    /// Nombre del color de tema asociado al nivel de propagación (token: correcto, error, aviso, info, serie-N...).
     /// </summary>
-    public string ColorNivel { get; init; } = "#888888";
+    public string ColorNivel { get; init; } = "texto-tenue";
 
     /// <summary>
     /// Descripción textual de las condiciones esperadas.
@@ -104,13 +104,13 @@ public partial class PanelPropagacionMobileViewModel : ViewModelBase
     /// Color del indicador de SFI según su valor.
     /// </summary>
     [ObservableProperty]
-    private string _colorSfi = "#888888";
+    private string _colorSfi = "texto-tenue";
 
     /// <summary>
     /// Color del indicador de Kp según su valor.
     /// </summary>
     [ObservableProperty]
-    private string _colorKp = "#888888";
+    private string _colorKp = "texto-tenue";
 
     /// <summary>
     /// Texto descriptivo del estado geomagnético.
@@ -122,7 +122,10 @@ public partial class PanelPropagacionMobileViewModel : ViewModelBase
     /// Color del estado geomagnético.
     /// </summary>
     [ObservableProperty]
-    private string _colorEstadoGeomagnetico = "#888888";
+    private string _colorEstadoGeomagnetico = "texto-tenue";
+
+    /// <summary>Textos traducidos (es/en). Los asigna la ventana principal para que todos los paneles compartan idioma.</summary>
+    public RadioAficionado.Mobile.Remoto.TextosMovil Textos { get; set; } = new();
 
     /// <summary>
     /// Crea el ViewModel del panel de propagación móvil con las dependencias inyectadas.
@@ -257,12 +260,12 @@ public partial class PanelPropagacionMobileViewModel : ViewModelBase
     {
         return nivel switch
         {
-            NivelPropagacion.Nulo => "#e94560",
-            NivelPropagacion.Pobre => "#ff8c00",
-            NivelPropagacion.Regular => "#ffd700",
-            NivelPropagacion.Bueno => "#00c853",
-            NivelPropagacion.Excelente => "#00e5ff",
-            _ => "#888888"
+            NivelPropagacion.Nulo => "error",
+            NivelPropagacion.Pobre => "serie-6",
+            NivelPropagacion.Regular => "aviso",
+            NivelPropagacion.Bueno => "correcto",
+            NivelPropagacion.Excelente => "info",
+            _ => "texto-tenue"
         };
     }
 
@@ -273,11 +276,11 @@ public partial class PanelPropagacionMobileViewModel : ViewModelBase
     {
         return sfi switch
         {
-            >= 150 => "#00e5ff",
-            >= 120 => "#00c853",
-            >= 90 => "#ffd700",
-            >= 70 => "#ff8c00",
-            _ => "#e94560"
+            >= 150 => "info",
+            >= 120 => "correcto",
+            >= 90 => "aviso",
+            >= 70 => "serie-6",
+            _ => "error"
         };
     }
 
@@ -288,11 +291,11 @@ public partial class PanelPropagacionMobileViewModel : ViewModelBase
     {
         return kp switch
         {
-            <= 1 => "#00e5ff",
-            <= 2 => "#00c853",
-            <= 3 => "#ffd700",
-            <= 5 => "#ff8c00",
-            _ => "#e94560"
+            <= 1 => "info",
+            <= 2 => "correcto",
+            <= 3 => "aviso",
+            <= 5 => "serie-6",
+            _ => "error"
         };
     }
 
@@ -303,19 +306,19 @@ public partial class PanelPropagacionMobileViewModel : ViewModelBase
     {
         if (indices.CondicionesPerturbadas)
         {
-            return ("Perturbado", "#e94560");
+            return ("Perturbado", "error");
         }
 
         if (indices.FlujoSolarAlto)
         {
-            return ("Excelente", "#00e5ff");
+            return ("Excelente", "info");
         }
 
         if (indices.FlujoSolarBajo)
         {
-            return ("Bajo", "#ff8c00");
+            return ("Bajo", "serie-6");
         }
 
-        return ("Estable", "#00c853");
+        return ("Estable", "correcto");
     }
 }

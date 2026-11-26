@@ -5,6 +5,7 @@ using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Dominio.ObjetosDeValor;
 using RadioAficionado.Web.Api.Dtos;
 using RadioAficionado.Web.Api.Mapeadores;
+using RadioAficionado.Web.Autenticacion;
 
 namespace RadioAficionado.Web.Api;
 
@@ -17,6 +18,12 @@ namespace RadioAficionado.Web.Api;
 [Authorize]
 public sealed class QsoApiController : ControllerBase
 {
+    /// <summary>Maximo de QSO por lote de sincronizacion.</summary>
+    public const int MaximoQsosPorLote = 500;
+
+    private const int MaximoBytesLote = 2 * 1024 * 1024;
+    private const int MaximoBytesQso = 64 * 1024;
+
     private readonly IRepositorioQso _repositorioQso;
     private readonly IUnidadDeTrabajo _unidadDeTrabajo;
     private readonly ILogger<QsoApiController> _logger;
@@ -58,7 +65,8 @@ public sealed class QsoApiController : ControllerBase
         ResultadoPaginado<Qso> resultado = await _repositorioQso.ObtenerPaginadoAsync(
             pagina, tamano, filtroDominio, ct);
 
-        IReadOnlyList<QsoDto> dtos = resultado.Elementos.ADtos();
+        // Lectura anonima: sin Notas (datos personales). H1 de la auditoria de seguridad 2026-11-26.
+        IReadOnlyList<QsoDto> dtos = resultado.Elementos.ADtosPublicos();
 
         return Ok(new
         {
@@ -89,7 +97,7 @@ public sealed class QsoApiController : ControllerBase
             return NotFound(new { Mensaje = $"No se encontró un QSO con el identificador '{id}'." });
         }
 
-        return Ok(qso.ADto());
+        return Ok(qso.ADtoPublico());
     }
 
     /// <summary>
@@ -99,6 +107,8 @@ public sealed class QsoApiController : ControllerBase
     /// <param name="ct">Token de cancelación.</param>
     /// <returns>El QSO creado con su identificador asignado.</returns>
     [HttpPost]
+    [Authorize(Policy = PoliticasWeb.PropietarioDelSitio)]
+    [RequestSizeLimit(MaximoBytesQso)]
     [ProducesResponseType(typeof(QsoDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Crear([FromBody] QsoDto dto, CancellationToken ct)
@@ -140,6 +150,8 @@ public sealed class QsoApiController : ControllerBase
     /// <param name="ct">Token de cancelación.</param>
     /// <returns>Resultado de la sincronización con contadores y errores.</returns>
     [HttpPost("sincronizar")]
+    [Authorize(Policy = PoliticasWeb.PropietarioDelSitio)]
+    [RequestSizeLimit(MaximoBytesLote)]
     [ProducesResponseType(typeof(ResultadoSincronizacionDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Sincronizar(
@@ -149,6 +161,11 @@ public sealed class QsoApiController : ControllerBase
         if (dtos is null || dtos.Count == 0)
         {
             return BadRequest(new { Mensaje = "La lista de QSOs no puede estar vacía." });
+        }
+
+        if (dtos.Count > MaximoQsosPorLote)
+        {
+            return BadRequest(new { Mensaje = $"El lote supera el maximo de {MaximoQsosPorLote} QSO." });
         }
 
         ResultadoSincronizacionDto resultado = new()
@@ -204,6 +221,7 @@ public sealed class QsoApiController : ControllerBase
     /// <param name="ct">Token de cancelación.</param>
     /// <returns>204 si se eliminó correctamente, 404 si no existe.</returns>
     [HttpDelete("{id:guid}")]
+    [Authorize(Policy = PoliticasWeb.PropietarioDelSitio)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Eliminar(Guid id, CancellationToken ct)

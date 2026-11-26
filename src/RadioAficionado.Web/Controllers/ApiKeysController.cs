@@ -1,3 +1,4 @@
+using RadioAficionado.Web.Servicios.Idiomas;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -51,7 +52,7 @@ public class ApiKeysController : Controller
     {
         if (string.IsNullOrWhiteSpace(nombre))
         {
-            TempData["Error"] = "El nombre de la clave no puede estar vacio.";
+            TempData["Error"] = this.Texto("El nombre de la clave no puede estar vacio.");
             return RedirectToAction(nameof(Index));
         }
 
@@ -89,7 +90,7 @@ public class ApiKeysController : Controller
             id,
             usuarioId);
 
-        TempData["Exito"] = "Clave desactivada correctamente.";
+        TempData["Exito"] = this.Texto("Clave desactivada correctamente.");
         return RedirectToAction(nameof(Index));
     }
 

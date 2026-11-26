@@ -1,0 +1,352 @@
+/* Pantalla de configuracion de radio (PRP control-rig-hamlib, Fase 5).
+   Solo variables --tema-*: ningun color fijo, de modo que sigue a todos los temas (alto contraste y daltonismo incluidos).
+   El estado nunca va solo por color: cada estado lleva icono y texto. */
+
+.rig-raiz {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    color: var(--tema-texto);
+    max-width: 62rem;
+}
+
+.rig-ayuda,
+.rig-seccion,
+.rig-tarjeta {
+    background: var(--tema-fondo-elevado);
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+}
+
+.rig-ayuda summary {
+    cursor: pointer;
+    font-weight: 600;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+}
+
+.rig-titulo {
+    font-size: 1.1rem;
+    margin: 0 0 0.5rem;
+    color: var(--tema-texto);
+}
+
+.rig-seccion[hidden],
+.rig-raiz [hidden] {
+    display: none !important;
+}
+
+/* ---------- mensajes y estados ---------- */
+
+.rig-mensaje,
+.rig-estado-carga,
+.rig-estado-error {
+    border: 1px solid var(--tema-borde);
+    border-radius: 6px;
+    padding: 0.6rem 0.9rem;
+    background: var(--tema-fondo-hundido);
+}
+
+.rig-mensaje-ok {
+    border-color: var(--tema-correcto);
+    color: var(--tema-correcto);
+}
+
+.rig-mensaje-error,
+.rig-estado-error {
+    border-color: var(--tema-error);
+    color: var(--tema-error);
+}
+
+.rig-mensaje-aviso {
+    border-color: var(--tema-aviso);
+    color: var(--tema-aviso-texto, var(--tema-aviso));
+}
+
+.rig-mensaje-info {
+    border-color: var(--tema-info);
+    color: var(--tema-texto);
+}
+
+.rig-estado-linea {
+    margin: 0 0 0.25rem;
+    font-weight: 600;
+}
+
+.rig-estado-ok { color: var(--tema-correcto); }
+.rig-estado-error { color: var(--tema-error); }
+.rig-estado-info { color: var(--tema-texto); }
+
+.rig-icono {
+    display: inline-block;
+    min-width: 1.2em;
+    text-align: center;
+}
+
+.rig-vacio {
+    margin: 0.5rem 0;
+    padding: 0.75rem;
+    border: 1px dashed var(--tema-borde);
+    border-radius: 6px;
+    color: var(--tema-texto-tenue);
+}
+
+.rig-nota,
+.rig-ayuda-campo {
+    margin: 0.15rem 0;
+    font-size: 0.85rem;
+    color: var(--tema-texto-tenue);
+}
+
+.rig-nota-aviso {
+    color: var(--tema-aviso-texto, var(--tema-aviso));
+    font-weight: 600;
+}
+
+.rig-error-campo {
+    margin: 0.15rem 0;
+    font-size: 0.85rem;
+    color: var(--tema-error-texto, var(--tema-error));
+    font-weight: 600;
+}
+
+/* ---------- insignias ---------- */
+
+.rig-insignias {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.rig-insignia {
+    display: inline-block;
+    border: 1px solid var(--tema-borde);
+    border-radius: 999px;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--tema-fondo-hundido);
+}
+
+.rig-insignia-ok { border-color: var(--tema-correcto); color: var(--tema-correcto); }
+.rig-insignia-aviso { border-color: var(--tema-aviso); color: var(--tema-aviso-texto, var(--tema-aviso)); }
+.rig-insignia-info { border-color: var(--tema-info); color: var(--tema-texto); }
+
+/* ---------- listas y tarjetas ---------- */
+
+.rig-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    display: grid;
+    gap: 0.6rem;
+}
+
+.rig-tarjeta-activa {
+    border-color: var(--tema-acento);
+    box-shadow: 0 0 0 1px var(--tema-acento);
+}
+
+.rig-tarjeta-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.rig-detalle {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.15rem 1rem;
+    margin: 0.4rem 0;
+    font-size: 0.9rem;
+}
+
+.rig-detalle dt { color: var(--tema-texto-tenue); font-weight: 600; }
+.rig-detalle dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- formulario ---------- */
+
+.rig-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.rig-grupo {
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 6px;
+    padding: 0.6rem 0.9rem 0.9rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.5rem 1rem;
+}
+
+.rig-grupo legend {
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0 0.4rem;
+    width: auto;
+    color: var(--tema-texto);
+}
+
+.rig-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.rig-campo label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.rig-control {
+    min-height: 44px;
+    background: var(--tema-fondo-hundido);
+    color: var(--tema-texto);
+    border: 1px solid var(--tema-borde);
+    border-radius: 6px;
+    padding: 0.35rem 0.6rem;
+    width: 100%;
+}
+
+.rig-control[aria-invalid='true'] {
+    border-color: var(--tema-error);
+    border-width: 2px;
+}
+
+.rig-control:focus-visible,
+.rig-btn:focus-visible {
+    outline: 2px solid var(--tema-acento);
+    outline-offset: 2px;
+}
+
+.rig-control:disabled {
+    opacity: 0.6;
+}
+
+/* ---------- botones ---------- */
+
+.rig-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.rig-btn,
+.rig-etiqueta-archivo {
+    min-height: 44px;
+    padding: 0.35rem 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--tema-acento);
+    background: var(--tema-acento);
+    color: var(--tema-sobre-acento);
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rig-btn:hover:not(:disabled) {
+    background: var(--tema-acento-hover, var(--tema-acento));
+}
+
+.rig-btn-secundario,
+.rig-etiqueta-archivo {
+    background: transparent;
+    color: var(--tema-acento);
+}
+
+.rig-btn-peligro {
+    background: transparent;
+    border-color: var(--tema-error);
+    color: var(--tema-error-texto, var(--tema-error));
+}
+
+.rig-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.rig-ocupado {
+    cursor: progress;
+}
+
+/* ---------- diagnostico y tablas ---------- */
+
+.rig-diagnostico {
+    max-height: 18rem;
+    overflow: auto;
+    background: var(--tema-fondo-hundido);
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 6px;
+    padding: 0.6rem;
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    color: var(--tema-texto);
+}
+
+.rig-tabla-contenedor {
+    overflow-x: auto;
+}
+
+.rig-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.rig-tabla th,
+.rig-tabla td {
+    border-bottom: 1px solid var(--tema-borde-suave);
+    padding: 0.3rem 0.5rem;
+    text-align: left;
+}
+
+.rig-tabla th {
+    color: var(--tema-texto-tenue);
+}
+
+/* ---------- PTT por tarjeta y por pin ---------- */
+
+.rig-subgrupo {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.5rem 1rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px dashed var(--tema-borde);
+    border-radius: 6px;
+}
+
+.rig-casilla {
+    width: 1.4rem;
+    height: 1.4rem;
+    accent-color: var(--tema-acento);
+}
+
+.rig-etiqueta-casilla {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+}
+
+@media (max-width: 40rem) {
+    .rig-grupo {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rig-raiz * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

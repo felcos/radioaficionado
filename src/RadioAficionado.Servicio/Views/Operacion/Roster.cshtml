@@ -1,0 +1,98 @@
+@{
+    ViewData["Title"] = L["Titulo_Roster"].Value;
+    ViewData["Seccion"] = "Roster";
+}
+
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@L["Titulo_Roster"]</h2>
+    </div>
+    <div class="pagina-panel-body panel-interop" id="int-roster-raiz">
+        <partial name="~/Views/Paneles/_IntTextos.cshtml" />
+
+        <details class="int-ayuda">
+            <summary>@L["Int_Roster_Ayuda_Titulo"]</summary>
+            <p>@L["Int_Roster_Ayuda_Texto"]</p>
+        </details>
+
+        <div>
+            <span id="int-conexion" class="int-conexion ra-estado ra-estado--aviso" role="status" aria-live="polite">@L["Int_Conexion_Reconectando"]</span>
+            <span id="int-mensaje" class="int-mensaje ra-estado ra-estado--info" role="status" aria-live="polite" hidden></span>
+            <span id="int-aviso" class="int-aviso ra-estado ra-estado--info" role="status" aria-live="polite" hidden></span>
+        </div>
+        <div id="int-anuncios" class="visually-hidden-int" role="status" aria-live="polite"></div>
+        <p id="int-aviso-localizador" class="int-nota" hidden>@L["Int_Roster_SinLocalizador"]</p>
+        <p id="int-aviso-confirmacion" class="int-nota" hidden>@L["Int_Roster_SoloTrabajado"]</p>
+
+        <div class="int-toolbar" role="group" aria-label="@L["Int_Filtro_Banda"]">
+            <label><input type="checkbox" id="int-f-solo-cq" /> @L["Int_Filtro_SoloCq"]</label>
+            <label><input type="checkbox" id="int-f-solo-necesarias" /> @L["Int_Filtro_SoloNecesarias"]</label>
+            <label><input type="checkbox" id="int-f-solo-dx" /> @L["Int_Filtro_SoloDx"]</label>
+            <label for="int-f-banda">@L["Int_Filtro_Banda"]</label>
+            <select id="int-f-banda" class="form-select form-select-sm">
+                <option value="">@L["Int_Filtro_TodasBandas"]</option>
+                @foreach (string banda in new[] { "160m", "80m", "60m", "40m", "30m", "20m", "17m", "15m", "12m", "10m", "6m", "2m", "70cm" })
+                {
+                    <option value="@banda">@banda</option>
+                }
+            </select>
+            <label for="int-f-modificador">@L["Int_Filtro_Modificador"]</label>
+            <select id="int-f-modificador" class="form-select form-select-sm">
+                <option value="">@L["Int_Filtro_TodosModificadores"]</option>
+                <option value="Dx">@L["Int_Cq_Dx"]</option>
+                <option value="Pota">@L["Int_Cq_Pota"]</option>
+                <option value="Sota">@L["Int_Cq_Sota"]</option>
+                <option value="Test">@L["Int_Cq_Test"]</option>
+                <option value="Region">@L["Int_Cq_Region", ""]</option>
+            </select>
+        </div>
+        <div class="int-toolbar">
+            <label for="int-f-preset">@L["Int_Preset_Etiqueta"]</label>
+            <select id="int-f-preset" class="form-select form-select-sm"></select>
+            <button type="button" class="btn btn-sm btn-outline-light" id="int-btn-preset-borrar">@L["Int_Preset_Borrar"]</button>
+            <label for="int-f-preset-nombre" class="visually-hidden-int">@L["Int_Preset_Nombre"]</label>
+            <input type="text" id="int-f-preset-nombre" class="form-control form-control-sm" maxlength="60" placeholder="@L["Int_Preset_Nombre"]" />
+            <button type="button" class="btn btn-sm btn-outline-light" id="int-btn-preset-guardar">@L["Int_Preset_Guardar"]</button>
+            <button type="button" class="btn btn-sm btn-outline-light" id="int-btn-limpiar">@L["Int_Btn_Limpiar"]</button>
+            <button type="button" class="btn btn-sm btn-outline-light" id="int-btn-silenciar" aria-pressed="false">@L["Int_Alertas_Silenciar"]</button>
+            <span id="int-total" class="int-contador"></span>
+        </div>
+
+        <div id="int-estado-carga" class="int-estado" role="status">@L["Int_Cargando"]</div>
+        <div id="int-estado-error" class="int-estado int-estado-error" role="alert" hidden>
+            <span id="int-estado-error-texto"></span>
+            <button type="button" class="btn btn-sm btn-outline-light" id="int-estado-reintentar">@L["Int_Reintentar"]</button>
+        </div>
+        <div id="int-estado-vacio" class="int-estado" role="status" hidden>@L["Int_Roster_Vacio"]</div>
+        <div id="int-estado-sinfiltro" class="int-estado" role="status" hidden>@L["Int_Roster_SinFiltro"]</div>
+
+        <div class="int-tabla-contenedor">
+            <table class="int-tabla" id="int-tabla-roster" hidden>
+                <caption class="visually-hidden-int">@L["Titulo_Roster"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" data-orden="indicativo" tabindex="0">@L["Int_Col_Indicativo"]</th>
+                        <th scope="col" data-orden="entidad" tabindex="0">@L["Int_Col_Entidad"]</th>
+                        <th scope="col">@L["Int_Col_Cuadricula"]</th>
+                        <th scope="col" data-orden="distancia" tabindex="0">@L["Int_Col_Distancia"]</th>
+                        <th scope="col" data-orden="snr" tabindex="0">@L["Int_Col_Senal"]</th>
+                        <th scope="col">@L["Int_Col_BandaModo"]</th>
+                        <th scope="col" data-orden="edad" tabindex="0">@L["Int_Col_Edad"]</th>
+                        <th scope="col" data-orden="necesidad" tabindex="0">@L["Int_Col_Necesidades"]</th>
+                        <th scope="col">@L["Int_Col_Acciones"]</th>
+                    </tr>
+                </thead>
+                <tbody id="int-roster-cuerpo"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Estilos {
+    <link rel="stylesheet" href="~/css/interoperabilidad.css" />
+}
+
+@section Scripts {
+    <script src="~/js/interopComun.js"></script>
+    <script src="~/js/roster.js"></script>
+}

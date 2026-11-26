@@ -1,0 +1,222 @@
+/* RadioAficionado - Packet y APRS por radio.
+   Todos los colores salen de los tokens del tema (--tema-*). El estado nunca depende solo del color:
+   cada estado lleva texto (y un prefijo entre corchetes), y las fuentes del mapa se distinguen tambien por la forma del trazo. */
+
+.panel-packet {
+    color: var(--tema-texto);
+}
+
+.pkt-ayuda {
+    margin-bottom: 8px;
+    color: var(--tema-texto-tenue);
+}
+
+.pkt-ayuda summary {
+    cursor: pointer;
+    color: var(--tema-texto);
+}
+
+.pkt-mensaje,
+.pkt-aviso {
+    display: block;
+    margin: 6px 0;
+    padding: 6px 10px;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 4px;
+    background: var(--tema-fondo-elevado);
+}
+
+.pkt-mensaje[data-tipo="error"] {
+    border-color: var(--tema-error);
+    border-left-width: 4px;
+}
+
+.pkt-mensaje[data-tipo="ok"] {
+    border-color: var(--tema-correcto);
+    border-left-width: 4px;
+}
+
+.pkt-seccion {
+    margin: 14px 0;
+    padding: 10px 12px;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 6px;
+    background: var(--tema-fondo-elevado);
+}
+
+.pkt-seccion h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+}
+
+.pkt-seccion h4 {
+    margin: 12px 0 4px;
+    font-size: 0.95rem;
+}
+
+.pkt-nota {
+    margin: 4px 0;
+    color: var(--tema-texto-tenue);
+    font-size: 0.9rem;
+}
+
+.pkt-formulario {
+    display: grid;
+    grid-template-columns: minmax(180px, 320px) minmax(160px, 1fr);
+    gap: 6px 12px;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.pkt-formulario label {
+    color: var(--tema-texto);
+}
+
+.pkt-formulario .pkt-casilla,
+.pkt-formulario .pkt-botones,
+.pkt-formulario > p,
+.pkt-formulario > button {
+    grid-column: 1 / -1;
+}
+
+.pkt-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.pkt-barra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    margin: 6px 0;
+}
+
+.pkt-barra select,
+.pkt-barra input {
+    width: auto;
+    min-width: 140px;
+}
+
+.pkt-mapa {
+    height: 320px;
+    margin: 8px 0;
+    border: 1px solid var(--tema-borde);
+    border-radius: 4px;
+    background: var(--tema-fondo-hundido);
+}
+
+.pkt-tabla-contenedor {
+    overflow-x: auto;
+}
+
+.pkt-monitor {
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+.pkt-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0;
+    color: var(--tema-texto);
+}
+
+.pkt-tabla caption {
+    text-align: left;
+    font-weight: 600;
+    padding: 2px 0;
+}
+
+.pkt-tabla th,
+.pkt-tabla td {
+    border: 1px solid var(--tema-borde-suave);
+    padding: 3px 8px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.pkt-tabla th {
+    background: var(--tema-fondo-hundido);
+}
+
+.pkt-tabla tr:focus-within,
+.pkt-tabla tr:hover {
+    background: var(--tema-fondo-hover);
+}
+
+.pkt-tabla td.pkt-trama {
+    font-family: var(--bs-font-monospace, monospace);
+    font-size: 0.85rem;
+    word-break: break-all;
+}
+
+.pkt-tabla tr[data-sentido="TX"] td {
+    border-left: 3px solid var(--tema-acento);
+}
+
+.pkt-lista {
+    margin: 4px 0 8px;
+    padding-left: 0;
+    list-style: none;
+}
+
+.pkt-lista li {
+    margin: 3px 0;
+    padding: 4px 8px;
+    border: 1px solid var(--tema-borde-suave);
+    border-left-width: 4px;
+    border-radius: 4px;
+    background: var(--tema-fondo);
+    color: var(--tema-texto);
+}
+
+.pkt-lista li[data-estado="Confirmado"] {
+    border-left-color: var(--tema-correcto);
+}
+
+.pkt-lista li[data-estado="SinConfirmar"],
+.pkt-lista li[data-estado="NoTransmitido"],
+.pkt-lista li[data-estado="Rechazado"] {
+    border-left-color: var(--tema-error);
+}
+
+.pkt-lista li[data-estado="Enviando"] {
+    border-left-color: var(--tema-aviso);
+}
+
+.pkt-lista li[data-nuevo="1"] {
+    border-color: var(--tema-acento);
+}
+
+.pkt-lista .pkt-acciones {
+    margin-left: 8px;
+}
+
+.pkt-salida {
+    max-height: 220px;
+    overflow: auto;
+    margin: 4px 0;
+    padding: 6px 8px;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 4px;
+    background: var(--tema-fondo-hundido);
+    color: var(--tema-texto);
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+    .pkt-formulario {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel-packet * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

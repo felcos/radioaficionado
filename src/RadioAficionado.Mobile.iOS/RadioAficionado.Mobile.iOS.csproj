@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <PackageReference Include="Avalonia.iOS" Version="12.0.0" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.ios" Version="2.1.14" />
   </ItemGroup>
 
   <ItemGroup>

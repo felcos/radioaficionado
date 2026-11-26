@@ -1,0 +1,212 @@
+@model OperarVm
+@using RadioAficionado.Dominio.Estaciones
+@using RadioAficionado.Aplicacion.Estaciones
+@{
+    ViewData["Title"] = L["Est_Operar_Titulo"].Value;
+    string? error = TempData["Error"]?.ToString();
+    string? exito = TempData["Exito"]?.ToString();
+    AutorizacionEstacion a = Model.Autorizacion;
+    bool PuedeOperar = a.Puede(PermisoEstacion.Transmitir);
+    string permisos = string.Join(",", a.Permisos.Select(p => p.ToString()));
+}
+<link rel="stylesheet" href="~/css/estacionCompartida.css" asp-append-version="true" />
+
+<div class="container est-panel" id="est-operar" data-propietario="@Model.PropietarioId" data-permisos="@permisos" data-usuario="@a.UsuarioId">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <h1 class="h3 text-ra-acento mb-0">@L["Est_Operar_Titulo"] @Model.IndicativoPropietario</h1>
+        <span class="est-pastilla">@TextosEstacion.Rol(L, a.Rol)</span>
+        <span class="est-pastilla @(a.Estado == EstadoMiembro.Activo ? "est-estado-ok" : "est-estado-aviso")">@TextosEstacion.Estado(L, a.Estado)</span>
+        <span id="est-conexion" class="est-pastilla" data-estado="desconocido">@L["Est_Estado_Comprobando"]</span>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(error)) { <div class="alert alert-danger" role="alert">@error</div> }
+    @if (!string.IsNullOrWhiteSpace(exito)) { <div class="alert alert-success" role="alert">@exito</div> }
+    <div id="est-avisos" class="est-avisos" role="status" aria-live="polite"></div>
+
+    @if (!a.EstacionDisponible)
+    {
+        <div class="est-vacio" role="status">@L["Est_Operar_NoDisponibleAyuda"]</div>
+    }
+    else if (a.Estado == EstadoMiembro.Pendiente)
+    {
+        <div class="alert alert-warning" role="status">@L["Est_Mis_PendienteAyuda"]</div>
+    }
+    else if (a.Estado != EstadoMiembro.Activo)
+    {
+        <div class="alert alert-danger" role="status">@L["Est_Operar_SinAcceso"]</div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.Reglas))
+    {
+        <details class="mb-3">
+            <summary class="text-ra-suave">@L["Est_Unirse_Reglas"]</summary>
+            <p class="est-texto-libre">@Model.Reglas</p>
+        </details>
+    }
+
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <section class="card bg-ra-tarjeta border-ra-borde mb-3">
+                <div class="card-body">
+                    <h2 class="h6 text-light">@L["Est_Operar_Radio"]</h2>
+                    <div id="est-frecuencia" class="est-frecuencia" aria-live="polite">---</div>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                        <span class="est-pastilla" id="est-modo">---</span>
+                        <span class="est-pastilla" id="est-banda">---</span>
+                        <span class="est-pastilla" id="est-potencia">---</span>
+                        <span class="est-pastilla" id="est-swr">---</span>
+                        <span class="est-pastilla" id="est-tx" data-activo="false">@L["Est_Operar_Recepcion"]</span>
+                    </div>
+                    <p class="small text-ra-suave mt-2 mb-0" id="est-radio-vacio">@L["Est_Operar_EsperandoEstado"]</p>
+                </div>
+            </section>
+
+            @if (a.Puede(PermisoEstacion.VerEspectro))
+            {
+                <section class="card bg-ra-tarjeta border-ra-borde mb-3">
+                    <div class="card-body">
+                        <h2 class="h6 text-light">@L["Est_Operar_Espectro"]</h2>
+                        <canvas id="est-espectro" class="est-espectro" width="640" height="120" role="img" aria-label="@L["Est_Operar_Espectro"]"></canvas>
+                    </div>
+                </section>
+            }
+
+            @if (a.Puede(PermisoEstacion.VerDecodificaciones))
+            {
+                <section class="card bg-ra-tarjeta border-ra-borde mb-3">
+                    <div class="card-body">
+                        <h2 class="h6 text-light">@L["Est_Operar_Decodificaciones"]</h2>
+                        <div id="est-decod" class="est-decod" aria-live="off"></div>
+                        <p class="small text-ra-suave mb-0" id="est-decod-vacio">@L["Est_Operar_DecodVacio"]</p>
+                    </div>
+                </section>
+            }
+        </div>
+
+        <div class="col-lg-5">
+            <section class="card bg-ra-tarjeta border-ra-borde mb-3">
+                <div class="card-body">
+                    <h2 class="h6 text-light">@L["Est_Turno_Titulo"]</h2>
+                    <p class="mb-1"><span class="text-ra-suave">@L["Est_Turno_Titular"]</span> <strong id="est-titular">@L["Est_Turno_Libre"]</strong></p>
+                    <p class="mb-1"><span class="text-ra-suave">@L["Est_Turno_Cola"]</span> <span id="est-cola">0</span> <span id="est-posicion" class="est-pastilla est-estado-aviso" hidden></span></p>
+                    <p class="mb-2"><span class="text-ra-suave">@L["Est_Turno_Restante"]</span> <span id="est-restante">---</span></p>
+                    <div id="est-suspendido" class="alert alert-warning small" role="status" hidden>@L["Est_Turno_PropietarioTomaRadio"]</div>
+                    @if (PuedeOperar)
+                    {
+                        <button type="button" id="est-pedir" class="btn btn-ra-acento btn-sm">@L["Est_Turno_Pedir"]</button>
+                        <button type="button" id="est-liberar" class="btn btn-outline-secondary btn-sm">@L["Est_Turno_Liberar"]</button>
+                    }
+                    else
+                    {
+                        <p class="small text-ra-suave mb-0">@L["Est_Turno_SoloEscucha"]</p>
+                    }
+                </div>
+            </section>
+
+            @if (PuedeOperar)
+            {
+                <section class="card bg-ra-tarjeta border-ra-borde mb-3" id="est-controles">
+                    <div class="card-body">
+                        <h2 class="h6 text-light">@L["Est_Controles_Titulo"]</h2>
+                        <p class="small text-ra-suave">@L["Est_Controles_Ayuda"]</p>
+                        @if (a.Puede(PermisoEstacion.CambiarFrecuencia))
+                        {
+                            <div class="input-group input-group-sm mb-2">
+                                <label class="input-group-text" for="est-in-frecuencia">@L["Est_Controles_Frecuencia"]</label>
+                                <input id="est-in-frecuencia" type="number" step="0.001" min="0.1" class="form-control bg-ra-input border-ra-borde text-light" />
+                                <button type="button" id="est-set-frecuencia" class="btn btn-outline-secondary">@L["Est_Controles_Aplicar"]</button>
+                            </div>
+                        }
+                        @if (a.Puede(PermisoEstacion.CambiarModo))
+                        {
+                            <div class="input-group input-group-sm mb-2">
+                                <label class="input-group-text" for="est-in-modo">@L["Est_Controles_Modo"]</label>
+                                <select id="est-in-modo" class="form-select bg-ra-input border-ra-borde text-light">
+                                    <option value="USB">USB</option>
+                                    <option value="LSB">LSB</option>
+                                    <option value="CW">CW</option>
+                                    <option value="FM">FM</option>
+                                    <option value="AM">AM</option>
+                                    <option value="FT8">FT8</option>
+                                    <option value="FT4">FT4</option>
+                                </select>
+                                <button type="button" id="est-set-modo" class="btn btn-outline-secondary">@L["Est_Controles_Aplicar"]</button>
+                            </div>
+                        }
+                        <div class="input-group input-group-sm mb-2">
+                            <label class="input-group-text" for="est-in-potencia">@L["Est_Controles_Potencia"]</label>
+                            <input id="est-in-potencia" type="number" step="1" min="1" max="1000" class="form-control bg-ra-input border-ra-borde text-light" />
+                            <button type="button" id="est-set-potencia" class="btn btn-outline-secondary">@L["Est_Controles_Aplicar"]</button>
+                        </div>
+                        <button type="button" id="est-ptt" class="btn btn-danger w-100 est-ptt" disabled aria-pressed="false">@L["Est_Controles_Ptt"]</button>
+                        <p class="small text-ra-suave mt-1 mb-0">@L["Est_Controles_PttAyuda"]</p>
+                    </div>
+                </section>
+            }
+
+            <section class="card bg-ra-tarjeta border-ra-borde mb-3">
+                <div class="card-body">
+                    <h2 class="h6 text-light">@L["Est_Reservas_Titulo"]</h2>
+                    @if (PuedeOperar)
+                    {
+                        <form asp-action="Reservar" method="post" class="row g-2 align-items-end mb-2">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="propietarioId" value="@Model.PropietarioId" />
+                            <div class="col-7">
+                                <label class="form-label text-ra-suave small" for="res-inicio">@L["Est_Reservas_Inicio"]</label>
+                                <input id="res-inicio" type="datetime-local" name="inicio" required class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+                            </div>
+                            <div class="col-3">
+                                <label class="form-label text-ra-suave small" for="res-min">@L["Est_Reservas_Minutos"]</label>
+                                <input id="res-min" type="number" name="minutos" min="5" max="240" value="30" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+                            </div>
+                            <div class="col-2"><button type="submit" class="btn btn-outline-secondary btn-sm">@L["Est_Reservas_Reservar"]</button></div>
+                        </form>
+                        <p class="small text-ra-suave">@L["Est_Reservas_AyudaUtc"]</p>
+                    }
+                    @if (Model.Reservas.Count == 0)
+                    {
+                        <p class="text-ra-suave small mb-0">@L["Est_Reservas_Vacio"]</p>
+                    }
+                    else
+                    {
+                        <ul class="list-unstyled mb-0">
+                            @foreach (ReservaEstacion r in Model.Reservas)
+                            {
+                                <li class="small d-flex align-items-center gap-2">
+                                    <span>@r.Inicio.UtcDateTime.ToString("yyyy-MM-dd HH:mm") - @r.Fin.UtcDateTime.ToString("HH:mm")</span>
+                                    <form asp-action="CancelarReserva" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="propietarioId" value="@Model.PropietarioId" />
+                                        <input type="hidden" name="id" value="@r.Id" />
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">@L["Est_Reservas_Cancelar"]</button>
+                                    </form>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </div>
+            </section>
+
+            <section class="card bg-ra-tarjeta border-ra-borde mb-3">
+                <div class="card-body">
+                    <h2 class="h6 text-light">@L["Est_Legal_Titulo"] (@Model.VersionAvisoLegal)</h2>
+                    <form asp-action="AceptarAvisoLegal" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="propietarioId" value="@Model.PropietarioId" />
+                        <input type="hidden" name="version" value="@Model.VersionAvisoLegal" />
+                        <p class="small text-ra-suave">@L["Est_Legal_Reaceptar"]</p>
+                        <button type="submit" class="btn btn-outline-secondary btn-sm">@L["Est_Legal_BotonReaceptar"]</button>
+                    </form>
+                    <a class="btn btn-outline-secondary btn-sm mt-2" asp-action="Registro" asp-route-propietarioId="@Model.PropietarioId">@L["Est_Mis_MiActividad"]</a>
+                    <a class="btn btn-outline-secondary btn-sm mt-2" asp-action="Mis">@L["Est_Volver"]</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/signalr/dist/browser/signalr.min.js"></script>
+    <script src="~/js/estacionInvitado.js" asp-append-version="true"></script>
+}

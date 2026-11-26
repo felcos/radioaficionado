@@ -1,0 +1,99 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Servicio.Resources.RecursoHerramientasExtra> LX
+@{
+    ViewData["Title"] = LX["HX_Titulo_Calculadoras"].Value;
+    ViewData["Seccion"] = "Calculadoras";
+}
+
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@LX["HX_Titulo_Calculadoras"]</h2>
+    </div>
+    <div class="pagina-panel-body panel-hx" id="hx-raiz">
+        <partial name="~/Views/Paneles/_HxTextos.cshtml" />
+
+        <details class="hx-ayuda">
+            <summary>@LX["HX_Calc_Ayuda_Titulo"]</summary>
+            <p>@LX["HX_Calc_Ayuda_Texto"]</p>
+        </details>
+
+        <div id="hx-mensaje" class="ra-estado ra-estado--info hx-mensaje" role="status" aria-live="polite" hidden></div>
+        <p id="hx-cables-aviso" class="ra-estado ra-estado--aviso" role="alert" hidden></p>
+
+        <section class="hx-seccion" aria-labelledby="hx-h-calc">
+            <h3 id="hx-h-calc">@LX["HX_Calc_Calculadora"]</h3>
+            <div class="hx-fila">
+                <label for="hx-tipo">@LX["HX_Calc_Calculadora"]</label>
+                <select id="hx-tipo" class="form-select form-select-sm"></select>
+            </div>
+            <p id="hx-descripcion" class="hx-nota"></p>
+            <form id="hx-formulario" class="hx-formulario" novalidate></form>
+            <div class="hx-botones">
+                <button type="button" class="btn btn-sm btn-primary" id="hx-btn-calcular">@LX["HX_Calc_Calcular"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="hx-btn-ejemplo">@LX["HX_Calc_Ejemplo"]</button>
+            </div>
+        </section>
+
+        <section class="hx-seccion" aria-labelledby="hx-h-res">
+            <h3 id="hx-h-res">@LX["HX_Calc_Resultados"]</h3>
+            <p id="hx-vacio" class="hx-nota">@LX["HX_Calc_Vacio"]</p>
+            <p id="hx-error" class="ra-estado ra-estado--error" role="alert" hidden></p>
+            <div id="hx-resultado" hidden>
+                <p id="hx-estimacion" class="ra-estado ra-estado--aviso" hidden>@LX["HX_Calc_Estimacion"]</p>
+                <table class="hx-tabla" id="hx-tabla-valores">
+                    <caption>@LX["HX_Calc_Resultados"]</caption>
+                    <tbody id="hx-valores"></tbody>
+                </table>
+                <div id="hx-yagi" hidden>
+                    <table class="hx-tabla">
+                        <caption>@LX["HX_Calc_Esquema"]</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">@LX["HX_Calc_Elemento"]</th>
+                                <th scope="col">@LX["HX_Calc_Longitud"]</th>
+                                <th scope="col">@LX["HX_Calc_Posicion"]</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hx-yagi-filas"></tbody>
+                    </table>
+                </div>
+                <figure class="hx-figura" id="hx-figura" hidden>
+                    <figcaption id="hx-figura-titulo"></figcaption>
+                    <svg id="hx-svg" class="hx-svg" viewBox="0 0 400 160" role="img" aria-labelledby="hx-figura-titulo"></svg>
+                </figure>
+                <h4>@LX["HX_Calc_Formulas"]</h4>
+                <ul id="hx-formulas" class="hx-lista hx-codigo"></ul>
+                <h4>@LX["HX_Calc_Hipotesis"]</h4>
+                <ul id="hx-hipotesis" class="hx-lista"></ul>
+                <h4>@LX["HX_Calc_Avisos"]</h4>
+                <ul id="hx-avisos" class="hx-lista"></ul>
+
+                <div class="hx-guardar">
+                    <label for="hx-nombre">@LX["HX_Calc_Nombre"]</label>
+                    <input type="text" id="hx-nombre" class="form-control form-control-sm" maxlength="80" />
+                    <label for="hx-notas">@LX["HX_Calc_Notas"]</label>
+                    <textarea id="hx-notas" class="form-control form-control-sm" rows="2" maxlength="2000"></textarea>
+                    <div class="hx-botones">
+                        <button type="button" class="btn btn-sm btn-outline-light" id="hx-btn-guardar">@LX["HX_Calc_GuardarCalculo"]</button>
+                        <button type="button" class="btn btn-sm btn-outline-light" id="hx-btn-exportar">@LX["HX_Calc_ExportarTexto"]</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hx-seccion" aria-labelledby="hx-h-guardados">
+            <h3 id="hx-h-guardados">@LX["HX_Calc_Guardados"]</h3>
+            <p id="hx-guardados-vacio" class="hx-nota">@LX["HX_Calc_GuardadosVacio"]</p>
+            <ul id="hx-guardados" class="hx-lista"></ul>
+            <p id="hx-cables-fichero" class="hx-nota"></p>
+        </section>
+    </div>
+</div>
+
+@section Estilos {
+    <link rel="stylesheet" href="~/css/herramientasExtra.css" />
+}
+
+@section Scripts {
+    <script src="~/js/hxComun.js"></script>
+    <script src="~/js/calculadoras.js"></script>
+}

@@ -1,0 +1,266 @@
+@inject IStringLocalizer<RecursoEmergencias> LC
+@{
+    ViewData["Title"] = LC["Emg_Titulo"].Value;
+    ViewData["Seccion"] = "Emergencias";
+}
+
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@LC["Emg_Titulo"]</h2>
+    </div>
+    <div class="pagina-panel-body panel-emergencias" id="emg-raiz">
+        <partial name="~/Views/Paneles/_EmgTextos.cshtml" />
+
+        <p class="emg-aviso-oficial" role="note"><strong>@LC["Emg_AvisoOficial_Titulo"]</strong> @LC["Emg_AvisoOficial_Texto"]</p>
+        <div id="emg-banner-ejercicio" class="emg-banner-ejercicio" role="status" aria-live="polite" hidden>@LC["Emg_Ejercicio_Banner"]</div>
+        <div id="emg-banner-emergencia" class="emg-banner-emergencia" role="status" aria-live="polite" hidden>@LC["Emg_Modo_BannerActivo"]</div>
+        <div id="emg-mensaje" class="ra-estado ra-estado--info emg-mensaje" role="status" aria-live="polite" hidden></div>
+        <p id="emg-aviso-modulo" class="ra-estado ra-estado--error emg-mensaje" role="alert" hidden>@LC["Emg_Modulo_NoDisponible"]</p>
+        <p id="emg-aviso-retencion" class="ra-estado ra-estado--aviso emg-mensaje" role="status" hidden></p>
+
+        <!-- Entrada con PIN (solo desde otro dispositivo de la red local) -->
+        <section id="emg-pin" class="emg-panel emg-pin" hidden>
+            <h3>@LC["Emg_Pin_Titulo"]</h3>
+            <p>@LC["Emg_Pin_Ayuda"]</p>
+            <label for="emg-pin-valor">@LC["Emg_Pin_Etiqueta"]</label>
+            <input type="password" id="emg-pin-valor" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="16" />
+            <button type="button" class="btn btn-primary emg-boton" id="emg-pin-entrar">@LC["Emg_Pin_Entrar"]</button>
+        </section>
+
+        <div id="emg-contenido">
+            <div class="emg-barra-modos">
+                <button type="button" class="btn emg-boton" id="emg-btn-emergencia" aria-pressed="false">@LC["Emg_Modo_Activar"]</button>
+                <button type="button" class="btn emg-boton" id="emg-btn-ejercicio" aria-pressed="false">@LC["Emg_Ejercicio_Activar"]</button>
+                <span id="emg-estado-sesion" class="emg-etiqueta"></span>
+                <span id="emg-estado-guardado" class="emg-etiqueta" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="emg-pestanas" role="tablist" aria-label="@LC["Emg_Pestanas"]">
+                <button type="button" role="tab" class="emg-pestana" data-panel="mensajes" id="emg-tab-mensajes" aria-controls="emg-pan-mensajes" aria-selected="true">@LC["Emg_Tab_Mensajes"]</button>
+                <button type="button" role="tab" class="emg-pestana" data-panel="red" id="emg-tab-red" aria-controls="emg-pan-red" aria-selected="false">@LC["Emg_Tab_Red"]</button>
+                <button type="button" role="tab" class="emg-pestana" data-panel="canales" id="emg-tab-canales" aria-controls="emg-pan-canales" aria-selected="false">@LC["Emg_Tab_Canales"]</button>
+                <button type="button" role="tab" class="emg-pestana" data-panel="intercambio" id="emg-tab-intercambio" aria-controls="emg-pan-intercambio" aria-selected="false">@LC["Emg_Tab_Intercambio"]</button>
+                <button type="button" role="tab" class="emg-pestana" data-panel="ajustes" id="emg-tab-ajustes" aria-controls="emg-pan-ajustes" aria-selected="false">@LC["Emg_Tab_Ajustes"]</button>
+            </div>
+
+            <!-- Mensajes -->
+            <section class="emg-panel" id="emg-pan-mensajes" role="tabpanel" aria-labelledby="emg-tab-mensajes">
+                <div class="emg-columnas">
+                    <div class="emg-columna">
+                        <h3>@LC["Emg_Formularios_Titulo"]</h3>
+                        <p class="emg-nota">@LC["Emg_Formularios_Ayuda"]</p>
+                        <ul id="emg-lista-formularios" class="emg-lista" aria-label="@LC["Emg_Formularios_Titulo"]"></ul>
+                        <p id="emg-formularios-vacio" class="emg-vacio" hidden>@LC["Emg_Formularios_Vacio"]</p>
+                        <h3>@LC["Emg_Cola_Titulo"]</h3>
+                        <div id="emg-cola-cuentas" class="emg-cuentas" role="status" aria-live="polite"></div>
+                        <div class="emg-filtros">
+                            <label for="emg-filtro-estado">@LC["Emg_Filtro_Estado"]</label>
+                            <select id="emg-filtro-estado" class="form-select"></select>
+                            <label for="emg-filtro-sentido">@LC["Emg_Filtro_Sentido"]</label>
+                            <select id="emg-filtro-sentido" class="form-select">
+                                <option value="">@LC["Emg_Filtro_Todos"]</option>
+                                <option value="Saliente">@LC["Emg_Sentido_Saliente"]</option>
+                                <option value="Entrante">@LC["Emg_Sentido_Entrante"]</option>
+                            </select>
+                        </div>
+                        <ul id="emg-lista-mensajes" class="emg-lista" aria-label="@LC["Emg_Cola_Titulo"]"></ul>
+                        <p id="emg-mensajes-vacio" class="emg-vacio" hidden>@LC["Emg_Mensajes_Vacio"]</p>
+                        <p id="emg-mensajes-cargando" class="emg-vacio" hidden>@LC["Emg_Cargando"]</p>
+                    </div>
+                    <div class="emg-columna emg-columna-editor">
+                        <h3 id="emg-editor-titulo">@LC["Emg_Editor_Titulo"]</h3>
+                        <p id="emg-editor-vacio" class="emg-vacio">@LC["Emg_Editor_Vacio"]</p>
+                        <form id="emg-form" class="emg-form" novalidate hidden></form>
+                        <div id="emg-errores-form" class="ra-estado ra-estado--error emg-mensaje" role="alert" hidden></div>
+                        <div id="emg-acciones" class="emg-acciones" hidden></div>
+                        <div id="emg-entregas" class="emg-entregas" hidden></div>
+                        <pre id="emg-voz" class="emg-voz" tabindex="0" hidden aria-label="@LC["Emg_Voz_Titulo"]"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Red -->
+            <section class="emg-panel" id="emg-pan-red" role="tabpanel" aria-labelledby="emg-tab-red" hidden>
+                <div id="emg-red-abrir">
+                    <h3>@LC["Emg_Red_Abrir"]</h3>
+                    <p class="emg-nota">@LC["Emg_Red_AbrirAyuda"]</p>
+                    <div class="emg-rejilla">
+                        <label for="emg-red-nombre">@LC["Emg_Red_Nombre"]</label>
+                        <input type="text" id="emg-red-nombre" class="form-control" maxlength="120" />
+                        <label for="emg-red-canal">@LC["Emg_Red_Canal"]</label>
+                        <input type="text" id="emg-red-canal" class="form-control" maxlength="80" />
+                        <label for="emg-red-modo">@LC["Emg_Red_Modo"]</label>
+                        <input type="text" id="emg-red-modo" class="form-control" maxlength="40" />
+                        <label for="emg-red-control">@LC["Emg_Red_Control"]</label>
+                        <input type="text" id="emg-red-control" class="form-control" maxlength="20" autocapitalize="characters" />
+                        <label for="emg-red-incidente">@LC["Emg_Red_Incidente"]</label>
+                        <input type="text" id="emg-red-incidente" class="form-control" maxlength="120" />
+                    </div>
+                    <button type="button" class="btn btn-primary emg-boton" id="emg-red-btn-abrir">@LC["Emg_Red_BtnAbrir"]</button>
+                </div>
+                <div id="emg-red-activa" hidden>
+                    <h3 id="emg-red-titulo"></h3>
+                    <div id="emg-red-estadisticas" class="emg-cuentas" role="status" aria-live="polite"></div>
+                    <button type="button" class="btn emg-boton" id="emg-red-btn-cerrar">@LC["Emg_Red_BtnCerrar"]</button>
+                    <h4>@LC["Emg_CheckIn_Titulo"]</h4>
+                    <div class="emg-rejilla">
+                        <label for="emg-ci-indicativo">@LC["Emg_CheckIn_Indicativo"]</label>
+                        <input type="text" id="emg-ci-indicativo" class="form-control" maxlength="14" autocapitalize="characters" autocomplete="off" />
+                        <label for="emg-ci-nombre">@LC["Emg_CheckIn_Nombre"]</label>
+                        <input type="text" id="emg-ci-nombre" class="form-control" maxlength="120" />
+                        <label for="emg-ci-lugar">@LC["Emg_CheckIn_Lugar"]</label>
+                        <input type="text" id="emg-ci-lugar" class="form-control" maxlength="200" />
+                        <label for="emg-ci-estado">@LC["Emg_CheckIn_Estado"]</label>
+                        <select id="emg-ci-estado" class="form-select">
+                            <option value="Ok">@LC["Emg_Estado_Ok"]</option>
+                            <option value="EnEspera">@LC["Emg_Estado_EnEspera"]</option>
+                            <option value="Prioridad">@LC["Emg_Estado_Prioridad"]</option>
+                            <option value="Otro">@LC["Emg_Estado_Otro"]</option>
+                        </select>
+                        <label for="emg-ci-notas">@LC["Emg_CheckIn_Notas"]</label>
+                        <input type="text" id="emg-ci-notas" class="form-control" maxlength="1000" />
+                        <label class="emg-casilla"><input type="checkbox" id="emg-ci-trafico" /> @LC["Emg_CheckIn_TraeTrafico"]</label>
+                    </div>
+                    <button type="button" class="btn btn-primary emg-boton" id="emg-ci-btn">@LC["Emg_CheckIn_Btn"]</button>
+                    <div id="emg-logbook-propuesta" class="ra-estado ra-estado--info emg-mensaje" role="status" hidden>
+                        <span id="emg-logbook-texto"></span>
+                        <button type="button" class="btn emg-boton" id="emg-logbook-confirmar">@LC["Emg_Logbook_Confirmar"]</button>
+                        <button type="button" class="btn emg-boton" id="emg-logbook-descartar">@LC["Emg_Logbook_Descartar"]</button>
+                    </div>
+                    <ul id="emg-lista-checkins" class="emg-lista" aria-label="@LC["Emg_CheckIn_Titulo"]"></ul>
+                    <p id="emg-checkins-vacio" class="emg-vacio" hidden>@LC["Emg_CheckIn_Vacio"]</p>
+                    <h4>@LC["Emg_Trafico_Titulo"]</h4>
+                    <label for="emg-tr-descripcion">@LC["Emg_Trafico_Descripcion"]</label>
+                    <input type="text" id="emg-tr-descripcion" class="form-control" maxlength="2000" />
+                    <button type="button" class="btn emg-boton" id="emg-tr-btn">@LC["Emg_Trafico_Btn"]</button>
+                    <ul id="emg-lista-trafico" class="emg-lista" aria-label="@LC["Emg_Trafico_Titulo"]"></ul>
+                    <p id="emg-trafico-vacio" class="emg-vacio" hidden>@LC["Emg_Trafico_Vacio"]</p>
+                    <button type="button" class="btn emg-boton" id="emg-btn-ics309">@LC["Emg_Ics309_Btn"]</button>
+                    <ul id="emg-lista-ics309" class="emg-lista" aria-label="@LC["Emg_Ics309_Titulo"]" hidden></ul>
+                </div>
+            </section>
+
+            <!-- Canales -->
+            <section class="emg-panel" id="emg-pan-canales" role="tabpanel" aria-labelledby="emg-tab-canales" hidden>
+                <h3>@LC["Emg_Canales_Titulo"]</h3>
+                <p class="emg-nota">@LC["Emg_Canales_Ayuda"]</p>
+                <ul id="emg-lista-canales" class="emg-lista" aria-label="@LC["Emg_Canales_Titulo"]"></ul>
+            </section>
+
+            <!-- Intercambio -->
+            <section class="emg-panel" id="emg-pan-intercambio" role="tabpanel" aria-labelledby="emg-tab-intercambio" hidden>
+                <h3>@LC["Emg_Exportar_Titulo"]</h3>
+                <p class="emg-nota">@LC["Emg_Exportar_Ayuda"]</p>
+                <p class="ra-estado ra-estado--aviso emg-mensaje" role="note">@LC["Emg_Exportar_AvisoPersonales"]</p>
+                <label for="emg-exp-sesion">@LC["Emg_Exportar_Sesion"]</label>
+                <select id="emg-exp-sesion" class="form-select"></select>
+                <div class="emg-botones">
+                    <button type="button" class="btn emg-boton" data-exportar="json">@LC["Emg_Exportar_Json"]</button>
+                    <button type="button" class="btn emg-boton" data-exportar="csv">@LC["Emg_Exportar_Csv"]</button>
+                    <button type="button" class="btn emg-boton" data-exportar="csv-red">@LC["Emg_Exportar_CsvRed"]</button>
+                    <button type="button" class="btn emg-boton" data-exportar="html">@LC["Emg_Exportar_Html"]</button>
+                </div>
+                <p id="emg-exp-vacio" class="emg-vacio" hidden>@LC["Emg_Exportar_SinSesiones"]</p>
+                <h3>@LC["Emg_Importar_Titulo"]</h3>
+                <p class="emg-nota">@LC["Emg_Importar_Ayuda"]</p>
+                <label for="emg-imp-fichero">@LC["Emg_Importar_Fichero"]</label>
+                <input type="file" id="emg-imp-fichero" class="form-control" accept=".json,application/json" />
+                <button type="button" class="btn emg-boton" id="emg-imp-btn">@LC["Emg_Importar_Btn"]</button>
+                <p id="emg-imp-resultado" class="emg-nota" role="status" aria-live="polite"></p>
+            </section>
+
+            <!-- Ajustes -->
+            <section class="emg-panel" id="emg-pan-ajustes" role="tabpanel" aria-labelledby="emg-tab-ajustes" hidden>
+                <p id="emg-ajustes-solo-local" class="ra-estado ra-estado--aviso emg-mensaje" role="note" hidden>@LC["Emg_Ajustes_SoloLocal"]</p>
+                <div id="emg-ajustes-contenido">
+                    <h3>@LC["Emg_Ajustes_Canales"]</h3>
+                    <p class="emg-nota">@LC["Emg_Ajustes_CanalesAyuda"]</p>
+                    <label class="emg-casilla"><input type="checkbox" id="emg-aj-winlink" /> @LC["Emg_Canal_winlink"]</label>
+                    <label for="emg-aj-destinos-winlink">@LC["Emg_Ajustes_DestinosWinlink"]</label>
+                    <input type="text" id="emg-aj-destinos-winlink" class="form-control" maxlength="400" />
+                    <label class="emg-casilla"><input type="checkbox" id="emg-aj-aprs" /> @LC["Emg_Canal_aprs"]</label>
+                    <label for="emg-aj-destino-aprs">@LC["Emg_Ajustes_DestinoAprs"]</label>
+                    <input type="text" id="emg-aj-destino-aprs" class="form-control" maxlength="12" autocapitalize="characters" />
+                    <h3>@LC["Emg_Ajustes_Datos"]</h3>
+                    <label class="emg-casilla"><input type="checkbox" id="emg-aj-cifrar" /> @LC["Emg_Ajustes_Cifrar"]</label>
+                    <label for="emg-aj-retencion">@LC["Emg_Ajustes_Retencion"]</label>
+                    <input type="number" id="emg-aj-retencion" class="form-control" min="1" max="3650" />
+                    <label for="emg-aj-incidente">@LC["Emg_Ajustes_Incidente"]</label>
+                    <input type="text" id="emg-aj-incidente" class="form-control" maxlength="120" />
+                    <label class="emg-casilla"><input type="checkbox" id="emg-aj-backup" /> @LC["Emg_Ajustes_Backup"]</label>
+                    <label class="emg-casilla"><input type="checkbox" id="emg-aj-logbook" /> @LC["Emg_Ajustes_Logbook"]</label>
+                    <h3>@LC["Emg_Ajustes_ModoEmergencia"]</h3>
+                    <label class="emg-casilla"><input type="checkbox" id="emg-aj-suspender" /> @LC["Emg_Ajustes_Suspender"]</label>
+                    <label class="emg-casilla"><input type="checkbox" id="emg-aj-pantalla" /> @LC["Emg_Ajustes_Pantalla"]</label>
+                    <label for="emg-aj-tema">@LC["Emg_Ajustes_Tema"]</label>
+                    <select id="emg-aj-tema" class="form-select">
+                        <option value="contraste-oscuro">@LC["Emg_Tema_ContrasteOscuro"]</option>
+                        <option value="contraste-claro">@LC["Emg_Tema_ContrasteClaro"]</option>
+                    </select>
+                    <label for="emg-aj-autoguardado">@LC["Emg_Ajustes_Autoguardado"]</label>
+                    <input type="number" id="emg-aj-autoguardado" class="form-control" min="1" max="60" />
+                    <h3>@LC["Emg_Ajustes_Red"]</h3>
+                    <p class="emg-nota">@LC["Emg_Ajustes_RedAyuda"]</p>
+                    <label class="emg-casilla"><input type="checkbox" id="emg-aj-red" /> @LC["Emg_Ajustes_RedActivar"]</label>
+                    <label for="emg-aj-caducidad">@LC["Emg_Ajustes_Caducidad"]</label>
+                    <input type="number" id="emg-aj-caducidad" class="form-control" min="1" max="720" />
+                    <button type="button" class="btn btn-primary emg-boton" id="emg-aj-guardar">@LC["Emg_Ajustes_Guardar"]</button>
+
+                    <h3>@LC["Emg_Dispositivos_Titulo"]</h3>
+                    <label for="emg-dis-nombre">@LC["Emg_Dispositivos_Nombre"]</label>
+                    <input type="text" id="emg-dis-nombre" class="form-control" maxlength="60" />
+                    <button type="button" class="btn emg-boton" id="emg-dis-crear">@LC["Emg_Dispositivos_Crear"]</button>
+                    <div id="emg-dis-pin" class="ra-estado ra-estado--aviso emg-mensaje" role="status" hidden>
+                        <p>@LC["Emg_Dispositivos_PinUnaVez"]</p>
+                        <p class="emg-pin-grande" id="emg-dis-pin-valor"></p>
+                    </div>
+                    <ul id="emg-lista-dispositivos" class="emg-lista" aria-label="@LC["Emg_Dispositivos_Titulo"]"></ul>
+                    <p id="emg-dispositivos-vacio" class="emg-vacio" hidden>@LC["Emg_Dispositivos_Vacio"]</p>
+
+                    <h3>@LC["Emg_Retencion_Titulo"]</h3>
+                    <p class="emg-nota">@LC["Emg_Retencion_Ayuda"]</p>
+                    <label for="emg-pur-alcance">@LC["Emg_Retencion_Alcance"]</label>
+                    <select id="emg-pur-alcance" class="form-select">
+                        <option value="ejercicio">@LC["Emg_Retencion_SoloEjercicio"]</option>
+                        <option value="real">@LC["Emg_Retencion_SoloReal"]</option>
+                        <option value="todo">@LC["Emg_Retencion_Todo"]</option>
+                    </select>
+                    <label for="emg-pur-antes">@LC["Emg_Retencion_Antes"]</label>
+                    <input type="date" id="emg-pur-antes" class="form-control" />
+                    <button type="button" class="btn emg-boton" id="emg-pur-contar">@LC["Emg_Retencion_Contar"]</button>
+                    <p id="emg-pur-recuento" class="emg-nota" role="status" aria-live="polite"></p>
+                    <button type="button" class="btn emg-boton emg-peligro" id="emg-pur-purgar" disabled>@LC["Emg_Retencion_Purgar"]</button>
+
+                    <h3>@LC["Emg_Clave_Titulo"]</h3>
+                    <p class="emg-nota">@LC["Emg_Clave_Ayuda"]</p>
+                    <label for="emg-clave-frase">@LC["Emg_Clave_Frase"]</label>
+                    <input type="password" id="emg-clave-frase" class="form-control" autocomplete="new-password" />
+                    <label for="emg-clave-fichero">@LC["Emg_Clave_Fichero"]</label>
+                    <input type="file" id="emg-clave-fichero" class="form-control" accept=".clave" />
+                    <div class="emg-botones">
+                        <button type="button" class="btn emg-boton" id="emg-clave-exportar">@LC["Emg_Clave_Exportar"]</button>
+                        <button type="button" class="btn emg-boton" id="emg-clave-importar">@LC["Emg_Clave_Importar"]</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Aviso de uso y legal antes del primer uso del modo emergencia -->
+        <dialog id="emg-aviso-dialogo" class="emg-dialogo" aria-labelledby="emg-aviso-titulo">
+            <h3 id="emg-aviso-titulo">@LC["Emg_Aviso_Titulo"]</h3>
+            <p>@LC["Emg_AvisoOficial_Texto"]</p>
+            <p>@LC["Emg_Aviso_Datos"]</p>
+            <p>@LC["Emg_Aviso_SinCifrarAire"]</p>
+            <button type="button" class="btn btn-primary emg-boton" id="emg-aviso-aceptar">@LC["Emg_Aviso_Aceptar"]</button>
+            <button type="button" class="btn emg-boton" id="emg-aviso-cancelar">@LC["Emg_Aviso_Cancelar"]</button>
+        </dialog>
+    </div>
+</div>
+
+@section Estilos {
+    <link rel="stylesheet" href="~/css/emergencias.css" />
+}
+
+@section Scripts {
+    <script src="~/js/emergencias.js"></script>
+}

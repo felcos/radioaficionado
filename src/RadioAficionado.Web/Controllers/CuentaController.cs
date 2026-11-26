@@ -1,7 +1,11 @@
+using RadioAficionado.Compartido.Idiomas;
+using RadioAficionado.Web.Servicios.Idiomas;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using RadioAficionado.Compartido.Temas;
 using RadioAficionado.Dominio.Entidades;
+using RadioAficionado.Web.Servicios;
 using RadioAficionado.Web.ViewModels;
 
 namespace RadioAficionado.Web.Controllers;
@@ -12,8 +16,10 @@ namespace RadioAficionado.Web.Controllers;
 public class CuentaController(
     UserManager<UsuarioRadio> userManager,
     SignInManager<UsuarioRadio> signInManager,
-    ILogger<CuentaController> logger) : Controller
+    ILogger<CuentaController> logger,
+    IRepositorioPreferenciasUi repositorioPreferencias) : Controller
 {
+    private readonly IRepositorioPreferenciasUi _repositorioPreferencias = repositorioPreferencias;
     private readonly UserManager<UsuarioRadio> _userManager = userManager;
     private readonly SignInManager<UsuarioRadio> _signInManager = signInManager;
     private readonly ILogger<CuentaController> _logger = logger;
@@ -113,7 +119,7 @@ public class CuentaController(
 
         if (usuario is null)
         {
-            ModelState.AddModelError(string.Empty, "Correo electrónico o contraseña incorrectos.");
+            ModelState.AddModelError(string.Empty, this.Texto("Correo electrónico o contraseña incorrectos."));
             return View(modelo);
         }
 
@@ -127,6 +133,8 @@ public class CuentaController(
         {
             _logger.LogInformation("Inicio de sesión exitoso: {Indicativo}", usuario.Indicativo);
 
+            await AplicarTemaGuardadoAsync(usuario.Id);
+
             if (!string.IsNullOrWhiteSpace(urlRetorno) && Url.IsLocalUrl(urlRetorno))
             {
                 return Redirect(urlRetorno);
@@ -138,11 +146,11 @@ public class CuentaController(
         if (resultado.IsLockedOut)
         {
             _logger.LogWarning("Cuenta bloqueada por intentos fallidos: {Email}", modelo.Email);
-            ModelState.AddModelError(string.Empty, "La cuenta ha sido bloqueada temporalmente por demasiados intentos fallidos. Intenta de nuevo en unos minutos.");
+            ModelState.AddModelError(string.Empty, this.Texto("La cuenta ha sido bloqueada temporalmente por demasiados intentos fallidos. Intenta de nuevo en unos minutos."));
             return View(modelo);
         }
 
-        ModelState.AddModelError(string.Empty, "Correo electrónico o contraseña incorrectos.");
+        ModelState.AddModelError(string.Empty, this.Texto("Correo electrónico o contraseña incorrectos."));
         return View(modelo);
     }
 
@@ -250,7 +258,7 @@ public class CuentaController(
         if (resultado.Succeeded)
         {
             _logger.LogInformation("Perfil actualizado: {Indicativo}", usuario.Indicativo);
-            TempData["MensajeExito"] = "Perfil actualizado correctamente.";
+            TempData["MensajeExito"] = this.Texto("Perfil actualizado correctamente.");
             return RedirectToAction(nameof(Perfil));
         }
 
@@ -267,21 +275,59 @@ public class CuentaController(
     /// </summary>
     /// <param name="error">Error de Identity a traducir.</param>
     /// <returns>Mensaje de error traducido al español.</returns>
-    private static string TraducirErrorIdentity(IdentityError error)
+    private string TraducirErrorIdentity(IdentityError error)
     {
         return error.Code switch
         {
-            "DuplicateUserName" => "Ya existe un usuario con ese indicativo.",
-            "DuplicateEmail" => "Ya existe un usuario con ese correo electrónico.",
-            "InvalidEmail" => "El correo electrónico no es válido.",
-            "PasswordTooShort" => "La contraseña es demasiado corta (mínimo 8 caracteres).",
-            "PasswordRequiresDigit" => "La contraseña debe contener al menos un número.",
-            "PasswordRequiresLower" => "La contraseña debe contener al menos una letra minúscula.",
-            "PasswordRequiresUpper" => "La contraseña debe contener al menos una letra mayúscula.",
-            "PasswordRequiresNonAlphanumeric" => "La contraseña debe contener al menos un carácter especial.",
-            "PasswordRequiresUniqueChars" => "La contraseña debe contener caracteres más variados.",
-            "InvalidUserName" => "El indicativo contiene caracteres no permitidos.",
+            "DuplicateUserName" => this.Texto("Ya existe un usuario con ese indicativo."),
+            "DuplicateEmail" => this.Texto("Ya existe un usuario con ese correo electrónico."),
+            "InvalidEmail" => this.Texto("El correo electrónico no es válido."),
+            "PasswordTooShort" => this.Texto("La contraseña es demasiado corta (mínimo 8 caracteres)."),
+            "PasswordRequiresDigit" => this.Texto("La contraseña debe contener al menos un número."),
+            "PasswordRequiresLower" => this.Texto("La contraseña debe contener al menos una letra minúscula."),
+            "PasswordRequiresUpper" => this.Texto("La contraseña debe contener al menos una letra mayúscula."),
+            "PasswordRequiresNonAlphanumeric" => this.Texto("La contraseña debe contener al menos un carácter especial."),
+            "PasswordRequiresUniqueChars" => this.Texto("La contraseña debe contener caracteres más variados."),
+            "InvalidUserName" => this.Texto("El indicativo contiene caracteres no permitidos."),
             _ => error.Description
         };
+    }
+
+    /// <summary>
+    /// Tras iniciar sesion, lleva el tema guardado en <c>preferencias_ui</c> a la cookie del navegador para que
+    /// le acompane desde cualquier dispositivo. Nunca rompe el inicio de sesion: si la columna no existe o la
+    /// lectura falla, se conserva el tema que ya tuviera el navegador (Art. 19).
+    /// </summary>
+    private async Task AplicarTemaGuardadoAsync(string usuarioId)
+    {
+        try
+        {
+            string? json = await _repositorioPreferencias.ObtenerJsonAsync(usuarioId, HttpContext.RequestAborted);
+            string? tema = PreferenciasApariencia.ExtraerTema(json);
+            if (!string.IsNullOrEmpty(tema))
+            {
+                CookieTema.Escribir(Response, tema, Request.IsHttps);
+            }
+
+            // Idioma (PRP i18n-web): si el perfil tiene idioma se aplica y se actualiza la cookie; si no, se guarda
+            // en el perfil el de la cookie.
+            string? idiomaPerfil = PreferenciaIdioma.Extraer(json, IdiomasDisponibles.Registro);
+            if (idiomaPerfil is not null)
+            {
+                CookieIdioma.Escribir(Response, idiomaPerfil, Request.IsHttps);
+            }
+            else
+            {
+                string? idiomaCookie = CookieIdioma.Leer(Request, IdiomasDisponibles.Registro);
+                if (idiomaCookie is not null)
+                {
+                    await _repositorioPreferencias.GuardarJsonAsync(usuarioId, PreferenciaIdioma.Fusionar(json, idiomaCookie), HttpContext.RequestAborted);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "No se pudieron leer las preferencias de apariencia de {UsuarioId}; se usa el tema del navegador.", usuarioId);
+        }
     }
 }

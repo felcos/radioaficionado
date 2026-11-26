@@ -1,0 +1,273 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Servicio.Resources.RecursoDemo> LD
+@{
+    ViewData["Title"] = LD["Demo_Titulo"].Value;
+    ViewData["Seccion"] = "Demo";
+}
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@LD["Demo_Titulo"]</h2>
+    </div>
+    <div class="pagina-panel-body panel-demo" id="demo-raiz">
+        <partial name="~/Views/Paneles/_DemoTextos.cshtml" />
+
+        <details class="demo-ayuda">
+            <summary>@LD["Demo_Ayuda_Titulo"]</summary>
+            <p>@LD["Demo_Ayuda_Texto"]</p>
+        </details>
+
+        <div id="demo-mensaje" class="ra-estado ra-estado--info demo-mensaje" role="status" aria-live="polite" hidden></div>
+        <p id="demo-cargando" class="ra-estado ra-estado--info" role="status">@LD["Demo_Cargando"]</p>
+
+        <!-- Tutorial: cada paso resalta el control correspondiente con un contorno y una etiqueta (no solo color) -->
+        <section class="demo-seccion" aria-labelledby="demo-h-tut">
+            <h3 id="demo-h-tut">@LD["Demo_Sec_Tutorial"]</h3>
+            <div id="demo-tut-caja" class="demo-tut-caja" role="region" aria-live="polite" hidden>
+                <p id="demo-tut-paso" class="demo-tut-paso"></p>
+                <p id="demo-tut-texto" class="demo-tut-texto"></p>
+                <p id="demo-tut-por" class="demo-nota"></p>
+                <div class="demo-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="demo-tut-siguiente">@LD["Demo_Tut_Siguiente"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="demo-tut-cerrar">@LD["Demo_Tut_Cerrar"]</button>
+                </div>
+            </div>
+            <div class="demo-botones">
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-tut-iniciar">@LD["Demo_Tut_Iniciar"]</button>
+            </div>
+        </section>
+
+        <section class="demo-seccion" aria-labelledby="demo-h-esc" id="demo-sec-escenario">
+            <h3 id="demo-h-esc">@LD["Demo_Sec_Escenario"]</h3>
+            <div class="demo-formulario">
+                <label for="demo-escenario">@LD["Demo_Escenario"]</label>
+                <select id="demo-escenario" class="form-select form-select-sm"></select>
+                <label for="demo-semilla">@LD["Demo_Semilla"]</label>
+                <input type="number" id="demo-semilla" class="form-control form-control-sm" autocomplete="off" />
+                <label for="demo-indicativo">@LD["Demo_Indicativo"]</label>
+                <input type="text" id="demo-indicativo" class="form-control form-control-sm" maxlength="10" autocomplete="off" />
+                <label for="demo-cuadricula">@LD["Demo_Cuadricula"]</label>
+                <input type="text" id="demo-cuadricula" class="form-control form-control-sm" maxlength="6" autocomplete="off" />
+            </div>
+            <div class="demo-botones">
+                <button type="button" class="btn btn-sm btn-primary" id="demo-iniciar">&#9654; @LD["Demo_Iniciar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-salir" disabled>&#9632; @LD["Demo_Salir"]</button>
+            </div>
+            <label class="demo-casilla" for="demo-remota">
+                <input type="checkbox" id="demo-remota" />
+                <span>@LD["Demo_Remota"]</span>
+            </label>
+        </section>
+
+        <section class="demo-seccion" aria-labelledby="demo-h-est">
+            <h3 id="demo-h-est">@LD["Demo_Sec_Estado"]</h3>
+            <table class="demo-tabla" aria-labelledby="demo-h-est"><tbody id="demo-estado"></tbody></table>
+        </section>
+
+        <section class="demo-seccion" aria-labelledby="demo-h-dif" id="demo-sec-dificultad">
+            <h3 id="demo-h-dif">@LD["Demo_Sec_Dificultad"]</h3>
+            <div class="demo-formulario">
+                <label for="demo-dif-estaciones">@LD["Demo_Dif_Estaciones"]</label>
+                <input type="number" id="demo-dif-estaciones" class="form-control form-control-sm" min="0" max="60" />
+                <label for="demo-dif-snrmin">@LD["Demo_Dif_SnrMin"]</label>
+                <input type="number" id="demo-dif-snrmin" class="form-control form-control-sm" min="-30" max="30" />
+                <label for="demo-dif-snrmax">@LD["Demo_Dif_SnrMax"]</label>
+                <input type="number" id="demo-dif-snrmax" class="form-control form-control-sm" min="-30" max="30" />
+                <label for="demo-dif-desv">@LD["Demo_Dif_Desvanecimiento"]</label>
+                <input type="number" id="demo-dif-desv" class="form-control form-control-sm" min="0" max="1" step="0.05" />
+                <label for="demo-dif-deriva">@LD["Demo_Dif_Deriva"]</label>
+                <input type="number" id="demo-dif-deriva" class="form-control form-control-sm" min="0" max="50" />
+                <label for="demo-dif-interf">@LD["Demo_Dif_Interferencia"]</label>
+                <input type="number" id="demo-dif-interf" class="form-control form-control-sm" min="0" max="1" step="0.05" />
+            </div>
+            <label class="demo-casilla" for="demo-dif-prop">
+                <input type="checkbox" id="demo-dif-prop" />
+                <span>@LD["Demo_Dif_Propagacion"]</span>
+            </label>
+            <div class="demo-botones">
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-dif-aplicar">@LD["Demo_Dif_Aplicar"]</button>
+            </div>
+            <h4>@LD["Demo_Sec_Fallos"]</h4>
+            <div class="demo-formulario">
+                <label for="demo-fallo">@LD["Demo_Fallo"]</label>
+                <select id="demo-fallo" class="form-select form-select-sm">
+                    <option value="Ninguno">@LD["Demo_Fallo_Ninguno"]</option>
+                    <option value="Desconexion">@LD["Demo_Fallo_Desconexion"]</option>
+                    <option value="RetardoControl">@LD["Demo_Fallo_RetardoControl"]</option>
+                    <option value="TransmisionAtascada">@LD["Demo_Fallo_TransmisionAtascada"]</option>
+                    <option value="AudioConPerdidas">@LD["Demo_Fallo_AudioConPerdidas"]</option>
+                </select>
+            </div>
+            <div class="demo-botones">
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-fallo-aplicar">@LD["Demo_Fallo_Aplicar"]</button>
+            </div>
+        </section>
+
+        <section class="demo-seccion" aria-labelledby="demo-h-act" id="demo-sec-actividad">
+            <h3 id="demo-h-act">@LD["Demo_Sec_Actividad"]</h3>
+            <p id="demo-actividad-vacia" class="demo-nota">@LD["Demo_Actividad_Vacia"]</p>
+            <table class="demo-tabla demo-actividad" aria-live="off" aria-labelledby="demo-h-act"><tbody id="demo-actividad"></tbody></table>
+        </section>
+
+        <section class="demo-seccion" aria-labelledby="demo-h-pra" id="demo-sec-practica">
+            <h3 id="demo-h-pra">@LD["Demo_Sec_Practica"]</h3>
+            <p class="demo-nota">@LD["Demo_Practica_Ayuda"]</p>
+            <div class="demo-formulario">
+                <label for="demo-tx">@LD["Demo_Mensaje"]</label>
+                <input type="text" id="demo-tx" class="form-control form-control-sm" maxlength="40" autocomplete="off" />
+            </div>
+            <div class="demo-botones">
+                <button type="button" class="btn btn-sm btn-primary" id="demo-tx-enviar">@LD["Demo_Transmitir"]</button>
+            </div>
+            <h4>@LD["Demo_Contactos_Titulo"]</h4>
+            <p class="demo-nota">@LD["Demo_Contactos_Aviso"]</p>
+            <p id="demo-contactos-vacio" class="demo-nota">@LD["Demo_Contactos_Vacio"]</p>
+            <table class="demo-tabla" id="demo-contactos-tabla" hidden>
+                <thead>
+                    <tr>
+                        <th scope="col">@LD["Demo_Col_Estacion"]</th>
+                        <th scope="col">@LD["Demo_Col_Cuadricula"]</th>
+                        <th scope="col">@LD["Demo_Col_Hora"]</th>
+                        <th scope="col">@LD["Demo_Col_Enviado"]</th>
+                        <th scope="col">@LD["Demo_Col_Recibido"]</th>
+                    </tr>
+                </thead>
+                <tbody id="demo-contactos"></tbody>
+            </table>
+            <div class="demo-botones">
+                <a class="btn btn-sm btn-outline-light" id="demo-contactos-adif" href="#">@LD["Demo_Contactos_Adif"]</a>
+            </div>
+        </section>
+
+        <section class="demo-seccion" aria-labelledby="demo-h-grab" id="demo-sec-grabacion">
+            <h3 id="demo-h-grab">@LD["Demo_Sec_Grabacion"]</h3>
+            <p class="demo-nota">@LD["Demo_Grab_Ayuda"]</p>
+            <div class="demo-formulario">
+                <label for="demo-grab-nombre">@LD["Demo_Grab_Nombre"]</label>
+                <input type="text" id="demo-grab-nombre" class="form-control form-control-sm" maxlength="80" autocomplete="off" />
+                <label for="demo-grab-etiquetas">@LD["Demo_Grab_Etiquetas"]</label>
+                <input type="text" id="demo-grab-etiquetas" class="form-control form-control-sm" maxlength="120" autocomplete="off" />
+                <label for="demo-grab-notas">@LD["Demo_Grab_Notas"]</label>
+                <input type="text" id="demo-grab-notas" class="form-control form-control-sm" maxlength="300" autocomplete="off" />
+                <label for="demo-grab-texto">@LD["Demo_Grab_Texto"]</label>
+                <input type="text" id="demo-grab-texto" class="form-control form-control-sm" maxlength="300" autocomplete="off" />
+            </div>
+            <div class="demo-botones">
+                <button type="button" class="btn btn-sm btn-primary" id="demo-grab-grabar">&#9679; @LD["Demo_Grab_Grabar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-grab-parar" disabled>&#9632; @LD["Demo_Grab_Parar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-grab-marcador" disabled>@LD["Demo_Grab_Marcador"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-grab-nota" disabled>@LD["Demo_Grab_Nota"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-grab-minuto">@LD["Demo_Grab_UltimoMinuto"]</button>
+            </div>
+            <label class="demo-casilla" for="demo-grab-auto">
+                <input type="checkbox" id="demo-grab-auto" />
+                <span>@LD["Demo_Grab_Auto"]</span>
+            </label>
+            <p id="demo-grab-estado" class="demo-nota" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="demo-seccion" aria-labelledby="demo-h-bib" id="demo-sec-biblioteca">
+            <h3 id="demo-h-bib">@LD["Demo_Sec_Biblioteca"]</h3>
+            <div class="demo-formulario">
+                <label for="demo-bib-buscar">@LD["Demo_Bib_Buscar"]</label>
+                <input type="search" id="demo-bib-buscar" class="form-control form-control-sm" autocomplete="off" />
+                <label for="demo-bib-importar">@LD["Demo_Bib_Importar"]</label>
+                <input type="file" id="demo-bib-importar" class="form-control form-control-sm" accept=".rasesion" />
+            </div>
+            <p id="demo-bib-cuota" class="demo-nota"></p>
+            <p id="demo-bib-vacia" class="demo-nota">@LD["Demo_Bib_Vacia"]</p>
+            <table class="demo-tabla" id="demo-bib-tabla" hidden>
+                <thead>
+                    <tr>
+                        <th scope="col">@LD["Demo_Bib_Col_Nombre"]</th>
+                        <th scope="col">@LD["Demo_Bib_Col_Fecha"]</th>
+                        <th scope="col">@LD["Demo_Bib_Col_Duracion"]</th>
+                        <th scope="col">@LD["Demo_Bib_Col_Origen"]</th>
+                        <th scope="col">@LD["Demo_Bib_Col_Tamano"]</th>
+                        <th scope="col">@LD["Demo_Bib_Col_Acciones"]</th>
+                    </tr>
+                </thead>
+                <tbody id="demo-bib"></tbody>
+            </table>
+
+            <h4>@LD["Demo_Exp_Titulo"]</h4>
+            <div class="demo-formulario">
+                <label for="demo-exp-formato">@LD["Demo_Exp_Titulo"]</label>
+                <select id="demo-exp-formato" class="form-select form-select-sm">
+                    <option value="sesion">@LD["Demo_Exp_Sesion"]</option>
+                    <option value="adif">@LD["Demo_Exp_Adif"]</option>
+                    <option value="wsjtx">@LD["Demo_Exp_Wsjtx"]</option>
+                    <option value="soporte">@LD["Demo_Exp_Soporte"]</option>
+                </select>
+            </div>
+            <label class="demo-casilla" for="demo-exp-anon"><input type="checkbox" id="demo-exp-anon" /><span>@LD["Demo_Exp_Anonimizar"]</span></label>
+            <label class="demo-casilla" for="demo-exp-audio"><input type="checkbox" id="demo-exp-audio" checked /><span>@LD["Demo_Exp_Audio"]</span></label>
+            <p class="demo-nota demo-aviso-audio">&#9888; @LD["Demo_Exp_AvisoAudio"]</p>
+            <label class="demo-casilla" for="demo-exp-acepto"><input type="checkbox" id="demo-exp-acepto" /><span>@LD["Demo_Exp_AceptoAviso"]</span></label>
+            <p class="demo-nota" id="demo-exp-sel"></p>
+        </section>
+
+        <section class="demo-seccion" aria-labelledby="demo-h-rep" id="demo-sec-reproductor" hidden>
+            <h3 id="demo-h-rep">@LD["Demo_Sec_Reproductor"]</h3>
+            <p class="demo-nota">@LD["Demo_Rep_TalCual"]</p>
+            <p id="demo-rep-estado" class="demo-nota" role="status" aria-live="polite"></p>
+            <div class="demo-botones">
+                <button type="button" class="btn btn-sm btn-primary" id="demo-rep-reproducir">&#9654; @LD["Demo_Rep_Reproducir"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-rep-pausar">&#10074;&#10074; @LD["Demo_Rep_Pausar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-rep-reanudar">@LD["Demo_Rep_Reanudar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-rep-detener">&#9632; @LD["Demo_Rep_Detener"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-rep-cerrar">@LD["Demo_Rep_Cerrar"]</button>
+            </div>
+            <div class="demo-formulario">
+                <label for="demo-rep-velocidad">@LD["Demo_Rep_Velocidad"]</label>
+                <select id="demo-rep-velocidad" class="form-select form-select-sm">
+                    <option value="0.25">0,25x</option>
+                    <option value="0.5">0,5x</option>
+                    <option value="1" selected>1x</option>
+                    <option value="2">2x</option>
+                    <option value="4">4x</option>
+                    <option value="8">8x</option>
+                    <option value="16">16x</option>
+                </select>
+                <label for="demo-rep-pos">@LD["Demo_Rep_Posicion"]</label>
+                <input type="range" id="demo-rep-pos" class="form-range" min="0" max="100" step="1" value="0" />
+                <label for="demo-rep-desde">@LD["Demo_Rep_BucleDesde"]</label>
+                <input type="number" id="demo-rep-desde" class="form-control form-control-sm" min="0" value="0" />
+                <label for="demo-rep-hasta">@LD["Demo_Rep_BucleHasta"]</label>
+                <input type="number" id="demo-rep-hasta" class="form-control form-control-sm" min="0" value="0" />
+            </div>
+            <div class="demo-botones">
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-rep-saltar">@LD["Demo_Rep_Saltar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-rep-marcador">@LD["Demo_Rep_Marcador"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-rep-periodo">@LD["Demo_Rep_Periodo"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-rep-bucle">@LD["Demo_Rep_Bucle"]</button>
+            </div>
+            <h4>@LD["Demo_Rep_Subtitulos"]</h4>
+            <ul id="demo-subtitulos" class="demo-subtitulos" aria-live="polite"></ul>
+        </section>
+
+        <section class="demo-seccion" aria-labelledby="demo-h-kio" id="demo-sec-kiosco">
+            <h3 id="demo-h-kio">@LD["Demo_Sec_Kiosco"]</h3>
+            <p class="demo-nota">@LD["Demo_Kiosco_Ayuda"]</p>
+            <div class="demo-formulario">
+                <label for="demo-kiosco-clave">@LD["Demo_Kiosco_Clave"]</label>
+                <input type="password" id="demo-kiosco-clave" class="form-control form-control-sm" autocomplete="new-password" />
+            </div>
+            <div class="demo-botones">
+                <button type="button" class="btn btn-sm btn-outline-light" id="demo-kiosco-iniciar">@LD["Demo_Kiosco_Iniciar"]</button>
+            </div>
+            <p id="demo-kiosco-estado" class="demo-nota" role="status" aria-live="polite"></p>
+            <div id="demo-kiosco-pausa" class="demo-kiosco-pausa" role="alertdialog" aria-modal="false" aria-labelledby="demo-kiosco-pausa-titulo" hidden>
+                <h4 id="demo-kiosco-pausa-titulo">&#10074;&#10074; @LD["Demo_Kiosco_Pausa"]</h4>
+                <label for="demo-kiosco-clave-salir">@LD["Demo_Kiosco_ClaveSalir"]</label>
+                <input type="password" id="demo-kiosco-clave-salir" class="form-control form-control-sm" autocomplete="off" />
+                <div class="demo-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="demo-kiosco-continuar">@LD["Demo_Kiosco_Continuar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="demo-kiosco-salir">@LD["Demo_Kiosco_Salir"]</button>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/demo.js"></script>
+}

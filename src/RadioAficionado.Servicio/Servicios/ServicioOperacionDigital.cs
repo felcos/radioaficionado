@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using RadioAficionado.Dominio.Interfaces;
+using RadioAficionado.Servicio.ControlRig;
 using RadioAficionado.Nativo.ModosDigitales.Ft8;
 
 namespace RadioAficionado.Servicio.Servicios;
@@ -350,6 +351,10 @@ public sealed class ServicioOperacionDigital : IServicioOperacionDigital
             return;
         }
 
+        // Si el coordinador libera el PTT por su cuenta (limite, bloqueo, suspension, dispositivo desconectado...), el audio se corta.
+        using CancellationTokenSource corteAudio = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        using CorteDeAudioPorPtt vinculo = new(_estadoOperacion.Conexion?.Coordinador, "interno", corteAudio);
+
         try
         {
             _transmitiendo = true;
@@ -376,7 +381,7 @@ public sealed class ServicioOperacionDigital : IServicioOperacionDigital
 
             // Transmitir audio
             ReadOnlyMemory<short> memoria = new(audioTx);
-            await _estadoOperacion.AudioPipeline.TransmitirAudioAsync(memoria, ct);
+            await _estadoOperacion.AudioPipeline.TransmitirAudioAsync(memoria, corteAudio.Token);
 
             // Desactivar PTT
             if (_estadoOperacion.Conectado && _estadoOperacion.ControlRig is not null)

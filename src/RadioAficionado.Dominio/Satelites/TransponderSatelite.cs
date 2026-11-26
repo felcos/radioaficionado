@@ -33,6 +33,27 @@ public sealed class TransponderSatelite
     public bool Invertido { get; }
 
     /// <summary>
+    /// Ancho de banda del transpondedor lineal en Hz, centrado en <see cref="EnlaceSubida"/> y <see cref="EnlaceBajada"/>
+    /// (que en un lineal son los centros de banda). Cero en transpondedores de frecuencia unica (FM, datos, balizas).
+    /// </summary>
+    public int AnchoBandaHz { get; init; }
+
+    /// <summary>Tono de acceso (CTCSS) de subida en Hz, si el satelite FM lo exige.</summary>
+    public double? TonoAccesoHz { get; init; }
+
+    /// <summary>
+    /// Indica si las frecuencias y tonos se han contrastado con una fuente oficial (AMSAT). Las entradas sin verificar se
+    /// muestran como tales y se listan en PENDIENTES.md.
+    /// </summary>
+    public bool Verificado { get; init; }
+
+    /// <summary>Notas libres (por ejemplo horarios de ARISS o calendario de balizas).</summary>
+    public string? Notas { get; init; }
+
+    /// <summary>Es un transpondedor lineal (con banda de paso) y no de frecuencia unica.</summary>
+    public bool EsLineal => AnchoBandaHz > 0;
+
+    /// <summary>
     /// Crea una nueva instancia de <see cref="TransponderSatelite"/> validando los datos.
     /// </summary>
     /// <param name="nombre">Nombre identificativo del transponder.</param>

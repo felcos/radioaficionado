@@ -1,6 +1,6 @@
 @model RadioAficionado.Web.ViewModels.IniciarSesionViewModel
 @{
-    ViewData["Title"] = "Iniciar sesión";
+    ViewData["Title"] = L["Cuenta_IniciarSesion_IniciarSesion"].Value;
 }
 
 <div class="row justify-content-center">
@@ -8,7 +8,7 @@
         <div class="card bg-ra-tarjeta border-ra-borde">
             <div class="card-body p-4">
                 <h2 class="card-title text-center mb-4">
-                    <span class="text-ra-acento">Iniciar</span> sesión
+                    <span class="text-ra-acento">@L["Cuenta_IniciarSesion_Iniciar"]</span> @L["Cuenta_IniciarSesion_Sesion"]
                 </h2>
 
                 <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
@@ -33,11 +33,11 @@
                         <label asp-for="Recordarme" class="form-check-label text-ra-suave"></label>
                     </div>
 
-                    <button type="submit" class="btn btn-ra-acento w-100 mb-3">Iniciar sesión</button>
+                    <button type="submit" class="btn btn-ra-acento w-100 mb-3">@L["Cuenta_IniciarSesion_IniciarSesion"]</button>
 
                     <p class="text-center text-ra-suave mb-0">
-                        ¿No tienes cuenta?
-                        <a asp-action="Registrar" class="text-ra-acento">Regístrate</a>
+                        @L["Cuenta_IniciarSesion_NoTienesCuenta"]
+                        <a asp-action="Registrar" class="text-ra-acento">@L["Cuenta_IniciarSesion_Registrate"]</a>
                     </p>
                 </form>
             </div>

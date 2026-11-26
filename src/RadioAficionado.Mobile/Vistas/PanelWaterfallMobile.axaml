@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RadioAficionado.Mobile.ViewModels"
+             xmlns:ctl="using:RadioAficionado.Mobile.Controles"
+             x:Class="RadioAficionado.Mobile.Vistas.PanelWaterfallMobile"
+             x:DataType="vm:PanelWaterfallMobileViewModel"
+             Background="{DynamicResource TemaFondo}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="12" RowSpacing="8">
+        <StackPanel Grid.Row="0" Spacing="4">
+            <TextBlock Text="{Binding Textos[espectro.titulo]}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TemaTexto}" />
+            <TextBlock Text="{Binding Textos[espectro.ayuda]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+            <TextBlock IsVisible="{Binding Pausado}" Text="{Binding Textos[espectro.pausado]}" Foreground="{DynamicResource TemaAvisoTexto}" />
+            <TextBlock IsVisible="{Binding !HayEspectro}" Text="{Binding Textos[espectro.vacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="{DynamicResource TemaFondoHundido}" CornerRadius="8" ClipToBounds="True"
+                BorderBrush="{DynamicResource TemaBorde}" BorderThickness="1">
+            <ctl:WaterfallMobileControl x:Name="Espectro" MinHeight="200"
+                                        AutomationProperties.Name="{Binding Textos[espectro.titulo]}" />
+        </Border>
+
+        <StackPanel Grid.Row="2" Spacing="6">
+            <ToggleButton IsChecked="{Binding BajoConsumo}" MinHeight="48" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                          Content="{Binding Textos[espectro.bajoConsumo]}" AutomationProperties.Name="{Binding Textos[espectro.bajoConsumo]}" />
+            <TextBlock Text="{Binding DatosTexto}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+            <TextBlock IsVisible="{Binding Mensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding Mensaje}"
+                       Foreground="{DynamicResource TemaAvisoTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive" />
+        </StackPanel>
+    </Grid>
+</UserControl>

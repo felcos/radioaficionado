@@ -4,7 +4,11 @@ using System.Text.Json.Serialization;
 using Microsoft.Extensions.Logging;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Dominio.ObjetosDeValor;
+using RadioAficionado.Aplicacion.ControlRig;
+using RadioAficionado.Dominio.ControlRig;
 using RadioAficionado.Nativo.Rig;
+using RadioAficionado.Nativo.Rig.Migracion;
+using RadioAficionado.Servicio.ControlRig;
 using RadioAficionado.Servicio.Dtos;
 
 namespace RadioAficionado.Servicio.Servicios;
@@ -19,6 +23,8 @@ public sealed class ServicioEstadoOperacion : IAsyncDisposable
     private readonly IAudioPipeline _audioPipeline;
     private readonly IServicioWaterfall _servicioWaterfall;
     private readonly ILogger<ServicioEstadoOperacion> _logger;
+    private readonly ServicioConexionRig? _conexion;
+    private int _ultimoIntervaloPollingMs = 250;
 
     private IControlRig? _controlRig;
     private PeriodicTimer? _timerPolling;
@@ -98,8 +104,14 @@ public sealed class ServicioEstadoOperacion : IAsyncDisposable
     /// <summary>Detalle del estado de conexion.</summary>
     public string EstadoConexionDetalle { get; private set; } = "";
 
-    /// <summary>Referencia al control de rig actual (para uso interno de hubs).</summary>
-    public IControlRig? ControlRig => _controlRig;
+    /// <summary>
+    /// Referencia al control de rig actual (para uso interno de hubs). Con el servicio de conexion (perfiles) es el control del perfil activo;
+    /// sin el, es el cliente abierto con la configuracion heredada.
+    /// </summary>
+    public IControlRig? ControlRig => _conexion is not null ? _conexion.ControlRig : _controlRig;
+
+    /// <summary>Servicio dueno de la conexion con el radio y de los perfiles (null en el modo heredado, sin perfiles).</summary>
+    public ServicioConexionRig? Conexion => _conexion;
 
     /// <summary>Referencia al pipeline de audio.</summary>
     public IAudioPipeline AudioPipeline => _audioPipeline;
@@ -127,11 +139,18 @@ public sealed class ServicioEstadoOperacion : IAsyncDisposable
     public ServicioEstadoOperacion(
         IAudioPipeline audioPipeline,
         IServicioWaterfall servicioWaterfall,
-        ILogger<ServicioEstadoOperacion> logger)
+        ILogger<ServicioEstadoOperacion> logger,
+        ServicioConexionRig? conexion = null)
     {
         _audioPipeline = audioPipeline ?? throw new ArgumentNullException(nameof(audioPipeline));
         _servicioWaterfall = servicioWaterfall ?? throw new ArgumentNullException(nameof(servicioWaterfall));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _conexion = conexion;
+
+        if (_conexion is not null)
+        {
+            _conexion.ConexionCambiada += AlCambiarLaConexionDelRadio;
+        }
     }
 
     // ================================================================
@@ -155,6 +174,12 @@ public sealed class ServicioEstadoOperacion : IAsyncDisposable
             ConexionCambiada?.Invoke(this, (false, EstadoConexionDetalle));
 
             GuardarConfiguracion(config);
+
+            if (_conexion is not null)
+            {
+                await ConectarConPerfilRapidoAsync(config);
+                return;
+            }
 
             if (config.UsarCatSerial)
             {
@@ -197,6 +222,11 @@ public sealed class ServicioEstadoOperacion : IAsyncDisposable
         {
             DetenerPolling();
             await DetenerCapturaAudioAsync();
+
+            if (_conexion is not null)
+            {
+                await _conexion.DesconectarAsync();
+            }
 
             if (_controlRig is not null)
             {
@@ -264,6 +294,137 @@ public sealed class ServicioEstadoOperacion : IAsyncDisposable
     }
 
     // ================================================================
+    // PERFILES DE RADIO (Fase 2 del PRP de control de radio)
+    // ================================================================
+
+    /// <summary>
+    /// Activa un perfil de radio: cierra la conexion anterior, conecta y arranca polling y audio.
+    /// </summary>
+    /// <param name="id">Identificador del perfil.</param>
+    /// <param name="confirmado">True si el usuario confirmo (necesario si se transmite).</param>
+    /// <returns>Resultado de la activacion.</returns>
+    public async Task<ResultadoActivacionRig> ActivarPerfilAsync(Guid id, bool confirmado = false)
+    {
+        if (_conexion is null)
+        {
+            throw new InvalidOperationException("El control de radio por perfiles no esta disponible.");
+        }
+
+        DetenerPolling();
+        ResultadoActivacionRig resultado = await _conexion.ActivarPerfilAsync(id, confirmado);
+        await AplicarResultadoActivacionAsync(resultado, null, 48000, _ultimoIntervaloPollingMs);
+        return resultado;
+    }
+
+    /// <summary>
+    /// Cambia al control directo (respaldo) con el perfil activo cuando el motor Hamlib no esta disponible.
+    /// </summary>
+    /// <returns>Resultado de la activacion.</returns>
+    public async Task<ResultadoActivacionRig> ActivarRespaldoAsync()
+    {
+        if (_conexion is null)
+        {
+            throw new InvalidOperationException("El control de radio por perfiles no esta disponible.");
+        }
+
+        DetenerPolling();
+        ResultadoActivacionRig resultado = await _conexion.ActivarRespaldoAsync();
+        await AplicarResultadoActivacionAsync(resultado, null, 48000, _ultimoIntervaloPollingMs);
+        return resultado;
+    }
+
+    private async Task ConectarConPerfilRapidoAsync(ConfiguracionConexionDto config)
+    {
+        ConfiguracionRigHeredada heredada = new(
+            "Servicio", config.UsarCatSerial, config.Puerto ?? string.Empty, config.Baudios, config.Modelo ?? "Automatico",
+            config.BitsDeDatos, config.BitsDeParada, config.Paridad ?? "None", config.RtsEnable, config.DtrEnable,
+            config.MetodoPtt ?? "CAT", config.IntervaloPollingMs, config.HostRigctld ?? "localhost", config.PuertoRigctld);
+
+        ResultadoMigracion migracion = MigradorConfiguracionRig.Migrar(new[] { heredada });
+        if (migracion.Perfiles.Count == 0)
+        {
+            Conectado = false;
+            EstadoConexionDetalle = "Seleccione un puerto COM";
+            ConexionCambiada?.Invoke(this, (false, EstadoConexionDetalle));
+            return;
+        }
+
+        PerfilRadio perfil = migracion.Perfiles[0] with { Nombre = "Conexion rapida", Origen = OrigenPerfil.Local };
+        IReadOnlyList<PerfilRadio> existentes = await _conexion!.Perfiles.ListarAsync();
+        PerfilRadio? previo = existentes.FirstOrDefault(p => string.Equals(p.Nombre, perfil.Nombre, StringComparison.CurrentCultureIgnoreCase));
+        if (previo is not null)
+        {
+            perfil = perfil with { Id = previo.Id, FechaCreacion = previo.FechaCreacion };
+        }
+
+        ResultadoGuardadoPerfil guardado = await _conexion.GuardarPerfilAsync(perfil, esLocal: true);
+        if (!guardado.Exito)
+        {
+            Conectado = false;
+            TipoConexion = "Error";
+            EstadoConexionDetalle = "Error: " + string.Join("; ", guardado.Errores.Select(e => e.Motivo));
+            ConexionCambiada?.Invoke(this, (false, EstadoConexionDetalle));
+            return;
+        }
+
+        ResultadoActivacionRig resultado = await _conexion.ActivarPerfilAsync(guardado.Perfil!.Id, confirmado: true);
+        await AplicarResultadoActivacionAsync(resultado, config.DispositivoAudioEntrada, config.TasaDeMuestreoHz, config.IntervaloPollingMs);
+    }
+
+    private async Task AplicarResultadoActivacionAsync(ResultadoActivacionRig resultado, string? dispositivoAudio, int tasaDeMuestreoHz, int intervaloPollingMs)
+    {
+        Conectado = resultado.Exito;
+        EstadoConexionDetalle = resultado.Mensaje.Texto;
+
+        if (resultado.Exito)
+        {
+            TipoConexion = resultado.ModoRespaldo ? "CAT (respaldo)" : "Hamlib";
+            if (resultado.Perfil is not null)
+            {
+                TipoConexion = $"{TipoConexion} | {resultado.Perfil.Nombre}";
+            }
+
+            IniciarPolling(Math.Max(intervaloPollingMs, resultado.Perfil?.IntervaloPollingMs ?? 0));
+            await IniciarCapturaAudioAsync(dispositivoAudio ?? string.Empty, tasaDeMuestreoHz);
+        }
+        else
+        {
+            TipoConexion = "Error";
+        }
+
+        ConexionCambiada?.Invoke(this, (Conectado, EstadoConexionDetalle));
+    }
+
+    private void AlCambiarLaConexionDelRadio(object? remitente, CambioConexionRig cambio)
+    {
+        // El motor cayo, se reinicio o se desconecto desde otro sitio: mantener este estado en sincronia.
+        if (cambio.Estado == EstadoConexionRig.Conectando)
+        {
+            return;
+        }
+
+        bool cambioReal = Conectado != cambio.Conectado;
+        Conectado = cambio.Conectado;
+
+        if (!cambio.Conectado)
+        {
+            TipoConexion = cambio.Estado == EstadoConexionRig.Error ? "Error" : "Sin conexion";
+            EstadoConexionDetalle = cambio.Mensaje.Texto;
+            DetenerPolling();
+            if (cambioReal)
+            {
+                ConexionCambiada?.Invoke(this, (false, EstadoConexionDetalle));
+            }
+        }
+        else if (_timerPolling is null && cambioReal)
+        {
+            EstadoConexionDetalle = cambio.Mensaje.Texto;
+            IniciarPolling(_ultimoIntervaloPollingMs);
+            ConexionCambiada?.Invoke(this, (true, EstadoConexionDetalle));
+        }
+    }
+
+    // ================================================================
     // CAMBIOS DE FRECUENCIA/MODO/PTT
     // ================================================================
 
@@ -275,10 +436,10 @@ public sealed class ServicioEstadoOperacion : IAsyncDisposable
         FrecuenciaHz = frecuenciaHz;
         BandaActual = DeterminarBandaDesdeFrecuencia(frecuenciaHz);
 
-        if (Conectado && _controlRig is not null)
+        if (Conectado && ControlRig is not null)
         {
             Frecuencia frecuencia = Frecuencia.DesdeHz(frecuenciaHz);
-            await _controlRig.CambiarFrecuenciaAsync(frecuencia);
+            await ControlRig.CambiarFrecuenciaAsync(frecuencia);
         }
 
         EmitirEstado();
@@ -291,9 +452,21 @@ public sealed class ServicioEstadoOperacion : IAsyncDisposable
 
         ModoActual = modo;
 
-        if (Conectado && _controlRig is not null && Enum.TryParse<ModoOperacion>(modo, out ModoOperacion modoOp))
+        if (Conectado && ControlRig is not null)
         {
-            await _controlRig.CambiarModoAsync(modoOp);
+            if (Enum.TryParse<ModoOperacion>(modo, out ModoOperacion modoOp))
+            {
+                await ControlRig.CambiarModoAsync(modoOp);
+            }
+            else if (string.Equals(modo, "USB", StringComparison.OrdinalIgnoreCase))
+            {
+                // Los clientes (Escritorio, web) distinguen la banda lateral: USB y LSB son SSB con submodo.
+                await ControlRig.CambiarModoAsync(ModoOperacion.SSB, SubModoOperacion.USB);
+            }
+            else if (string.Equals(modo, "LSB", StringComparison.OrdinalIgnoreCase))
+            {
+                await ControlRig.CambiarModoAsync(ModoOperacion.SSB, SubModoOperacion.LSB);
+            }
         }
 
         EmitirEstado();
@@ -310,10 +483,10 @@ public sealed class ServicioEstadoOperacion : IAsyncDisposable
         {
             FrecuenciaHz = frecuenciaHz;
 
-            if (Conectado && _controlRig is not null)
+            if (Conectado && ControlRig is not null)
             {
                 Frecuencia frecuencia = Frecuencia.DesdeHz(frecuenciaHz);
-                await _controlRig.CambiarFrecuenciaAsync(frecuencia);
+                await ControlRig.CambiarFrecuenciaAsync(frecuencia);
             }
         }
 
@@ -323,11 +496,57 @@ public sealed class ServicioEstadoOperacion : IAsyncDisposable
     /// <summary>Activa o desactiva el PTT.</summary>
     public async Task CambiarPttAsync(bool activar)
     {
-        if (!Conectado || _controlRig is null) { return; }
+        if (!Conectado || ControlRig is null) { return; }
 
-        await _controlRig.CambiarPttAsync(activar);
+        await ControlRig.CambiarPttAsync(activar);
         Transmitiendo = activar;
         EmitirEstado();
+    }
+
+    /// <summary>
+    /// Activa o desactiva el PTT en nombre de un cliente con nombre (por ejemplo una pantalla local). Pasa por el arbitro de PTT:
+    /// un solo titular, limite de 180 s y liberacion al desconectarse el cliente.
+    /// </summary>
+    /// <param name="activar">True para transmitir.</param>
+    /// <param name="clienteId">Identificador del cliente (<c>local:...</c>).</param>
+    /// <returns>Respuesta del arbitro (si no hay arbitro, se hace como antes y se devuelve exito).</returns>
+    public async Task<RespuestaPtt> CambiarPttAsync(bool activar, string clienteId)
+    {
+        ICoordinadorPtt? coordinador = _conexion?.Coordinador;
+        if (coordinador is null)
+        {
+            await CambiarPttAsync(activar);
+            return new RespuestaPtt(ResultadoPtt.Hecho, activar ? clienteId : null, string.Empty);
+        }
+
+        RespuestaPtt respuesta = activar
+            ? await coordinador.ActivarAsync(clienteId)
+            : await coordinador.LiberarAsync(clienteId);
+
+        if (respuesta.Exito)
+        {
+            Transmitiendo = activar;
+            EmitirEstado();
+        }
+
+        return respuesta;
+    }
+
+    /// <summary>Avisa de que un cliente local se desconecto: si mantenia el PTT, se libera.</summary>
+    /// <param name="clienteId">Identificador del cliente.</param>
+    /// <returns>Tarea.</returns>
+    public async Task ClienteLocalDesconectadoAsync(string clienteId)
+    {
+        ICoordinadorPtt? coordinador = _conexion?.Coordinador;
+        if (coordinador is not null)
+        {
+            await coordinador.ClienteDesconectadoAsync(clienteId);
+
+            // El estado sigue al arbitro: si se cae una pantalla que NO mantenia el PTT y otro cliente transmite, no se marca "RX"
+            // (eso reiniciaria tambien la segunda barrera de 180 s de la web, que sigue este estado).
+            Transmitiendo = coordinador.Transmitiendo;
+            EmitirEstado();
+        }
     }
 
     /// <summary>Cambia el VFO activo.</summary>
@@ -335,9 +554,9 @@ public sealed class ServicioEstadoOperacion : IAsyncDisposable
     {
         char nuevoVfo = VfoActivo == 'A' ? 'B' : 'A';
 
-        if (Conectado && _controlRig is not null)
+        if (Conectado && ControlRig is not null)
         {
-            await _controlRig.CambiarVfoAsync(nuevoVfo);
+            await ControlRig.CambiarVfoAsync(nuevoVfo);
         }
 
         VfoActivo = nuevoVfo;
@@ -459,6 +678,7 @@ public sealed class ServicioEstadoOperacion : IAsyncDisposable
 
     private void IniciarPolling(int intervaloMs)
     {
+        _ultimoIntervaloPollingMs = intervaloMs;
         DetenerPolling();
         _ctsPolling = new CancellationTokenSource();
         int intervalo = Math.Max(intervaloMs, 100);
@@ -499,9 +719,9 @@ public sealed class ServicioEstadoOperacion : IAsyncDisposable
     {
         try
         {
-            if (_controlRig is null) { return; }
+            if (ControlRig is null) { return; }
 
-            if (!_controlRig.EstaConectado)
+            if (!ControlRig.EstaConectado)
             {
                 Conectado = false;
                 TipoConexion = "Conexion perdida";
@@ -511,7 +731,7 @@ public sealed class ServicioEstadoOperacion : IAsyncDisposable
                 return;
             }
 
-            EstadoRig estado = await _controlRig.ObtenerEstadoAsync(ct);
+            EstadoRig estado = await ControlRig.ObtenerEstadoAsync(ct);
 
             FrecuenciaHz = estado.Frecuencia.Hz;
             NivelSenal = estado.NivelSenal;
@@ -619,6 +839,11 @@ public sealed class ServicioEstadoOperacion : IAsyncDisposable
     {
         if (_disposed) { return; }
         _disposed = true;
+
+        if (_conexion is not null)
+        {
+            _conexion.ConexionCambiada -= AlCambiarLaConexionDelRadio;
+        }
 
         DetenerPolling();
 

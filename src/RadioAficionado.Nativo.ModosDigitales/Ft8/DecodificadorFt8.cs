@@ -9,8 +9,18 @@ namespace RadioAficionado.Nativo.ModosDigitales.Ft8;
 /// Implementa <see cref="IDecodificadorDigital"/> acumulando audio en un buffer circular
 /// y decodificando cada ventana temporal (15s para FT8, 7.5s para FT4).
 /// </summary>
-public sealed class DecodificadorFt8 : IDecodificadorDigital
+public sealed class DecodificadorFt8 : IDecodificadorDigital, RadioAficionado.Dominio.Calidad.IDecodificadorAutodescrito
 {
+    /// <summary>Capacidad real: sin la biblioteca nativa ft8_lib no se decodifica nada (FT8).</summary>
+    public RadioAficionado.Dominio.Calidad.CapacidadDecodificacion Capacidad =>
+        Ft8Nativo.EstaDisponible()
+            ? RadioAficionado.Dominio.Calidad.CapacidadDecodificacion.MensajesCompletos
+            : RadioAficionado.Dominio.Calidad.CapacidadDecodificacion.NoDisponible;
+
+    /// <summary>Motivo cuando no esta disponible.</summary>
+    public string? MotivoCapacidad => Ft8Nativo.EstaDisponible() ? null : "biblioteca_nativa_ausente";
+
+
     private readonly ILogger _logger;
     private readonly ConfiguracionFt8 _configuracion;
     private readonly object _lockBuffer = new();

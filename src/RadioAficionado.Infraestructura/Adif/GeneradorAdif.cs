@@ -9,7 +9,12 @@ namespace RadioAficionado.Infraestructura.Adif;
 /// </summary>
 public static class GeneradorAdif
 {
-    private const string VersionAdif = "3.1.4";
+    /// <summary>
+    /// Version vigente del estandar ADIF que se escribe en la cabecera. Verificada el 2026-11-24 en adif.org: 3.1.6 (2025-09-15).
+    /// Los cambios de 3.1.5 y 3.1.6 respecto a 3.1.4 son aditivos (campos, modos, submodos y concursos nuevos), asi que los ficheros
+    /// de versiones anteriores se siguen leyendo igual.
+    /// </summary>
+    public const string VersionAdif = "3.1.6";
     private const string SaltosDeLineaRegistro = "\r\n";
 
     /// <summary>

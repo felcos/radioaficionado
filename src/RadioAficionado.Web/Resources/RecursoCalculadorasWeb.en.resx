@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- ==================== Sidebar ==================== -->
+      <data name="HX_Titulo_Calculadoras" xml:space="preserve"><value>Antenna and transmission line calculators</value></data>
+  <data name="HX_Cargando" xml:space="preserve"><value>Loading...</value></data>
+  <data name="HX_ErrorCarga" xml:space="preserve"><value>Could not load the data. Check that the local service is running.</value></data>
+  <data name="HX_error_interno" xml:space="preserve"><value>Internal error. The details are in the service log.</value></data>
+  <data name="HX_no_encontrado" xml:space="preserve"><value>Not found.</value></data>
+  <data name="HX_Calc_Ayuda_Titulo" xml:space="preserve"><value>Calculator help</value></data>
+  <data name="HX_Calc_Ayuda_Texto" xml:space="preserve"><value>Pick a calculator, use the preloaded example or type your own values and press Calculate. Every result shows the formula, the units and the assumptions used (velocity factor, impedance). Results are estimates: tune the antenna with an analyzer. Everything is computed on this machine, offline.</value></data>
+  <data name="HX_Calc_Calculadora" xml:space="preserve"><value>Calculator</value></data>
+  <data name="HX_Calc_Ejemplo" xml:space="preserve"><value>Load example</value></data>
+  <data name="HX_Calc_Calcular" xml:space="preserve"><value>Calculate</value></data>
+  <data name="HX_Calc_Resultados" xml:space="preserve"><value>Results</value></data>
+  <data name="HX_Calc_Formulas" xml:space="preserve"><value>Formulas</value></data>
+  <data name="HX_Calc_Hipotesis" xml:space="preserve"><value>Assumptions used</value></data>
+  <data name="HX_Calc_Avisos" xml:space="preserve"><value>Notices</value></data>
+  <data name="HX_Calc_Vacio" xml:space="preserve"><value>Pick a calculator and press Calculate, or load the example to see how it works.</value></data>
+  <data name="HX_Calc_Calculando" xml:space="preserve"><value>Calculating...</value></data>
+  <data name="HX_Calc_Estimacion" xml:space="preserve"><value>Estimated result (approximate table or extrapolation).</value></data>
+  <data name="HX_Calc_ExportarTexto" xml:space="preserve"><value>Export as text</value></data>
+  <data name="HX_Calc_Esquema" xml:space="preserve"><value>Diagram</value></data>
+  <data name="HX_Calc_Curva" xml:space="preserve"><value>SWR curve</value></data>
+  <data name="HX_Calc_Elemento" xml:space="preserve"><value>Element</value></data>
+  <data name="HX_Calc_Longitud" xml:space="preserve"><value>Length (m)</value></data>
+  <data name="HX_Calc_Posicion" xml:space="preserve"><value>Position (m)</value></data>
+  <data name="HX_Calc_LineasRechazadas" xml:space="preserve"><value>Lines not read: {0}</value></data>
+  <data name="HX_Calc_PuntosEjemplo" xml:space="preserve"><value>One line per point: frequency in MHz and SWR.</value></data>
+  <data name="HX_Calc_Roe" xml:space="preserve"><value>SWR</value></data>
+  <data name="HX_Calc_Frecuencia" xml:space="preserve"><value>Frequency (MHz)</value></data>
+  <data name="HX_T_dipolo" xml:space="preserve"><value>Half-wave dipole</value></data>
+  <data name="HX_T_vertical" xml:space="preserve"><value>Quarter-wave vertical</value></data>
+  <data name="HX_T_yagi" xml:space="preserve"><value>Yagi, 2 to 6 elements</value></data>
+  <data name="HX_T_balun-relacion" xml:space="preserve"><value>Balun: transformation ratio</value></data>
+  <data name="HX_T_balun-cable" xml:space="preserve"><value>Coax cable balun</value></data>
+  <data name="HX_T_perdida-linea" xml:space="preserve"><value>Line loss and power at the antenna</value></data>
+  <data name="HX_T_roe" xml:space="preserve"><value>SWR, reflection and return loss</value></data>
+  <data name="HX_T_roe-potencias" xml:space="preserve"><value>SWR from forward and reflected power</value></data>
+  <data name="HX_T_comparar-cables" xml:space="preserve"><value>Two-cable comparison</value></data>
+  <data name="HX_T_acoplador-l" xml:space="preserve"><value>L-network matcher</value></data>
+  <data name="HX_T_bobina-carga" xml:space="preserve"><value>Loading coil / L-C resonance</value></data>
+  <data name="HX_T_radiales" xml:space="preserve"><value>Vertical radials</value></data>
+  <data name="HX_T_horizonte" xml:space="preserve"><value>Radio horizon</value></data>
+  <data name="HX_T_trazador-roe" xml:space="preserve"><value>SWR versus frequency plotter</value></data>
+  <data name="HX_D_dipolo" xml:space="preserve"><value>Total and per-arm length for a frequency, with an adjustable shortening factor.</value></data>
+  <data name="HX_D_vertical" xml:space="preserve"><value>Radiator and radial length of a quarter-wave vertical.</value></data>
+  <data name="HX_D_yagi" xml:space="preserve"><value>Length and position of each element from an approximate design table, with approximate gain. It is not a simulation.</value></data>
+  <data name="HX_D_balun-relacion" xml:space="preserve"><value>Ratio needed between two impedances and the nearest standard balun.</value></data>
+  <data name="HX_D_balun-cable" xml:space="preserve"><value>Cable balun lengths (quarter-wave choke and half-wave U) using the cable velocity factor.</value></data>
+  <data name="HX_D_perdida-linea" xml:space="preserve"><value>Cable loss by type, length and frequency; extra loss from SWR; power reaching the antenna.</value></data>
+  <data name="HX_D_roe" xml:space="preserve"><value>Converts between SWR, reflection coefficient and return loss.</value></data>
+  <data name="HX_D_roe-potencias" xml:space="preserve"><value>Computes SWR from the forward and reflected power of your meter.</value></data>
+  <data name="HX_D_comparar-cables" xml:space="preserve"><value>Loss difference in dB between two cables with the same length and frequency.</value></data>
+  <data name="HX_D_acoplador-l" xml:space="preserve"><value>L and C values of an L-network between two resistances (low-pass and high-pass).</value></data>
+  <data name="HX_D_bobina-carga" xml:space="preserve"><value>Inductance that cancels a capacitive reactance (short antenna) and equivalent capacitor.</value></data>
+  <data name="HX_D_radiales" xml:space="preserve"><value>Recommended number and length of radials for a vertical, elevated or on the ground.</value></data>
+  <data name="HX_D_horizonte" xml:space="preserve"><value>Line-of-sight range between two antennas by height (geometric and with standard refraction).</value></data>
+  <data name="HX_D_trazador-roe" xml:space="preserve"><value>Paste the points measured with your analyzer to see the curve, the best-match frequency and the bandwidth.</value></data>
+  <data name="HX_F_frecuenciaMhz" xml:space="preserve"><value>Frequency (MHz)</value></data>
+  <data name="HX_F_factor" xml:space="preserve"><value>Shortening factor (0.5 to 1)</value></data>
+  <data name="HX_F_elementos" xml:space="preserve"><value>Number of elements</value></data>
+  <data name="HX_F_impedanciaOrigenOhm" xml:space="preserve"><value>Source impedance (ohm)</value></data>
+  <data name="HX_F_impedanciaCargaOhm" xml:space="preserve"><value>Load impedance (ohm)</value></data>
+  <data name="HX_F_factorVelocidadCable" xml:space="preserve"><value>Cable velocity factor (0.5 to 1)</value></data>
+  <data name="HX_F_cable" xml:space="preserve"><value>Cable type</value></data>
+  <data name="HX_F_longitudMetros" xml:space="preserve"><value>Cable length (m)</value></data>
+  <data name="HX_F_roe" xml:space="preserve"><value>SWR at the load (optional)</value></data>
+  <data name="HX_F_potenciaEntradaVatios" xml:space="preserve"><value>Input power (W, optional)</value></data>
+  <data name="HX_F_potenciaDirecta" xml:space="preserve"><value>Forward power (W)</value></data>
+  <data name="HX_F_potenciaReflejada" xml:space="preserve"><value>Reflected power (W)</value></data>
+  <data name="HX_F_cableA" xml:space="preserve"><value>Cable A</value></data>
+  <data name="HX_F_cableB" xml:space="preserve"><value>Cable B</value></data>
+  <data name="HX_F_resistenciaOrigenOhm" xml:space="preserve"><value>Source resistance (ohm)</value></data>
+  <data name="HX_F_resistenciaCargaOhm" xml:space="preserve"><value>Load resistance (ohm)</value></data>
+  <data name="HX_F_reactanciaCapacitivaOhm" xml:space="preserve"><value>Capacitive reactance to cancel (ohm)</value></data>
+  <data name="HX_F_elevados" xml:space="preserve"><value>Elevated radials (not on the ground)</value></data>
+  <data name="HX_F_alturaAMetros" xml:space="preserve"><value>Height of antenna A (m)</value></data>
+  <data name="HX_F_alturaBMetros" xml:space="preserve"><value>Height of antenna B (m)</value></data>
+  <data name="HX_F_limiteRoe" xml:space="preserve"><value>SWR limit for the bandwidth</value></data>
+  <data name="HX_F_puntos" xml:space="preserve"><value>Measured points (MHz and SWR)</value></data>
+  <data name="HX_V_LongitudTotal" xml:space="preserve"><value>Total length</value></data>
+  <data name="HX_V_LongitudBrazo" xml:space="preserve"><value>Length of each arm</value></data>
+  <data name="HX_V_LongitudTotalPies" xml:space="preserve"><value>Total length (feet)</value></data>
+  <data name="HX_V_LongitudRadiador" xml:space="preserve"><value>Radiator length</value></data>
+  <data name="HX_V_LongitudRadial" xml:space="preserve"><value>Length of each radial</value></data>
+  <data name="HX_V_LongitudRadiadorPies" xml:space="preserve"><value>Radiator length (feet)</value></data>
+  <data name="HX_V_GananciaOrientativa" xml:space="preserve"><value>Approximate gain</value></data>
+  <data name="HX_V_LongitudBoom" xml:space="preserve"><value>Boom length</value></data>
+  <data name="HX_V_Elementos" xml:space="preserve"><value>Elements</value></data>
+  <data name="HX_V_RelacionExacta" xml:space="preserve"><value>Exact ratio</value></data>
+  <data name="HX_V_RelacionNormalizada" xml:space="preserve"><value>Nearest standard ratio</value></data>
+  <data name="HX_V_RoeResidual" xml:space="preserve"><value>Residual SWR with that ratio</value></data>
+  <data name="HX_V_LongitudCuartoOnda" xml:space="preserve"><value>Quarter-wave cable</value></data>
+  <data name="HX_V_LongitudMediaOnda" xml:space="preserve"><value>Half-wave cable</value></data>
+  <data name="HX_V_CoeficienteReflexion" xml:space="preserve"><value>Reflection coefficient</value></data>
+  <data name="HX_V_PerdidaRetorno" xml:space="preserve"><value>Return loss</value></data>
+  <data name="HX_V_PotenciaReflejadaPorcentaje" xml:space="preserve"><value>Reflected power</value></data>
+  <data name="HX_V_Roe" xml:space="preserve"><value>SWR</value></data>
+  <data name="HX_V_PerdidaAdaptada" xml:space="preserve"><value>Matched-load loss</value></data>
+  <data name="HX_V_PerdidaExtraRoe" xml:space="preserve"><value>Extra loss from SWR</value></data>
+  <data name="HX_V_PerdidaTotal" xml:space="preserve"><value>Total loss</value></data>
+  <data name="HX_V_PotenciaEnAntena" xml:space="preserve"><value>Power at the antenna</value></data>
+  <data name="HX_V_PotenciaPerdida" xml:space="preserve"><value>Power lost in the cable</value></data>
+  <data name="HX_V_PerdidaCableA" xml:space="preserve"><value>Loss of cable A</value></data>
+  <data name="HX_V_PerdidaCableB" xml:space="preserve"><value>Loss of cable B</value></data>
+  <data name="HX_V_Diferencia" xml:space="preserve"><value>Difference (A minus B)</value></data>
+  <data name="HX_V_PotenciaRelativaB" xml:space="preserve"><value>Power delivered with B relative to A</value></data>
+  <data name="HX_V_FactorQ" xml:space="preserve"><value>Q factor</value></data>
+  <data name="HX_V_ReactanciaSerie" xml:space="preserve"><value>Series reactance</value></data>
+  <data name="HX_V_ReactanciaParalelo" xml:space="preserve"><value>Parallel reactance</value></data>
+  <data name="HX_V_PasoBajoInductanciaSerie" xml:space="preserve"><value>Low-pass: series inductor</value></data>
+  <data name="HX_V_PasoBajoCondensadorParalelo" xml:space="preserve"><value>Low-pass: shunt capacitor</value></data>
+  <data name="HX_V_PasoAltoCondensadorSerie" xml:space="preserve"><value>High-pass: series capacitor</value></data>
+  <data name="HX_V_PasoAltoInductanciaParalelo" xml:space="preserve"><value>High-pass: shunt inductor</value></data>
+  <data name="HX_V_Inductancia" xml:space="preserve"><value>Inductance</value></data>
+  <data name="HX_V_CondensadorEquivalente" xml:space="preserve"><value>Equivalent capacitor</value></data>
+  <data name="HX_V_RadialesMinimo" xml:space="preserve"><value>Minimum radials</value></data>
+  <data name="HX_V_RadialesRecomendado" xml:space="preserve"><value>Recommended radials</value></data>
+  <data name="HX_V_RadialesOptimo" xml:space="preserve"><value>Optimal radials</value></data>
+  <data name="HX_V_HiloTotalRecomendado" xml:space="preserve"><value>Total wire with the recommended number</value></data>
+  <data name="HX_V_AlcanceGeometrico" xml:space="preserve"><value>Geometric range</value></data>
+  <data name="HX_V_AlcanceRadioelectrico" xml:space="preserve"><value>Radio range (k = 4/3)</value></data>
+  <data name="HX_V_FrecuenciaMejorAdaptacion" xml:space="preserve"><value>Best-match frequency</value></data>
+  <data name="HX_V_RoeMinima" xml:space="preserve"><value>Minimum SWR</value></data>
+  <data name="HX_V_AnchoDeBanda" xml:space="preserve"><value>Bandwidth within the SWR limit</value></data>
+  <data name="HX_V_FrecuenciaInicioBanda" xml:space="preserve"><value>Start of the usable band</value></data>
+  <data name="HX_V_FrecuenciaFinBanda" xml:space="preserve"><value>End of the usable band</value></data>
+  <data name="HX_E_Reflector" xml:space="preserve"><value>Reflector</value></data>
+  <data name="HX_E_Excitado" xml:space="preserve"><value>Driven element</value></data>
+  <data name="HX_E_Director1" xml:space="preserve"><value>Director 1</value></data>
+  <data name="HX_E_Director2" xml:space="preserve"><value>Director 2</value></data>
+  <data name="HX_E_Director3" xml:space="preserve"><value>Director 3</value></data>
+  <data name="HX_E_Director4" xml:space="preserve"><value>Director 4</value></data>
+  <data name="HX_Calc_Err_FrecuenciaInvalida" xml:space="preserve"><value>The frequency must be a number greater than 0.</value></data>
+  <data name="HX_Calc_Err_FactorInvalido" xml:space="preserve"><value>The factor must be between 0.5 and 1.</value></data>
+  <data name="HX_Calc_Err_LongitudIrreal" xml:space="preserve"><value>The result is shorter than 1 cm: the frequency is too high for this calculator.</value></data>
+  <data name="HX_Calc_Err_ImpedanciaInvalida" xml:space="preserve"><value>The impedance must be a number greater than 0.</value></data>
+  <data name="HX_Calc_Err_RoeInvalida" xml:space="preserve"><value>The SWR must be a number greater than or equal to 1.</value></data>
+  <data name="HX_Calc_Err_PotenciaInvalida" xml:space="preserve"><value>The power must be a number greater than 0.</value></data>
+  <data name="HX_Calc_Err_ReflejadaInvalida" xml:space="preserve"><value>The reflected power must be lower than the forward power and not negative.</value></data>
+  <data name="HX_Calc_Err_LongitudInvalida" xml:space="preserve"><value>The length must be a number greater than 0.</value></data>
+  <data name="HX_Calc_Err_ReactanciaInvalida" xml:space="preserve"><value>The reactance must be a number greater than 0.</value></data>
+  <data name="HX_Calc_Err_AlturaInvalida" xml:space="preserve"><value>The height cannot be negative.</value></data>
+  <data name="HX_Calc_Err_PocosPuntos" xml:space="preserve"><value>At least 2 valid points are needed.</value></data>
+  <data name="HX_Calc_Err_Falta" xml:space="preserve"><value>This value is missing.</value></data>
+  <data name="HX_Calc_Err_NoNumerico" xml:space="preserve"><value>This value is not a number.</value></data>
+  <data name="HX_Calc_Err_TipoDesconocido" xml:space="preserve"><value>Unknown calculator.</value></data>
+  <data name="HX_Calc_Err_CableDesconocido" xml:space="preserve"><value>Unknown cable.</value></data>
+  <data name="HX_Calc_Err_NombreInvalido" xml:space="preserve"><value>The name is required and allows up to 80 characters.</value></data>
+  <data name="HX_Calc_Err_NotasLargas" xml:space="preserve"><value>Notes allow up to 2000 characters.</value></data>
+  <data name="HX_Calc_Err_NoHaceFaltaAcoplador" xml:space="preserve"><value>Both resistances are equal: no matcher is needed.</value></data>
+  <data name="HX_Calc_Err_CablesFormato" xml:space="preserve"><value>The user cable file is not valid and was ignored.</value></data>
+  <data name="HX_Calc_Err_CableInvalido" xml:space="preserve"><value>A cable in the user file is not valid and was discarded.</value></data>
+  <data name="HX_Calc_Aviso_Orientativo" xml:space="preserve"><value>Estimated calculation: tune the antenna with an analyzer.</value></data>
+  <data name="HX_Calc_Aviso_YagiTabla" xml:space="preserve"><value>Design from an approximate table from the amateur literature; expected margin: length +-5 %, gain +-1.5 dB.</value></data>
+  <data name="HX_Calc_Aviso_YagiElementosAjustado" xml:space="preserve"><value>The requested number of elements is outside 2 to 6: the nearest one was used.</value></data>
+  <data name="HX_Calc_Aviso_BalunSinRelacionNormal" xml:space="preserve"><value>No standard balun matches this ratio: the residual SWR is high.</value></data>
+  <data name="HX_Calc_Aviso_LongitudMuyCorta" xml:space="preserve"><value>The length is very short: mounting effects matter more in practice.</value></data>
+  <data name="HX_Calc_Aviso_Extrapolacion" xml:space="preserve"><value>The frequency is outside the cable table range: extrapolated loss (estimate).</value></data>
+  <data name="HX_Calc_Aviso_RoeUno" xml:space="preserve"><value>With SWR 1 there is no reflection: return loss is infinite (shown as 999 dB).</value></data>
+  <data name="HX_Calc_Aviso_AcopladorIdeal" xml:space="preserve"><value>An ideal matcher is assumed, with no losses or stray components.</value></data>
+  <data name="HX_Calc_Aviso_BobinaPerdidas" xml:space="preserve"><value>A real coil has losses that lower antenna efficiency.</value></data>
+  <data name="HX_Calc_Aviso_HorizonteSinObstaculos" xml:space="preserve"><value>Flat terrain with no obstacles is assumed.</value></data>
+  <data name="HX_Calc_Aviso_RoeSinBanda" xml:space="preserve"><value>No point meets the SWR limit: there is no usable band.</value></data>
+  <data name="HX_Calc_Aviso_LineasRechazadas" xml:space="preserve"><value>Some lines could not be read and were ignored.</value></data>
+</root>

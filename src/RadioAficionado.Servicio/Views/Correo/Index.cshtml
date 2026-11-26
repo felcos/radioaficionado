@@ -1,0 +1,234 @@
+@inject IStringLocalizer<RecursoCorreo> LC
+@{
+    ViewData["Title"] = LC["Cor_Titulo"].Value;
+    ViewData["Seccion"] = "Correo";
+}
+
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@LC["Cor_Titulo"]</h2>
+    </div>
+    <div class="pagina-panel-body panel-correo" id="cor-raiz">
+        <partial name="~/Views/Paneles/_CorTextos.cshtml" />
+
+        <details class="cor-ayuda">
+            <summary>@LC["Cor_Ayuda_Titulo"]</summary>
+            <p>@LC["Cor_Ayuda_Texto"]</p>
+            <p>@LC["Cor_Ayuda_SinCifrarAire"]</p>
+        </details>
+
+        <div id="cor-mensaje" class="ra-estado ra-estado--info cor-mensaje" role="status" aria-live="polite" hidden></div>
+        <p id="cor-aviso-demo" class="ra-estado ra-estado--aviso cor-aviso" role="status" hidden>@LC["Cor_Demo_Aviso"]</p>
+        <p id="cor-aviso-sinpasarela" class="ra-estado ra-estado--aviso cor-aviso" role="status" hidden>@LC["Cor_SinPasarela_Aviso"]</p>
+        <p id="cor-aviso-modulo" class="ra-estado ra-estado--error cor-aviso" role="alert" hidden>@LC["Cor_Modulo_NoDisponible"]</p>
+
+        <div class="cor-resumen" role="status" aria-live="polite">
+            <span id="cor-resumen-cuenta" class="cor-etiqueta"></span>
+            <span id="cor-resumen-transporte" class="cor-etiqueta"></span>
+            <span id="cor-resumen-pasarela" class="cor-etiqueta"></span>
+            <span id="cor-resumen-sesion" class="cor-etiqueta"></span>
+        </div>
+
+        <div class="cor-pestanas" role="tablist" aria-label="@LC["Cor_Pestanas"]">
+            <button type="button" role="tab" class="cor-pestana" data-panel="bandeja" id="cor-tab-bandeja" aria-controls="cor-pan-bandeja" aria-selected="true">@LC["Cor_Tab_Bandeja"]</button>
+            <button type="button" role="tab" class="cor-pestana" data-panel="redactar" id="cor-tab-redactar" aria-controls="cor-pan-redactar" aria-selected="false">@LC["Cor_Tab_Redactar"]</button>
+            <button type="button" role="tab" class="cor-pestana" data-panel="plantillas" id="cor-tab-plantillas" aria-controls="cor-pan-plantillas" aria-selected="false">@LC["Cor_Tab_Plantillas"]</button>
+            <button type="button" role="tab" class="cor-pestana" data-panel="libreta" id="cor-tab-libreta" aria-controls="cor-pan-libreta" aria-selected="false">@LC["Cor_Tab_Libreta"]</button>
+            <button type="button" role="tab" class="cor-pestana" data-panel="sesiones" id="cor-tab-sesiones" aria-controls="cor-pan-sesiones" aria-selected="false">@LC["Cor_Tab_Sesiones"]</button>
+            <button type="button" role="tab" class="cor-pestana" data-panel="ajustes" id="cor-tab-ajustes" aria-controls="cor-pan-ajustes" aria-selected="false">@LC["Cor_Tab_Ajustes"]</button>
+        </div>
+
+        <!-- Bandeja -->
+        <section class="cor-panel" id="cor-pan-bandeja" role="tabpanel" aria-labelledby="cor-tab-bandeja">
+            <div class="cor-barra">
+                <button type="button" class="btn btn-sm btn-primary" id="cor-btn-sesion">@LC["Cor_Btn_IniciarSesion"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="cor-btn-cancelar" hidden>@LC["Cor_Btn_CancelarSesion"]</button>
+                <label class="visually-hidden" for="cor-buscar">@LC["Cor_Buscar_Etiqueta"]</label>
+                <input type="search" id="cor-buscar" class="form-control form-control-sm cor-buscar" maxlength="120" placeholder="@LC["Cor_Buscar_Placeholder"]" autocomplete="off" />
+                <label class="cor-casilla"><input type="checkbox" id="cor-buscar-cuerpo" /> @LC["Cor_Buscar_Cuerpo"]</label>
+                <button type="button" class="btn btn-sm btn-outline-light" id="cor-btn-importar">@LC["Cor_Btn_Importar"]</button>
+                <input type="file" id="cor-fichero-importar" accept=".b2f,.txt" hidden />
+            </div>
+            <p id="cor-busqueda-nota" class="cor-nota" hidden>@LC["Cor_Buscar_CuerpoNoDisponible"]</p>
+            <p id="cor-sesion-progreso" class="ra-estado ra-estado--info cor-nota" role="status" aria-live="polite" hidden></p>
+            <div class="cor-bandeja">
+                <nav class="cor-carpetas" aria-label="@LC["Cor_Carpetas"]" id="cor-carpetas">
+                    <button type="button" class="cor-carpeta" data-carpeta="Entrada" aria-pressed="true"><span>@LC["Cor_Carpeta_Entrada"]</span> <span class="cor-cuenta" data-cuenta="Entrada">0</span></button>
+                    <button type="button" class="cor-carpeta" data-carpeta="Salida" aria-pressed="false"><span>@LC["Cor_Carpeta_Salida"]</span> <span class="cor-cuenta" data-cuenta="Salida">0</span></button>
+                    <button type="button" class="cor-carpeta" data-carpeta="Enviados" aria-pressed="false"><span>@LC["Cor_Carpeta_Enviados"]</span> <span class="cor-cuenta" data-cuenta="Enviados">0</span></button>
+                    <button type="button" class="cor-carpeta" data-carpeta="Borradores" aria-pressed="false"><span>@LC["Cor_Carpeta_Borradores"]</span> <span class="cor-cuenta" data-cuenta="Borradores">0</span></button>
+                    <button type="button" class="cor-carpeta" data-carpeta="Archivo" aria-pressed="false"><span>@LC["Cor_Carpeta_Archivo"]</span> <span class="cor-cuenta" data-cuenta="Archivo">0</span></button>
+                    <button type="button" class="cor-carpeta" data-carpeta="Papelera" aria-pressed="false"><span>@LC["Cor_Carpeta_Papelera"]</span> <span class="cor-cuenta" data-cuenta="Papelera">0</span></button>
+                </nav>
+                <div class="cor-lista-caja">
+                    <p id="cor-lista-estado" class="ra-estado ra-estado--info cor-nota" role="status" aria-live="polite">@LC["Cor_Cargando"]</p>
+                    <ul id="cor-lista" class="cor-lista" aria-label="@LC["Cor_Lista"]"></ul>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="cor-btn-vaciar" hidden>@LC["Cor_Btn_VaciarPapelera"]</button>
+                </div>
+                <article class="cor-lector" id="cor-lector" aria-live="polite">
+                    <p class="cor-nota" id="cor-lector-vacio">@LC["Cor_Lector_Vacio"]</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Redactar -->
+        <section class="cor-panel" id="cor-pan-redactar" role="tabpanel" aria-labelledby="cor-tab-redactar" hidden>
+            <div class="cor-formulario">
+                <label for="cor-r-plantilla">@LC["Cor_R_Plantilla"]</label>
+                <select id="cor-r-plantilla" class="form-select form-select-sm"></select>
+                <div id="cor-r-campos" class="cor-campos" hidden></div>
+                <label for="cor-r-para">@LC["Cor_R_Para"]</label>
+                <input type="text" id="cor-r-para" class="form-control form-control-sm" maxlength="500" autocomplete="off" list="cor-sugerencias" />
+                <datalist id="cor-sugerencias"></datalist>
+                <label for="cor-r-copia">@LC["Cor_R_Copia"]</label>
+                <input type="text" id="cor-r-copia" class="form-control form-control-sm" maxlength="500" autocomplete="off" list="cor-sugerencias" />
+                <label for="cor-r-asunto">@LC["Cor_R_Asunto"]</label>
+                <input type="text" id="cor-r-asunto" class="form-control form-control-sm" maxlength="200" autocomplete="off" />
+                <label for="cor-r-cuerpo">@LC["Cor_R_Cuerpo"]</label>
+                <textarea id="cor-r-cuerpo" class="form-control form-control-sm" rows="12"></textarea>
+                <label for="cor-r-adjunto">@LC["Cor_R_Adjuntos"]</label>
+                <input type="file" id="cor-r-adjunto" class="form-control form-control-sm" multiple />
+                <ul id="cor-r-adjuntos" class="cor-adjuntos"></ul>
+                <p id="cor-r-estimacion" class="ra-estado ra-estado--info cor-nota" role="status" aria-live="polite"></p>
+                <p id="cor-r-autoguardado" class="cor-nota" role="status" aria-live="polite"></p>
+                <div class="cor-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="cor-r-encolar">@LC["Cor_Btn_Encolar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="cor-r-guardar">@LC["Cor_Btn_GuardarBorrador"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="cor-r-nuevo">@LC["Cor_Btn_Nuevo"]</button>
+                </div>
+                <div id="cor-r-confirmar" class="ra-estado ra-estado--aviso cor-confirmar" role="alert" hidden>
+                    <p id="cor-r-confirmar-texto"></p>
+                    <ul id="cor-r-confirmar-modos"></ul>
+                    <button type="button" class="btn btn-sm btn-primary" id="cor-r-confirmar-si">@LC["Cor_Btn_EncolarIgual"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="cor-r-confirmar-no">@LC["Cor_Btn_Revisar"]</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plantillas -->
+        <section class="cor-panel" id="cor-pan-plantillas" role="tabpanel" aria-labelledby="cor-tab-plantillas" hidden>
+            <p id="cor-pl-estado" class="ra-estado ra-estado--info cor-nota" role="status" aria-live="polite">@LC["Cor_Cargando"]</p>
+            <ul id="cor-pl-lista" class="cor-lista"></ul>
+            <h3>@LC["Cor_Pl_Nueva"]</h3>
+            <div class="cor-formulario">
+                <label for="cor-pl-nombre">@LC["Cor_Pl_Nombre"]</label>
+                <input type="text" id="cor-pl-nombre" class="form-control form-control-sm" maxlength="80" />
+                <label for="cor-pl-categoria">@LC["Cor_Pl_Categoria"]</label>
+                <input type="text" id="cor-pl-categoria" class="form-control form-control-sm" maxlength="60" />
+                <label for="cor-pl-asunto">@LC["Cor_R_Asunto"]</label>
+                <input type="text" id="cor-pl-asunto" class="form-control form-control-sm" maxlength="200" />
+                <label for="cor-pl-cuerpo">@LC["Cor_R_Cuerpo"]</label>
+                <textarea id="cor-pl-cuerpo" class="form-control form-control-sm" rows="6"></textarea>
+                <p class="cor-nota">@LC["Cor_Pl_AyudaCampos"]</p>
+                <div class="cor-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="cor-pl-guardar">@LC["Cor_Btn_Guardar"]</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Libreta -->
+        <section class="cor-panel" id="cor-pan-libreta" role="tabpanel" aria-labelledby="cor-tab-libreta" hidden>
+            <p id="cor-li-estado" class="ra-estado ra-estado--info cor-nota" role="status" aria-live="polite">@LC["Cor_Cargando"]</p>
+            <ul id="cor-li-lista" class="cor-lista"></ul>
+            <h3>@LC["Cor_Li_Nuevo"]</h3>
+            <div class="cor-formulario">
+                <label for="cor-li-nombre">@LC["Cor_Pl_Nombre"]</label>
+                <input type="text" id="cor-li-nombre" class="form-control form-control-sm" maxlength="80" />
+                <label for="cor-li-direccion">@LC["Cor_Li_Direccion"]</label>
+                <input type="text" id="cor-li-direccion" class="form-control form-control-sm" maxlength="120" autocomplete="off" />
+                <div class="cor-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="cor-li-guardar">@LC["Cor_Btn_Guardar"]</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sesiones -->
+        <section class="cor-panel" id="cor-pan-sesiones" role="tabpanel" aria-labelledby="cor-tab-sesiones" hidden>
+            <div class="cor-barra">
+                <button type="button" class="btn btn-sm btn-outline-light" id="cor-se-diagnostico">@LC["Cor_Btn_Diagnostico"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="cor-se-refrescar">@LC["Cor_Btn_Refrescar"]</button>
+            </div>
+            <p id="cor-se-estado" class="ra-estado ra-estado--info cor-nota" role="status" aria-live="polite">@LC["Cor_Cargando"]</p>
+            <ul id="cor-se-lista" class="cor-lista"></ul>
+        </section>
+
+        <!-- Ajustes -->
+        <section class="cor-panel" id="cor-pan-ajustes" role="tabpanel" aria-labelledby="cor-tab-ajustes" hidden>
+            <div class="cor-formulario">
+                <label for="cor-a-indicativo">@LC["Cor_A_Indicativo"]</label>
+                <input type="text" id="cor-a-indicativo" class="form-control form-control-sm" maxlength="20" autocomplete="off" />
+                <label for="cor-a-transporte">@LC["Cor_A_Transporte"]</label>
+                <select id="cor-a-transporte" class="form-select form-select-sm">
+                    <option value="Internet">@LC["Cor_Transporte_Internet"]</option>
+                    <option value="Packet">@LC["Cor_Transporte_Packet"]</option>
+                    <option value="Ardop">@LC["Cor_Transporte_Ardop"]</option>
+                </select>
+                <p id="cor-a-transporte-nota" class="ra-estado ra-estado--aviso cor-nota" role="status" hidden></p>
+                <label for="cor-a-ruta">@LC["Cor_A_Ruta"]</label>
+                <input type="text" id="cor-a-ruta" class="form-control form-control-sm" maxlength="260" autocomplete="off" />
+                <label for="cor-a-destino">@LC["Cor_A_Destino"]</label>
+                <input type="text" id="cor-a-destino" class="form-control form-control-sm" maxlength="64" autocomplete="off" />
+                <label class="cor-casilla"><input type="checkbox" id="cor-a-demo" /> @LC["Cor_A_Demo"]</label>
+                <label class="cor-casilla"><input type="checkbox" id="cor-a-guardarpass" /> @LC["Cor_A_GuardarPass"]</label>
+                <label for="cor-a-pass">@LC["Cor_A_Pass"]</label>
+                <input type="password" id="cor-a-pass" class="form-control form-control-sm" maxlength="128" autocomplete="new-password" />
+                <p class="cor-nota">@LC["Cor_A_PassAyuda"]</p>
+                <label class="cor-casilla"><input type="checkbox" id="cor-a-cifrar" /> @LC["Cor_A_Cifrar"]</label>
+                <label for="cor-a-umbral">@LC["Cor_A_Umbral"]</label>
+                <input type="number" id="cor-a-umbral" class="form-control form-control-sm" min="1024" max="1048576" step="1024" />
+                <label for="cor-a-maximo">@LC["Cor_A_Maximo"]</label>
+                <input type="number" id="cor-a-maximo" class="form-control form-control-sm" min="1024" max="1048576" step="1024" />
+                <label for="cor-a-tiempo">@LC["Cor_A_Tiempo"]</label>
+                <input type="number" id="cor-a-tiempo" class="form-control form-control-sm" min="1" max="120" />
+                <label class="cor-casilla"><input type="checkbox" id="cor-a-programadas" /> @LC["Cor_A_Programadas"]</label>
+                <label for="cor-a-intervalo">@LC["Cor_A_Intervalo"]</label>
+                <input type="number" id="cor-a-intervalo" class="form-control form-control-sm" min="1" max="1440" />
+                <label class="cor-casilla"><input type="checkbox" id="cor-a-notif" /> @LC["Cor_A_Notif"]</label>
+                <label class="cor-casilla"><input type="checkbox" id="cor-a-sonido" /> @LC["Cor_A_Sonido"]</label>
+                <label for="cor-a-autoguardado">@LC["Cor_A_Autoguardado"]</label>
+                <input type="number" id="cor-a-autoguardado" class="form-control form-control-sm" min="1" max="120" />
+                <label class="cor-casilla"><input type="checkbox" id="cor-a-backup" /> @LC["Cor_A_Backup"]</label>
+                <label for="cor-a-ardop">@LC["Cor_A_PuertoArdop"]</label>
+                <input type="number" id="cor-a-ardop" class="form-control form-control-sm" min="1" max="65535" />
+                <div class="cor-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="cor-a-guardar">@LC["Cor_Btn_Guardar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="cor-a-probar">@LC["Cor_Btn_Probar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="cor-a-borrarpass">@LC["Cor_Btn_BorrarPass"]</button>
+                </div>
+            </div>
+            <div id="cor-a-prueba" class="ra-estado ra-estado--info cor-nota" role="status" aria-live="polite" hidden></div>
+            <div id="cor-a-huella" class="ra-estado ra-estado--aviso cor-confirmar" role="alert" hidden>
+                <p id="cor-a-huella-texto"></p>
+                <button type="button" class="btn btn-sm btn-primary" id="cor-a-huella-si">@LC["Cor_Btn_ConfirmarEjecutable"]</button>
+            </div>
+
+            <h3>@LC["Cor_Legal_Titulo"]</h3>
+            <p class="cor-nota">@LC["Cor_Legal_Texto"]</p>
+            <p id="cor-legal-estado" class="ra-estado ra-estado--info cor-nota" role="status"></p>
+            <button type="button" class="btn btn-sm btn-outline-light" id="cor-legal-aceptar">@LC["Cor_Btn_AceptarAviso"]</button>
+
+            <h3>@LC["Cor_Clave_Titulo"]</h3>
+            <p class="cor-nota">@LC["Cor_Clave_Texto"]</p>
+            <div class="cor-formulario">
+                <label for="cor-clave-frase">@LC["Cor_Clave_Frase"]</label>
+                <input type="password" id="cor-clave-frase" class="form-control form-control-sm" maxlength="128" autocomplete="new-password" />
+                <label for="cor-clave-fichero">@LC["Cor_Clave_Fichero"]</label>
+                <input type="file" id="cor-clave-fichero" class="form-control form-control-sm" accept=".clave" />
+                <div class="cor-botones">
+                    <button type="button" class="btn btn-sm btn-outline-light" id="cor-clave-exportar">@LC["Cor_Btn_ExportarClave"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="cor-clave-importar">@LC["Cor_Btn_ImportarClave"]</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="cor-toast" class="cor-toast" role="status" aria-live="polite" hidden></div>
+    </div>
+</div>
+
+@section Estilos {
+    <link rel="stylesheet" href="~/css/correo.css" />
+}
+
+@section Scripts {
+    <script src="~/js/correo.js"></script>
+}

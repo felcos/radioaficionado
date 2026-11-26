@@ -59,6 +59,14 @@ public partial class VentanaPrincipalViewModel : ViewModelBase, IDisposable
     public PanelDxccViewModel PanelDxcc { get; }
 
     /// <summary>
+    /// Panel de confirmaciones de QSO (LoTW, eQSL, Club Log y QSL en papel).
+    /// </summary>
+    public PanelConfirmacionesViewModel? PanelConfirmaciones { get; }
+
+    /// <summary>ViewModel del panel de roster (lista de llamadas con necesidades), si esta disponible.</summary>
+    public PanelRosterViewModel? PanelRoster { get; }
+
+    /// <summary>
     /// Panel de satelites amateur con tracking y prediccion de pasos.
     /// </summary>
     public PanelSatelitesViewModel PanelSatelites { get; }
@@ -125,6 +133,8 @@ public partial class VentanaPrincipalViewModel : ViewModelBase, IDisposable
     /// <param name="panelSdr">ViewModel del panel de control SDR.</param>
     /// <param name="panelWaterfall">ViewModel del panel de waterfall en vivo.</param>
     /// <param name="estadoSincronizacion">ViewModel del estado de sincronizacion.</param>
+    /// <param name="panelConfirmaciones">ViewModel del panel de confirmaciones (opcional).</param>
+    /// <param name="panelRoster">ViewModel del panel de roster (opcional).</param>
     public VentanaPrincipalViewModel(
         PanelRigViewModel panelRig,
         PanelMensajesViewModel panelMensajes,
@@ -139,8 +149,12 @@ public partial class VentanaPrincipalViewModel : ViewModelBase, IDisposable
         PanelAprsViewModel panelAprs,
         PanelSdrViewModel panelSdr,
         PanelWaterfallViewModel panelWaterfall,
-        EstadoSincronizacionViewModel estadoSincronizacion)
+        EstadoSincronizacionViewModel estadoSincronizacion,
+        PanelConfirmacionesViewModel? panelConfirmaciones = null,
+        PanelRosterViewModel? panelRoster = null)
     {
+        PanelConfirmaciones = panelConfirmaciones;
+        PanelRoster = panelRoster;
         PanelRig = panelRig ?? throw new ArgumentNullException(nameof(panelRig));
         PanelMensajes = panelMensajes ?? throw new ArgumentNullException(nameof(panelMensajes));
         PanelRegistroQso = panelRegistroQso ?? throw new ArgumentNullException(nameof(panelRegistroQso));

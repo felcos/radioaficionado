@@ -1,8 +1,11 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using RadioAficionado.Compartido.Idiomas;
+using RadioAficionado.Compartido.Temas;
 using RadioAficionado.Dominio.Configuracion;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Dominio.ObjetosDeValor;
+using RadioAficionado.Escritorio.Rig;
 
 namespace RadioAficionado.Escritorio.ViewModels;
 
@@ -14,6 +17,15 @@ namespace RadioAficionado.Escritorio.ViewModels;
 public partial class ConfiguracionViewModel : ViewModelBase
 {
     private readonly IServicioConfiguracion _servicioConfiguracion;
+    private readonly IServicioTemas? _servicioTemas;
+
+    // Ajustes de apariencia que esta ventana aun no edita: se conservan al guardar (no se pisan con el valor por defecto).
+    private int _tamanoTexto = 100;
+    private string _densidad = PreferenciasApariencia.DensidadComoda;
+    private string _reducirMovimiento = PreferenciasApariencia.MovimientoSistema;
+    private bool _onboardingCompletado;
+    private bool _temaElegidoPorUsuario;
+    private bool _cargandoConfiguracion;
 
     // --- Pestaña activa ---
 
@@ -141,6 +153,44 @@ public partial class ConfiguracionViewModel : ViewModelBase
     [ObservableProperty]
     private string _idiomaInterfaz = "es";
 
+    /// <summary>Opciones del selector de idioma (registro de idiomas; cada una en su propio idioma).</summary>
+    public IReadOnlyList<OpcionIdioma> OpcionesIdioma { get; private set; } = OpcionIdioma.Construir(IdiomasDisponibles.Registro, "es");
+
+    /// <summary>Opcion de idioma elegida en el desplegable.</summary>
+    [ObservableProperty]
+    private OpcionIdioma? _opcionIdiomaSeleccionada;
+
+    partial void OnOpcionIdiomaSeleccionadaChanged(OpcionIdioma? value)
+    {
+        if (value is null)
+        {
+            return;
+        }
+
+        IdiomaInterfaz = value.Codigo;
+        if (!_cargandoConfiguracion)
+        {
+            // Los textos que ya tienen traduccion en tiempo de ejecucion cambian al instante; el resto de la
+            // interfaz de escritorio cambia al reiniciar (DEUDA.md, "Escritorio i18n").
+            TextosConfirmaciones.Instancia.EstablecerIdioma(value.Codigo);
+            TextosRig.Instancia.EstablecerIdioma(value.Codigo);
+            TextosEscritorio.Instancia.EstablecerIdioma(value.Codigo);
+            MensajeEstado = $"Idioma: {value.Nombre}. Los paneles ya abiertos se actualizan al reiniciar la aplicación.";
+        }
+    }
+
+    /// <summary>
+    /// Selecciona en el desplegable el idioma guardado. Si el guardado no esta registrado se usa español.
+    /// </summary>
+    private void SeleccionarOpcionDeIdioma(string? codigo)
+    {
+        string resuelto = IdiomasDisponibles.Registro.Resolver(codigo);
+        OpcionesIdioma = OpcionIdioma.Construir(IdiomasDisponibles.Registro, resuelto);
+        OnPropertyChanged(nameof(OpcionesIdioma));
+        OpcionIdiomaSeleccionada = OpcionesIdioma.FirstOrDefault(o => o.Codigo == resuelto);
+        IdiomaInterfaz = resuelto;
+    }
+
     /// <summary>Iniciar la aplicación minimizada.</summary>
     [ObservableProperty]
     private bool _iniciarMinimizado;
@@ -148,6 +198,41 @@ public partial class ConfiguracionViewModel : ViewModelBase
     /// <summary>Mostrar notificaciones de escritorio.</summary>
     [ObservableProperty]
     private bool _mostrarNotificaciones = true;
+
+    // --- Apariencia ---
+
+    /// <summary>Identificador del tema elegido ("automatico" o un tema del catalogo). Por defecto azul claro.</summary>
+    [ObservableProperty]
+    private string _temaSeleccionado = CatalogoTemas.IdPorDefecto;
+
+    /// <summary>Opcion de tema seleccionada en el desplegable (sincronizada con <see cref="TemaSeleccionado"/>).</summary>
+    [ObservableProperty]
+    private OpcionTema? _opcionTemaSeleccionada;
+
+    /// <summary>Texto de ayuda del tema seleccionado (Art. 12).</summary>
+    [ObservableProperty]
+    private string _ayudaTema = string.Empty;
+
+    /// <summary>Opciones del desplegable de temas.</summary>
+    public IReadOnlyList<OpcionTema> OpcionesTema { get; } = OpcionTema.Construir();
+
+    /// <summary>Tamano del texto de la interfaz en porcentaje (100 a 200, de 10 en 10). Se aplica al instante a todas las ventanas.</summary>
+    [ObservableProperty]
+    private double _tamanoTextoPorcentaje = PreferenciasApariencia.TamanoTextoMinimo;
+
+    /// <summary>Texto de ayuda del tamano de texto (Art. 12).</summary>
+    public string AyudaTamanoTexto => $"Tamaño del texto: {(int)TamanoTextoPorcentaje} %. Se aplica al instante y se guarda al pulsar Guardar.";
+
+    partial void OnTamanoTextoPorcentajeChanged(double value)
+    {
+        int redondeado = (int)Math.Clamp(Math.Round(value / 10.0) * 10, PreferenciasApariencia.TamanoTextoMinimo, PreferenciasApariencia.TamanoTextoMaximo);
+        _tamanoTexto = redondeado;
+        OnPropertyChanged(nameof(AyudaTamanoTexto));
+        if (!_cargandoConfiguracion)
+        {
+            RadioAficionado.Escritorio.Controles.ZoomInterfaz.EstablecerTexto(redondeado);
+        }
+    }
 
     // --- Estado ---
 
@@ -172,9 +257,67 @@ public partial class ConfiguracionViewModel : ViewModelBase
     /// Crea el ViewModel de configuración inyectando el servicio de persistencia.
     /// </summary>
     /// <param name="servicioConfiguracion">Servicio para cargar y guardar la configuración.</param>
-    public ConfiguracionViewModel(IServicioConfiguracion servicioConfiguracion)
+    /// <param name="servicioTemas">Servicio de temas para el cambio en caliente (opcional: sin el, solo se guarda la preferencia).</param>
+    public ConfiguracionViewModel(IServicioConfiguracion servicioConfiguracion, IServicioTemas? servicioTemas = null)
     {
         _servicioConfiguracion = servicioConfiguracion ?? throw new ArgumentNullException(nameof(servicioConfiguracion));
+        _servicioTemas = servicioTemas;
+        SeleccionarOpcionDeTema(TemaSeleccionado);
+    }
+
+    /// <summary>
+    /// Al cambiar la opcion del desplegable, actualiza el identificador y la ayuda.
+    /// </summary>
+    /// <param name="value">Opcion elegida.</param>
+    partial void OnOpcionTemaSeleccionadaChanged(OpcionTema? value)
+    {
+        if (value is not null && !string.Equals(value.Id, TemaSeleccionado, StringComparison.Ordinal))
+        {
+            TemaSeleccionado = value.Id;
+        }
+    }
+
+    /// <summary>
+    /// Al cambiar el tema aplica el tema en caliente (sin reiniciar) y lo guarda.
+    /// </summary>
+    /// <param name="value">Identificador de tema elegido.</param>
+    partial void OnTemaSeleccionadoChanged(string value)
+    {
+        SeleccionarOpcionDeTema(value);
+        if (_cargandoConfiguracion)
+        {
+            return;
+        }
+
+        _temaElegidoPorUsuario = true;
+        if (_servicioTemas is not null)
+        {
+            _ = AplicarTemaEnCalienteAsync(value);
+        }
+    }
+
+    private void SeleccionarOpcionDeTema(string id)
+    {
+        OpcionTema? opcion = OpcionesTema.FirstOrDefault(o => string.Equals(o.Id, id, StringComparison.OrdinalIgnoreCase));
+        if (opcion is not null && !ReferenceEquals(opcion, OpcionTemaSeleccionada))
+        {
+            OpcionTemaSeleccionada = opcion;
+        }
+
+        AyudaTema = opcion?.Descripcion ?? string.Empty;
+    }
+
+    private async Task AplicarTemaEnCalienteAsync(string id)
+    {
+        try
+        {
+            await _servicioTemas!.CambiarTemaAsync(id);
+            MensajeEstado = $"Tema aplicado: {OpcionesTema.FirstOrDefault(o => o.Id == id)?.Nombre ?? id}.";
+        }
+        catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException)
+        {
+            MensajeEstado = "No se pudo aplicar o guardar el tema: " + ex.Message;
+        }
     }
 
     /// <summary>
@@ -253,9 +396,27 @@ public partial class ConfiguracionViewModel : ViewModelBase
 
         // General
         RutaBaseDatos = config.General.RutaBaseDatos;
-        IdiomaInterfaz = config.General.IdiomaInterfaz;
+        SeleccionarOpcionDeIdioma(config.General.IdiomaInterfaz);
         IniciarMinimizado = config.General.IniciarMinimizado;
         MostrarNotificaciones = config.General.MostrarNotificaciones;
+
+        // Apariencia (la carga no debe disparar el cambio de tema)
+        _cargandoConfiguracion = true;
+        try
+        {
+            TemaSeleccionado = CatalogoTemas.EsPreferenciaValida(config.General.Tema) ? config.General.Tema : CatalogoTemas.IdPorDefecto;
+        }
+        finally
+        {
+            _cargandoConfiguracion = false;
+        }
+
+        _temaElegidoPorUsuario = config.General.TemaElegidoPorUsuario;
+        _tamanoTexto = config.General.TamanoTexto;
+        TamanoTextoPorcentaje = config.General.TamanoTexto;
+        _densidad = config.General.Densidad;
+        _reducirMovimiento = config.General.ReducirMovimiento;
+        _onboardingCompletado = config.General.OnboardingCompletado;
     }
 
     /// <summary>
@@ -310,7 +471,13 @@ public partial class ConfiguracionViewModel : ViewModelBase
                 RutaBaseDatos = RutaBaseDatos,
                 IdiomaInterfaz = IdiomaInterfaz,
                 IniciarMinimizado = IniciarMinimizado,
-                MostrarNotificaciones = MostrarNotificaciones
+                MostrarNotificaciones = MostrarNotificaciones,
+                Tema = TemaSeleccionado,
+                TemaElegidoPorUsuario = _temaElegidoPorUsuario,
+                TamanoTexto = _tamanoTexto,
+                Densidad = _densidad,
+                ReducirMovimiento = _reducirMovimiento,
+                OnboardingCompletado = _onboardingCompletado
             }
         };
     }

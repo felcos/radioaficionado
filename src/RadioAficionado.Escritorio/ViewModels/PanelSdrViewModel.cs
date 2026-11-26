@@ -1,10 +1,17 @@
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Dominio.Sdr;
+using RadioAficionado.Nativo.Sdr;
 
 namespace RadioAficionado.Escritorio.ViewModels;
+
+/// <summary>Un receptor virtual en la lista del panel (con el texto que se muestra).</summary>
+/// <param name="Id">Identificador en el motor.</param>
+/// <param name="Descripcion">Texto: frecuencia, modo y ancho (el estado se dice con texto, no solo con color).</param>
+public sealed record ReceptorVirtualItem(int Id, string Descripcion);
 
 /// <summary>
 /// ViewModel para el panel de control del receptor SDR.
@@ -18,7 +25,27 @@ public partial class PanelSdrViewModel : ViewModelBase, IDisposable
     private readonly IServicioWaterfall _servicioWaterfall;
     private readonly IServicioWaterfallSdr _servicioWaterfallSdr;
     private readonly ILogger<PanelSdrViewModel> _logger;
+    private readonly IMotorReceptores? _motor;
+    private readonly ISalidaAudioSdr? _salidaAudio;
     private bool _disposed;
+
+    /// <summary>Receptores virtuales activos (varios a la vez sobre el mismo flujo IQ).</summary>
+    public ObservableCollection<ReceptorVirtualItem> ReceptoresVirtuales { get; } = new();
+
+    /// <summary>Frecuencia en Hz del receptor virtual que se va a crear.</summary>
+    [ObservableProperty]
+    private double _nuevoReceptorFrecuencia = 145_500_000;
+
+    /// <summary>Modo de demodulacion del receptor virtual que se va a crear.</summary>
+    [ObservableProperty]
+    private ModoDemodulacion _nuevoReceptorModo = ModoDemodulacion.FmEstrecha;
+
+    /// <summary>Texto de estado del motor de receptores (carga y muestras perdidas) o del ultimo rechazo con su motivo.</summary>
+    [ObservableProperty]
+    private string _estadoMotor = "Sin receptores virtuales. Pulse el boton Modo demo o conecte un receptor.";
+
+    /// <summary>Modos de demodulacion disponibles para elegir.</summary>
+    public IReadOnlyList<ModoDemodulacion> ModosDisponibles { get; } = Enum.GetValues<ModoDemodulacion>();
 
     /// <summary>
     /// Frecuencia central de sintonización en Hz.
@@ -84,14 +111,109 @@ public partial class PanelSdrViewModel : ViewModelBase, IDisposable
         IReceptorSdr receptorSdr,
         IServicioWaterfall servicioWaterfall,
         IServicioWaterfallSdr servicioWaterfallSdr,
-        ILogger<PanelSdrViewModel> logger)
+        ILogger<PanelSdrViewModel> logger,
+        IMotorReceptores? motor = null,
+        ISalidaAudioSdr? salidaAudio = null)
     {
+        _motor = motor;
+        _salidaAudio = salidaAudio;
         _receptorSdr = receptorSdr ?? throw new ArgumentNullException(nameof(receptorSdr));
         _servicioWaterfall = servicioWaterfall ?? throw new ArgumentNullException(nameof(servicioWaterfall));
         _servicioWaterfallSdr = servicioWaterfallSdr ?? throw new ArgumentNullException(nameof(servicioWaterfallSdr));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
         _receptorSdr.MuestrasRecibidas += AlRecibirMuestras;
+        if (_motor is not null)
+        {
+            _motor.AudioProducido += AlProducirAudio;
+            _motor.Aviso += texto => EstadoMotor = texto;
+        }
+    }
+
+    /// <summary>
+    /// Arranca el motor con el generador sintetico (modo demo sin hardware): una portadora de AM, una de FM estrecha y una de banda lateral
+    /// para probar los receptores virtuales y el audio sin ningun SDR conectado.
+    /// </summary>
+    [RelayCommand]
+    private async Task UsarFuenteDemoAsync()
+    {
+        if (_motor is null)
+        {
+            EstadoMotor = "El motor de receptores no esta disponible en esta instalacion.";
+            return;
+        }
+
+        FuenteIqSintetica demo = new(960_000, 145_000_000, 1, 8192, true) { SigmaRuido = 0.003 };
+        demo.Anadir(new AmSintetico(145_100_000, 0.3, 1000, 0.5));
+        demo.Anadir(new FmSintetico(144_900_000, 0.3, 700, 3000));
+        demo.Anadir(new BandaLateralSintetica(145_250_000, 0.3, 1200, true));
+        _motor.AsignarFuente(demo);
+        await demo.IniciarAsync().ConfigureAwait(false);
+        EstadoConexion = "[OK] Modo demo activo (fuente sintetica).";
+        EstadoMotor = "Fuente demo activa. Anada receptores virtuales (por ejemplo 145,100 MHz en AM, 144,900 MHz en FM estrecha).";
+    }
+
+    /// <summary>Usa el receptor SoapySDR conectado como fuente del motor de receptores virtuales.</summary>
+    [RelayCommand]
+    private void UsarReceptorConectadoComoFuente()
+    {
+        if (_motor is null || !EstaConectado)
+        {
+            EstadoMotor = "Conecte primero un dispositivo SDR.";
+            return;
+        }
+
+        _motor.AsignarFuente(new FuenteIqSoapy(_receptorSdr, DispositivoSeleccionado?.ToString() ?? "driver=rtlsdr"));
+        EstadoMotor = "El motor usa ahora el receptor conectado como fuente.";
+    }
+
+    /// <summary>Crea un receptor virtual con la frecuencia y el modo elegidos; si no cabe, explica el motivo.</summary>
+    [RelayCommand]
+    private void AgregarReceptor()
+    {
+        if (_motor is null)
+        {
+            return;
+        }
+
+        try
+        {
+            ICanalReceptor canal = _motor.CrearCanal(new ConfiguracionCanalReceptor(0, "Rx", NuevoReceptorFrecuencia, NuevoReceptorModo, Destinos: DestinoAudioSdr.Altavoz));
+            ReceptoresVirtuales.Add(new ReceptorVirtualItem(canal.Id, Describir(canal.Configuracion)));
+            EstadoMotor = $"Receptor {canal.Id} creado.";
+        }
+        catch (MotorSdrException ex)
+        {
+            EstadoMotor = ex.Message;
+        }
+    }
+
+    /// <summary>Elimina un receptor virtual y libera sus recursos.</summary>
+    /// <param name="receptor">Receptor a quitar.</param>
+    [RelayCommand]
+    private void QuitarReceptor(ReceptorVirtualItem? receptor)
+    {
+        if (_motor is null || receptor is null)
+        {
+            return;
+        }
+
+        if (_motor.EliminarCanal(receptor.Id))
+        {
+            ReceptoresVirtuales.Remove(receptor);
+            EstadoMotor = $"Receptor {receptor.Id} eliminado.";
+        }
+    }
+
+    private static string Describir(ConfiguracionCanalReceptor c)
+        => $"#{c.Id}  {c.FrecuenciaHz / 1e6:F4} MHz  {c.Modo}  ({c.AnchoEfectivoHz:F0} Hz)";
+
+    private void AlProducirAudio(AudioCanalSdr audio)
+    {
+        if ((audio.Destino & DestinoAudioSdr.Altavoz) != 0)
+        {
+            _salidaAudio?.Reproducir(audio.Muestras.Span, audio.TasaHz);
+        }
     }
 
     /// <summary>
@@ -262,6 +384,12 @@ public partial class PanelSdrViewModel : ViewModelBase, IDisposable
         }
 
         _receptorSdr.MuestrasRecibidas -= AlRecibirMuestras;
+        if (_motor is not null)
+        {
+            _motor.AudioProducido -= AlProducirAudio;
+        }
+
+        _salidaAudio?.Dispose();
         _disposed = true;
         GC.SuppressFinalize(this);
     }

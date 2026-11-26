@@ -1,0 +1,58 @@
+@{
+    ViewData["Title"] = L["Titulo_MapaVivo"].Value;
+    ViewData["Seccion"] = "MapaVivo";
+}
+
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@L["Titulo_MapaVivo"]</h2>
+    </div>
+    <div class="pagina-panel-body panel-interop">
+        <partial name="~/Views/Paneles/_IntTextos.cshtml" />
+
+        <details class="int-ayuda">
+            <summary>@L["Int_I_Ayuda_Titulo"]</summary>
+            <p>@L["Int_Mapa_Ayuda"]</p>
+        </details>
+
+        <div>
+            <span id="int-conexion" class="int-conexion ra-estado ra-estado--aviso" role="status" aria-live="polite">@L["Int_Conexion_Reconectando"]</span>
+            <span id="int-mensaje" class="int-mensaje ra-estado ra-estado--info" role="status" aria-live="polite" hidden></span>
+        </div>
+        <p id="int-aviso-qth" class="int-nota" hidden>@L["Int_Mapa_SinQth"]</p>
+
+        <div class="int-toolbar">
+            <label for="int-m-color">@L["Int_Mapa_ColorPor"]</label>
+            <select id="int-m-color" class="form-select form-select-sm">
+                <option value="necesidad">@L["Int_Mapa_PorNecesidad"]</option>
+                <option value="banda">@L["Int_Mapa_PorBanda"]</option>
+            </select>
+            <label><input type="checkbox" id="int-m-trayectos" checked /> @L["Int_Mapa_Trayectos"]</label>
+            <label><input type="checkbox" id="int-m-gris" checked /> @L["Int_Mapa_LineaGris"]</label>
+            <span id="int-m-total" class="int-contador"></span>
+        </div>
+
+        <div id="int-estado-carga" class="int-estado" role="status">@L["Int_Cargando"]</div>
+        <div id="int-estado-error" class="int-estado int-estado-error" role="alert" hidden>
+            <span id="int-estado-error-texto"></span>
+            <button type="button" class="btn btn-sm btn-outline-light" id="int-estado-reintentar">@L["Int_Reintentar"]</button>
+        </div>
+        <div id="int-estado-vacio" class="int-estado" role="status" hidden>@L["Int_Mapa_Vacio"]</div>
+
+        <div id="int-mapa-vivo" class="int-mapa-contenedor" role="img" aria-label="@L["Titulo_MapaVivo"]"></div>
+        <div id="int-leyenda" class="int-leyenda" aria-label="@L["Int_Mapa_Leyenda"]"></div>
+        <small class="int-ayuda">@L["Int_Mapa_Fondo"]</small>
+    </div>
+</div>
+
+@section Estilos {
+    <link rel="stylesheet" href="~/lib/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="~/css/interoperabilidad.css" />
+}
+
+@section Scripts {
+    <script src="~/lib/leaflet/leaflet.js"></script>
+    <script src="~/lib/leaflet/Leaflet.Geodesic.min.js"></script>
+    <script src="~/js/interopComun.js"></script>
+    <script src="~/js/mapaVivo.js"></script>
+}

@@ -44,7 +44,7 @@ const SolarDashboard = (function () {
         setTexto('solar-xray', datos.rayosX || '--');
         setTexto('solar-geomag', datos.campoGeomagnetico || '--');
         setTexto('solar-ruido', datos.ruidoSenal || '--');
-        setTexto('solar-actualizacion', datos.fechaActualizacion ? 'Actualizado: ' + datos.fechaActualizacion : '');
+        setTexto('solar-actualizacion', datos.fechaActualizacion ? RA.i18n.t('js.prop.actualizado', { fecha: datos.fechaActualizacion }) : '');
     }
 
     function renderizarVientoSolar(datos) {
@@ -121,7 +121,7 @@ const SolarDashboard = (function () {
         contenedor.innerHTML = '';
 
         if (alertas.length === 0) {
-            contenedor.innerHTML = '<div class="solar-sin-alertas">Sin alertas activas</div>';
+            contenedor.innerHTML = '<div class="solar-sin-alertas">' + RA.i18n.t('js.solar.sinAlertas') + '</div>';
             return;
         }
 
@@ -188,7 +188,7 @@ const SolarDashboard = (function () {
 
         // Usar las etiquetas de SFI (diario) como base
         const contexto = canvas.getContext('2d');
-        graficoHistorico = new Chart(contexto, {
+        graficoHistorico = RaTemas.registrarGrafico(new Chart(contexto, {
             type: 'line',
             data: {
                 labels: etiquetasSfi,
@@ -196,8 +196,8 @@ const SolarDashboard = (function () {
                     {
                         label: 'SFI',
                         data: valoresSfi,
-                        borderColor: '#22c55e',
-                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                        raSerie: 2,
+                        raOpacidad: 0.1,
                         fill: true,
                         tension: 0.3,
                         pointRadius: 2,
@@ -211,22 +211,23 @@ const SolarDashboard = (function () {
                 maintainAspectRatio: false,
                 interaction: { mode: 'index', intersect: false },
                 plugins: {
-                    legend: { labels: { color: '#c9d1d9', font: { size: 11 } } }
+                    legend: { labels: { font: { size: 11 } } }
                 },
                 scales: {
                     x: {
-                        ticks: { color: '#8b949e', font: { size: 9 }, maxRotation: 45 },
-                        grid: { color: '#21262d' }
+                        ticks: { font: { size: 9 }, maxRotation: 45 },
+                        grid: {}
                     },
                     y: {
                         position: 'left',
-                        title: { display: true, text: 'SFI', color: '#22c55e' },
-                        ticks: { color: '#22c55e', font: { size: 10 } },
-                        grid: { color: '#21262d' }
+                        raSerie: 2,
+                        title: { display: true, text: 'SFI' },
+                        ticks: { font: { size: 10 } },
+                        grid: {}
                     }
                 }
             }
-        });
+        }));
     }
 
     // Helpers

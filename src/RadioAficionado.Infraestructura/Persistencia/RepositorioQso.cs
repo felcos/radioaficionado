@@ -40,6 +40,20 @@ public sealed class RepositorioQso : IRepositorioQso
     }
 
     /// <inheritdoc />
+    public async Task<IReadOnlyList<Qso>> ObtenerRecientesAsync(int cantidad, CancellationToken ct)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(cantidad);
+
+        List<Qso> qsos = await _contexto.Qsos
+            .AsNoTracking()
+            .OrderByDescending(q => q.FechaHoraInicio)
+            .Take(cantidad)
+            .ToListAsync(ct);
+
+        return qsos.AsReadOnly();
+    }
+
+    /// <inheritdoc />
     public async Task<IReadOnlyList<Qso>> BuscarPorIndicativoAsync(Indicativo indicativo, CancellationToken ct)
     {
         List<Qso> qsos = await _contexto.Qsos

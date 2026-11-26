@@ -43,4 +43,32 @@ public interface IClienteHubRelay
     /// </summary>
     /// <param name="senalizacion">Mensaje de señalizacion.</param>
     Task RecibirSenalizacion(SenalizacionWebRtc senalizacion);
+
+    /// <summary>
+    /// Estado del seguimiento de un satelite (solo lectura: azimut, elevacion y estado, sin ubicacion ni configuracion del rotor).
+    /// </summary>
+    /// <param name="estado">Estado del seguimiento.</param>
+    /// <returns>Tarea.</returns>
+    Task RecibirEstadoSeguimiento(EstadoSeguimientoRemotoDto estado);
+
+    /// <summary>Aviso de la estacion compartida para esta persona (turno concedido o perdido, cuota, propietario ha tomado la radio, proteccion...).</summary>
+    /// <param name="aviso">Aviso con codigo estable.</param>
+    /// <returns>Tarea.</returns>
+    Task RecibirAvisoEstacion(AvisoEstacionDto aviso);
+
+    /// <summary>Estado del turno y de la estacion compartida.</summary>
+    /// <param name="estado">Estado.</param>
+    /// <returns>Tarea.</returns>
+    Task RecibirEstadoEstacion(EstadoEstacionDto estado);
+
+    /// <summary>El propietario (o una suspension, revocacion o corte) saco a esta conexion de la estacion.</summary>
+    /// <param name="codigo">Codigo estable del motivo.</param>
+    /// <returns>Tarea.</returns>
+    Task RecibirExpulsion(string codigo);
+
+    /// <summary>Senalizacion WebRTC del par de audio de esta conexion con la estacion compartida.</summary>
+    /// <param name="senalizacion">Senalizacion.</param>
+    /// <returns>Tarea.</returns>
+    Task RecibirSenalizacionEstacion(SenalizacionEstacionDto senalizacion);
+
 }

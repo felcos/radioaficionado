@@ -1,9 +1,12 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Rendering.SceneGraph;
 using Avalonia.Skia;
+using Microsoft.Extensions.DependencyInjection;
+using RadioAficionado.Compartido.Temas;
 using RadioAficionado.Nativo.Dsp;
 using SkiaSharp;
 
@@ -39,8 +42,26 @@ public sealed class ControlWaterfall : Control
     private readonly object _bloqueo = new();
     private bool _hayDatosNuevos;
 
-    // Paleta de colores precalculada (256 entradas): negro → azul → verde → amarillo → rojo
-    private static readonly SKColor[] _paletaColores = GenerarPaleta();
+    // Paleta clásica precalculada (256 entradas): negro → azul → verde → amarillo → rojo.
+    // Es la de reserva si no hay servicio de temas (por ejemplo en pruebas).
+    private static readonly SKColor[] _paletaPredeterminada = GenerarPaleta();
+
+    // Paleta activa: la del tema (se sustituye al cambiar de tema) o la clásica.
+    private SKColor[] _paletaColores = _paletaPredeterminada;
+
+    // Color de fondo del waterfall sin señal (primera parada de la paleta del tema).
+    private SKColor _colorFondo = SKColors.Black;
+
+    private IServicioTemas? _servicioTemas;
+
+    /// <summary>
+    /// Crea el control y le da un nombre accesible para lectores de pantalla.
+    /// </summary>
+    public ControlWaterfall()
+    {
+        AutomationProperties.SetName(this, "Waterfall: espectro de frecuencias en el tiempo");
+        Focusable = false;
+    }
 
     /// <summary>
     /// Ancho de la FFT en bins de frecuencia.
@@ -67,6 +88,54 @@ public sealed class ControlWaterfall : Control
     {
         get => GetValue(DbMaximoProperty);
         set => SetValue(DbMaximoProperty, value);
+    }
+
+    /// <summary>
+    /// Sustituye la paleta del waterfall por una rampa interpolada entre las paradas del tema
+    /// (de señal baja a señal alta). Las líneas ya pintadas conservan su color; las nuevas usan la rampa nueva.
+    /// Es thread-safe.
+    /// </summary>
+    /// <param name="paradas">Paradas hexadecimales (#rrggbb), al menos dos.</param>
+    public void AplicarPaleta(IReadOnlyList<string> paradas)
+    {
+        ArgumentNullException.ThrowIfNull(paradas);
+        IReadOnlyList<(byte R, byte G, byte B)> rampa = InterpoladorPaleta.Generar(paradas, 256);
+        SKColor[] nueva = new SKColor[rampa.Count];
+        for (int i = 0; i < rampa.Count; i++)
+        {
+            nueva[i] = new SKColor(rampa[i].R, rampa[i].G, rampa[i].B);
+        }
+
+        lock (_bloqueo)
+        {
+            _paletaColores = nueva;
+            _colorFondo = nueva[0];
+        }
+
+        Avalonia.Threading.Dispatcher.UIThread.Post(InvalidateVisual, Avalonia.Threading.DispatcherPriority.Render);
+    }
+
+    /// <summary>
+    /// Al entrar en el árbol visual toma la paleta del tema activo y se suscribe a los cambios de tema.
+    /// </summary>
+    /// <param name="e">Datos del evento.</param>
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+
+        _servicioTemas = App.Servicios?.GetService<IServicioTemas>();
+        if (_servicioTemas is null)
+        {
+            return;
+        }
+
+        AplicarPaleta(_servicioTemas.TemaActivo.Datos.Waterfall);
+        _servicioTemas.TemaCambiado += AlCambiarTema;
+    }
+
+    private void AlCambiarTema(object? emisor, DefinicionTema tema)
+    {
+        AplicarPaleta(tema.Datos.Waterfall);
     }
 
     /// <summary>
@@ -163,7 +232,7 @@ public sealed class ControlWaterfall : Control
             {
                 // Si no hay bitmap aún, dibujar fondo negro
                 contexto.DrawRectangle(
-                    Brushes.Black,
+                    new SolidColorBrush(Color.FromRgb(_colorFondo.Red, _colorFondo.Green, _colorFondo.Blue)),
                     null,
                     new Rect(0, 0, Bounds.Width, Bounds.Height));
                 return;
@@ -183,6 +252,12 @@ public sealed class ControlWaterfall : Control
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnDetachedFromVisualTree(e);
+
+        if (_servicioTemas is not null)
+        {
+            _servicioTemas.TemaCambiado -= AlCambiarTema;
+            _servicioTemas = null;
+        }
 
         lock (_bloqueo)
         {
@@ -209,7 +284,7 @@ public sealed class ControlWaterfall : Control
 
         SKBitmap? bitmapAnterior = _bitmapWaterfall;
         _bitmapWaterfall = new SKBitmap(anchoDeseado, altoDeseado, SKColorType.Bgra8888, SKAlphaType.Premul);
-        _bitmapWaterfall.Erase(SKColors.Black);
+        _bitmapWaterfall.Erase(_colorFondo);
 
         // Si había un bitmap anterior, copiar lo que quepa en el nuevo
         if (bitmapAnterior is not null)

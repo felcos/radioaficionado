@@ -1,5 +1,5 @@
 @{
-    ViewData["Title"] = "Mapa de Contactos";
+    ViewData["Title"] = L["Logbook_Mapa_MapaDeContactos"].Value;
 }
 
 <link rel="stylesheet" href="~/lib/leaflet/leaflet.min.css" />
@@ -15,7 +15,7 @@
     .popup-indicativo {
         font-weight: bold;
         font-size: 1.1em;
-        color: #e6a817;
+        color: var(--tema-aviso);
     }
 
     .popup-tabla {
@@ -29,7 +29,7 @@
 
     .popup-tabla td:first-child {
         font-weight: 600;
-        color: #999;
+        color: var(--tema-texto-tenue);
     }
 
     #mapa-info {
@@ -38,14 +38,14 @@
 </style>
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="text-ra-acento mb-0">Mapa de Contactos</h1>
+    <h1 class="text-ra-acento mb-0">@L["Logbook_Mapa_MapaDeContactos"]</h1>
     <a asp-controller="Logbook" asp-action="Index" class="btn btn-outline-light btn-sm">
-        Volver al Logbook
+        @L["Logbook_Detalle_VolverAlLogbook"]
     </a>
 </div>
 
 <div id="mapa-info" class="text-ra-suave mb-2">
-    Cargando contactos...
+    @L["Logbook_Mapa_CargandoContactos"]
 </div>
 
 <div id="mapa-contactos"></div>

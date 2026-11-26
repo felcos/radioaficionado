@@ -1,17 +1,45 @@
+@using RadioAficionado.Compartido.Temas
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoAccesibilidadWeb> LAccWeb
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoTemasWeb> LTemWeb
+@using RadioAficionado.Web.Servicios
+@using RadioAficionado.Compartido.Idiomas
+@inject RegistroIdiomas RegistroDeIdiomas
+@{
+    // Apariencia: la preferencia viaja en la cookie ra_tema (validada contra el catalogo) y el servidor
+    // escribe el tema en la etiqueta raiz, asi no hay parpadeo. Vacia = sin elegir.
+    string temaPreferido = CookieTema.Leer(Context.Request);
+    DefinicionTema temaInicial = CatalogoTemas.Resolver(temaPreferido);
+    string esquemaInicial = temaInicial.Esquema == EsquemaColor.Oscuro ? "dark" : "light";
+    string versionTemas = ExportadorTemaCss.VersionDelCatalogo;
+    bool autenticado = User.Identity?.IsAuthenticated == true;
+    // Idioma activo (PRP i18n-web): lo fija la localizacion de la peticion; el atributo lang y dir salen de el.
+    string idiomaActivo = RegistroDeIdiomas.Resolver(System.Globalization.CultureInfo.CurrentUICulture.Name);
+    string direccionTexto = RegistroDeIdiomas.Buscar(idiomaActivo)?.Direccion ?? "ltr";
+    string TextoTema(string clave, string respaldo)
+    {
+        Microsoft.Extensions.Localization.LocalizedString traducido = L[clave];
+        return traducido.ResourceNotFound ? respaldo : traducido.Value;
+    }
+}
 <!DOCTYPE html>
-<html lang="es" data-bs-theme="dark">
+<html lang="@idiomaActivo" dir="@direccionTexto" data-tema="@temaInicial.Id" data-tema-pref="@temaPreferido" data-bs-theme="@esquemaInicial">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - RadioAficionado</title>
-    <meta name="description" content="Logbook público de radioaficionado. Registro de contactos de radio (QSOs)." />
+    <meta name="description" content="@L["Shared_Layout_MetaDescripcion"]" />
     <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <!-- Arranque de temas: aplica el tema ANTES del primer pintado (sin parpadeo). Origen unico: Compartido. -->
+    <script>@Html.Raw(RecursosTemas.ScriptArranque)</script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/temas/temas.css?v=@versionTemas" />
     <link rel="stylesheet" href="~/css/sitio.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/accesibilidad.css" asp-append-version="true" />
 </head>
 <body>
+    <a class="ra-salto-contenido" href="#contenido-principal">@LAccWeb["Acc_SaltarAlContenido"]</a>
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-ra-oscuro border-bottom border-ra-acento sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-ra-oscuro border-bottom border-ra-acento sticky-top" aria-label="@LAccWeb["Acc_Navegacion_Principal"]">
             <div class="container">
                 <a class="navbar-brand fw-bold" asp-controller="Inicio" asp-action="Index">
                     <span class="text-ra-acento">Radio</span>Aficionado
@@ -21,63 +49,73 @@
                         data-bs-target="#navbarPrincipal"
                         aria-controls="navbarPrincipal"
                         aria-expanded="false"
-                        aria-label="Abrir navegación">
+                        aria-label="@L["Shared_Layout_AbrirNavegacion"]">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarPrincipal">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Inicio" asp-action="Index">Inicio</a>
+                            <a class="nav-link" asp-controller="Inicio" asp-action="Index">@L["Shared_Layout_Inicio"]</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Logbook" asp-action="Index">Logbook</a>
+                            <a class="nav-link" asp-controller="Logbook" asp-action="Index">@L["Inicio_Index_Logbook"]</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Operadores" asp-action="Index">Operadores</a>
+                            <a class="nav-link" asp-controller="Operadores" asp-action="Index">@L["Operadores_Index_Operadores"]</a>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Descargar aplicacion de escritorio">
-                                Descargar App
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="@L["Shared_Layout_DescargarAplicacionDeEscritorio"]">
+                                @L["Shared_Layout_DescargarApp"]
                             </a>
                             <ul class="dropdown-menu dropdown-menu-dark">
-                                <li><a class="dropdown-item" href="~/descargas/RadioAficionado-Windows-x64.tar.gz">Windows (x64)</a></li>
-                                <li><a class="dropdown-item" href="~/descargas/RadioAficionado-Linux-x64.tar.gz">Linux (x64)</a></li>
-                                <li><a class="dropdown-item" href="~/descargas/RadioAficionado-macOS-x64.tar.gz">macOS (x64)</a></li>
+                                <li><a class="dropdown-item" href="~/descargas/RadioAficionado-Windows-x64.tar.gz">@L["Inicio_Index_WindowsX64"]</a></li>
+                                <li><a class="dropdown-item" href="~/descargas/RadioAficionado-Linux-x64.tar.gz">@L["Inicio_Index_LinuxX64"]</a></li>
+                                <li><a class="dropdown-item" href="~/descargas/RadioAficionado-macOS-x64.tar.gz">@L["Shared_Layout_MacosX64"]</a></li>
                             </ul>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Logbook" asp-action="Mapa">Mapa</a>
+                            <a class="nav-link" asp-controller="Logbook" asp-action="Mapa">@L["Shared_Layout_Mapa"]</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Estadisticas" asp-action="Index">Estadisticas</a>
+                            <a class="nav-link" asp-controller="Estadisticas" asp-action="Index">@L["Estadisticas_Index_Estadisticas"]</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Foro" asp-action="Index">Foro</a>
+                            <a class="nav-link" asp-controller="Foro" asp-action="Index">@L["Foro_CrearHilo_Foro"]</a>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Utilidades</a>
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">@L["Shared_Layout_Utilidades"]</a>
                             <ul class="dropdown-menu dropdown-menu-dark">
-                                <li><a class="dropdown-item" asp-controller="Utilidades" asp-action="Herramientas">Herramientas</a></li>
-                                <li><a class="dropdown-item" asp-controller="Utilidades" asp-action="Espectro">Espectro Radio</a></li>
-                                <li><a class="dropdown-item" asp-controller="Utilidades" asp-action="Propagacion">Propagacion Solar</a></li>
-                                <li><a class="dropdown-item" asp-controller="Utilidades" asp-action="Satelites">Satelites</a></li>
+                                <li><a class="dropdown-item" asp-controller="Utilidades" asp-action="Herramientas">@L["Inicio_Index_Herramientas"]</a></li>
+                                <li><a class="dropdown-item" asp-controller="Utilidades" asp-action="Calculadoras">@L["HX_Nav_Calculadoras"]</a></li>
+                                <li><a class="dropdown-item" asp-controller="Utilidades" asp-action="Espectro">@L["Shared_Layout_EspectroRadio"]</a></li>
+                                <li><a class="dropdown-item" asp-controller="Utilidades" asp-action="Propagacion">@L["Inicio_Index_PropagacionSolar"]</a></li>
+                                <li><a class="dropdown-item" asp-controller="Utilidades" asp-action="Satelites">@L["Shared_Layout_Satelites"]</a></li>
                             </ul>
                         </li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-controller="ControlRemoto" asp-action="Index">Control Remoto</a>
+                                <a class="nav-link" asp-controller="ControlRemoto" asp-action="Index">@L["Shared_Layout_ControlRemoto"]</a>
                             </li>
                         }
                     </ul>
-                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                        <li class="nav-item me-lg-2">
+                            @await Html.PartialAsync("_SelectorIdioma", new ViewDataDictionary(ViewData) { ["SufijoIdioma"] = "cabecera" })
+                        </li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-controller="LogbookPrivado" asp-action="Index">Mi Logbook</a>
+                                <a class="nav-link" asp-controller="LogbookPrivado" asp-action="Index">@L["LogbookPrivado_Crear_MiLogbook"]</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" asp-controller="ApiKeys" asp-action="Index">API Keys</a>
+                                <a class="nav-link" asp-controller="ApiKeys" asp-action="Index">@L["Shared_Layout_ApiKeys"]</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="DispositivosMovil" asp-action="Index">@L["Movil_Dispositivos_Nav"]</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="EstacionCompartida" asp-action="Index">@L["Shared_Layout_EstacionCompartida"]</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link text-ra-acento fw-bold" asp-controller="Cuenta" asp-action="Perfil">
@@ -86,17 +124,17 @@
                             </li>
                             <li class="nav-item">
                                 <form asp-controller="Cuenta" asp-action="CerrarSesion" method="post" class="d-inline">
-                                    <button type="submit" class="nav-link btn btn-link text-ra-suave">Cerrar sesion</button>
+                                    <button type="submit" class="nav-link btn btn-link text-ra-suave">@L["Shared_Layout_CerrarSesion"]</button>
                                 </form>
                             </li>
                         }
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-controller="Cuenta" asp-action="IniciarSesion">Iniciar sesion</a>
+                                <a class="nav-link" asp-controller="Cuenta" asp-action="IniciarSesion">@L["Shared_Layout_IniciarSesion"]</a>
                             </li>
                             <li class="nav-item">
-                                <a class="btn btn-ra-acento btn-sm ms-2 mt-1" asp-controller="Cuenta" asp-action="Registrar">Registrarse</a>
+                                <a class="btn btn-ra-acento btn-sm ms-2 mt-1" asp-controller="Cuenta" asp-action="Registrar">@L["Shared_Layout_Registrarse"]</a>
                             </li>
                         }
                     </ul>
@@ -105,16 +143,61 @@
         </nav>
     </header>
 
-    <main class="@(ViewData["SinContainer"] is true ? "" : "container py-4")">
+    <main id="contenido-principal" tabindex="-1" class="@(ViewData["SinContainer"] is true ? "" : "container py-4")">
         @RenderBody()
     </main>
 
     <footer class="bg-ra-oscuro border-top border-ra-acento mt-auto py-3">
         <div class="container text-center text-ra-suave">
-            <p class="mb-0">&copy; @DateTime.UtcNow.Year - <span class="text-ra-acento">Radio</span>Aficionado - Logbook de contactos de radio</p>
+            <p class="mb-0">&copy; @DateTime.UtcNow.Year - <span class="text-ra-acento">Radio</span>Aficionado - @L["Shared_Layout_PieLogbook"].Value</p>
+            <!-- Selector de idioma (pie) -->
+            <div class="mt-2">
+                @await Html.PartialAsync("_SelectorIdioma", new ViewDataDictionary(ViewData) { ["SufijoIdioma"] = "pie" })
+            </div>
+            <!-- Avisos de licencia de terceros (Acerca de) -->
+            <div class="mt-2"><a href="/temas/avisos-licencias" target="_blank" rel="noopener">@LTemWeb["Tem_AvisosLicencias"]</a></div>
+            <!-- Selector de tema (Art. 12: ayuda y estado visibles) -->
+            <div class="mt-2" id="ra-selector-tema-contenedor"
+                 data-msg-guardado="@L["Shared_Layout_TemaGuardadoEnTuCuenta"]"
+                 data-msg-error="@L["Shared_Layout_NoSePudoGuardarEl"]"
+                 data-msg-solo-navegador="@L["Shared_Layout_TemaAplicadoEnEsteNavegador"]">
+                <label for="ra-selector-tema" class="me-2">@L["Shared_Layout_Tema"]</label>
+                <select id="ra-selector-tema" class="form-select form-select-sm d-inline-block w-auto" aria-describedby="ra-tema-ayuda ra-tema-estado">
+                    <option value="" data-descripcion="@L["Shared_Layout_AzulClaroOContrasteAlto"]" selected="@(temaPreferido.Length == 0)">@L["Shared_Layout_PredeterminadoAzulClaro"]</option>
+                    <option value="automatico" data-descripcion="@L["Shared_Layout_CambiaSoloEntreClaroY"]" selected="@(temaPreferido == "automatico")">@L["Shared_Layout_AutomaticoSigueAlSistema"]</option>
+                    @foreach (DefinicionTema temaCatalogo in CatalogoTemas.Todos)
+                    {
+                        <option value="@temaCatalogo.Id" data-descripcion="@TextoTema(temaCatalogo.ClaveNombre + "_Descripcion", temaCatalogo.Descripcion)" selected="@(temaPreferido == temaCatalogo.Id)">@TextoTema(temaCatalogo.ClaveNombre, temaCatalogo.Nombre)</option>
+                    }
+                </select>
+                <small id="ra-tema-ayuda" class="d-block mt-1"></small>
+                <small id="ra-tema-estado" class="d-block" role="status" aria-live="polite"></small>
+            </div>
         </div>
     </footer>
 
+    <!-- Textos de los scripts: diccionario del idioma activo (JSON serializado por el servidor) y libreria RA.i18n -->
+    <script src="/i18n/@(idiomaActivo).js"></script>
+    <script src="/i18n/ra-i18n.js?v=@RecursosIdiomas.VersionScriptI18n"></script>
+    <script id="ra-textos-componentes" type="application/json">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, string>
+    {
+        ["vacioTitulo"] = LTemWeb["Tem_Comp_VacioTitulo"].Value,
+        ["vacioMensaje"] = LTemWeb["Tem_Comp_VacioMensaje"].Value,
+        ["cargando"] = LTemWeb["Tem_Comp_Cargando"].Value,
+        ["errorTitulo"] = LTemWeb["Tem_Comp_ErrorTitulo"].Value,
+        ["errorMensaje"] = LTemWeb["Tem_Comp_ErrorMensaje"].Value,
+        ["reintentar"] = LTemWeb["Tem_Comp_Reintentar"].Value,
+        ["vistaPreviaEtiqueta"] = LTemWeb["Tem_Comp_VistaPreviaEtiqueta"].Value,
+        ["vistaPreviaMensaje"] = LTemWeb["Tem_Comp_VistaPreviaMensaje"].Value,
+        ["vistaPreviaConfirmar"] = LTemWeb["Tem_Comp_VistaPreviaConfirmar"].Value,
+        ["vistaPreviaDeshacer"] = LTemWeb["Tem_Comp_VistaPreviaDeshacer"].Value
+    }))</script>
+    <script src="/temas/ra-temas.js?v=@RecursosTemas.VersionScriptTemas"></script>
+    <script>
+        'use strict';
+        // Sin sesion: solo cookie. Con sesion: ademas se guarda en la cuenta (usuarios.preferencias_ui).
+        RaTemas.iniciar({ urlGuardar: @Html.Raw(autenticado ? "'/api/preferencias-ui'" : "null"), metodo: 'PUT', usarCookie: true });
+    </script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)

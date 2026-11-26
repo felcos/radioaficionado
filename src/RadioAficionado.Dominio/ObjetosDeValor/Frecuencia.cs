@@ -52,7 +52,7 @@ public readonly record struct Frecuencia : IEquatable<Frecuencia>, IComparable<F
     /// <exception cref="ArgumentException">Si el valor no es positivo.</exception>
     public static Frecuencia DesdeKHz(double khz)
     {
-        return new Frecuencia((long)(khz * 1_000.0));
+        return new Frecuencia((long)Math.Round(khz * 1_000.0));
     }
 
     /// <summary>
@@ -63,7 +63,7 @@ public readonly record struct Frecuencia : IEquatable<Frecuencia>, IComparable<F
     /// <exception cref="ArgumentException">Si el valor no es positivo.</exception>
     public static Frecuencia DesdeMHz(double mhz)
     {
-        return new Frecuencia((long)(mhz * 1_000_000.0));
+        return new Frecuencia((long)Math.Round(mhz * 1_000_000.0));
     }
 
     /// <summary>

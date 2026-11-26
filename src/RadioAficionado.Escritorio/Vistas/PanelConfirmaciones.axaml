@@ -1,0 +1,293 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:txt="using:RadioAficionado.Escritorio.ViewModels"
+             xmlns:vm="using:RadioAficionado.Escritorio.ViewModels"
+             x:Class="RadioAficionado.Escritorio.Vistas.PanelConfirmaciones"
+             x:DataType="vm:PanelConfirmacionesViewModel">
+
+    <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="4" Padding="10">
+        <DockPanel>
+            <!-- Cabecera: título, recarga y ayuda -->
+            <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+                <TextBlock Grid.Column="0"
+                           Text="{Binding Textos[Conf_Esc_Titulo]}"
+                           Foreground="{DynamicResource TemaTexto}"
+                           FontWeight="Bold"
+                           FontSize="16"
+                           VerticalAlignment="Center" />
+                <Button Grid.Column="1"
+                        Content="{Binding Textos[Conf_Esc_Recargar]}"
+                        Command="{Binding CargarCommand}"
+                        Background="{DynamicResource TemaFondoHundido}"
+                        Foreground="{DynamicResource TemaTexto}"
+                        Padding="10,4" />
+            </Grid>
+
+            <!-- Ayuda -->
+            <Expander DockPanel.Dock="Top"
+                      Header="{Binding Textos[Conf_Ayuda_Titulo]}"
+                      Foreground="{DynamicResource TemaTexto}"
+                      Margin="0,0,0,6">
+                <TextBlock Text="{Binding Textos[Conf_Ayuda_Texto]}"
+                           Foreground="{DynamicResource TemaTextoTenue}"
+                           TextWrapping="Wrap" />
+            </Expander>
+
+            <!-- Mensaje de la última operación (con icono: el estado nunca va solo por color) -->
+            <Border DockPanel.Dock="Top"
+                    Background="{DynamicResource TemaFondoHundido}"
+                    BorderBrush="{DynamicResource TemaAcento}"
+                    BorderThickness="3,0,0,0"
+                    CornerRadius="4"
+                    Padding="10,6"
+                    Margin="0,0,0,6"
+                    IsVisible="{Binding MensajeEstado, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding MensajeEstado}"
+                           Foreground="{DynamicResource TemaTexto}"
+                           TextWrapping="Wrap" />
+            </Border>
+
+            <!-- Estado de carga -->
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,6" IsVisible="{Binding EstaCargando}">
+                <ProgressBar IsIndeterminate="True" Width="120" />
+                <TextBlock Text="{Binding Textos[Conf_Cargando]}" Foreground="{DynamicResource TemaTextoTenue}" />
+            </StackPanel>
+
+            <!-- Estado de error con reintento -->
+            <Border DockPanel.Dock="Top"
+                    Background="{DynamicResource TemaFondoHundido}"
+                    BorderBrush="{DynamicResource TemaError}"
+                    BorderThickness="3,0,0,0"
+                    CornerRadius="4"
+                    Padding="10,6"
+                    Margin="0,0,0,6"
+                    IsVisible="{Binding HayError}">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <TextBlock Text="{Binding TextoError, StringFormat=✖ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                    <Button Content="{Binding Textos[Conf_Btn_Reintentar]}"
+                            Command="{Binding CargarCommand}"
+                            Background="{DynamicResource TemaAcento}"
+                            Foreground="{DynamicResource TemaSobreAcento}" />
+                </StackPanel>
+            </Border>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="10" IsVisible="{Binding EstaCargado}">
+
+                    <!-- Servicios -->
+                    <TextBlock Text="{Binding Textos[Conf_Resumen_Titulo]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                    <ItemsControl ItemsSource="{Binding Servicios}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TarjetaServicioVm">
+                                <Border Background="{DynamicResource TemaFondoHundido}"
+                                        BorderBrush="{DynamicResource TemaBordeSuave}"
+                                        BorderThickness="1"
+                                        CornerRadius="6"
+                                        Padding="10"
+                                        Margin="0,0,8,8"
+                                        Width="250">
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{Binding Nombre}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                                        <TextBlock Text="{Binding EstadoConfiguracion}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                        <TextBlock Text="{Binding TextoSituacion}" Foreground="{DynamicResource TemaAviso}" IsVisible="{Binding TextoSituacion, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                        <TextBlock Text="{Binding TextoPorEnviar}" Foreground="{DynamicResource TemaTexto}" />
+                                        <TextBlock Text="{Binding TextoEnviados}" Foreground="{DynamicResource TemaTexto}" />
+                                        <TextBlock Text="{Binding TextoConfirmados}" Foreground="{DynamicResource TemaTexto}" IsVisible="{Binding TextoConfirmados, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                        <TextBlock Text="{Binding TextoRechazados}" Foreground="{DynamicResource TemaTexto}" />
+                                        <WrapPanel IsVisible="{Binding EsEnLinea}" Margin="0,6,0,0">
+                                            <Button Content="{Binding TextoBotonProbar}" Command="{Binding ProbarCommand}" Margin="0,0,4,4" Padding="8,3"
+                                                    Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}" />
+                                            <Button Content="{Binding TextoBotonVistaPrevia}" Command="{Binding VistaPreviaCommand}" Margin="0,0,4,4" Padding="8,3"
+                                                    Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}" />
+                                            <Button Content="{Binding TextoBotonEnviar}" Command="{Binding EnviarCommand}" Margin="0,0,4,4" Padding="8,3"
+                                                    Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" />
+                                            <Button Content="{Binding TextoBotonDescargar}" Command="{Binding DescargarCommand}" IsVisible="{Binding PuedeDescargar}" Margin="0,0,4,4" Padding="8,3"
+                                                    Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Vista previa del envío -->
+                    <Border Background="{DynamicResource TemaFondoHundido}" CornerRadius="6" Padding="10" IsVisible="{Binding HayVistaPrevia}">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{Binding Textos[Conf_Vista_Titulo]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                            <TextBlock Text="{Binding TextoVistaPrevia}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                            <ItemsControl ItemsSource="{Binding IncidenciasVistaPrevia}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <TextBlock Text="{Binding}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Ajustes LoTW -->
+                    <Border Background="{DynamicResource TemaFondoHundido}" CornerRadius="6" Padding="10">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{Binding Textos[Conf_Servicio_LoTW]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                            <TextBlock Text="{Binding TextoTqsl}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Textos[Conf_Campo_Usuario]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox AutomationProperties.Name="{Binding [Esc_Acc_LoTWUsuario], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding LoTWUsuario}" MaxLength="100" />
+                            <TextBlock Text="{Binding Textos[Conf_Campo_Contrasena]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBox AutomationProperties.Name="{Binding [Esc_Acc_LoTWPassword], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding LoTWPassword}" PasswordChar="●" Width="260" MaxLength="500" />
+                                <Button Content="{Binding Textos[Conf_Btn_GuardarCredencial]}" Command="{Binding GuardarSecretoCommand}" CommandParameter="LoTW|password"
+                                        Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" />
+                                <Button Content="{Binding Textos[Conf_Btn_Eliminar]}" Command="{Binding EliminarCredencialesCommand}" CommandParameter="LoTW"
+                                        Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding TextoCredencialLoTW}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBlock Text="{Binding Textos[Conf_Campo_RutaTqsl]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox AutomationProperties.Name="{Binding [Esc_Acc_LoTWRuta], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding LoTWRuta}" MaxLength="260" />
+                            <TextBlock Text="{Binding Textos[Conf_Campo_Indicativo]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox AutomationProperties.Name="{Binding [Esc_Acc_LoTWIndicativo], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding LoTWIndicativo}" MaxLength="20" />
+                            <TextBlock Text="{Binding Textos[Conf_Campo_Ubicacion]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox AutomationProperties.Name="{Binding [Esc_Acc_LoTWUbicacion], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding LoTWUbicacion}" MaxLength="100" />
+                            <TextBlock Text="{Binding Textos[Conf_Campo_Plantilla]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox AutomationProperties.Name="{Binding [Esc_Acc_LoTWPlantilla], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding LoTWPlantilla}" MaxLength="300" />
+                            <TextBlock Text="{Binding Textos[Conf_Campo_TiempoTqsl]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox AutomationProperties.Name="{Binding [Esc_Acc_LoTWTiempoTexto], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding LoTWTiempoTexto}" Width="100" HorizontalAlignment="Left" />
+                            <TextBlock Text="{Binding Textos[Conf_Ubicaciones_Titulo]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBlock Text="{Binding Textos[Conf_Esc_UbicacionesAyuda]}" Foreground="{DynamicResource TemaTextoTenue}" FontSize="11" />
+                            <TextBox AutomationProperties.Name="{Binding [Esc_Acc_UbicacionesTexto], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding UbicacionesTexto}" AcceptsReturn="True" MinHeight="60" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Ajustes eQSL -->
+                    <Border Background="{DynamicResource TemaFondoHundido}" CornerRadius="6" Padding="10">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{Binding Textos[Conf_Servicio_EQsl]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                            <TextBlock Text="{Binding Textos[Conf_Campo_Usuario]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox AutomationProperties.Name="{Binding [Esc_Acc_EQslUsuario], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding EQslUsuario}" MaxLength="100" />
+                            <TextBlock Text="{Binding Textos[Conf_Campo_Contrasena]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBox AutomationProperties.Name="{Binding [Esc_Acc_EQslPassword], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding EQslPassword}" PasswordChar="●" Width="260" MaxLength="500" />
+                                <Button Content="{Binding Textos[Conf_Btn_GuardarCredencial]}" Command="{Binding GuardarSecretoCommand}" CommandParameter="EQsl|password"
+                                        Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" />
+                                <Button Content="{Binding Textos[Conf_Btn_Eliminar]}" Command="{Binding EliminarCredencialesCommand}" CommandParameter="EQsl"
+                                        Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding TextoCredencialEQsl}" Foreground="{DynamicResource TemaTextoTenue}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Ajustes Club Log -->
+                    <Border Background="{DynamicResource TemaFondoHundido}" CornerRadius="6" Padding="10">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{Binding Textos[Conf_Servicio_ClubLog]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                            <TextBlock Text="{Binding Textos[Conf_Campo_Correo]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox AutomationProperties.Name="{Binding [Esc_Acc_ClubLogEmail], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding ClubLogEmail}" MaxLength="200" />
+                            <TextBlock Text="{Binding Textos[Conf_Campo_Indicativo]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox AutomationProperties.Name="{Binding [Esc_Acc_ClubLogIndicativo], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding ClubLogIndicativo}" MaxLength="20" />
+                            <TextBlock Text="{Binding Textos[Conf_Campo_Contrasena]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBox AutomationProperties.Name="{Binding [Esc_Acc_ClubLogPassword], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding ClubLogPassword}" PasswordChar="●" Width="260" MaxLength="500" />
+                                <Button Content="{Binding Textos[Conf_Btn_GuardarCredencial]}" Command="{Binding GuardarSecretoCommand}" CommandParameter="ClubLog|password"
+                                        Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" />
+                                <Button Content="{Binding Textos[Conf_Btn_Eliminar]}" Command="{Binding EliminarCredencialesCommand}" CommandParameter="ClubLog"
+                                        Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding TextoCredencialClubLog}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBlock Text="{Binding Textos[Conf_Campo_ClaveApi]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBox AutomationProperties.Name="{Binding [Esc_Acc_ClubLogApiKey], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding ClubLogApiKey}" PasswordChar="●" Width="260" MaxLength="500" />
+                                <Button Content="{Binding Textos[Conf_Btn_GuardarClaveApi]}" Command="{Binding GuardarSecretoCommand}" CommandParameter="ClubLog|apikey"
+                                        Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding TextoClaveClubLog}" Foreground="{DynamicResource TemaTextoTenue}" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Automatización (desactivada por defecto) -->
+                    <Border Background="{DynamicResource TemaFondoHundido}" CornerRadius="6" Padding="10">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{Binding Textos[Conf_Auto_Titulo]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                            <TextBlock Text="{Binding Textos[Conf_Auto_Modo]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_ModoEnvioIndice], Source={x:Static txt:TextosEscritorio.Instancia}}" SelectedIndex="{Binding ModoEnvioIndice}" MinWidth="280">
+                                <ComboBoxItem Content="{Binding Textos[Conf_Esc_ModoDesactivado]}" />
+                                <ComboBoxItem Content="{Binding Textos[Conf_Esc_ModoAlGuardar]}" />
+                                <ComboBoxItem Content="{Binding Textos[Conf_Esc_ModoPeriodico]}" />
+                            </ComboBox>
+                            <TextBlock Text="{Binding Textos[Conf_Auto_IntervaloEnvio]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox AutomationProperties.Name="{Binding [Esc_Acc_IntervaloEnvioTexto], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding IntervaloEnvioTexto}" Width="100" HorizontalAlignment="Left" />
+                            <TextBlock Text="{Binding Textos[Conf_Auto_ServiciosEnvio]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <CheckBox Content="{Binding Textos[Conf_Servicio_LoTW]}" IsChecked="{Binding AutoEnvioLoTW}" />
+                                <CheckBox Content="{Binding Textos[Conf_Servicio_EQsl]}" IsChecked="{Binding AutoEnvioEQsl}" />
+                                <CheckBox Content="{Binding Textos[Conf_Servicio_ClubLog]}" IsChecked="{Binding AutoEnvioClubLog}" />
+                            </StackPanel>
+                            <CheckBox Content="{Binding Textos[Conf_Auto_Descarga]}" IsChecked="{Binding DescargaPeriodica}" />
+                            <TextBlock Text="{Binding Textos[Conf_Auto_IntervaloDescarga]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox AutomationProperties.Name="{Binding [Esc_Acc_IntervaloDescargaTexto], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding IntervaloDescargaTexto}" Width="100" HorizontalAlignment="Left" />
+                            <TextBlock Text="{Binding Textos[Conf_Auto_ServiciosDescarga]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <CheckBox Content="{Binding Textos[Conf_Servicio_LoTW]}" IsChecked="{Binding AutoDescargaLoTW}" />
+                                <CheckBox Content="{Binding Textos[Conf_Servicio_EQsl]}" IsChecked="{Binding AutoDescargaEQsl}" />
+                            </StackPanel>
+                            <CheckBox Content="{Binding Textos[Conf_Auto_Avisar]}" IsChecked="{Binding AvisarNovedades}" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="{Binding Textos[Conf_Btn_Guardar]}" Command="{Binding GuardarAjustesCommand}"
+                                Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" Padding="12,5" />
+                        <Button Content="{Binding Textos[Conf_Btn_Exportar]}" Command="{Binding ExportarPendientesCommand}"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="12,5" />
+                    </StackPanel>
+
+                    <!-- QSL en papel -->
+                    <TextBlock Text="{Binding Textos[Conf_Papel_Titulo]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                    <TextBlock Text="{Binding TextoPapelPorEnviar}" Foreground="{DynamicResource TemaTextoTenue}" />
+                    <ItemsControl ItemsSource="{Binding PapelPorEnviar}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ElementoPapelVm">
+                                <Grid ColumnDefinitions="*,Auto" Margin="0,2">
+                                    <TextBlock Grid.Column="0" Text="{Binding Texto}" Foreground="{DynamicResource TemaTexto}" FontFamily="Consolas" VerticalAlignment="Center" />
+                                    <Button Grid.Column="1" Content="{Binding TextoBoton}" Command="{Binding MarcarCommand}"
+                                            Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="8,2" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding Textos[Conf_Vacio_Papel]}" Foreground="{DynamicResource TemaTextoTenue}" FontStyle="Italic"
+                               IsVisible="{Binding PapelVacio}" />
+                    <TextBlock Text="{Binding TextoPapelPorRecibir}" Foreground="{DynamicResource TemaTextoTenue}" />
+                    <ItemsControl ItemsSource="{Binding PapelPorRecibir}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ElementoPapelVm">
+                                <Grid ColumnDefinitions="*,Auto" Margin="0,2">
+                                    <TextBlock Grid.Column="0" Text="{Binding Texto}" Foreground="{DynamicResource TemaTexto}" FontFamily="Consolas" VerticalAlignment="Center" />
+                                    <Button Grid.Column="1" Content="{Binding TextoBoton}" Command="{Binding MarcarCommand}"
+                                            Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="8,2" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Avisos de la automatización -->
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="{Binding Textos[Conf_Avisos_Titulo]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" VerticalAlignment="Center" />
+                        <Button Content="{Binding Textos[Conf_Btn_LeerAvisos]}" Command="{Binding MarcarAvisosLeidosCommand}"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="8,2" />
+                    </StackPanel>
+                    <ItemsControl ItemsSource="{Binding Avisos}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <TextBlock Text="{Binding}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" Margin="0,1" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </Border>
+</UserControl>

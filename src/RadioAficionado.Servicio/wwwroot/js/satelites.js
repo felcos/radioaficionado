@@ -61,6 +61,13 @@ const Satelites = (function () {
             });
     }
 
+    /** Escapa texto externo antes de insertarlo como HTML (anti-XSS, auditoria C1). */
+    function escaparTexto(valor) {
+        return String(valor === null || valor === undefined ? '' : valor)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
     function renderizarPases(pases) {
         const tbody = document.getElementById('pases-tbody');
         if (!tbody) { return; }
@@ -76,9 +83,9 @@ const Satelites = (function () {
             const doppler = calcularDopplerIndicativo(paso.elevacionMaxima);
 
             tr.innerHTML =
-                '<td>' + (paso.satelite || '') + '</td>' +
-                '<td>' + aosHora + '</td>' +
-                '<td>' + losHora + '</td>' +
+                '<td>' + escaparTexto(paso.satelite) + '</td>' +
+                '<td>' + escaparTexto(aosHora) + '</td>' +
+                '<td>' + escaparTexto(losHora) + '</td>' +
                 '<td>' + (paso.elevacionMaxima || 0) + '&deg;</td>' +
                 '<td>' + doppler + '</td>';
 
@@ -91,7 +98,7 @@ const Satelites = (function () {
 
         if (pases.length === 0) {
             const tr = document.createElement('tr');
-            tr.innerHTML = '<td colspan="5" class="text-center text-muted">Seleccione un satelite para ver los pases</td>';
+            tr.innerHTML = '<td colspan="5" class="text-center text-muted">' + RA.i18n.t('js.sat.seleccione') + '</td>';
             tbody.appendChild(tr);
         }
     }
@@ -101,7 +108,7 @@ const Satelites = (function () {
         if (!infoDetalle) { return; }
 
         if (pases.length === 0) {
-            infoDetalle.innerHTML = '<p class="text-muted">Seleccione un satelite para ver los pases.</p>';
+            infoDetalle.innerHTML = '<p class="text-muted">' + RA.i18n.t('js.sat.seleccione') + '</p>';
             return;
         }
 
@@ -111,12 +118,12 @@ const Satelites = (function () {
         const segundos = duracion % 60;
 
         infoDetalle.innerHTML =
-            '<p><strong>Proximo pase:</strong> ' + (proximo.satelite || '') + '</p>' +
-            '<p><strong>AOS:</strong> ' + (proximo.aos || '') + ' (Az ' + (proximo.azimutAos || 0) + '&deg;)</p>' +
-            '<p><strong>LOS:</strong> ' + (proximo.los || '') + ' (Az ' + (proximo.azimutLos || 0) + '&deg;)</p>' +
-            '<p><strong>Elevacion max:</strong> ' + (proximo.elevacionMaxima || 0) + '&deg;</p>' +
-            '<p><strong>Duracion:</strong> ' + minutos + 'm ' + segundos + 's</p>' +
-            (proximo.altaElevacion ? '<p class="text-success"><strong>Pase de alta elevacion — ideal para contactos</strong></p>' : '');
+            '<p><strong>' + RA.i18n.t('js.sat.proximoPase') + ':</strong> ' + escaparTexto(proximo.satelite) + '</p>' +
+            '<p><strong>AOS:</strong> ' + escaparTexto(proximo.aos) + ' (Az ' + (proximo.azimutAos || 0) + '&deg;)</p>' +
+            '<p><strong>LOS:</strong> ' + escaparTexto(proximo.los) + ' (Az ' + (proximo.azimutLos || 0) + '&deg;)</p>' +
+            '<p><strong>' + RA.i18n.t('js.sat.elevacionMax') + ':</strong> ' + (proximo.elevacionMaxima || 0) + '&deg;</p>' +
+            '<p><strong>' + RA.i18n.t('js.sat.duracion') + ':</strong> ' + minutos + 'm ' + segundos + 's</p>' +
+            (proximo.altaElevacion ? '<p class="text-success"><strong>' + RA.i18n.t('js.sat.altaElevacion') + '</strong></p>' : '');
     }
 
     function extraerHora(fechaStr) {

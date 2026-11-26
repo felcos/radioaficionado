@@ -18,6 +18,7 @@ public partial class VentanaConfiguracion : Window
     public VentanaConfiguracion()
     {
         InitializeComponent();
+        RadioAficionado.Escritorio.Controles.ZoomInterfaz.Registrar(this);
 
         ConfiguracionViewModel viewModel = App.Servicios!.GetRequiredService<ConfiguracionViewModel>();
         DataContext = viewModel;

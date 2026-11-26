@@ -1,0 +1,199 @@
+@using System.Text.Json
+@using RadioAficionado.Servicio.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RecursoPlataforma> LPlat
+@{
+    ViewData["Title"] = LPlat["Plat_Titulo"].Value;
+    ViewData["Seccion"] = "Plataforma";
+    Dictionary<string, string> textos = ClavesPlataforma.TextosDeScript.ToDictionary(k => k, k => LPlat[k].Value);
+}
+@section Scripts {
+    <script src="~/js/plataforma.js"></script>
+}
+<div class="pagina-panel acc-pagina" id="plat-raiz">
+    <div class="pagina-panel-header">
+        <h2>@LPlat["Plat_Titulo"]</h2>
+    </div>
+    <div class="pagina-panel-body">
+        <p class="acc-ayuda">@LPlat["Plat_Intro"]</p>
+        <p id="plat-mensaje" class="acc-estado" role="status" aria-live="polite"></p>
+        <p><a href="/documentacion-api/index.html">@LPlat["Plat_DocApi"]</a></p>
+
+        <section class="acc-seccion" aria-labelledby="plat-h-copias">
+            <h3 id="plat-h-copias">@LPlat["Plat_Copias_Titulo"]</h3>
+            <p class="acc-ayuda">@LPlat["Plat_Copias_Ayuda"]</p>
+            <div class="acc-fila">
+                <button type="button" class="btn btn-sm btn-primary" id="plat-copia-crear">@LPlat["Plat_Copias_Crear"]</button>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="plat-restaurar-bd" />
+                    <label class="form-check-label" for="plat-restaurar-bd">@LPlat["Plat_Copias_IncluirBd"]</label>
+                </div>
+            </div>
+            <ul id="plat-copias-lista" class="list-unstyled" aria-label="@LPlat["Plat_Copias_Titulo"]"></ul>
+        </section>
+
+        <section class="acc-seccion" aria-labelledby="plat-h-paquete">
+            <h3 id="plat-h-paquete">@LPlat["Plat_Paquete_Titulo"]</h3>
+            <p class="acc-ayuda">@LPlat["Plat_Paquete_Ayuda"]</p>
+            <fieldset>
+                <legend>@LPlat["Plat_Paquete_Areas"]</legend>
+                <div id="plat-areas"></div>
+            </fieldset>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="plat-secretos" aria-describedby="plat-secretos-ayuda" />
+                <label class="form-check-label" for="plat-secretos">@LPlat["Plat_Paquete_Secretos"]</label>
+            </div>
+            <p id="plat-secretos-ayuda" class="acc-ayuda">@LPlat["Plat_Paquete_SecretosAyuda"]</p>
+            <div class="acc-fila">
+                <label for="plat-frase">@LPlat["Plat_Paquete_Frase"]</label>
+                <input type="password" id="plat-frase" class="form-control form-control-sm" style="width:auto" autocomplete="new-password" />
+                <button type="button" class="btn btn-sm btn-primary" id="plat-exportar">@LPlat["Plat_Paquete_Exportar"]</button>
+            </div>
+            <div class="acc-fila">
+                <label for="plat-importar-fichero">@LPlat["Plat_Paquete_Fichero"]</label>
+                <input type="file" id="plat-importar-fichero" class="form-control form-control-sm" style="width:auto" accept=".rapaquete,.zip" />
+                <label for="plat-frase-importar">@LPlat["Plat_Paquete_FraseImportar"]</label>
+                <input type="password" id="plat-frase-importar" class="form-control form-control-sm" style="width:auto" autocomplete="off" />
+            </div>
+            <div class="acc-fila">
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="plat-previsualizar">@LPlat["Plat_Paquete_Previsualizar"]</button>
+                <button type="button" class="btn btn-sm btn-primary" id="plat-importar" disabled>@LPlat["Plat_Paquete_Importar"]</button>
+            </div>
+            <ul id="plat-vista-previa" class="list-unstyled" aria-label="@LPlat["Plat_Paquete_VistaPrevia"]"></ul>
+        </section>
+
+        <section class="acc-seccion" aria-labelledby="plat-h-cred">
+            <h3 id="plat-h-cred">@LPlat["Plat_Cred_Titulo"]</h3>
+            <p class="acc-ayuda">@LPlat["Plat_Cred_Ayuda"]</p>
+            <div class="acc-fila">
+                <label for="plat-cred-nombre">@LPlat["Plat_Cred_Nombre"]</label>
+                <input type="text" id="plat-cred-nombre" class="form-control form-control-sm" style="width:auto" maxlength="80" />
+            </div>
+            <fieldset>
+                <legend>@LPlat["Plat_Cred_Permisos"]</legend>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="plat-perm-lectura" value="lectura" checked /><label class="form-check-label" for="plat-perm-lectura">@LPlat["Plat_Perm_lectura"]</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="plat-perm-escritura-log" value="escritura-log" /><label class="form-check-label" for="plat-perm-escritura-log">@LPlat["Plat_Perm_escritura-log"]</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="plat-perm-control" value="control" /><label class="form-check-label" for="plat-perm-control">@LPlat["Plat_Perm_control"]</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="plat-perm-config" value="config" /><label class="form-check-label" for="plat-perm-config">@LPlat["Plat_Perm_config"]</label></div>
+            </fieldset>
+            <div class="acc-fila">
+                <button type="button" class="btn btn-sm btn-primary" id="plat-cred-crear">@LPlat["Plat_Cred_Crear"]</button>
+            </div>
+            <p id="plat-cred-valor" class="acc-estado" role="status" aria-live="polite"></p>
+            <ul id="plat-cred-lista" class="list-unstyled" aria-label="@LPlat["Plat_Cred_Titulo"]"></ul>
+        </section>
+
+        <section class="acc-seccion" aria-labelledby="plat-h-ajustes">
+            <h3 id="plat-h-ajustes">@LPlat["Plat_Ajustes_Titulo"]</h3>
+            <p class="acc-ayuda">@LPlat["Plat_Ajustes_Ayuda"]</p>
+            <div class="acc-fila">
+                <label for="plat-seg-modo">@LPlat["Plat_Seg_Modo"]</label>
+                <select id="plat-seg-modo" class="form-select form-select-sm" style="width:auto">
+                    <option value="exigir">@LPlat["Plat_Seg_Exigir"]</option>
+                    <option value="avisar">@LPlat["Plat_Seg_Avisar"]</option>
+                    <option value="apagado">@LPlat["Plat_Seg_Apagado"]</option>
+                </select>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="plat-copias-auto" />
+                <label class="form-check-label" for="plat-copias-auto">@LPlat["Plat_Copias_Auto"]</label>
+            </div>
+            <div class="acc-fila">
+                <label for="plat-copias-frecuencia">@LPlat["Plat_Copias_Frecuencia"]</label>
+                <input type="number" id="plat-copias-frecuencia" class="form-control form-control-sm" style="width:6rem" min="1" max="720" />
+                <label for="plat-copias-diarias">@LPlat["Plat_Copias_Diarias"]</label>
+                <input type="number" id="plat-copias-diarias" class="form-control form-control-sm" style="width:5rem" min="0" max="60" />
+                <label for="plat-copias-semanales">@LPlat["Plat_Copias_Semanales"]</label>
+                <input type="number" id="plat-copias-semanales" class="form-control form-control-sm" style="width:5rem" min="0" max="52" />
+                <label for="plat-copias-mensuales">@LPlat["Plat_Copias_Mensuales"]</label>
+                <input type="number" id="plat-copias-mensuales" class="form-control form-control-sm" style="width:5rem" min="0" max="60" />
+            </div>
+            <div class="acc-fila">
+                <label for="plat-act-modo">@LPlat["Plat_Act_Modo"]</label>
+                <select id="plat-act-modo" class="form-select form-select-sm" style="width:auto">
+                    <option value="desactivado">@LPlat["Plat_Act_Desactivado"]</option>
+                    <option value="avisar">@LPlat["Plat_Act_Avisar"]</option>
+                    <option value="descargar">@LPlat["Plat_Act_Descargar"]</option>
+                </select>
+                <label for="plat-act-canal">@LPlat["Plat_Act_Canal"]</label>
+                <select id="plat-act-canal" class="form-select form-select-sm" style="width:auto">
+                    <option value="estable">@LPlat["Plat_Act_Estable"]</option>
+                    <option value="beta">@LPlat["Plat_Act_Beta"]</option>
+                </select>
+            </div>
+            <div class="acc-fila">
+                <label for="plat-act-url">@LPlat["Plat_Act_Url"]</label>
+                <input type="text" id="plat-act-url" class="form-control form-control-sm" style="width:20rem" />
+            </div>
+            <div class="acc-fila">
+                <label for="plat-act-clave">@LPlat["Plat_Act_Clave"]</label>
+                <input type="text" id="plat-act-clave" class="form-control form-control-sm" style="width:20rem" />
+            </div>
+            <div class="acc-fila">
+                <button type="button" class="btn btn-sm btn-primary" id="plat-ajustes-guardar">@LPlat["Plat_Ajustes_Guardar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="plat-act-comprobar">@LPlat["Plat_Act_Comprobar"]</button>
+            </div>
+            <p id="plat-act-estado" class="acc-ayuda" role="status" aria-live="polite"></p>
+            <p class="acc-ayuda" id="plat-carpeta-datos"></p>
+        </section>
+
+        <section class="acc-seccion" aria-labelledby="plat-h-diag">
+            <h3 id="plat-h-diag">@LPlat["Plat_Diag_Titulo"]</h3>
+            <p class="acc-ayuda">@LPlat["Plat_Diag_Ayuda"]</p>
+            <div class="acc-fila">
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="plat-diag-previsualizar">@LPlat["Plat_Diag_Previsualizar"]</button>
+                <button type="button" class="btn btn-sm btn-primary" id="plat-diag-crear">@LPlat["Plat_Diag_Crear"]</button>
+            </div>
+            <ul id="plat-diag-lista" class="list-unstyled" aria-label="@LPlat["Plat_Diag_Titulo"]"></ul>
+            <h4 id="plat-h-salud">@LPlat["Plat_Salud_Titulo"]</h4>
+            <ul id="plat-salud-lista" class="list-unstyled" aria-labelledby="plat-h-salud"></ul>
+        </section>
+
+        <section class="acc-seccion" aria-labelledby="plat-h-ext">
+            <h3 id="plat-h-ext">@LPlat["Plat_Ext_Titulo"]</h3>
+            <p class="acc-ayuda">@LPlat["Plat_Ext_Ayuda"]</p>
+            <div class="acc-fila">
+                <label for="plat-ext-carpeta">@LPlat["Plat_Ext_Carpeta"]</label>
+                <input type="text" id="plat-ext-carpeta" class="form-control form-control-sm" style="width:20rem" />
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="plat-ext-examinar">@LPlat["Plat_Ext_Examinar"]</button>
+            </div>
+            <ul id="plat-ext-permisos" class="list-unstyled" aria-label="@LPlat["Plat_Ext_PermisosPedidos"]"></ul>
+            <ul id="plat-ext-lista" class="list-unstyled" aria-label="@LPlat["Plat_Ext_Titulo"]"></ul>
+        </section>
+
+        <section class="acc-seccion" aria-labelledby="plat-h-tel">
+            <h3 id="plat-h-tel">@LPlat["Plat_Tel_Titulo"]</h3>
+            <p class="acc-ayuda">@LPlat["Plat_Tel_Ayuda"]</p>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="plat-tel-activar" />
+                <label class="form-check-label" for="plat-tel-activar">@LPlat["Plat_Tel_Activar"]</label>
+            </div>
+            <div class="acc-fila">
+                <label for="plat-tel-destino">@LPlat["Plat_Tel_Destino"]</label>
+                <input type="text" id="plat-tel-destino" class="form-control form-control-sm" style="width:20rem" />
+                <button type="button" class="btn btn-sm btn-primary" id="plat-tel-guardar">@LPlat["Plat_Tel_Guardar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-danger" id="plat-tel-borrar">@LPlat["Plat_Tel_Borrar"]</button>
+            </div>
+            <ul id="plat-tel-lista" class="list-unstyled" aria-label="@LPlat["Plat_Tel_Pendientes"]"></ul>
+            <pre id="plat-tel-contenido" class="acc-ayuda" tabindex="0" aria-label="@LPlat["Plat_Tel_Contenido"]"></pre>
+        </section>
+
+        <section class="acc-seccion" aria-labelledby="plat-h-wh">
+            <h3 id="plat-h-wh">@LPlat["Plat_Wh_Titulo"]</h3>
+            <p class="acc-ayuda">@LPlat["Plat_Wh_Ayuda"]</p>
+            <div class="acc-fila">
+                <label for="plat-wh-url">@LPlat["Plat_Wh_Url"]</label>
+                <input type="text" id="plat-wh-url" class="form-control form-control-sm" style="width:20rem" placeholder="http://192.168.1.10:8080/hook" />
+                <button type="button" class="btn btn-sm btn-primary" id="plat-wh-anadir">@LPlat["Plat_Wh_Anadir"]</button>
+            </div>
+            <p id="plat-wh-secreto" class="acc-estado" role="status" aria-live="polite"></p>
+            <ul id="plat-wh-lista" class="list-unstyled" aria-label="@LPlat["Plat_Wh_Titulo"]"></ul>
+        </section>
+
+        <section class="acc-seccion" aria-labelledby="plat-h-aud">
+            <h3 id="plat-h-aud">@LPlat["Plat_Aud_Titulo"]</h3>
+            <p class="acc-ayuda">@LPlat["Plat_Aud_Ayuda"]</p>
+            <ul id="plat-aud-lista" class="list-unstyled" aria-label="@LPlat["Plat_Aud_Titulo"]"></ul>
+        </section>
+    </div>
+</div>
+<script type="application/json" id="plat-textos">@Html.Raw(JsonSerializer.Serialize(textos))</script>

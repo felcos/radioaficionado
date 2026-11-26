@@ -8,7 +8,43 @@ const Logbook = (function () {
     const porPagina = 50;
     let cargando = false;
 
+    // Filtros de confirmacion (servicio, estado y rango de ultimo envio).
+    /** Escapa texto externo antes de insertarlo como HTML (anti-XSS, auditoria C1). */
+    function escaparTexto(valor) {
+        return String(valor === null || valor === undefined ? '' : valor)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function textoFiltros() {
+        const servicio = document.getElementById('logbook-filtro-servicio');
+        const estado = document.getElementById('logbook-filtro-estado');
+        const desde = document.getElementById('logbook-filtro-desde');
+        const hasta = document.getElementById('logbook-filtro-hasta');
+        let q = '';
+        if (servicio && servicio.value) { q += '&servicio=' + encodeURIComponent(servicio.value); }
+        if (estado && estado.value) { q += '&estado=' + encodeURIComponent(estado.value); }
+        if (desde && desde.value) { q += '&envioDesde=' + encodeURIComponent(desde.value); }
+        if (hasta && hasta.value) { q += '&envioHasta=' + encodeURIComponent(hasta.value); }
+        return q;
+    }
+
+    function busquedaActual() {
+        const inputBuscar = document.getElementById('logbook-buscar');
+        return inputBuscar ? inputBuscar.value.trim() : '';
+    }
+
     function init() {
+        ['logbook-filtro-servicio', 'logbook-filtro-estado', 'logbook-filtro-desde', 'logbook-filtro-hasta'].forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('change', function () {
+                    pagina = 1;
+                    cargarQsos(busquedaActual());
+                });
+            }
+        });
+
         const inputBuscar = document.getElementById('logbook-buscar');
         if (inputBuscar) {
             let timeout = null;
@@ -103,39 +139,79 @@ const Logbook = (function () {
     function cargarQsos(busqueda) {
         cargando = true;
         const url = '/api/logbook?pagina=' + pagina + '&porPagina=' + porPagina +
-            (busqueda ? '&busqueda=' + encodeURIComponent(busqueda) : '');
+            (busqueda ? '&busqueda=' + encodeURIComponent(busqueda) : '') + textoFiltros();
+
+        mostrarEstadoTabla(ConfComun.t('Conf_Logbook_Cargando'));
 
         fetch(url)
-            .then(function (resp) { return resp.json(); })
+            .then(function (resp) {
+                if (!resp.ok) { throw new Error('HTTP ' + resp.status); }
+                return resp.json();
+            })
             .then(function (datos) {
                 renderizarTabla(datos.qsos || []);
                 actualizarTotal(datos.total || 0);
                 cargando = false;
             })
             .catch(function () {
+                mostrarEstadoTabla(ConfComun.t('Conf_Logbook_Error'));
                 cargando = false;
             });
+    }
+
+    // Fila unica para los estados de carga, vacio y error (siempre con texto, nunca solo color).
+    function mostrarEstadoTabla(texto) {
+        const tbody = document.getElementById('logbook-tbody');
+        if (!tbody) { return; }
+        tbody.innerHTML = '';
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 10;
+        td.className = 'logbook-estado-tabla';
+        td.setAttribute('role', 'status');
+        td.textContent = texto;
+        tr.appendChild(td);
+        tbody.appendChild(tr);
     }
 
     function renderizarTabla(qsos) {
         const tbody = document.getElementById('logbook-tbody');
         if (!tbody) { return; }
 
+        if (qsos.length === 0) {
+            mostrarEstadoTabla(ConfComun.t('Conf_Logbook_Vacio'));
+            return;
+        }
+
         tbody.innerHTML = '';
 
         for (let i = 0; i < qsos.length; i++) {
             const qso = qsos[i];
             const tr = document.createElement('tr');
-            tr.innerHTML =
-                '<td>' + (qso.fechaHora || '') + '</td>' +
-                '<td><strong>' + (qso.indicativo || '') + '</strong></td>' +
-                '<td>' + (qso.banda || '') + '</td>' +
-                '<td>' + (qso.modo || '') + '</td>' +
-                '<td>' + (qso.rstEnviado || '') + '</td>' +
-                '<td>' + (qso.rstRecibido || '') + '</td>' +
-                '<td>' + (qso.grid || '') + '</td>' +
-                '<td>' + (qso.dxcc || '') + '</td>' +
-                '<td>' + (qso.confirmado ? '&#10003;' : '') + '</td>';
+            // Los datos del contacto se escriben con textContent (sin innerHTML): vienen de ADIF importados.
+            [qso.fechaHora, null, qso.banda, qso.modo, qso.rstEnviado, qso.rstRecibido, qso.grid, qso.dxcc].forEach(function (valor, indice) {
+                const td = document.createElement('td');
+                if (indice === 1) {
+                    const fuerte = document.createElement('strong');
+                    fuerte.textContent = qso.indicativo || '';
+                    td.appendChild(fuerte);
+                } else {
+                    td.textContent = valor || '';
+                }
+                tr.appendChild(td);
+            });
+
+            // Confirmado = confirmacion real (LoTW, eQSL o QSL de papel recibida); icono + texto, no solo color.
+            const tdConf = document.createElement('td');
+            tdConf.textContent = qso.confirmado ? '\u2713 ' + ConfComun.t('Conf_Estado_Confirmado') : '';
+            tr.appendChild(tdConf);
+
+            const tdEstados = document.createElement('td');
+            (qso.confirmaciones || []).forEach(function (e) {
+                tdEstados.appendChild(ConfComun.chip(e.servicio, e.estado, ConfComun.tituloDeEstado(e)));
+            });
+            tr.appendChild(tdEstados);
+
             tbody.appendChild(tr);
         }
     }
@@ -157,7 +233,7 @@ const Logbook = (function () {
 
         if (btnImportar) {
             btnImportar.disabled = true;
-            btnImportar.textContent = 'Importando...';
+            btnImportar.textContent = RA.i18n.t('js.logbook.importando');
         }
 
         if (contenedorResultado) {
@@ -182,12 +258,12 @@ const Logbook = (function () {
             })
             .then(function (datos) {
                 if (contenedorResultado) {
-                    let html = '<strong>' + datos.importados + ' QSO(s) importados</strong>';
+                    let html = '<strong>' + RA.i18n.plural('js.logbook.importados', datos.importados) + '</strong>';
                     if (datos.errores > 0) {
-                        html += ', ' + datos.errores + ' error(es)/duplicado(s)';
+                        html += ', ' + RA.i18n.t('js.logbook.erroresDuplicados', { n: datos.errores });
                     }
                     if (datos.detalles && datos.detalles.length > 0) {
-                        html += '<br/><small>' + datos.detalles.slice(0, 10).join('<br/>') + '</small>';
+                        html += '<br/><small>' + datos.detalles.slice(0, 10).map(escaparTexto).join('<br/>') + '</small>';
                         if (datos.detalles.length > 10) {
                             html += '<br/><small>... y ' + (datos.detalles.length - 10) + ' mas</small>';
                         }
@@ -206,7 +282,7 @@ const Logbook = (function () {
             })
             .catch(function (error) {
                 if (contenedorResultado) {
-                    contenedorResultado.innerHTML = '<strong>Error:</strong> ' + error.message;
+                    contenedorResultado.innerHTML = '<strong>' + RA.i18n.t('js.comun.errorEtiqueta') + ':</strong> ' + escaparTexto(error.message);
                     contenedorResultado.className = 'alert alert-danger mt-2';
                     contenedorResultado.style.display = 'block';
                 }
@@ -214,7 +290,7 @@ const Logbook = (function () {
             .finally(function () {
                 if (btnImportar) {
                     btnImportar.disabled = false;
-                    btnImportar.textContent = 'Importar ADIF';
+                    btnImportar.textContent = RA.i18n.t('js.logbook.importarAdif');
                 }
             });
     }

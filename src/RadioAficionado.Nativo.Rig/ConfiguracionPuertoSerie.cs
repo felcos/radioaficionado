@@ -34,6 +34,11 @@ public sealed class ConfiguracionPuertoSerie
     public StopBits BitsDeParada { get; set; } = StopBits.One;
 
     /// <summary>
+    /// Control de flujo del puerto (ninguno, hardware o XON/XOFF).
+    /// </summary>
+    public Handshake ControlFlujo { get; set; } = Handshake.None;
+
+    /// <summary>
     /// Habilitar señal RTS (Request To Send).
     /// </summary>
     public bool RtsEnable { get; set; } = true;

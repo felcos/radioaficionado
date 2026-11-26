@@ -1,75 +1,76 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:txt="using:RadioAficionado.Escritorio.ViewModels"
         xmlns:vm="using:RadioAficionado.Escritorio.ViewModels"
         x:Class="RadioAficionado.Escritorio.Vistas.VentanaConfiguracion"
         x:DataType="vm:ConfiguracionViewModel"
-        Title="Configuración — RadioAficionado"
+        Title="{Binding [Esc_ConfiguracionRadioAficionado], Source={x:Static txt:TextosEscritorio.Instancia}}"
         Width="700"
         Height="550"
         WindowStartupLocation="CenterOwner"
         CanResize="False"
-        Background="#1a1a2e">
+        Background="{DynamicResource TemaFondo}">
 
     <Window.Styles>
         <Style Selector="TextBlock.etiqueta">
-            <Setter Property="Foreground" Value="#aaaaaa" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaTextoTenue}" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Margin" Value="0,0,8,0" />
         </Style>
         <Style Selector="TextBox">
-            <Setter Property="Background" Value="#0f3460" />
-            <Setter Property="Foreground" Value="White" />
-            <Setter Property="BorderBrush" Value="#533483" />
+            <Setter Property="Background" Value="{DynamicResource TemaFondoHundido}" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaTexto}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TemaBorde}" />
             <Setter Property="Margin" Value="0,3" />
         </Style>
         <Style Selector="NumericUpDown">
-            <Setter Property="Background" Value="#0f3460" />
-            <Setter Property="Foreground" Value="White" />
-            <Setter Property="BorderBrush" Value="#533483" />
+            <Setter Property="Background" Value="{DynamicResource TemaFondoHundido}" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaTexto}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TemaBorde}" />
             <Setter Property="Margin" Value="0,3" />
         </Style>
         <Style Selector="ComboBox">
-            <Setter Property="Background" Value="#0f3460" />
-            <Setter Property="Foreground" Value="White" />
-            <Setter Property="BorderBrush" Value="#533483" />
+            <Setter Property="Background" Value="{DynamicResource TemaFondoHundido}" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaTexto}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TemaBorde}" />
             <Setter Property="Margin" Value="0,3" />
         </Style>
         <Style Selector="CheckBox">
-            <Setter Property="Foreground" Value="#aaaaaa" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaTextoTenue}" />
             <Setter Property="Margin" Value="0,4" />
         </Style>
         <Style Selector="TabItem">
-            <Setter Property="Foreground" Value="#aaaaaa" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaTextoTenue}" />
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="FontSize" Value="12" />
         </Style>
         <Style Selector="TabItem:selected">
-            <Setter Property="Foreground" Value="#e94560" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaAcento}" />
         </Style>
     </Window.Styles>
 
     <DockPanel>
         <!-- Barra inferior: Botones Guardar / Cancelar + Estado -->
-        <Border DockPanel.Dock="Bottom" Background="#16213e" Padding="12,8">
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource TemaFondoElevado}" Padding="12,8">
             <Grid ColumnDefinitions="*,Auto,Auto">
                 <TextBlock Grid.Column="0"
                            Text="{Binding MensajeEstado}"
-                           Foreground="#e94560"
+                           Foreground="{DynamicResource TemaAcento}"
                            VerticalAlignment="Center"
                            FontStyle="Italic" />
                 <Button Grid.Column="1"
-                        Content="Guardar"
+                        Content="{Binding [Esc_Guardar], Source={x:Static txt:TextosEscritorio.Instancia}}"
                         Command="{Binding GuardarCommand}"
-                        Background="#e94560"
-                        Foreground="White"
+                        Background="{DynamicResource TemaAcento}"
+                        Foreground="{DynamicResource TemaSobreAcento}"
                         FontWeight="Bold"
                         Padding="20,8"
                         Margin="0,0,8,0" />
                 <Button Grid.Column="2"
-                        Content="Cancelar"
+                        Content="{Binding [Esc_Cancelar], Source={x:Static txt:TextosEscritorio.Instancia}}"
                         Command="{Binding CancelarCommand}"
-                        Background="#533483"
-                        Foreground="White"
+                        Background="{DynamicResource TemaAcentoHover}"
+                        Foreground="{DynamicResource TemaSobreAcento}"
                         Padding="20,8" />
             </Grid>
         </Border>
@@ -78,128 +79,156 @@
         <TabControl SelectedIndex="{Binding PestanaActiva}" Margin="8">
 
             <!-- Pestaña: Estación -->
-            <TabItem Header="Estación">
+            <TabItem Header="{Binding [Esc_Estacion], Source={x:Static txt:TextosEscritorio.Instancia}}">
                 <ScrollViewer Padding="16">
                     <Grid ColumnDefinitions="150,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" HorizontalAlignment="Stretch">
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Indicativo:" Classes="etiqueta" />
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Esc_Indicativo], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
                         <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding IndicativoPropio}" Watermark="EA4ABC" />
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Nombre:" Classes="etiqueta" />
-                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding NombreOperador}" Watermark="Nombre del operador" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Esc_Nombre], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding NombreOperador}" Watermark="{Binding [Esc_NombreDelOperador], Source={x:Static txt:TextosEscritorio.Instancia}}" />
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Localizador:" Classes="etiqueta" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [Esc_Localizador], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
                         <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Localizador}" Watermark="IN80DK" />
 
-                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Región ITU:" Classes="etiqueta" />
-                        <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding RegionesItu}" SelectedItem="{Binding RegionItu}" HorizontalAlignment="Stretch" />
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="{Binding [Esc_RegionITU], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_RegionITU], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="3" Grid.Column="1" ItemsSource="{Binding RegionesItu}" SelectedItem="{Binding RegionItu}" HorizontalAlignment="Stretch" />
 
-                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Nivel licencia:" Classes="etiqueta" />
-                        <ComboBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding NivelesLicencia}" SelectedItem="{Binding NivelLicencia}" HorizontalAlignment="Stretch" />
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="{Binding [Esc_NivelLicencia], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_NivelLicencia], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="4" Grid.Column="1" ItemsSource="{Binding NivelesLicencia}" SelectedItem="{Binding NivelLicencia}" HorizontalAlignment="Stretch" />
 
-                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Potencia máx (W):" Classes="etiqueta" />
-                        <NumericUpDown Grid.Row="5" Grid.Column="1" Value="{Binding PotenciaMaximaVatios}" Minimum="1" Maximum="5000" Increment="10" />
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="{Binding [Esc_PotenciaMaxW], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <NumericUpDown AutomationProperties.Name="{Binding [Esc_Acc_PotenciaMaxW], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="5" Grid.Column="1" Value="{Binding PotenciaMaximaVatios}" Minimum="1" Maximum="5000" Increment="10" />
                     </Grid>
                 </ScrollViewer>
             </TabItem>
 
             <!-- Pestaña: Radio (Rig) -->
-            <TabItem Header="Radio">
+            <TabItem Header="{Binding [Esc_Radio], Source={x:Static txt:TextosEscritorio.Instancia}}">
                 <ScrollViewer Padding="16">
                     <Grid ColumnDefinitions="150,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" HorizontalAlignment="Stretch">
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Host rigctld:" Classes="etiqueta" />
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Esc_HostRigctld], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
                         <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding RigHost}" Watermark="localhost" />
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Puerto:" Classes="etiqueta" />
-                        <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding RigPuerto}" Minimum="1" Maximum="65535" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Esc_Puerto], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <NumericUpDown AutomationProperties.Name="{Binding [Esc_Acc_Puerto], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="1" Grid.Column="1" Value="{Binding RigPuerto}" Minimum="1" Maximum="65535" />
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Polling (ms):" Classes="etiqueta" />
-                        <NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding RigIntervaloPollingMs}" Minimum="100" Maximum="10000" Increment="100" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [Esc_PollingMs], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <NumericUpDown AutomationProperties.Name="{Binding [Esc_Acc_PollingMs], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="2" Grid.Column="1" Value="{Binding RigIntervaloPollingMs}" Minimum="100" Maximum="10000" Increment="100" />
 
-                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Potencia máx (W):" Classes="etiqueta" />
-                        <NumericUpDown Grid.Row="3" Grid.Column="1" Value="{Binding RigPotenciaMaximaVatios}" Minimum="1" Maximum="5000" Increment="10" FormatString="F1" />
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="{Binding [Esc_PotenciaMaxW], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <NumericUpDown AutomationProperties.Name="{Binding [Esc_Acc_PotenciaMaxW], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="3" Grid.Column="1" Value="{Binding RigPotenciaMaximaVatios}" Minimum="1" Maximum="5000" Increment="10" FormatString="F1" />
 
-                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Timeout (ms):" Classes="etiqueta" />
-                        <NumericUpDown Grid.Row="4" Grid.Column="1" Value="{Binding RigTimeoutMs}" Minimum="1000" Maximum="60000" Increment="1000" />
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="{Binding [Esc_TimeoutMs], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <NumericUpDown AutomationProperties.Name="{Binding [Esc_Acc_TimeoutMs], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="4" Grid.Column="1" Value="{Binding RigTimeoutMs}" Minimum="1000" Maximum="60000" Increment="1000" />
                     </Grid>
                 </ScrollViewer>
             </TabItem>
 
             <!-- Pestaña: Rotador -->
-            <TabItem Header="Rotador">
+            <TabItem Header="{Binding [Esc_Rotador], Source={x:Static txt:TextosEscritorio.Instancia}}">
                 <ScrollViewer Padding="16">
                     <Grid ColumnDefinitions="150,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" HorizontalAlignment="Stretch">
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Host rotctld:" Classes="etiqueta" />
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Esc_HostRotctld], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
                         <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding RotadorHost}" Watermark="localhost" />
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Puerto:" Classes="etiqueta" />
-                        <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding RotadorPuerto}" Minimum="1" Maximum="65535" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Esc_Puerto], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <NumericUpDown AutomationProperties.Name="{Binding [Esc_Acc_Puerto], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="1" Grid.Column="1" Value="{Binding RotadorPuerto}" Minimum="1" Maximum="65535" />
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Polling (ms):" Classes="etiqueta" />
-                        <NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding RotadorIntervaloPollingMs}" Minimum="100" Maximum="10000" Increment="100" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [Esc_PollingMs], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <NumericUpDown AutomationProperties.Name="{Binding [Esc_Acc_PollingMs], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="2" Grid.Column="1" Value="{Binding RotadorIntervaloPollingMs}" Minimum="100" Maximum="10000" Increment="100" />
 
-                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Umbral cambio (°):" Classes="etiqueta" />
-                        <NumericUpDown Grid.Row="3" Grid.Column="1" Value="{Binding RotadorUmbralCambioGrados}" Minimum="0.1" Maximum="10" Increment="0.1" FormatString="F1" />
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="{Binding [Esc_UmbralCambio], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <NumericUpDown AutomationProperties.Name="{Binding [Esc_Acc_UmbralCambio], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="3" Grid.Column="1" Value="{Binding RotadorUmbralCambioGrados}" Minimum="0.1" Maximum="10" Increment="0.1" FormatString="F1" />
 
-                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Timeout (ms):" Classes="etiqueta" />
-                        <NumericUpDown Grid.Row="4" Grid.Column="1" Value="{Binding RotadorTimeoutMs}" Minimum="1000" Maximum="60000" Increment="1000" />
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="{Binding [Esc_TimeoutMs], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <NumericUpDown AutomationProperties.Name="{Binding [Esc_Acc_TimeoutMs], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="4" Grid.Column="1" Value="{Binding RotadorTimeoutMs}" Minimum="1000" Maximum="60000" Increment="1000" />
                     </Grid>
                 </ScrollViewer>
             </TabItem>
 
             <!-- Pestaña: Audio -->
-            <TabItem Header="Audio">
+            <TabItem Header="{Binding [Esc_Audio], Source={x:Static txt:TextosEscritorio.Instancia}}">
                 <ScrollViewer Padding="16">
                     <Grid ColumnDefinitions="150,*" RowDefinitions="Auto,Auto,Auto" HorizontalAlignment="Stretch">
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Entrada:" Classes="etiqueta" />
-                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding DispositivoEntrada}" Watermark="Nombre del dispositivo de entrada" />
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Esc_Entrada], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding DispositivoEntrada}" Watermark="{Binding [Esc_NombreDelDispositivoDeEntrada], Source={x:Static txt:TextosEscritorio.Instancia}}" />
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Salida:" Classes="etiqueta" />
-                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding DispositivoSalida}" Watermark="Nombre del dispositivo de salida" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Esc_Salida], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding DispositivoSalida}" Watermark="{Binding [Esc_NombreDelDispositivoDeSalida], Source={x:Static txt:TextosEscritorio.Instancia}}" />
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Muestreo (Hz):" Classes="etiqueta" />
-                        <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding FrecuenciasMuestreoDisponibles}" SelectedItem="{Binding FrecuenciaMuestreo}" HorizontalAlignment="Stretch" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [Esc_MuestreoHz], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_MuestreoHz], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="2" Grid.Column="1" ItemsSource="{Binding FrecuenciasMuestreoDisponibles}" SelectedItem="{Binding FrecuenciaMuestreo}" HorizontalAlignment="Stretch" />
                     </Grid>
                 </ScrollViewer>
             </TabItem>
 
             <!-- Pestaña: DX Cluster -->
-            <TabItem Header="DX Cluster">
+            <TabItem Header="{Binding [Esc_DXCluster], Source={x:Static txt:TextosEscritorio.Instancia}}">
                 <ScrollViewer Padding="16">
                     <Grid ColumnDefinitions="150,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" HorizontalAlignment="Stretch">
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Servidor:" Classes="etiqueta" />
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Esc_Servidor], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
                         <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding DxClusterServidor}" Watermark="dxc.ve7cc.net" />
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Puerto:" Classes="etiqueta" />
-                        <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding DxClusterPuerto}" Minimum="1" Maximum="65535" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Esc_Puerto], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <NumericUpDown AutomationProperties.Name="{Binding [Esc_Acc_Puerto], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="1" Grid.Column="1" Value="{Binding DxClusterPuerto}" Minimum="1" Maximum="65535" />
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Indicativo:" Classes="etiqueta" />
-                        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding DxClusterIndicativo}" Watermark="Tu indicativo" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [Esc_Indicativo], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding DxClusterIndicativo}" Watermark="{Binding [Esc_TuIndicativo], Source={x:Static txt:TextosEscritorio.Instancia}}" />
 
-                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Timeout (ms):" Classes="etiqueta" />
-                        <NumericUpDown Grid.Row="3" Grid.Column="1" Value="{Binding DxClusterTimeoutMs}" Minimum="1000" Maximum="60000" Increment="1000" />
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="{Binding [Esc_TimeoutMs], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <NumericUpDown AutomationProperties.Name="{Binding [Esc_Acc_TimeoutMs], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="3" Grid.Column="1" Value="{Binding DxClusterTimeoutMs}" Minimum="1000" Maximum="60000" Increment="1000" />
 
-                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Reconexión (ms):" Classes="etiqueta" />
-                        <NumericUpDown Grid.Row="4" Grid.Column="1" Value="{Binding DxClusterRetrasoReconexionMs}" Minimum="1000" Maximum="60000" Increment="1000" />
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="{Binding [Esc_ReconexionMs], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <NumericUpDown AutomationProperties.Name="{Binding [Esc_Acc_ReconexionMs], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="4" Grid.Column="1" Value="{Binding DxClusterRetrasoReconexionMs}" Minimum="1000" Maximum="60000" Increment="1000" />
 
-                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Max reintentos:" Classes="etiqueta" />
-                        <NumericUpDown Grid.Row="5" Grid.Column="1" Value="{Binding DxClusterMaxIntentosReconexion}" Minimum="0" Maximum="100" />
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="{Binding [Esc_MaxReintentos], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <NumericUpDown AutomationProperties.Name="{Binding [Esc_Acc_MaxReintentos], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="5" Grid.Column="1" Value="{Binding DxClusterMaxIntentosReconexion}" Minimum="0" Maximum="100" />
                     </Grid>
                 </ScrollViewer>
             </TabItem>
 
             <!-- Pestaña: General -->
-            <TabItem Header="General">
+            <TabItem Header="{Binding [Esc_General], Source={x:Static txt:TextosEscritorio.Instancia}}">
                 <ScrollViewer Padding="16">
                     <StackPanel Spacing="8">
                         <Grid ColumnDefinitions="150,*" RowDefinitions="Auto,Auto">
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Ruta BD:" Classes="etiqueta" />
-                            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding RutaBaseDatos}" Watermark="Ruta de la base de datos" />
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Esc_RutaBD], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding RutaBaseDatos}" Watermark="{Binding [Esc_RutaDeLaBaseDeDatos], Source={x:Static txt:TextosEscritorio.Instancia}}" />
 
-                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Idioma:" Classes="etiqueta" />
-                            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding IdiomaInterfaz}" Watermark="es" />
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Esc_Idioma], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                            <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding OpcionesIdioma}" SelectedItem="{Binding OpcionIdiomaSeleccionada}"
+                                      AutomationProperties.Name="{Binding [Esc_Acc_IdiomaDeLaInterfaz], Source={x:Static txt:TextosEscritorio.Instancia}}" HorizontalAlignment="Stretch" />
                         </Grid>
-                        <CheckBox Content="Iniciar minimizado" IsChecked="{Binding IniciarMinimizado}" />
-                        <CheckBox Content="Mostrar notificaciones" IsChecked="{Binding MostrarNotificaciones}" />
+                        <CheckBox Content="{Binding [Esc_IniciarMinimizado], Source={x:Static txt:TextosEscritorio.Instancia}}" IsChecked="{Binding IniciarMinimizado}" />
+                        <CheckBox Content="{Binding [Esc_MostrarNotificaciones], Source={x:Static txt:TextosEscritorio.Instancia}}" IsChecked="{Binding MostrarNotificaciones}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Pestaña: Apariencia (tema, cambio en caliente) -->
+            <TabItem Header="{Binding [Esc_Apariencia], Source={x:Static txt:TextosEscritorio.Instancia}}">
+                <ScrollViewer Padding="16">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="{Binding [Esc_TemaDeLaInterfaz], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <ComboBox ItemsSource="{Binding OpcionesTema}"
+                                  SelectedItem="{Binding OpcionTemaSeleccionada}"
+                                  AutomationProperties.Name="{Binding [Esc_Acc_TemaDeLaInterfaz], Source={x:Static txt:TextosEscritorio.Instancia}}"
+                                  MinWidth="260" />
+                        <TextBlock Text="{Binding AyudaTema}"
+                                   Foreground="{DynamicResource TemaTextoTenue}"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding [Esc_ElTemaSeAplicaAlElegirloSinReiniciarYSeR], Source={x:Static txt:TextosEscritorio.Instancia}}"
+                                   Foreground="{DynamicResource TemaTextoTenue}"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding [Esc_TamanoDelTexto], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                        <Slider Minimum="100" Maximum="200" TickFrequency="10" IsSnapToTickEnabled="True"
+                                Value="{Binding TamanoTextoPorcentaje}"
+                                AutomationProperties.Name="{Binding [Esc_Acc_TamanoDelTextoDeLaInterfaz100A200PorCien], Source={x:Static txt:TextosEscritorio.Instancia}}"
+                                MinWidth="260" />
+                        <TextBlock Text="{Binding AyudaTamanoTexto}"
+                                   Foreground="{DynamicResource TemaTextoTenue}"
+                                   TextWrapping="Wrap" />
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>

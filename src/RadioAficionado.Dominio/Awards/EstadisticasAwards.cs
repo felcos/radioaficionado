@@ -273,6 +273,23 @@ public class EstadisticasAwards
     }
 
     /// <summary>
+    /// Calcula el resumen de todos los diplomas contando SOLO los contactos con una confirmación real
+    /// (estado Confirmado). Un contacto únicamente enviado no cuenta.
+    /// </summary>
+    /// <param name="qsos">Lista de QSOs realizados.</param>
+    /// <param name="confirmaciones">Confirmaciones válidas para premios (ver <see cref="ConfirmacionesParaPremios"/>).</param>
+    /// <returns>Lista de resumenes de todos los diplomas sobre contactos confirmados.</returns>
+    public IReadOnlyList<ResumenDiploma> CalcularTodosConfirmados(
+        IReadOnlyList<Qso> qsos,
+        IReadOnlyList<ConfirmacionQso> confirmaciones)
+    {
+        ArgumentNullException.ThrowIfNull(qsos);
+        ArgumentNullException.ThrowIfNull(confirmaciones);
+
+        return CalcularTodos(ConfirmacionesParaPremios.FiltrarConfirmados(qsos, confirmaciones));
+    }
+
+    /// <summary>
     /// Determina si una banda es VHF o superior (6m+).
     /// </summary>
     private static bool EsBandaVhfOSuperior(BandaRadio banda)

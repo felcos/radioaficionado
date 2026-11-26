@@ -1,0 +1,215 @@
+@{
+    ViewData["Title"] = L["Titulo_Calidad"].Value;
+    ViewData["Seccion"] = "Calidad";
+}
+
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@L["Titulo_Calidad"]</h2>
+    </div>
+    <div class="pagina-panel-body panel-calidad" id="cal-raiz">
+        <partial name="~/Views/Paneles/_CalTextos.cshtml" />
+
+        <details class="cal-ayuda">
+            <summary>@L["Cal_Ayuda_Titulo"]</summary>
+            <p>@L["Cal_Ayuda_Texto"]</p>
+        </details>
+
+        <div id="cal-mensaje" class="ra-estado ra-estado--info cal-mensaje" role="status" aria-live="polite" hidden></div>
+
+        <section class="cal-seccion" aria-labelledby="cal-h-motor">
+            <h3 id="cal-h-motor">@L["Cal_Sec_Motor"]</h3>
+            <p id="cal-motor-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite">@L["Cal_Cargando"]</p>
+            <p id="cal-licencia" class="cal-nota"></p>
+            <div id="cal-version-cambiada" class="ra-estado ra-estado--aviso" role="alert" hidden>
+                <span id="cal-version-texto"></span>
+                <button type="button" class="btn btn-sm btn-outline-light" id="cal-btn-version-vista">@L["Cal_Motor_VersionVista"]</button>
+            </div>
+            <ul id="cal-sugerencias" class="cal-lista" aria-live="polite"></ul>
+            <div class="cal-tabla-contenedor">
+                <table class="cal-tabla" id="cal-tabla-motor">
+                    <caption>@L["Cal_Sec_Motor"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@L["Cal_Col_Modo"]</th>
+                            <th scope="col">@L["Cal_Col_Propio"]</th>
+                            <th scope="col">@L["Cal_Col_Motor"]</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cal-motor-filas"></tbody>
+                </table>
+            </div>
+            <div class="cal-formulario">
+                <label for="cal-perfil">@L["Cal_Perfil"]</label>
+                <select id="cal-perfil" class="form-select form-select-sm">
+                    <option value="Ahorro">@L["Cal_Perfil_Ahorro"]</option>
+                    <option value="Normal">@L["Cal_Perfil_Normal"]</option>
+                    <option value="Maxima">@L["Cal_Perfil_Maxima"]</option>
+                </select>
+                <label for="cal-umbral-sugerencia">@L["Cal_Umbral_Sugerencia"]</label>
+                <input type="number" id="cal-umbral-sugerencia" class="form-control form-control-sm" min="0" max="100" step="0.5" />
+                <label for="cal-carpeta-wsjtx">@L["Cal_Carpeta_Wsjtx"]</label>
+                <input type="text" id="cal-carpeta-wsjtx" class="form-control form-control-sm" aria-describedby="cal-carpeta-ayuda" autocomplete="off" />
+                <label for="cal-carpeta-wav">@L["Cal_Carpeta_Wav"]</label>
+                <input type="text" id="cal-carpeta-wav" class="form-control form-control-sm" aria-describedby="cal-carpeta-ayuda" autocomplete="off" />
+                <p id="cal-carpeta-ayuda" class="cal-nota">@L["Cal_Carpeta_Ayuda"]</p>
+                <button type="button" class="btn btn-sm btn-primary" id="cal-btn-guardar-ajustes">@L["Cal_Btn_Guardar"]</button>
+            </div>
+        </section>
+
+        <section class="cal-seccion" aria-labelledby="cal-h-medir">
+            <h3 id="cal-h-medir">@L["Cal_Sec_Medir"]</h3>
+            <div class="cal-formulario">
+                <label for="cal-material">@L["Cal_Medir_Material"]</label>
+                <select id="cal-material" class="form-select form-select-sm">
+                    <option value="sintetico">@L["Cal_Material_sintetico"]</option>
+                    <option value="real">@L["Cal_Material_real"]</option>
+                    <option value="ambos">@L["Cal_Material_ambos"]</option>
+                </select>
+                <label for="cal-titulo">@L["Cal_Medir_Titulo"]</label>
+                <input type="text" id="cal-titulo" class="form-control form-control-sm" maxlength="80" />
+                <label for="cal-max-periodos">@L["Cal_Medir_MaxPeriodos"]</label>
+                <input type="number" id="cal-max-periodos" class="form-control form-control-sm" min="1" max="600" value="40" />
+                <label for="cal-casos">@L["Cal_Medir_Casos"]</label>
+                <input type="number" id="cal-casos" class="form-control form-control-sm" min="1" max="100" value="4" />
+                <label for="cal-snr-min">@L["Cal_Medir_SnrMin"]</label>
+                <input type="number" id="cal-snr-min" class="form-control form-control-sm" min="-40" max="10" value="-26" />
+                <label for="cal-snr-max">@L["Cal_Medir_SnrMax"]</label>
+                <input type="number" id="cal-snr-max" class="form-control form-control-sm" min="-40" max="10" value="-10" />
+                <label for="cal-paso">@L["Cal_Medir_Paso"]</label>
+                <input type="number" id="cal-paso" class="form-control form-control-sm" min="1" max="10" value="2" />
+                <label for="cal-densidades">@L["Cal_Medir_Densidades"]</label>
+                <input type="text" id="cal-densidades" class="form-control form-control-sm" value="1" />
+                <label class="cal-casilla"><input type="checkbox" id="cal-viva" checked /> @L["Cal_Medir_Viva"]</label>
+                <div class="cal-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="cal-btn-medir">@L["Cal_Btn_Medir"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="cal-btn-cancelar" disabled>@L["Cal_Btn_Cancelar"]</button>
+                </div>
+            </div>
+            <progress id="cal-progreso" max="100" value="0" aria-label="@L["Cal_Sec_Medir"]" hidden></progress>
+            <p id="cal-medicion-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite">@L["Cal_Medicion_inactiva"]</p>
+        </section>
+
+        <section class="cal-seccion" aria-labelledby="cal-h-informes">
+            <h3 id="cal-h-informes">@L["Cal_Sec_Informes"]</h3>
+            <p id="cal-informes-vacio" class="cal-nota" hidden>@L["Cal_Vacio_Informes"]</p>
+            <div class="cal-formulario" id="cal-informes-form">
+                <label for="cal-informe-a">@L["Cal_Informe_A"]</label>
+                <select id="cal-informe-a" class="form-select form-select-sm"></select>
+                <label for="cal-informe-b">@L["Cal_Informe_B"]</label>
+                <select id="cal-informe-b" class="form-select form-select-sm"></select>
+                <div class="cal-botones">
+                    <button type="button" class="btn btn-sm btn-outline-light" id="cal-btn-ver">@L["Cal_Btn_Ver"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="cal-btn-comparar">@L["Cal_Btn_Comparar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="cal-btn-verificar">@L["Cal_Btn_Verificar"]</button>
+                </div>
+                <div class="cal-botones" role="group" aria-label="@L["Cal_Btn_Exportar"]">
+                    <a class="btn btn-sm btn-outline-light" id="cal-exp-csv" href="#" download>@L["Cal_Export_csv"]</a>
+                    <a class="btn btn-sm btn-outline-light" id="cal-exp-md" href="#" download>@L["Cal_Export_md"]</a>
+                    <a class="btn btn-sm btn-outline-light" id="cal-exp-html" href="#" download>@L["Cal_Export_html"]</a>
+                    <a class="btn btn-sm btn-outline-light" id="cal-exp-json" href="#" download>@L["Cal_Export_json"]</a>
+                </div>
+            </div>
+            <div id="cal-comparacion" aria-live="polite"></div>
+        </section>
+
+        <section class="cal-seccion" aria-labelledby="cal-h-informe" id="cal-seccion-informe" hidden>
+            <h3 id="cal-h-informe" tabindex="-1">@L["Cal_Sec_Informe"]</h3>
+            <p class="cal-nota">@L["Cal_Informe_Nota"]</p>
+            <div id="cal-informe"></div>
+        </section>
+
+        <section class="cal-seccion" aria-labelledby="cal-h-historial">
+            <h3 id="cal-h-historial">@L["Cal_Sec_Historial"]</h3>
+            <p class="cal-nota">@L["Cal_Hist_Ayuda"]</p>
+            <div class="cal-formulario">
+                <label for="cal-historial-fichero">@L["Cal_Hist_Fichero"]</label>
+                <input type="file" id="cal-historial-fichero" class="form-control form-control-sm" accept=".txt,text/plain" />
+                <div class="cal-botones">
+                    <button type="button" class="btn btn-sm btn-outline-light" id="cal-btn-importar">@L["Cal_Btn_Importar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="cal-btn-importar-local">@L["Cal_Btn_ImportarLocal"]</button>
+                </div>
+            </div>
+            <p id="cal-historial-resumen" class="ra-estado ra-estado--info" role="status" aria-live="polite" hidden></p>
+            <div class="cal-tabla-contenedor">
+                <table class="cal-tabla" id="cal-tabla-dias">
+                    <caption>@L["Cal_Sec_Historial"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@L["Cal_Col_Dia"]</th>
+                            <th scope="col" class="n">@L["Cal_Col_Rx"]</th>
+                            <th scope="col" class="n">@L["Cal_Col_Tx"]</th>
+                            <th scope="col">@L["Cal_Col_Acciones"]</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cal-dias-filas"></tbody>
+                </table>
+            </div>
+            <p id="cal-dias-vacio" class="cal-nota" hidden>@L["Cal_Hist_SinDias"]</p>
+        </section>
+
+        <section class="cal-seccion" aria-labelledby="cal-h-wav">
+            <h3 id="cal-h-wav">@L["Cal_Sec_Wav"]</h3>
+            <p class="cal-nota">@L["Cal_Wav_Ayuda"]</p>
+            <div id="cal-zona-wav" class="cal-zona" tabindex="0" role="button" aria-label="@L["Cal_Wav_Zona"]">@L["Cal_Wav_Zona"]</div>
+            <div class="cal-formulario">
+                <label for="cal-wav-fichero">@L["Cal_Wav_Fichero"]</label>
+                <input type="file" id="cal-wav-fichero" class="form-control form-control-sm" accept=".wav,audio/wav" />
+                <label for="cal-wav-modo">@L["Cal_Col_Modo"]</label>
+                <select id="cal-wav-modo" class="form-select form-select-sm">
+                    <option value="FT8">FT8</option>
+                    <option value="FT4">FT4</option>
+                    <option value="JT65">JT65</option>
+                    <option value="JT9">JT9</option>
+                    <option value="Q65">Q65</option>
+                    <option value="WSPR">WSPR</option>
+                </select>
+                <label for="cal-wav-motor">@L["Cal_Col_Motor"]</label>
+                <select id="cal-wav-motor" class="form-select form-select-sm">
+                    <option value="Ambos">@L["Cal_Motor_Ambos"]</option>
+                    <option value="Propio">@L["Cal_Motor_Propio"]</option>
+                    <option value="ExternoWsjtx">@L["Cal_Motor_ExternoWsjtx"]</option>
+                </select>
+            </div>
+            <div id="cal-wav-resultado" aria-live="polite"></div>
+        </section>
+
+        <section class="cal-seccion" aria-labelledby="cal-h-salud">
+            <h3 id="cal-h-salud">@L["Cal_Sec_Salud"]</h3>
+            <p class="cal-nota">@L["Cal_Salud_Ayuda"]</p>
+            <p id="cal-reloj" class="ra-estado ra-estado--info" role="status" aria-live="polite"></p>
+            <ul id="cal-salud-avisos" class="cal-lista" aria-live="polite"></ul>
+            <div class="cal-tabla-contenedor">
+                <table class="cal-tabla" id="cal-tabla-salud">
+                    <caption>@L["Cal_Sec_Salud"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@L["Cal_Col_Banda"]</th>
+                            <th scope="col" class="n">@L["Cal_Col_Hora"]</th>
+                            <th scope="col" class="n">@L["Cal_Col_Periodos"]</th>
+                            <th scope="col" class="n">@L["Cal_Col_Media"]</th>
+                            <th scope="col" class="n">@L["Cal_Col_Consecutivos"]</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cal-salud-filas"></tbody>
+                </table>
+            </div>
+            <p id="cal-salud-vacio" class="cal-nota" hidden>@L["Cal_Salud_Sin"]</p>
+        </section>
+
+        <section class="cal-seccion" aria-labelledby="cal-h-dorados">
+            <h3 id="cal-h-dorados">@L["Cal_Sec_Dorados"]</h3>
+            <p class="cal-nota">@L["Cal_Dorados_Ayuda"]</p>
+            <ul id="cal-dorados" class="cal-lista"></ul>
+            <p id="cal-dorados-vacio" class="cal-nota" hidden>@L["Cal_Dorados_Vacio"]</p>
+        </section>
+    </div>
+</div>
+
+@section Estilos {
+    <link rel="stylesheet" href="~/css/calidad.css" />
+}
+
+@section Scripts {
+    <script src="~/js/calidad.js"></script>
+}

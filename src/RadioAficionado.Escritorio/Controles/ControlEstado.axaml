@@ -1,0 +1,65 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:txt="using:RadioAficionado.Escritorio.ViewModels"
+             x:Class="RadioAficionado.Escritorio.Controles.ControlEstado"
+             AutomationProperties.LiveSetting="Polite">
+    <!-- Estado de pantalla (Art. 12): vacio, carga y error. Solo recursos del tema (DynamicResource). Los colores por estado se activan
+         con una clase de estilo (vacio, carga, error) que fija el codigo del control. -->
+    <UserControl.Styles>
+        <Style Selector="UserControl.error Border#Marco">
+            <Setter Property="Background" Value="{DynamicResource TemaErrorFondo}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TemaError}" />
+        </Style>
+        <Style Selector="UserControl.error TextBlock#Icono">
+            <Setter Property="Foreground" Value="{DynamicResource TemaErrorTexto}" />
+        </Style>
+        <Style Selector="UserControl.error TextBlock#Mensaje">
+            <Setter Property="Foreground" Value="{DynamicResource TemaErrorTexto}" />
+        </Style>
+        <Style Selector="UserControl.vacio TextBlock#Icono">
+            <Setter Property="Foreground" Value="{DynamicResource TemaInfoTexto}" />
+        </Style>
+        <Style Selector="UserControl.carga TextBlock#Icono">
+            <Setter Property="Foreground" Value="{DynamicResource TemaAcento}" />
+        </Style>
+    </UserControl.Styles>
+    <Border x:Name="Marco"
+            MinHeight="140"
+            Padding="16"
+            CornerRadius="8"
+            BorderThickness="1"
+            Background="{DynamicResource TemaFondoElevado}"
+            BorderBrush="{DynamicResource TemaBorde}">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="6">
+            <TextBlock x:Name="Icono"
+                       HorizontalAlignment="Center"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TemaTexto}"
+                       AutomationProperties.AccessibilityView="Raw" />
+            <TextBlock x:Name="Titulo"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TemaTexto}" />
+            <TextBlock x:Name="Mensaje"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       MaxWidth="480"
+                       Foreground="{DynamicResource TemaTextoTenue}" />
+            <ProgressBar x:Name="Progreso"
+                         IsIndeterminate="True"
+                         IsVisible="False"
+                         Width="180"
+                         AutomationProperties.Name="{Binding [Esc_Acc_Cargando], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+            <Button x:Name="BotonAccion"
+                    HorizontalAlignment="Center"
+                    IsVisible="False"
+                    Background="{DynamicResource TemaAcento}"
+                    Foreground="{DynamicResource TemaSobreAcento}"
+                    AutomationProperties.Name="{Binding [Esc_Acc_Accion], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+        </StackPanel>
+    </Border>
+</UserControl>

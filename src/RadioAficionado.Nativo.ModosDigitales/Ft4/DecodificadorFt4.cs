@@ -11,8 +11,18 @@ namespace RadioAficionado.Nativo.ModosDigitales.Ft4;
 /// y decodificando cada ventana temporal de 7.5 segundos.
 /// Reutiliza la libreria nativa ft8_lib que soporta tanto FT8 como FT4.
 /// </summary>
-public sealed class DecodificadorFt4 : IDecodificadorDigital
+public sealed class DecodificadorFt4 : IDecodificadorDigital, RadioAficionado.Dominio.Calidad.IDecodificadorAutodescrito
 {
+    /// <summary>Capacidad real: sin la biblioteca nativa ft8_lib no se decodifica nada (FT4).</summary>
+    public RadioAficionado.Dominio.Calidad.CapacidadDecodificacion Capacidad =>
+        Ft8Nativo.EstaDisponible()
+            ? RadioAficionado.Dominio.Calidad.CapacidadDecodificacion.MensajesCompletos
+            : RadioAficionado.Dominio.Calidad.CapacidadDecodificacion.NoDisponible;
+
+    /// <summary>Motivo cuando no esta disponible.</summary>
+    public string? MotivoCapacidad => Ft8Nativo.EstaDisponible() ? null : "biblioteca_nativa_ausente";
+
+
     private readonly ILogger _logger;
     private readonly ConfiguracionFt4 _configuracion;
     private readonly object _lockBuffer = new();

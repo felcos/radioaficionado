@@ -1,9 +1,9 @@
 @model OperadoresIndexViewModel
 @{
-    ViewData["Title"] = "Operadores";
+    ViewData["Title"] = L["Operadores_Index_Operadores"].Value;
 }
 
-<h1 class="h3 text-ra-acento mb-4">Directorio de Operadores</h1>
+<h1 class="h3 text-ra-acento mb-4">@L["Operadores_Index_DirectorioDeOperadores"]</h1>
 
 <!-- Búsqueda -->
 <div class="card bg-ra-tarjeta border-ra-borde mb-4">
@@ -11,21 +11,21 @@
         <form method="get" asp-controller="Operadores" asp-action="Index">
             <div class="row g-3 align-items-end">
                 <div class="col-md-9">
-                    <label for="busqueda" class="form-label text-ra-suave small">Buscar por indicativo o nombre</label>
+                    <label for="busqueda" class="form-label text-ra-suave small">@L["Operadores_Index_BuscarPorIndicativoONombre"]</label>
                     <input type="text" class="form-control bg-ra-input border-ra-borde text-light"
                            id="busqueda" name="busqueda"
                            value="@Model.Busqueda"
-                           placeholder="Ej: EA4ABC, Juan..." />
+                           placeholder="@L["Operadores_Index_EjEa4abcJuan"]" />
                 </div>
                 <div class="col-md-2">
-                    <button type="submit" class="btn btn-ra-acento w-100">Buscar</button>
+                    <button type="submit" class="btn btn-ra-acento w-100">@L["Operadores_Index_Buscar"]</button>
                 </div>
                 <div class="col-md-1">
                     @if (!string.IsNullOrWhiteSpace(Model.Busqueda))
                     {
                         <a asp-controller="Operadores" asp-action="Index"
-                           class="btn btn-outline-secondary w-100" title="Limpiar búsqueda">
-                            Limpiar
+                           class="btn btn-outline-secondary w-100" title="@L["Operadores_Index_LimpiarBusqueda"]">
+                            @L["ControlRemoto_Index_Limpiar"]
                         </a>
                     }
                 </div>
@@ -39,18 +39,17 @@
     <span class="text-ra-suave small">
         @if (Model.TotalElementos > 0)
         {
-            @:Mostrando @((Model.PaginaActual - 1) * Model.TamanoPagina + 1)-@Math.Min(Model.PaginaActual * Model.TamanoPagina, Model.TotalElementos)
-            @:de @Model.TotalElementos operadores
+            @L.Plural("Operadores_Index_Mostrando", Model.TotalElementos, (Model.PaginaActual - 1) * Model.TamanoPagina + 1, Math.Min(Model.PaginaActual * Model.TamanoPagina, Model.TotalElementos), Model.TotalElementos)
         }
         else
         {
-            @:0 operadores encontrados
+            @L["Operadores_Index_NingunOperador"]
         }
     </span>
     @if (Model.TotalPaginas > 1)
     {
         <span class="text-ra-suave small">
-            Página @Model.PaginaActual de @Model.TotalPaginas
+            @L["Comun_PaginaDe", Model.PaginaActual, Model.TotalPaginas]
         </span>
     }
 </div>
@@ -72,17 +71,17 @@
                                 <span>
                                     @if (!string.IsNullOrWhiteSpace(operador.Localizador))
                                     {
-                                        @:Loc: @operador.Localizador
+                                        @L["Comun_LocalizadorCorto", operador.Localizador!]
                                     }
                                     else
                                     {
-                                        @:Loc: —
+                                        @L["Comun_LocalizadorCorto", "—"]
                                     }
                                 </span>
                                 <span>@operador.TotalQsos QSOs</span>
                             </div>
                             <div class="text-ra-suave small mt-1">
-                                Miembro desde @operador.FechaRegistro.ToString("MMM yyyy", new System.Globalization.CultureInfo("es-ES"))
+                                @L["Operadores_Index_MiembroDesde", operador.FechaRegistro.ToString("MMM yyyy", System.Globalization.CultureInfo.CurrentCulture)]
                             </div>
                         </div>
                     </div>
@@ -94,7 +93,7 @@
     <!-- Paginación -->
     @if (Model.TotalPaginas > 1)
     {
-        <nav aria-label="Paginación de operadores" class="mt-4">
+        <nav aria-label="@L["Operadores_Index_PaginacionDeOperadores"]" class="mt-4">
             <ul class="pagination justify-content-center">
                 @if (Model.PaginaActual > 1)
                 {
@@ -103,7 +102,7 @@
                            asp-controller="Operadores" asp-action="Index"
                            asp-route-pagina="@(Model.PaginaActual - 1)"
                            asp-route-busqueda="@Model.Busqueda">
-                            Anterior
+                            @L["Foro_Detalle_Anterior"]
                         </a>
                     </li>
                 }
@@ -176,7 +175,7 @@
                            asp-controller="Operadores" asp-action="Index"
                            asp-route-pagina="@(Model.PaginaActual + 1)"
                            asp-route-busqueda="@Model.Busqueda">
-                            Siguiente
+                            @L["Foro_Detalle_Siguiente"]
                         </a>
                     </li>
                 }
@@ -190,11 +189,11 @@ else
         <p class="text-ra-suave mb-0">
             @if (!string.IsNullOrWhiteSpace(Model.Busqueda))
             {
-                @:No se encontraron operadores que coincidan con "@Model.Busqueda".
+                @L["Operadores_Index_SinCoincidencias", Model.Busqueda!]
             }
             else
             {
-                @:No hay operadores registrados aún.
+                @L["Operadores_Index_SinOperadores"]
             }
         </p>
     </div>

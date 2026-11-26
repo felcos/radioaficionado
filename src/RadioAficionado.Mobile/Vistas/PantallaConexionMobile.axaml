@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RadioAficionado.Mobile.ViewModels"
+             x:Class="RadioAficionado.Mobile.Vistas.PantallaConexionMobile"
+             x:DataType="vm:PantallaConexionMobileViewModel"
+             Background="{DynamicResource TemaFondo}">
+
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="12" MaxWidth="520">
+            <TextBlock Text="{Binding Textos[conexion.titulo]}" FontSize="24" FontWeight="Bold"
+                       Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding Textos[conexion.ayuda]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+
+            <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="12" Padding="16">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding Textos[conexion.servidor]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                    <TextBox Text="{Binding Servidor}" MinHeight="48" AutomationProperties.Name="{Binding Textos[conexion.servidor]}" />
+
+                    <TextBlock Text="{Binding Textos[conexion.usuario]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                    <TextBox Text="{Binding Usuario}" MinHeight="48" AutomationProperties.Name="{Binding Textos[conexion.usuario]}" />
+
+                    <TextBlock Text="{Binding Textos[conexion.contrasena]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                    <TextBox Text="{Binding Contrasena}" PasswordChar="*" MinHeight="48"
+                             AutomationProperties.Name="{Binding Textos[conexion.contrasena]}" />
+
+                    <TextBlock Text="{Binding Textos[conexion.nombre]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                    <TextBox Text="{Binding NombreDispositivo}" MaxLength="60" MinHeight="48"
+                             AutomationProperties.Name="{Binding Textos[conexion.nombre]}" />
+                </StackPanel>
+            </Border>
+
+            <Border IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                    Background="{DynamicResource TemaErrorFondo}" CornerRadius="8" Padding="12">
+                <TextBlock Text="{Binding Error, StringFormat='&#x26A0; {0}'}" Foreground="{DynamicResource TemaErrorTexto}"
+                           TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive" />
+            </Border>
+
+            <Border IsVisible="{Binding Aviso, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                    Background="{DynamicResource TemaAvisoFondo}" CornerRadius="8" Padding="12">
+                <TextBlock Text="{Binding Aviso, StringFormat='&#x26A0; {0}'}" Foreground="{DynamicResource TemaAvisoTexto}" TextWrapping="Wrap" />
+            </Border>
+
+            <TextBlock IsVisible="{Binding Cargando}" Text="{Binding Textos[conexion.cargando]}"
+                       Foreground="{DynamicResource TemaTextoTenue}" AutomationProperties.LiveSetting="Polite" />
+
+            <Button Content="{Binding Textos[conexion.entrar]}" Command="{Binding IniciarSesionCommand}"
+                    IsEnabled="{Binding !Cargando}" MinHeight="52" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}"
+                    AutomationProperties.Name="{Binding Textos[conexion.entrar]}" />
+
+            <Button Content="{Binding Textos[conexion.demo]}" Command="{Binding UsarDemoCommand}"
+                    MinHeight="48" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    AutomationProperties.Name="{Binding Textos[conexion.demo]}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

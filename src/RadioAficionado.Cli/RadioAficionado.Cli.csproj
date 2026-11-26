@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Herramienta de linea de comandos de RadioAficionado (PRP plataforma y accesibilidad, Fase 3). Usa SOLO la interfaz local documentada del Servicio
+    (HTTP): no accede a la base de datos. Un solo fichero al publicar:
+      dotnet publish src/RadioAficionado.Cli -c Release -r win-x64 (autocontenido)
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>radioaficionado-cli</AssemblyName>
+    <RootNamespace>RadioAficionado.Cli</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PublishSingleFile>true</PublishSingleFile>
+    <InternalsVisibleTo>RadioAficionado.Cli.Tests</InternalsVisibleTo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RadioAficionado.Compartido\RadioAficionado.Compartido.csproj" />
+  </ItemGroup>
+
+</Project>

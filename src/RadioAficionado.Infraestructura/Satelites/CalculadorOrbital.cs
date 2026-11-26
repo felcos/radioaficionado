@@ -36,9 +36,10 @@ public sealed class CalculadorOrbital
     /// <param name="linea0">Línea 0 — nombre del satélite.</param>
     /// <param name="linea1">Línea 1 — datos de identificación y época.</param>
     /// <param name="linea2">Línea 2 — elementos orbitales.</param>
+    /// <param name="validarSuma">Si es true, exige que la suma de verificacion (columna 69) de las lineas 1 y 2 sea correcta.</param>
     /// <returns>Objeto <see cref="Tle"/> con los elementos parseados.</returns>
-    /// <exception cref="FormatException">Si las líneas no tienen el formato TLE correcto.</exception>
-    public static Tle ParsearTle(string linea0, string linea1, string linea2)
+    /// <exception cref="FormatException">Si las líneas no tienen el formato TLE correcto o la suma de verificacion falla.</exception>
+    public static Tle ParsearTle(string linea0, string linea1, string linea2, bool validarSuma = false)
     {
         if (string.IsNullOrWhiteSpace(linea0))
         {
@@ -53,6 +54,11 @@ public sealed class CalculadorOrbital
         if (string.IsNullOrWhiteSpace(linea2) || linea2.Length < 69)
         {
             throw new FormatException("La línea 2 del TLE no tiene el formato correcto (mínimo 69 caracteres).");
+        }
+
+        if (validarSuma && (!SumaVerificacionCorrecta(linea1) || !SumaVerificacionCorrecta(linea2)))
+        {
+            throw new FormatException("La suma de verificacion del TLE no coincide (linea corrupta).");
         }
 
         string nombre = linea0.Trim();
@@ -71,7 +77,7 @@ public sealed class CalculadorOrbital
         // Convertir época a DateTime
         int anioCompleto = anioEpoca < 57 ? 2000 + anioEpoca : 1900 + anioEpoca;
         DateTime epoca = new DateTime(anioCompleto, 1, 1, 0, 0, 0, DateTimeKind.Utc)
-            .AddDays(diaEpoca - 1.0);
+            .AddTicks((long)Math.Round((diaEpoca - 1.0) * TimeSpan.TicksPerDay));
 
         // Línea 2: elementos orbitales
         double inclinacion = double.Parse(linea2.Substring(8, 8).Trim(), CultureInfo.InvariantCulture);
@@ -108,47 +114,156 @@ public sealed class CalculadorOrbital
     }
 
     /// <summary>
-    /// Parsea múltiples TLE desde un texto con formato estándar (líneas de 3 en 3).
+    /// Calcula la suma de verificacion de una linea de TLE (suma de digitos, cada signo menos vale 1, modulo 10).
+    /// </summary>
+    /// <param name="linea">Linea 1 o 2 del TLE (69 caracteres).</param>
+    /// <returns>True si el ultimo caracter coincide con la suma de los 68 anteriores.</returns>
+    public static bool SumaVerificacionCorrecta(string linea)
+    {
+        if (string.IsNullOrWhiteSpace(linea) || linea.Length < 69 || !char.IsDigit(linea[68]))
+        {
+            return false;
+        }
+
+        int suma = 0;
+        for (int i = 0; i < 68; i++)
+        {
+            char c = linea[i];
+            if (char.IsDigit(c))
+            {
+                suma += c - '0';
+            }
+            else if (c == '-')
+            {
+                suma += 1;
+            }
+        }
+
+        return suma % 10 == linea[68] - '0';
+    }
+
+    /// <summary>
+    /// Parsea múltiples TLE desde un texto con formato estándar (nombre, linea 1, linea 2). Tolera lineas sueltas y
+    /// elementos sin nombre; descarta los malformados.
     /// </summary>
     /// <param name="textoTle">Texto con TLEs, separados por saltos de línea.</param>
+    /// <param name="validarSuma">Si es true, descarta los elementos cuya suma de verificacion no coincide.</param>
     /// <returns>Lista de TLEs parseados.</returns>
-    public static IReadOnlyList<Tle> ParsearMultiplesTle(string textoTle)
+    public static IReadOnlyList<Tle> ParsearMultiplesTle(string textoTle, bool validarSuma = false)
+    {
+        return AnalizarTle(textoTle, validarSuma).Elementos;
+    }
+
+    /// <summary>
+    /// Analiza un texto de TLE y devuelve los elementos validos y la cantidad de elementos descartados.
+    /// </summary>
+    /// <param name="textoTle">Texto con TLEs.</param>
+    /// <param name="validarSuma">Si es true, descarta los elementos con suma de verificacion incorrecta.</param>
+    /// <returns>Elementos validos y numero de descartados.</returns>
+    public static ResultadoAnalisisTle AnalizarTle(string textoTle, bool validarSuma = false)
     {
         if (string.IsNullOrWhiteSpace(textoTle))
         {
-            return Array.Empty<Tle>();
+            return new ResultadoAnalisisTle(Array.Empty<Tle>(), 0, Array.Empty<string>());
         }
 
         string[] lineas = textoTle.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
         List<Tle> resultados = new();
+        List<string> bloques = new();
+        int descartados = 0;
 
-        for (int i = 0; i + 2 < lineas.Length; i += 3)
+        for (int i = 0; i < lineas.Length; i++)
         {
-            string l0 = lineas[i].Trim();
-            string l1 = lineas[i + 1].Trim();
-            string l2 = lineas[i + 2].Trim();
-
-            // Verificar que línea 1 y 2 empiezan con 1 y 2
-            if (l1.Length >= 1 && l1[0] == '1' && l2.Length >= 1 && l2[0] == '2')
+            string l1 = lineas[i].Trim();
+            if (!EsLineaTle(l1, '1'))
             {
-                try
+                continue;
+            }
+
+            if (i + 1 >= lineas.Length || !EsLineaTle(lineas[i + 1].Trim(), '2'))
+            {
+                descartados++;
+                continue;
+            }
+
+            string l2 = lineas[i + 1].Trim();
+            string l0 = "NORAD " + (l1.Length >= 7 ? l1.Substring(2, 5).Trim() : "?");
+            if (i > 0)
+            {
+                string anterior = lineas[i - 1].Trim();
+                if (!EsLineaTle(anterior, '1') && !EsLineaTle(anterior, '2'))
                 {
-                    Tle tle = ParsearTle(l0, l1, l2);
-                    resultados.Add(tle);
-                }
-                catch (FormatException)
-                {
-                    // TLE malformado, saltar
+                    l0 = anterior.StartsWith("0 ", StringComparison.Ordinal) ? anterior[2..].Trim() : anterior;
                 }
             }
+
+            try
+            {
+                resultados.Add(ParsearTle(l0, l1, l2, validarSuma));
+                bloques.Add(l0 + "\n" + l1 + "\n" + l2);
+            }
+            catch (Exception ex) when (ex is FormatException or OverflowException or ArgumentException)
+            {
+                // Elemento malformado: se descarta y se cuenta.
+                descartados++;
+            }
+
+            i++;
         }
 
-        return resultados.AsReadOnly();
+        return new ResultadoAnalisisTle(resultados.AsReadOnly(), descartados, bloques.AsReadOnly());
+    }
+
+    private static bool EsLineaTle(string linea, char numero)
+    {
+        return linea.Length >= 2 && linea[0] == numero && linea[1] == ' ';
+    }
+
+    /// <summary>
+    /// Calcula el estado (posicion y velocidad radial) de un satelite con el modelo SGP4 completo. Para orbitas de espacio
+    /// profundo (no soportadas por SGP4) recurre al modelo simplificado y a una derivada numerica de la distancia.
+    /// </summary>
+    /// <param name="tle">Elementos TLE del satelite.</param>
+    /// <param name="observador">Coordenadas del observador en tierra.</param>
+    /// <param name="momento">Fecha y hora UTC.</param>
+    /// <returns>Estado con la velocidad radial en km/s (positiva si se aleja).</returns>
+    public static EstadoDopplerSatelite CalcularEstado(Tle tle, Coordenadas observador, DateTime momento)
+    {
+        ArgumentNullException.ThrowIfNull(tle);
+        if (PropagadorSgp4.EsEspacioProfundo(tle))
+        {
+            return CalcularEstadoSimplificado(tle, observador, momento);
+        }
+
+        return CalcularEstado(PropagadorSgp4.Crear(tle), observador, momento);
+    }
+
+    /// <summary>
+    /// Calcula el estado con un propagador SGP4 ya inicializado (evita reinicializar en bucles de prediccion).
+    /// </summary>
+    /// <param name="propagador">Propagador inicializado.</param>
+    /// <param name="observador">Coordenadas del observador.</param>
+    /// <param name="momento">Fecha y hora UTC.</param>
+    /// <returns>Estado con velocidad radial.</returns>
+    public static EstadoDopplerSatelite CalcularEstado(PropagadorSgp4 propagador, Coordenadas observador, DateTime momento)
+    {
+        ArgumentNullException.ThrowIfNull(propagador);
+        VectorEstadoTeme vector = propagador.Propagar(momento);
+        return GeometriaObservador.Observar(vector, observador, momento);
+    }
+
+    private static EstadoDopplerSatelite CalcularEstadoSimplificado(Tle tle, Coordenadas observador, DateTime momento)
+    {
+        PosicionSatelite antes = CalcularPosicionSimplificada(tle, observador, momento.AddSeconds(-0.5));
+        PosicionSatelite ahora = CalcularPosicionSimplificada(tle, observador, momento);
+        PosicionSatelite despues = CalcularPosicionSimplificada(tle, observador, momento.AddSeconds(0.5));
+        return new EstadoDopplerSatelite(ahora, despues.Distancia - antes.Distancia, GeometriaObservador.AUtc(momento));
     }
 
     /// <summary>
     /// Calcula la posición de un satélite en un momento dado, vista desde un observador en tierra.
-    /// Implementación simplificada de SGP4 para satélites LEO.
+    /// Usa el propagador SGP4 completo (<see cref="PropagadorSgp4"/>); para órbitas de espacio profundo,
+    /// que SGP4 no cubre, recurre al modelo simplificado.
     /// </summary>
     /// <param name="tle">Elementos TLE del satélite.</param>
     /// <param name="observador">Coordenadas del observador en tierra.</param>
@@ -161,8 +276,31 @@ public sealed class CalculadorOrbital
             throw new ArgumentNullException(nameof(tle));
         }
 
+        if (!PropagadorSgp4.EsEspacioProfundo(tle))
+        {
+            return CalcularEstado(PropagadorSgp4.Crear(tle), observador, momento).Posicion;
+        }
+
+        return CalcularPosicionSimplificada(tle, observador, momento);
+    }
+
+    /// <summary>
+    /// Modelo kepleriano con perturbaciones seculares J2 usado antes del SGP4 completo. Se conserva como respaldo para
+    /// órbitas de espacio profundo y como referencia de comparación en los tests (Art. 5: no se elimina).
+    /// </summary>
+    /// <param name="tle">Elementos TLE del satélite.</param>
+    /// <param name="observador">Coordenadas del observador en tierra.</param>
+    /// <param name="momento">Fecha y hora UTC del cálculo.</param>
+    /// <returns>Posición del satélite relativa al observador.</returns>
+    public static PosicionSatelite CalcularPosicionSimplificada(Tle tle, Coordenadas observador, DateTime momento)
+    {
+        if (tle is null)
+        {
+            throw new ArgumentNullException(nameof(tle));
+        }
+
         // Tiempo transcurrido desde la época en minutos
-        double deltaMinutos = (momento.ToUniversalTime() - tle.Epoca).TotalMinutes;
+        double deltaMinutos = (GeometriaObservador.AUtc(momento) - tle.Epoca).TotalMinutes;
 
         // Elementos orbitales en radianes
         double inclinacion = tle.InclinacionGrados * ConstantesRadio.GradosARadianes;
@@ -280,7 +418,9 @@ public sealed class CalculadorOrbital
     }
 
     /// <summary>
-    /// Predice los pasos de un satélite sobre una ubicación en un rango de tiempo.
+    /// Predice los pasos de un satélite sobre una ubicación en un rango de tiempo. Muestrea cada 30 s y refina por
+    /// biseccion el inicio (AOS) y el fin (LOS) y por busqueda ternaria la elevacion maxima, de modo que el error de
+    /// los tiempos es de milisegundos respecto del propio modelo orbital.
     /// </summary>
     /// <param name="tle">Elementos TLE del satélite.</param>
     /// <param name="satelite">Datos del satélite amateur.</param>
@@ -308,80 +448,130 @@ public sealed class CalculadorOrbital
         }
 
         List<PasoSatelite> pasos = new();
+        DateTime inicio = GeometriaObservador.AUtc(desde);
+        DateTime fin = GeometriaObservador.AUtc(hasta);
+        PropagadorSgp4? propagador = PropagadorSgp4.EsEspacioProfundo(tle) ? null : PropagadorSgp4.Crear(tle);
 
-        // Paso de muestreo: 30 segundos para no perder pasos cortos
-        TimeSpan paso = TimeSpan.FromSeconds(30);
-        DateTime momentoActual = desde;
-
-        bool enPaso = false;
-        DateTime aosPaso = desde;
-        double elevacionMaxPaso = 0.0;
-        double azimutAosPaso = 0.0;
-        double ultimoAzimut = 0.0;
-
-        while (momentoActual <= hasta)
+        PosicionSatelite Posicionar(DateTime t)
         {
-            PosicionSatelite posicion = CalcularPosicion(tle, observador, momentoActual);
+            return propagador is null
+                ? CalcularPosicionSimplificada(tle, observador, t)
+                : CalcularEstado(propagador, observador, t).Posicion;
+        }
+
+        TimeSpan paso = TimeSpan.FromSeconds(30);
+        DateTime actual = inicio;
+        DateTime anterior = inicio;
+        bool enPaso = false;
+        DateTime aos = inicio;
+        DateTime tMaxMuestreo = inicio;
+        double elevacionMuestreo = -90.0;
+
+        while (actual <= fin)
+        {
+            PosicionSatelite posicion = Posicionar(actual);
 
             if (posicion.Elevacion > 0.0)
             {
                 if (!enPaso)
                 {
-                    // Inicio de paso
                     enPaso = true;
-                    aosPaso = momentoActual;
-                    elevacionMaxPaso = posicion.Elevacion;
-                    azimutAosPaso = posicion.Azimut;
+                    aos = actual == inicio ? inicio : BuscarCruce(Posicionar, anterior, actual, true);
+                    elevacionMuestreo = posicion.Elevacion;
+                    tMaxMuestreo = actual;
                 }
-                else
+                else if (posicion.Elevacion > elevacionMuestreo)
                 {
-                    if (posicion.Elevacion > elevacionMaxPaso)
-                    {
-                        elevacionMaxPaso = posicion.Elevacion;
-                    }
+                    elevacionMuestreo = posicion.Elevacion;
+                    tMaxMuestreo = actual;
                 }
-
-                ultimoAzimut = posicion.Azimut;
             }
             else if (enPaso)
             {
-                // Fin de paso
                 enPaso = false;
-
-                if (elevacionMaxPaso >= elevacionMinima)
-                {
-                    PasoSatelite pasoSatelite = new(
-                        satelite,
-                        aosPaso,
-                        momentoActual,
-                        elevacionMaxPaso,
-                        azimutAosPaso,
-                        ultimoAzimut);
-
-                    pasos.Add(pasoSatelite);
-                }
-
-                elevacionMaxPaso = 0.0;
+                DateTime los = BuscarCruce(Posicionar, anterior, actual, false);
+                AgregarPaso(pasos, satelite, Posicionar, aos, los, tMaxMuestreo, paso, elevacionMinima);
+                elevacionMuestreo = -90.0;
             }
 
-            momentoActual = momentoActual.Add(paso);
+            anterior = actual;
+            actual = actual.Add(paso);
         }
 
-        // Si terminamos dentro de un paso, cerrarlo
-        if (enPaso && elevacionMaxPaso >= elevacionMinima)
+        if (enPaso)
         {
-            PasoSatelite pasoSatelite = new(
-                satelite,
-                aosPaso,
-                hasta,
-                elevacionMaxPaso,
-                azimutAosPaso,
-                ultimoAzimut);
-
-            pasos.Add(pasoSatelite);
+            AgregarPaso(pasos, satelite, Posicionar, aos, fin, tMaxMuestreo, paso, elevacionMinima);
         }
 
         return pasos.AsReadOnly();
+    }
+
+    private static void AgregarPaso(
+        List<PasoSatelite> pasos,
+        SateliteAmateur satelite,
+        Func<DateTime, PosicionSatelite> posicionar,
+        DateTime aos,
+        DateTime los,
+        DateTime tMaxMuestreo,
+        TimeSpan paso,
+        double elevacionMinima)
+    {
+        if (los <= aos)
+        {
+            return;
+        }
+
+        DateTime a = tMaxMuestreo - paso < aos ? aos : tMaxMuestreo - paso;
+        DateTime b = tMaxMuestreo + paso > los ? los : tMaxMuestreo + paso;
+        for (int i = 0; i < 40; i++)
+        {
+            TimeSpan tercio = (b - a) / 3.0;
+            DateTime m1 = a + tercio;
+            DateTime m2 = b - tercio;
+            if (posicionar(m1).Elevacion < posicionar(m2).Elevacion)
+            {
+                a = m1;
+            }
+            else
+            {
+                b = m2;
+            }
+        }
+
+        double elevacionMaxima = Math.Max(posicionar(a + (b - a) / 2.0).Elevacion, Math.Max(posicionar(aos).Elevacion, posicionar(los).Elevacion));
+        if (elevacionMaxima < elevacionMinima)
+        {
+            return;
+        }
+
+        pasos.Add(new PasoSatelite(
+            satelite,
+            aos,
+            los,
+            Math.Min(90.0, elevacionMaxima),
+            posicionar(aos).Azimut,
+            posicionar(los).Azimut));
+    }
+
+    private static DateTime BuscarCruce(Func<DateTime, PosicionSatelite> posicionar, DateTime anterior, DateTime actual, bool subida)
+    {
+        // Biseccion del instante en que la elevacion cruza cero entre dos muestras consecutivas.
+        DateTime bajoHorizonte = subida ? anterior : actual;
+        DateTime sobreHorizonte = subida ? actual : anterior;
+        for (int i = 0; i < 24; i++)
+        {
+            DateTime medio = bajoHorizonte + (sobreHorizonte - bajoHorizonte) / 2.0;
+            if (posicionar(medio).Elevacion > 0.0)
+            {
+                sobreHorizonte = medio;
+            }
+            else
+            {
+                bajoHorizonte = medio;
+            }
+        }
+
+        return subida ? sobreHorizonte : bajoHorizonte;
     }
 
     /// <summary>

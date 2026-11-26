@@ -1,0 +1,7 @@
+@inject IStringLocalizer<RecursoEmergencias> LC
+@using System.Text.Json
+@{
+    // Textos de la pantalla de emergencias para el JavaScript (i18n es/en): salen de los mismos recursos que las vistas.
+    Dictionary<string, string> textosEmg = ClavesEmergencias.Todas.ToDictionary(clave => clave, clave => LC[clave].Value);
+}
+<script type="application/json" id="emg-textos">@Html.Raw(JsonSerializer.Serialize(textosEmg))</script>

@@ -1,0 +1,6 @@
+@using System.Text.Json
+@{
+    // Textos de la pantalla de Packet y APRS para el JavaScript (i18n es/en): salen de los mismos recursos que las vistas.
+    Dictionary<string, string> textosPkt = ClavesPacket.Todas.ToDictionary(clave => clave, clave => L[clave].Value);
+}
+<script type="application/json" id="pkt-textos">@Html.Raw(JsonSerializer.Serialize(textosPkt))</script>

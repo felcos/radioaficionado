@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Acc_Anuncio_Resumen" xml:space="preserve"><value>{0} more updates</value></data>
+  <data name="Acc_Apariencia_Ayuda" xml:space="preserve"><value>Changes apply immediately and are remembered in future sessions.</value></data>
+  <data name="Acc_Apariencia_Titulo" xml:space="preserve"><value>Text size, density and motion</value></data>
+  <data name="Acc_Atajo_Ayuda_Titulo" xml:space="preserve"><value>Keyboard shortcuts</value></data>
+  <data name="Acc_Atajo_Col_Accion" xml:space="preserve"><value>Action</value></data>
+  <data name="Acc_Atajo_Col_Atajo" xml:space="preserve"><value>Shortcut</value></data>
+  <data name="Acc_Atajo_Configurar" xml:space="preserve"><value>Change shortcuts</value></data>
+  <data name="Acc_Atajo_Paleta_Filtro" xml:space="preserve"><value>Type to filter the commands</value></data>
+  <data name="Acc_Atajo_Paleta_Titulo" xml:space="preserve"><value>Command palette</value></data>
+  <data name="Acc_Atajo_Paleta_Vacia" xml:space="preserve"><value>No command matches</value></data>
+  <data name="Acc_Atajo_Parada" xml:space="preserve"><value>Transmission stopped</value></data>
+  <data name="Acc_Atajo_Secuencia" xml:space="preserve"><value>{0}, waiting for the second key</value></data>
+  <data name="Acc_Atajo_Sin" xml:space="preserve"><value>No shortcut</value></data>
+  <data name="Acc_Atajos_Ayuda" xml:space="preserve"><value>Reassign any action. A shortcut is one key (F1, Escape), a combination (Ctrl+K) or two keys in a row (g o). The factory scheme is not changed: create your own, for example for contests. Press ? on any screen to see the shortcuts.</value></data>
+  <data name="Acc_Atajos_Cambiar" xml:space="preserve"><value>Capture</value></data>
+  <data name="Acc_Atajos_Col_Acciones" xml:space="preserve"><value>Actions</value></data>
+  <data name="Acc_Atajos_Conflictos" xml:space="preserve"><value>Scheme conflicts</value></data>
+  <data name="Acc_Atajos_Eliminar" xml:space="preserve"><value>Delete scheme</value></data>
+  <data name="Acc_Atajos_Escribir" xml:space="preserve"><value>Type the shortcut</value></data>
+  <data name="Acc_Atajos_Esquema" xml:space="preserve"><value>Scheme</value></data>
+  <data name="Acc_Atajos_Exportar" xml:space="preserve"><value>Export</value></data>
+  <data name="Acc_Atajos_Fabrica" xml:space="preserve"><value>This is the factory scheme and cannot be changed. Press "New scheme" to create an editable copy.</value></data>
+  <data name="Acc_Atajos_Importar" xml:space="preserve"><value>Import</value></data>
+  <data name="Acc_Atajos_Nuevo" xml:space="preserve"><value>New scheme</value></data>
+  <data name="Acc_Atajos_Quitar" xml:space="preserve"><value>Remove</value></data>
+  <data name="Acc_Atajos_Restaurar" xml:space="preserve"><value>Restore factory values</value></data>
+  <data name="Acc_Atajos_Titulo" xml:space="preserve"><value>Keyboard shortcuts</value></data>
+  <data name="Acc_Captura_Aceptar" xml:space="preserve"><value>Accept</value></data>
+  <data name="Acc_Captura_Ayuda" xml:space="preserve"><value>Press the key or combination (up to two in a row) in the box. Tab and Escape are not captured: to assign Escape, type it in the table.</value></data>
+  <data name="Acc_Captura_Cancelar" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Acc_Captura_Titulo" xml:space="preserve"><value>Capture shortcut</value></data>
+  <data name="Acc_Cargando" xml:space="preserve"><value>Loading preferences…</value></data>
+  <data name="Acc_Cerrar" xml:space="preserve"><value>Close</value></data>
+  <data name="Acc_Conflicto_Cancelar" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Acc_Conflicto_Sustituir" xml:space="preserve"><value>Replace</value></data>
+  <data name="Acc_Conflicto_Titulo" xml:space="preserve"><value>Shortcut conflict</value></data>
+  <data name="Acc_Consumo_Activar" xml:space="preserve"><value>Turn on the low-power profile</value></data>
+  <data name="Acc_Consumo_Ayuda" xml:space="preserve"><value>The low-power profile suits laptops on battery and modest computers.</value></data>
+  <data name="Acc_Consumo_Detalle" xml:space="preserve"><value>With the profile on: graphics at {0} frames per second at most, periodic queries spaced {1} times further apart, no animations or blur effects.</value></data>
+  <data name="Acc_Consumo_Titulo" xml:space="preserve"><value>Performance</value></data>
+  <data name="Acc_Densidad_Comoda" xml:space="preserve"><value>Comfortable</value></data>
+  <data name="Acc_Densidad_Compacta" xml:space="preserve"><value>Compact</value></data>
+  <data name="Acc_Densidad_Etiqueta" xml:space="preserve"><value>Interface density</value></data>
+  <data name="Acc_Estado_Aviso" xml:space="preserve"><value>Warning</value></data>
+  <data name="Acc_Estado_Conectado" xml:space="preserve"><value>Radio connected</value></data>
+  <data name="Acc_Estado_Correcto" xml:space="preserve"><value>OK</value></data>
+  <data name="Acc_Estado_Desconectado" xml:space="preserve"><value>Radio disconnected: {0}</value></data>
+  <data name="Acc_Estado_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Acc_Estado_Info" xml:space="preserve"><value>Information</value></data>
+  <data name="Acc_Estado_Recepcion" xml:space="preserve"><value>Receiving</value></data>
+  <data name="Acc_Estado_Transmitiendo" xml:space="preserve"><value>Transmitting</value></data>
+  <data name="Acc_Intro" xml:space="preserve"><value>Options to operate with the keyboard, a screen reader, speech and modest computers. Everything is saved on this computer.</value></data>
+  <data name="Acc_Js_AccionPara" xml:space="preserve"><value>Shortcut for action {0}</value></data>
+  <data name="Acc_Js_Asignado" xml:space="preserve"><value>{0}: shortcut {1}.</value></data>
+  <data name="Acc_Js_Capturando" xml:space="preserve"><value>Press the shortcut keys.</value></data>
+  <data name="Acc_Js_ConfirmarEliminar" xml:space="preserve"><value>Delete the scheme "{0}"?</value></data>
+  <data name="Acc_Js_Conflicto" xml:space="preserve"><value>The shortcut {0} is already used by: {1}. Do you want to remove it from there and assign it here?</value></data>
+  <data name="Acc_Js_ConflictoConDetalle" xml:space="preserve"><value>{0} and {1} share {2}</value></data>
+  <data name="Acc_Js_ErrorGuardar" xml:space="preserve"><value>Could not save.</value></data>
+  <data name="Acc_Js_ErrorRed" xml:space="preserve"><value>No connection to the local service.</value></data>
+  <data name="Acc_Js_EsquemaCreado" xml:space="preserve"><value>Scheme "{0}" created and activated.</value></data>
+  <data name="Acc_Js_EsquemaEliminado" xml:space="preserve"><value>Scheme "{0}" deleted.</value></data>
+  <data name="Acc_Js_Fabrica" xml:space="preserve"><value>The factory scheme cannot be changed: create a new scheme.</value></data>
+  <data name="Acc_Js_Guardado" xml:space="preserve"><value>Saved.</value></data>
+  <data name="Acc_Js_Igual" xml:space="preserve"><value>the same shortcut</value></data>
+  <data name="Acc_Js_ImportErrorFormato" xml:space="preserve"><value>The file is not in a valid format; nothing was changed.</value></data>
+  <data name="Acc_Js_ImportErrorTamano" xml:space="preserve"><value>The file is too large (maximum 64 KB).</value></data>
+  <data name="Acc_Js_ImportErrorVersion" xml:space="preserve"><value>The file is from a later version of the application.</value></data>
+  <data name="Acc_Js_Importado" xml:space="preserve"><value>Imported {0} schemes; {1} shortcuts ignored; {2} conflict warnings.</value></data>
+  <data name="Acc_Js_Invalido" xml:space="preserve"><value>The shortcut is not valid. Examples: F2, Ctrl+K, g o.</value></data>
+  <data name="Acc_Js_NombreEsquema" xml:space="preserve"><value>Name of the new scheme (for example, Contest):</value></data>
+  <data name="Acc_Js_Prefijo" xml:space="preserve"><value>one is the start of the other</value></data>
+  <data name="Acc_Js_PruebaAnuncio" xml:space="preserve"><value>This is a test announcement for the screen reader.</value></data>
+  <data name="Acc_Js_PruebaVoz" xml:space="preserve"><value>RadioAficionado voice test.</value></data>
+  <data name="Acc_Js_Quitado" xml:space="preserve"><value>{0}: no shortcut.</value></data>
+  <data name="Acc_Js_Reservado" xml:space="preserve"><value>That shortcut is reserved by the browser or the system and cannot be captured.</value></data>
+  <data name="Acc_Js_Restaurado" xml:space="preserve"><value>Factory values restored.</value></data>
+  <data name="Acc_Lector_Anuncios" xml:space="preserve"><value>Announce state changes</value></data>
+  <data name="Acc_Lector_Ayuda" xml:space="preserve"><value>Announces important changes (connection, errors, calls, decodes). If many arrive in a row they are summarised.</value></data>
+  <data name="Acc_Lector_Probar" xml:space="preserve"><value>Test an announcement</value></data>
+  <data name="Acc_Lector_Titulo" xml:space="preserve"><value>Screen reader</value></data>
+  <data name="Acc_Movimiento_Ayuda" xml:space="preserve"><value>Reducing removes animations and transitions; useful for dizziness or motion sensitivity.</value></data>
+  <data name="Acc_Movimiento_Etiqueta" xml:space="preserve"><value>Motion and animations</value></data>
+  <data name="Acc_Movimiento_Normal" xml:space="preserve"><value>Always normal</value></data>
+  <data name="Acc_Movimiento_Reducir" xml:space="preserve"><value>Always reduce</value></data>
+  <data name="Acc_Movimiento_Sistema" xml:space="preserve"><value>Follow the system</value></data>
+  <data name="Acc_Nav" xml:space="preserve"><value>Accessibility</value></data>
+  <data name="Acc_Navegacion_Principal" xml:space="preserve"><value>Main navigation</value></data>
+  <data name="Acc_Revision_Manual" xml:space="preserve"><value>Manual review pending: walk through the screens with a real screen reader (NVDA, Narrator, VoiceOver) and confirm the order and announcements make sense.</value></data>
+  <data name="Acc_SaltarAlContenido" xml:space="preserve"><value>Skip to main content</value></data>
+  <data name="Acc_Tema_Ayuda" xml:space="preserve"><value>Themes (light blue, dark, eye-friendly, high contrast and colour-blind friendly) are chosen in the sidebar selector.</value></data>
+  <data name="Acc_Tema_Cambiado" xml:space="preserve"><value>Theme: {0}</value></data>
+  <data name="Acc_Texto_Etiqueta" xml:space="preserve"><value>Text size</value></data>
+  <data name="Acc_Titulo" xml:space="preserve"><value>Accessibility</value></data>
+  <data name="Acc_Voz_Activar" xml:space="preserve"><value>Turn on spoken alerts</value></data>
+  <data name="Acc_Voz_AlertaDx" xml:space="preserve"><value>DX alert: {0}</value></data>
+  <data name="Acc_Voz_Ayuda" xml:space="preserve"><value>Uses the operating system voice, with no online services. A visual alert is always shown as well.</value></data>
+  <data name="Acc_Voz_Evento_AlertaDx" xml:space="preserve"><value>DX alert</value></data>
+  <data name="Acc_Voz_Evento_Llamada" xml:space="preserve"><value>Call received</value></data>
+  <data name="Acc_Voz_Evento_Mensaje" xml:space="preserve"><value>Message received</value></data>
+  <data name="Acc_Voz_Evento_Transmision" xml:space="preserve"><value>Switch to transmit and to receive</value></data>
+  <data name="Acc_Voz_Eventos" xml:space="preserve"><value>Events that are announced</value></data>
+  <data name="Acc_Voz_Llamada" xml:space="preserve"><value>Call from {0}</value></data>
+  <data name="Acc_Voz_Mensaje" xml:space="preserve"><value>Message received: {0}</value></data>
+  <data name="Acc_Voz_NoDisponible" xml:space="preserve"><value>This browser does not offer speech synthesis: only visual alerts will be shown.</value></data>
+  <data name="Acc_Voz_Probar" xml:space="preserve"><value>Test the voice</value></data>
+  <data name="Acc_Voz_Titulo" xml:space="preserve"><value>Spoken alerts</value></data>
+  <data name="Acc_Waterfall_Etiqueta" xml:space="preserve"><value>Spectrum waterfall: signal strength by frequency over time</value></data>
+  <data name="Acc_Waterfall_Resumen" xml:space="preserve"><value>Range {0} to {1} kHz. Strongest signal near {2} kHz, level {3} of 255.</value></data>
+  <data name="Cmd_AyudaAtajos" xml:space="preserve"><value>Show keyboard shortcuts</value></data>
+  <data name="Cmd_CambiarTema" xml:space="preserve"><value>Change theme</value></data>
+  <data name="Cmd_IrActivaciones" xml:space="preserve"><value>Go to POTA/SOTA</value></data>
+  <data name="Cmd_IrContest" xml:space="preserve"><value>Go to Contests</value></data>
+  <data name="Cmd_IrDxCluster" xml:space="preserve"><value>Go to DX Cluster</value></data>
+  <data name="Cmd_IrDxcc" xml:space="preserve"><value>Go to DXCC</value></data>
+  <data name="Cmd_IrEspectro" xml:space="preserve"><value>Go to Spectrum</value></data>
+  <data name="Cmd_IrHerramientas" xml:space="preserve"><value>Go to Tools</value></data>
+  <data name="Cmd_IrLogbook" xml:space="preserve"><value>Go to Logbook</value></data>
+  <data name="Cmd_IrMapa" xml:space="preserve"><value>Go to the QSO map</value></data>
+  <data name="Cmd_IrOperacion" xml:space="preserve"><value>Go to Operation</value></data>
+  <data name="Cmd_IrPropagacion" xml:space="preserve"><value>Go to Propagation</value></data>
+  <data name="Cmd_IrSatelites" xml:space="preserve"><value>Go to Satellites</value></data>
+  <data name="Cmd_PaletaComandos" xml:space="preserve"><value>Open the command palette</value></data>
+  <data name="Cmd_PararTx" xml:space="preserve"><value>Stop transmission</value></data>
+  <data name="Cmd_TxMensaje1" xml:space="preserve"><value>Transmit message 1</value></data>
+  <data name="Cmd_TxMensaje2" xml:space="preserve"><value>Transmit message 2</value></data>
+  <data name="Cmd_TxMensaje3" xml:space="preserve"><value>Transmit message 3</value></data>
+  <data name="Cmd_TxMensaje4" xml:space="preserve"><value>Transmit message 4</value></data>
+  <data name="Cmd_TxMensaje5" xml:space="preserve"><value>Transmit message 5</value></data>
+  <data name="Cmd_TxMensaje6" xml:space="preserve"><value>Transmit message 6</value></data>
+</root>

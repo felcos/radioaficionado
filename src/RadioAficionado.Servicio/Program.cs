@@ -1,13 +1,16 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Localization.Routing;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Serilog;
 using RadioAficionado.Aplicacion;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Infraestructura;
 using RadioAficionado.Infraestructura.Persistencia;
+using RadioAficionado.Infraestructura.Salud;
 using RadioAficionado.Infraestructura.Sqlite;
 using RadioAficionado.Nativo.Audio;
 using RadioAficionado.Nativo.Dsp;
@@ -16,8 +19,22 @@ using RadioAficionado.Nativo.Rig;
 using RadioAficionado.Nativo.Rotador;
 using RadioAficionado.Nativo.Sdr;
 using RadioAficionado.IA;
+using RadioAficionado.Servicio.Accesibilidad;
+using RadioAficionado.Servicio.Apariencia;
+using RadioAficionado.Servicio.Correo;
+using RadioAficionado.Servicio.Emergencias;
+using RadioAficionado.Servicio.ControlRig;
+using RadioAficionado.Servicio.EstacionCompartida;
 using RadioAficionado.Servicio.Hubs;
+using RadioAficionado.Servicio.Interoperabilidad;
 using RadioAficionado.Servicio.Remoto;
+using RadioAficionado.Servicio.Satelites;
+using RadioAficionado.Servicio.Calidad;
+using RadioAficionado.Servicio.HerramientasExtra;
+using RadioAficionado.Servicio.ServiciosLinea;
+using RadioAficionado.Servicio.Demo;
+using RadioAficionado.Servicio.Packet;
+using RadioAficionado.Servicio.Sdr;
 using RadioAficionado.Servicio.Servicios;
 
 // Configurar Serilog
@@ -43,12 +60,17 @@ try
     // ------------------------------------------------------------------
     // Localizacion (i18n)
     // ------------------------------------------------------------------
-    builder.Services.AddLocalization(opciones => opciones.ResourcesPath = "Resources");
+    // Sin ResourcesPath: el marcador RecursoCompartido ya vive en la carpeta Resources y su nombre completo
+    // (RadioAficionado.Servicio.Resources.RecursoCompartido) coincide con el recurso incrustado. Con
+    // ResourcesPath = "Resources" el localizador buscaba "...Resources.Resources.RecursoCompartido", no
+    // encontraba nada y las vistas mostraban las claves (Nav_Logbook...) en vez de los textos.
+    RadioAficionado.Servicio.Idiomas.ConfiguracionIdiomasServicio.AgregarLocalizacionServicio(builder.Services, builder.Environment.IsDevelopment(), builder.Configuration);
 
     // ------------------------------------------------------------------
     // Servicios MVC + SignalR
     // ------------------------------------------------------------------
-    builder.Services.AddControllersWithViews()
+    builder.Services.AddScoped<RadioAficionado.Servicio.Idiomas.FiltroIdiomaGuardado>();
+    builder.Services.AddControllersWithViews(opciones => opciones.Filters.AddService<RadioAficionado.Servicio.Idiomas.FiltroIdiomaGuardado>())
         .AddViewLocalization()
         .AddDataAnnotationsLocalization();
     builder.Services.AddSignalR();
@@ -78,22 +100,111 @@ try
     // ------------------------------------------------------------------
     // Servicio de estado de operacion (singleton - estado global del rig)
     // ------------------------------------------------------------------
+    // Control de radio: catalogo Hamlib, motor rigctld, perfiles, conexion unica y diagnostico (PRP control-rig-hamlib)
+    builder.Services.AgregarControlRigServicio(builder.Configuration);
+    // Estacion compartida con roles: politica local firmada, turnos, cuotas, corte y guardia de terceros (PRP estacion-compartida-roles)
+    builder.Services.AgregarEstacionCompartidaServicio(builder.Configuration);
+    // Seguimiento de satelites: Doppler automatico, rotor, alertas de pasos (PRP satelites-doppler-rotor)
+    builder.Services.AgregarSeguimientoSatelites(builder.Configuration);
+    builder.Services.AgregarCalidadDecodificadores(builder.Configuration);
+    builder.Services.AgregarAccesibilidad(builder.Configuration);
+    // Plataforma: paquetes de configuracion, copias con restaurar, credenciales locales, diagnostico, extensiones, actualizador, telemetria y webhooks (PRP plataforma-accesibilidad). Lo que sale a la red arranca desactivado.
+    RadioAficionado.Servicio.Plataforma.ConfiguracionPlataformaServicio.AgregarPlataforma(builder.Services, builder.Configuration);
+    // Apariencia avanzada: programacion del tema, temas propios importados (PRP sistema-temas-ux, Fase 7)
+    builder.Services.AgregarApariencia(builder.Configuration);
+    // Herramientas extra: memorias de radio, calculadoras de antena y linea, SatDump y simulador NEC opcionales (PRP herramientas-extra)
+    builder.Services.AgregarHerramientasExtra(builder.Configuration);
+    // Modo demo y sesiones: radio, audio y libro simulados, grabacion y reproduccion, kiosco (PRP modo-demo-grabacion). Va despues del audio y la infraestructura: decora IAudioPipeline e IRepositorioQso.
+    builder.Services.AgregarModoDemo(builder.Configuration);
+    // Packet y APRS por radio: KISS/AGW, transmision controlada, mensajes, baliza, digipeater e iGate opcionales (PRP packet-kiss-direwolf)
+    builder.Services.AgregarPacket(builder.Configuration);
+    // SDR avanzado: receptores virtuales, grabacion, fuentes por red y comparticion con invitados (PRP sdr-avanzado)
+    builder.Services.AgregarSdrServicio(builder.Configuration);
+    // Correo de radio (Winlink): buzon propio solo SQLite, pasarela Pat externa, sesiones y servidor simulado (PRP winlink)
+    builder.Services.AgregarCorreoServicio(builder.Configuration);
+
+    // Emergencias (EmComm): formularios, cola de mensajes, registro de red, modo emergencia y acceso por PIN (PRP emergencias). Contexto solo SQLite.
+    builder.Services.AgregarEmergenciasServicio(builder.Configuration);
+    // Servicios en linea: indicativos (QRZ, HamQTH), calendario de concursos, spots POTA y SOTA, premios adicionales y alertas ampliadas (PRP servicios-en-linea). Todo desactivado hasta que el usuario lo activa.
+    builder.Services.AgregarServiciosEnLineaServicio();
     builder.Services.AddSingleton<ServicioEstadoOperacion>();
     builder.Services.AddSingleton<IServicioOperacionDigital, ServicioOperacionDigital>();
-    builder.Services.AddHostedService<ServidorUdpWsjtx>();
-    builder.Services.AddHostedService<ClienteDxClusterTelnet>();
+    // Interoperabilidad del log (PRP interoperabilidad-log). El antiguo ServidorUdpWsjtx (un solo socket en el 2237 con difusion
+    // a la red) se conserva en el codigo pero ya no se registra: lo sustituyen el emisor y el receptor, que usan puertos y
+    // destinos configurables (ver PENDIENTES.md: propuesta de borrado).
+    builder.Services.AddSingleton<ProveedorAjustesInterop>();
+    builder.Services.AddSingleton<MonitorUdp>();
+    builder.Services.AddSingleton<RegistroModoDemo>();
+    builder.Services.AddSingleton<RegistradorEntregas>();
+    builder.Services.AddSingleton<ProcesadorMensajesUdp>();
+    builder.Services.AddSingleton<GrabadorUdp>(proveedor => new GrabadorUdp(proveedor.GetRequiredService<MonitorUdp>()));
+    builder.Services.AddSingleton<ReproductorUdp>();
+    builder.Services.AddSingleton<ServicioRespuestaRoster>();
+    builder.Services.AddSingleton<ReceptorUdpWsjtx>();
+    builder.Services.AddHostedService(proveedor => proveedor.GetRequiredService<ReceptorUdpWsjtx>());
+    builder.Services.AddSingleton<EmisorUdpWsjtx>();
+    builder.Services.AddHostedService(proveedor => proveedor.GetRequiredService<EmisorUdpWsjtx>());
+    builder.Services.AddHostedService<ServicioN1mm>();
+    builder.Services.AddHostedService<ServicioRosterEnVivo>();
+    builder.Services.AddHostedService<PuenteRosterSignalR>();
+    builder.Services.AddSingleton<ServicioAutomatizacionWavelog>();
+    builder.Services.AddHostedService(proveedor => proveedor.GetRequiredService<ServicioAutomatizacionWavelog>());
+    builder.Services.AddSingleton<VigilanteCarpetaAdif>(proveedor => new VigilanteCarpetaAdif(
+        proveedor.GetRequiredService<ProveedorAjustesInterop>(),
+        proveedor.GetRequiredService<IServiceScopeFactory>(),
+        proveedor.GetRequiredService<ILogger<VigilanteCarpetaAdif>>()));
+    builder.Services.AddHostedService(proveedor => proveedor.GetRequiredService<VigilanteCarpetaAdif>());
+    builder.Services.AddSingleton<ClienteDxClusterTelnet>();
+    builder.Services.AddHostedService(proveedor => proveedor.GetRequiredService<ClienteDxClusterTelnet>());
+    builder.Services.AddHostedService<ServicioAutomatizacionConfirmaciones>();
 
     // ------------------------------------------------------------------
     // Conexion remota al servidor web (tunelado SignalR)
     // ------------------------------------------------------------------
     builder.Services.Configure<ConfiguracionRemoto>(
         builder.Configuration.GetSection("Remoto"));
-    builder.Services.AddHostedService<ClienteRelaySignalR>();
+    builder.Services.AddSingleton<ClienteRelaySignalR>();
+    builder.Services.AddHostedService(proveedor => proveedor.GetRequiredService<ClienteRelaySignalR>());
 
     // ------------------------------------------------------------------
     // Health check para el lanzador WebView2
     // ------------------------------------------------------------------
-    builder.Services.AddHealthChecks();
+    // Comprobaciones reales (PRP saneamiento-tecnico, Fase 5): la base de datos decide "no disponible";
+    // DX Cluster, relay con la Web y motor de radio solo pueden dejarlo en "degradado". Las respuestas son texto minimo.
+    builder.Services.AddHealthChecks()
+        .Add(new HealthCheckRegistration(
+            "base-de-datos",
+            proveedor => ComprobacionBaseDeDatos.Crear(proveedor),
+            HealthStatus.Unhealthy,
+            new[] { "ready" },
+            ComprobacionBaseDeDatos.LimitePorDefecto))
+        .Add(new HealthCheckRegistration(
+            "dx-cluster",
+            proveedor =>
+            {
+                ClienteDxClusterTelnet dx = proveedor.GetRequiredService<ClienteDxClusterTelnet>();
+                return new ComprobacionServicioOpcional("DX Cluster", () => !dx.EstaConfigurado || dx.EstaConectado);
+            },
+            HealthStatus.Degraded,
+            new[] { "ready", "opcional" }))
+        .Add(new HealthCheckRegistration(
+            "relay-web",
+            proveedor =>
+            {
+                ClienteRelaySignalR relay = proveedor.GetRequiredService<ClienteRelaySignalR>();
+                return new ComprobacionServicioOpcional("Relay con la Web", () => !relay.EstaHabilitado || relay.EstaConectado);
+            },
+            HealthStatus.Degraded,
+            new[] { "ready", "opcional" }))
+        .Add(new HealthCheckRegistration(
+            "motor-de-radio",
+            proveedor =>
+            {
+                IControlRig rig = proveedor.GetRequiredService<IControlRig>();
+                return new ComprobacionServicioOpcional("Motor de radio", () => rig.EstaConectado);
+            },
+            HealthStatus.Degraded,
+            new[] { "ready", "opcional" }));
 
     // ------------------------------------------------------------------
     // Kestrel en puerto 5200 por defecto
@@ -136,28 +247,19 @@ try
     // ------------------------------------------------------------------
     // Middleware
     // ------------------------------------------------------------------
+    // Seguridad local: rechaza Host y Origin ajenos (reasignacion de DNS y secuestro de WebSocket desde otras paginas). Debe ir primero.
+    // Acceso a emergencias desde la red local con PIN (lista cerrada de rutas): va antes de la proteccion local, que respeta su validacion.
+    app.UseMiddleware<RadioAficionado.Servicio.Emergencias.AccesoEmergenciasMiddleware>();
+    app.UseMiddleware<RadioAficionado.Servicio.Seguridad.ProteccionLocalMiddleware>();
+    // Credencial local con permisos para programas externos y proteccion de escrituras frente a paginas ajenas (solo /api/*; PRP plataforma-accesibilidad)
+    app.UseMiddleware<RadioAficionado.Servicio.Plataforma.CredencialLocalMiddleware>();
+
     app.UseStaticFiles();
     app.UseRouting();
 
-    // Localizacion: es (por defecto) y en, detectado por ruta
-    CultureInfo culturaEs = new CultureInfo("es");
-    CultureInfo culturaEn = new CultureInfo("en");
-    List<CultureInfo> culturasSoportadas = new List<CultureInfo> { culturaEs, culturaEn };
-
-    RequestLocalizationOptions opcionesLocalizacion = new RequestLocalizationOptions
-    {
-        DefaultRequestCulture = new RequestCulture(culturaEs),
-        SupportedCultures = culturasSoportadas,
-        SupportedUICultures = culturasSoportadas
-    };
-
-    opcionesLocalizacion.RequestCultureProviders.Insert(0, new RouteDataRequestCultureProvider
-    {
-        RouteDataStringKey = "cultura",
-        UIRouteDataStringKey = "cultura"
-    });
-
-    app.UseRequestLocalization(opcionesLocalizacion);
+    // Localizacion: culturas soportadas y por defecto derivadas del registro de idiomas (PRP i18n-web), detectado por ruta
+    RadioAficionado.Compartido.Idiomas.RegistroIdiomas registroIdiomas = app.Services.GetRequiredService<RadioAficionado.Compartido.Idiomas.RegistroIdiomas>();
+    app.UseRequestLocalization(RadioAficionado.Servicio.Idiomas.ConfiguracionIdiomasServicio.CrearOpciones(registroIdiomas));
 
     // Correlation ID: adjunta el identificador de traza de cada request a los logs (Art. 17)
     app.Use(async (contexto, siguiente) =>
@@ -173,17 +275,27 @@ try
     // ------------------------------------------------------------------
     // Endpoints
     // ------------------------------------------------------------------
-    app.MapHealthChecks("/health");
+    // /health: compatible con el Lanzador (200 salvo que la base de datos no responda). /health/live: el proceso responde.
+    // /health/ready: todas las comprobaciones. El cuerpo es solo "Healthy", "Degraded" o "Unhealthy" (sin detalles).
+    app.MapHealthChecks("/health", new HealthCheckOptions { Predicate = registro => registro.Tags.Contains("ready") });
+    app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
+    app.MapHealthChecks("/health/ready", new HealthCheckOptions { Predicate = registro => registro.Tags.Contains("ready") });
 
     app.MapHub<HubRig>("/hubs/rig");
     app.MapHub<HubWaterfall>("/hubs/waterfall");
     app.MapHub<HubDecodificaciones>("/hubs/decodificaciones");
     app.MapHub<HubEstado>("/hubs/estado");
+    app.MapHub<HubRoster>("/hubs/roster");
+    app.MapHub<HubSeguimiento>("/hubs/seguimiento");
+    app.MapHub<HubPacket>("/hubs/packet");
+    app.MapHub<HubSdr>("/hubs/sdr");
+    app.MapHub<HubCorreo>("/hubs/correo");
+    app.MapHub<HubEmergencias>("/hubs/emergencias");
 
     // Ruta con prefijo de cultura: /es/Operacion/Index, /en/Operacion/Index
     app.MapControllerRoute(
         name: "localizada",
-        pattern: "{cultura:regex(^(es|en)$)}/{controller=Operacion}/{action=Index}/{id?}");
+        pattern: "{cultura:regex(" + registroIdiomas.ExpresionRutaCultura + ")}/{controller=Operacion}/{action=Index}/{id?}");
 
     // Ruta sin prefijo de cultura (espanol por defecto)
     app.MapControllerRoute(

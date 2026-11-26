@@ -52,7 +52,7 @@ const SolarDashboard = (function () {
             .then(function (datos) {
                 const sfi = datos.Flux || '--';
                 setValorConClase('solar-sfi', sfi, { bueno: 150, regular: 90, invertido: false });
-                setTexto('solar-actualizacion', datos.TimeStamp ? 'Actualizado: ' + datos.TimeStamp + ' UTC' : '');
+                setTexto('solar-actualizacion', datos.TimeStamp ? RA.i18n.t('js.solar.actualizado', { fecha: datos.TimeStamp }) : '');
                 estimarCondicionesBandas(parseFloat(sfi));
             })
             .catch(function () {
@@ -177,7 +177,7 @@ const SolarDashboard = (function () {
         }
 
         const contexto = canvas.getContext('2d');
-        graficoBandas = new Chart(contexto, {
+        graficoBandas = RaTemas.registrarGrafico(new Chart(contexto, {
             type: 'bar',
             data: {
                 labels: etiquetas,
@@ -185,15 +185,15 @@ const SolarDashboard = (function () {
                     {
                         label: 'Dia',
                         data: datosDia,
-                        backgroundColor: 'rgba(34, 197, 94, 0.7)',
-                        borderColor: 'rgba(34, 197, 94, 1)',
+                        raSerie: 2,
+                        raOpacidad: 0.7,
                         borderWidth: 1
                     },
                     {
                         label: 'Noche',
                         data: datosNoche,
-                        backgroundColor: 'rgba(59, 130, 246, 0.7)',
-                        borderColor: 'rgba(59, 130, 246, 1)',
+                        raSerie: 4,
+                        raOpacidad: 0.7,
                         borderWidth: 1
                     }
                 ]
@@ -202,7 +202,7 @@ const SolarDashboard = (function () {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: { labels: { color: '#c9d1d9', font: { size: 11 } } },
+                    legend: { labels: { font: { size: 11 } } },
                     tooltip: {
                         callbacks: {
                             label: function (ctx) {
@@ -213,21 +213,21 @@ const SolarDashboard = (function () {
                     }
                 },
                 scales: {
-                    x: { ticks: { color: '#8b949e', font: { size: 10 } }, grid: { color: '#21262d' } },
+                    x: { ticks: { font: { size: 10 } }, grid: {} },
                     y: {
                         min: 0, max: 3,
                         ticks: {
-                            stepSize: 1, color: '#8b949e', font: { size: 10 },
+                            stepSize: 1, font: { size: 10 },
                             callback: function (v) {
                                 const mapa = { 0: 'Cerrada', 1: 'Pobre', 2: 'Regular', 3: 'Buena' };
                                 return mapa[v] || v;
                             }
                         },
-                        grid: { color: '#21262d' }
+                        grid: {}
                     }
                 }
             }
-        });
+        }));
     }
 
     function cargarHistorico() {
@@ -262,15 +262,15 @@ const SolarDashboard = (function () {
         }
 
         const contexto = canvas.getContext('2d');
-        graficoHistorico = new Chart(contexto, {
+        graficoHistorico = RaTemas.registrarGrafico(new Chart(contexto, {
             type: 'line',
             data: {
                 labels: etiquetas,
                 datasets: [{
-                    label: 'SFI (30 dias)',
+                    label: RA.i18n.t('js.solar.sfi30'),
                     data: valores,
-                    borderColor: '#22c55e',
-                    backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                    raSerie: 2,
+                        raOpacidad: 0.1,
                     fill: true,
                     tension: 0.3,
                     pointRadius: 2,
@@ -281,18 +281,19 @@ const SolarDashboard = (function () {
                 responsive: true,
                 maintainAspectRatio: false,
                 interaction: { mode: 'index', intersect: false },
-                plugins: { legend: { labels: { color: '#c9d1d9', font: { size: 11 } } } },
+                plugins: { legend: { labels: { font: { size: 11 } } } },
                 scales: {
-                    x: { ticks: { color: '#8b949e', font: { size: 9 }, maxRotation: 45 }, grid: { color: '#21262d' } },
+                    x: { ticks: { font: { size: 9 }, maxRotation: 45 }, grid: {} },
                     y: {
                         position: 'left',
-                        title: { display: true, text: 'SFI', color: '#22c55e' },
-                        ticks: { color: '#22c55e', font: { size: 10 } },
-                        grid: { color: '#21262d' }
+                        raSerie: 2,
+                        title: { display: true, text: 'SFI' },
+                        ticks: { font: { size: 10 } },
+                        grid: {}
                     }
                 }
             }
-        });
+        }));
     }
 
     function cargarAlertas() {
@@ -304,7 +305,7 @@ const SolarDashboard = (function () {
                 contenedor.innerHTML = '';
 
                 if (!datos || datos.length === 0) {
-                    contenedor.innerHTML = '<div class="text-muted">Sin alertas activas</div>';
+                    contenedor.innerHTML = '<div class="text-muted">' + RA.i18n.t('js.solar.sinAlertas') + '</div>';
                     return;
                 }
 
@@ -314,7 +315,7 @@ const SolarDashboard = (function () {
                     const div = document.createElement('div');
                     div.className = 'mb-2 p-2 border border-warning rounded small';
                     const mensaje = alerta.message || alerta.producto || '';
-                    const primeraLinea = mensaje.split('\n')[0] || 'Alerta NOAA';
+                    const primeraLinea = mensaje.split('\n')[0] || RA.i18n.t('js.solar.alertaNoaa');
 
                     // Construir con nodos de texto: los datos provienen de NOAA (externos),
                     // usar textContent evita inyeccion de HTML/script (XSS).
@@ -334,7 +335,7 @@ const SolarDashboard = (function () {
             .catch(function () {
                 const contenedor = document.getElementById('solar-alertas');
                 if (contenedor) {
-                    contenedor.innerHTML = '<div class="text-muted">No se pudieron cargar las alertas</div>';
+                    contenedor.innerHTML = '<div class="text-muted">' + RA.i18n.t('js.solar.errorAlertas') + '</div>';
                 }
             });
     }

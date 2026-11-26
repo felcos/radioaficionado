@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Demo_Actividad_Vacia" xml:space="preserve"><value>Aun no hay decodificaciones. Inicia la demo.</value></data>
+  <data name="Demo_Aviso_Demo" xml:space="preserve"><value>Modo demo: radio, senales y contactos simulados. Nada se transmite ni se envia al exterior.</value></data>
+  <data name="Demo_Aviso_EventosTruncados" xml:space="preserve"><value>Los eventos terminan de forma brusca: se abre hasta el ultimo valido.</value></data>
+  <data name="Demo_Aviso_HuellaNoCoincide" xml:space="preserve"><value>Parte de la sesion esta danada: se abre solo lo valido.</value></data>
+  <data name="Demo_Aviso_ParteSinHuella" xml:space="preserve"><value>Hay una parte sin huella en el manifiesto.</value></data>
+  <data name="Demo_Aviso_Remota" xml:space="preserve"><value>Demostracion a distancia activa: la Web recibe el estado marcado como simulado.</value></data>
+  <data name="Demo_Aviso_Reproduccion" xml:space="preserve"><value>Reproduccion de una sesion grabada: todo lo que ves es simulado.</value></data>
+  <data name="Demo_Aviso_Salir" xml:space="preserve"><value>Salir del modo demo</value></data>
+  <data name="Demo_Aviso_SesionMigrada" xml:space="preserve"><value>La sesion era de una version anterior del formato y se ha migrado.</value></data>
+  <data name="Demo_Aviso_Simulado" xml:space="preserve"><value>SIMULADO</value></data>
+  <data name="Demo_Ayuda_Texto" xml:space="preserve"><value>Prueba la aplicacion completa sin radio, sin antena y sin tarjeta de sonido: una radio simulada, una banda con senales sinteticas y estaciones virtuales que contestan. Nada de lo simulado llega a la radio real, al libro de contactos real ni a ningun servicio externo. Tambien puedes grabar sesiones, reproducirlas con control de tiempo y exportarlas.</value></data>
+  <data name="Demo_Ayuda_Titulo" xml:space="preserve"><value>Que es el modo demo</value></data>
+  <data name="Demo_Bib_Avisos" xml:space="preserve"><value>Avisos al abrir: {0}</value></data>
+  <data name="Demo_Bib_Borrada" xml:space="preserve"><value>Sesion borrada.</value></data>
+  <data name="Demo_Bib_Borrar" xml:space="preserve"><value>Borrar</value></data>
+  <data name="Demo_Bib_Buscar" xml:space="preserve"><value>Buscar por nombre, etiqueta o fecha</value></data>
+  <data name="Demo_Bib_Col_Acciones" xml:space="preserve"><value>Acciones</value></data>
+  <data name="Demo_Bib_Col_Duracion" xml:space="preserve"><value>Duracion</value></data>
+  <data name="Demo_Bib_Col_Fecha" xml:space="preserve"><value>Inicio UTC</value></data>
+  <data name="Demo_Bib_Col_Nombre" xml:space="preserve"><value>Nombre</value></data>
+  <data name="Demo_Bib_Col_Origen" xml:space="preserve"><value>Origen</value></data>
+  <data name="Demo_Bib_Col_Tamano" xml:space="preserve"><value>Tamano</value></data>
+  <data name="Demo_Bib_ConfirmarBorrar" xml:space="preserve"><value>Vas a borrar la sesion "{0}". No se puede deshacer. Continuar?</value></data>
+  <data name="Demo_Bib_Cuota" xml:space="preserve"><value>Espacio usado: {0} de {1}</value></data>
+  <data name="Demo_Bib_CuotaSuperada" xml:space="preserve"><value>Se supero la cuota de espacio. Puedes borrar las sesiones mas antiguas (nada se borra sin confirmar).</value></data>
+  <data name="Demo_Bib_Importada" xml:space="preserve"><value>Sesion importada.</value></data>
+  <data name="Demo_Bib_Importar" xml:space="preserve"><value>Importar sesion (.rasesion)</value></data>
+  <data name="Demo_Bib_Recuperada" xml:space="preserve"><value>Sesion recuperada hasta el ultimo evento valido.</value></data>
+  <data name="Demo_Bib_Recuperar" xml:space="preserve"><value>Recuperar</value></data>
+  <data name="Demo_Bib_Reproducir" xml:space="preserve"><value>Reproducir</value></data>
+  <data name="Demo_Bib_SinCerrar" xml:space="preserve"><value>sin cerrar (recuperable)</value></data>
+  <data name="Demo_Bib_SinCuota" xml:space="preserve"><value>sin limite</value></data>
+  <data name="Demo_Bib_Vacia" xml:space="preserve"><value>No hay sesiones guardadas todavia. Graba una o importa un archivo .rasesion.</value></data>
+  <data name="Demo_Cargando" xml:space="preserve"><value>Cargando...</value></data>
+  <data name="Demo_Col_Cuadricula" xml:space="preserve"><value>Cuadricula</value></data>
+  <data name="Demo_Col_Enviado" xml:space="preserve"><value>Enviado</value></data>
+  <data name="Demo_Col_Estacion" xml:space="preserve"><value>Estacion</value></data>
+  <data name="Demo_Col_Hora" xml:space="preserve"><value>Hora UTC</value></data>
+  <data name="Demo_Col_Recibido" xml:space="preserve"><value>Recibido</value></data>
+  <data name="Demo_Contactos_Adif" xml:space="preserve"><value>Exportar practica en ADIF</value></data>
+  <data name="Demo_Contactos_Aviso" xml:space="preserve"><value>Estos contactos no se mezclan con el libro real. Se borran al salir de la demo: exportalos antes.</value></data>
+  <data name="Demo_Contactos_Titulo" xml:space="preserve"><value>Libro de practica</value></data>
+  <data name="Demo_Contactos_Vacio" xml:space="preserve"><value>Todavia no hay contactos de practica.</value></data>
+  <data name="Demo_Cuadricula" xml:space="preserve"><value>Cuadricula propia</value></data>
+  <data name="Demo_Dif_Aplicada" xml:space="preserve"><value>Dificultad aplicada: la banda se adapta en el siguiente periodo.</value></data>
+  <data name="Demo_Dif_Aplicar" xml:space="preserve"><value>Aplicar sin reiniciar</value></data>
+  <data name="Demo_Dif_Deriva" xml:space="preserve"><value>Deriva de frecuencia (Hz)</value></data>
+  <data name="Demo_Dif_Desvanecimiento" xml:space="preserve"><value>Desvanecimientos (0 a 1)</value></data>
+  <data name="Demo_Dif_Estaciones" xml:space="preserve"><value>Estaciones por periodo</value></data>
+  <data name="Demo_Dif_Interferencia" xml:space="preserve"><value>Interferencias (0 a 1)</value></data>
+  <data name="Demo_Dif_Propagacion" xml:space="preserve"><value>Propagacion simulada (aperturas y cierres de banda)</value></data>
+  <data name="Demo_Dif_SnrMax" xml:space="preserve"><value>SNR maxima (dB)</value></data>
+  <data name="Demo_Dif_SnrMin" xml:space="preserve"><value>SNR minima (dB)</value></data>
+  <data name="Demo_Err_ArchivoCorrupto" xml:space="preserve"><value>El archivo esta danado o no es una sesion valida.</value></data>
+  <data name="Demo_Err_AvisoAudio" xml:space="preserve"><value>El audio puede contener tu indicativo codificado: acepta el aviso o excluye el audio.</value></data>
+  <data name="Demo_Err_BloqueadoEnDemo" xml:space="preserve"><value>Modo demo activo: esta operacion esta bloqueada. Sal de la demo primero.</value></data>
+  <data name="Demo_Err_ClaveIncorrecta" xml:space="preserve"><value>Clave incorrecta.</value></data>
+  <data name="Demo_Err_ContactoEnCurso" xml:space="preserve"><value>Hay un contacto real en curso: terminalo antes de entrar en demo.</value></data>
+  <data name="Demo_Err_DemasiadosFicheros" xml:space="preserve"><value>El archivo tiene demasiadas partes y se ha rechazado.</value></data>
+  <data name="Demo_Err_DiscoInsuficiente" xml:space="preserve"><value>Espacio insuficiente para grabar.</value></data>
+  <data name="Demo_Err_EscenarioNoEncontrado" xml:space="preserve"><value>Escenario no encontrado.</value></data>
+  <data name="Demo_Err_EventosInvalidos" xml:space="preserve"><value>Los eventos de la sesion no son validos.</value></data>
+  <data name="Demo_Err_FaltaConfirmacion" xml:space="preserve"><value>Confirma la operacion para continuar.</value></data>
+  <data name="Demo_Err_HuellaNoCoincide" xml:space="preserve"><value>La sesion esta danada o modificada: el contenido no coincide con sus huellas.</value></data>
+  <data name="Demo_Err_IndicativoNecesario" xml:space="preserve"><value>Hace falta el indicativo propio para anonimizar.</value></data>
+  <data name="Demo_Err_KioscoActivo" xml:space="preserve"><value>El modo kiosco ya esta en marcha.</value></data>
+  <data name="Demo_Err_ManifiestoInvalido" xml:space="preserve"><value>El manifiesto de la sesion no es valido.</value></data>
+  <data name="Demo_Err_NoActiva" xml:space="preserve"><value>No hay una demo en marcha.</value></data>
+  <data name="Demo_Err_NoGrabando" xml:space="preserve"><value>No hay ninguna grabacion en curso.</value></data>
+  <data name="Demo_Err_ParametrosInvalidos" xml:space="preserve"><value>Parametros no validos.</value></data>
+  <data name="Demo_Err_RutaSospechosa" xml:space="preserve"><value>El archivo contiene rutas sospechosas y se ha rechazado.</value></data>
+  <data name="Demo_Err_SesionNoEncontrada" xml:space="preserve"><value>Sesion no encontrada.</value></data>
+  <data name="Demo_Err_SesionSinManifiesto" xml:space="preserve"><value>El archivo no tiene manifiesto: no es una sesion.</value></data>
+  <data name="Demo_Err_SinSesionAbierta" xml:space="preserve"><value>No hay ninguna sesion abierta.</value></data>
+  <data name="Demo_Err_TamanoDesproporcionado" xml:space="preserve"><value>El archivo es demasiado grande o desproporcionado y se ha rechazado.</value></data>
+  <data name="Demo_Err_Transmitiendo" xml:space="preserve"><value>El transmisor real esta activo: liberalo antes de entrar en demo.</value></data>
+  <data name="Demo_Err_VersionNoSoportada" xml:space="preserve"><value>La sesion es de una version mas nueva del formato: actualiza la aplicacion.</value></data>
+  <data name="Demo_Err_YaActiva" xml:space="preserve"><value>Ya hay una demo o una reproduccion en curso.</value></data>
+  <data name="Demo_Err_YaGrabando" xml:space="preserve"><value>Ya hay una grabacion en curso.</value></data>
+  <data name="Demo_Esc_banda-casi-vacia" xml:space="preserve"><value>Banda casi vacia con ruido</value></data>
+  <data name="Demo_Esc_fallo-radio" xml:space="preserve"><value>Fallo del radio</value></data>
+  <data name="Demo_Esc_ft4-concurso" xml:space="preserve"><value>FT4 de concurso</value></data>
+  <data name="Demo_Esc_ft8-concurrida-20m" xml:space="preserve"><value>Banda FT8 concurrida en 20 m</value></data>
+  <data name="Demo_Esc_llamada-general-avalancha" xml:space="preserve"><value>Llamada general con avalancha</value></data>
+  <data name="Demo_Esc_primer-contacto" xml:space="preserve"><value>Primer contacto guiado</value></data>
+  <data name="Demo_Esc_ruido-interferencias" xml:space="preserve"><value>Mucho ruido e interferencias</value></data>
+  <data name="Demo_Escenario" xml:space="preserve"><value>Escenario</value></data>
+  <data name="Demo_Est_Audio" xml:space="preserve"><value>Audio sintetico</value></data>
+  <data name="Demo_Est_Contactos" xml:space="preserve"><value>Contactos de practica</value></data>
+  <data name="Demo_Est_Demo" xml:space="preserve"><value>Demo</value></data>
+  <data name="Demo_Est_Modo" xml:space="preserve"><value>Modo</value></data>
+  <data name="Demo_Est_Periodos" xml:space="preserve"><value>Periodos generados</value></data>
+  <data name="Demo_Est_Real" xml:space="preserve"><value>Operacion real</value></data>
+  <data name="Demo_Est_Reproduccion" xml:space="preserve"><value>Reproduccion</value></data>
+  <data name="Demo_Exp_AceptoAviso" xml:space="preserve"><value>Acepto el aviso del audio</value></data>
+  <data name="Demo_Exp_Adif" xml:space="preserve"><value>Contactos (ADIF)</value></data>
+  <data name="Demo_Exp_Anonimizar" xml:space="preserve"><value>Anonimizar (quitar mi indicativo y cuadricula)</value></data>
+  <data name="Demo_Exp_Audio" xml:space="preserve"><value>Incluir audio</value></data>
+  <data name="Demo_Exp_AvisoAudio" xml:space="preserve"><value>Aviso: la senal digital lleva el indicativo codificado, asi que el audio no se puede anonimizar. Marca esta casilla solo si aceptas ese riesgo.</value></data>
+  <data name="Demo_Exp_Descargar" xml:space="preserve"><value>Exportar</value></data>
+  <data name="Demo_Exp_Sesion" xml:space="preserve"><value>Sesion completa (.rasesion)</value></data>
+  <data name="Demo_Exp_Soporte" xml:space="preserve"><value>Para soporte (anonimizada, sin audio)</value></data>
+  <data name="Demo_Exp_Titulo" xml:space="preserve"><value>Exportar</value></data>
+  <data name="Demo_Exp_Wsjtx" xml:space="preserve"><value>Estilo WSJT-X (audio por periodo e historial)</value></data>
+  <data name="Demo_Fallo" xml:space="preserve"><value>Fallo</value></data>
+  <data name="Demo_Fallo_Aplicado" xml:space="preserve"><value>Fallo aplicado.</value></data>
+  <data name="Demo_Fallo_Aplicar" xml:space="preserve"><value>Aplicar fallo</value></data>
+  <data name="Demo_Fallo_AudioConPerdidas" xml:space="preserve"><value>Audio con perdidas</value></data>
+  <data name="Demo_Fallo_Desconexion" xml:space="preserve"><value>Desconexion del radio</value></data>
+  <data name="Demo_Fallo_Ninguno" xml:space="preserve"><value>Ninguno</value></data>
+  <data name="Demo_Fallo_RetardoControl" xml:space="preserve"><value>Retardo de control</value></data>
+  <data name="Demo_Fallo_TransmisionAtascada" xml:space="preserve"><value>Transmision atascada</value></data>
+  <data name="Demo_Grab_Auto" xml:space="preserve"><value>Guardar una sesion corta alrededor de cada contacto</value></data>
+  <data name="Demo_Grab_Ayuda" xml:space="preserve"><value>Se graba audio, decodificaciones, estado del radio y eventos con su hora. Si el disco se queda corto, la grabacion se detiene y la sesion se guarda integra.</value></data>
+  <data name="Demo_Grab_Etiquetas" xml:space="preserve"><value>Etiquetas (separadas por comas)</value></data>
+  <data name="Demo_Grab_Grabando" xml:space="preserve"><value>Grabando... {0} eventos</value></data>
+  <data name="Demo_Grab_Grabar" xml:space="preserve"><value>Grabar</value></data>
+  <data name="Demo_Grab_Iniciada" xml:space="preserve"><value>Grabacion iniciada.</value></data>
+  <data name="Demo_Grab_Marcador" xml:space="preserve"><value>Anadir marcador</value></data>
+  <data name="Demo_Grab_Nombre" xml:space="preserve"><value>Nombre de la sesion</value></data>
+  <data name="Demo_Grab_Nota" xml:space="preserve"><value>Anadir nota</value></data>
+  <data name="Demo_Grab_Notas" xml:space="preserve"><value>Notas</value></data>
+  <data name="Demo_Grab_Parada" xml:space="preserve"><value>Grabacion guardada: {0}</value></data>
+  <data name="Demo_Grab_Parar" xml:space="preserve"><value>Parar</value></data>
+  <data name="Demo_Grab_Texto" xml:space="preserve"><value>Texto</value></data>
+  <data name="Demo_Grab_UltimoMinuto" xml:space="preserve"><value>Guardar el ultimo minuto</value></data>
+  <data name="Demo_Indicativo" xml:space="preserve"><value>Indicativo propio</value></data>
+  <data name="Demo_Iniciada" xml:space="preserve"><value>Demo iniciada: radio simulada conectada.</value></data>
+  <data name="Demo_Iniciar" xml:space="preserve"><value>Iniciar demo</value></data>
+  <data name="Demo_Kiosco_Ayuda" xml:space="preserve"><value>Demostracion automatica en bucle para ferias y stands: recorre los escenarios y hace contactos virtuales sin pedir nada. Alguien que toque la pantalla ve una pausa con la opcion de continuar o salir.</value></data>
+  <data name="Demo_Kiosco_Clave" xml:space="preserve"><value>Clave de salida (opcional; solo se guarda su huella)</value></data>
+  <data name="Demo_Kiosco_ClaveSalir" xml:space="preserve"><value>Clave para salir</value></data>
+  <data name="Demo_Kiosco_Continuar" xml:space="preserve"><value>Continuar</value></data>
+  <data name="Demo_Kiosco_Estado" xml:space="preserve"><value>Contactos completados: {0}. Escenario: {1}.</value></data>
+  <data name="Demo_Kiosco_Iniciado" xml:space="preserve"><value>Modo kiosco en marcha.</value></data>
+  <data name="Demo_Kiosco_Iniciar" xml:space="preserve"><value>Iniciar kiosco</value></data>
+  <data name="Demo_Kiosco_Pausa" xml:space="preserve"><value>Pausa del kiosco</value></data>
+  <data name="Demo_Kiosco_Salir" xml:space="preserve"><value>Salir del kiosco</value></data>
+  <data name="Demo_Mensaje" xml:space="preserve"><value>Mensaje a transmitir</value></data>
+  <data name="Demo_Nav" xml:space="preserve"><value>Modo demo y sesiones</value></data>
+  <data name="Demo_No" xml:space="preserve"><value>No</value></data>
+  <data name="Demo_Origen_demo" xml:space="preserve"><value>demo</value></data>
+  <data name="Demo_Origen_real" xml:space="preserve"><value>real</value></data>
+  <data name="Demo_Practica_Ayuda" xml:space="preserve"><value>Escribe lo que transmitirias (por ejemplo CQ y tu indicativo y cuadricula). La estacion virtual contesta en el periodo siguiente.</value></data>
+  <data name="Demo_Practica_Completado" xml:space="preserve"><value>Contacto completado con {0}.</value></data>
+  <data name="Demo_Practica_Contestara" xml:space="preserve"><value>{0} contestara en el periodo siguiente: {1}</value></data>
+  <data name="Demo_Practica_NadieContesta" xml:space="preserve"><value>Nadie contesta a ese mensaje.</value></data>
+  <data name="Demo_Reintentar" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="Demo_Remota" xml:space="preserve"><value>Demostracion a distancia (la Web y el movil ven el estado marcado como simulado)</value></data>
+  <data name="Demo_Rep_Abierta" xml:space="preserve"><value>Sesion abierta: {0}</value></data>
+  <data name="Demo_Rep_Bucle" xml:space="preserve"><value>Repetir tramo</value></data>
+  <data name="Demo_Rep_BucleDesde" xml:space="preserve"><value>Bucle desde (s)</value></data>
+  <data name="Demo_Rep_BucleHasta" xml:space="preserve"><value>hasta (s)</value></data>
+  <data name="Demo_Rep_Cerrar" xml:space="preserve"><value>Cerrar sesion</value></data>
+  <data name="Demo_Rep_Detener" xml:space="preserve"><value>Detener</value></data>
+  <data name="Demo_Rep_Estado" xml:space="preserve"><value>Estado: {0}</value></data>
+  <data name="Demo_Rep_Estado_detenido" xml:space="preserve"><value>detenida</value></data>
+  <data name="Demo_Rep_Estado_pausado" xml:space="preserve"><value>en pausa</value></data>
+  <data name="Demo_Rep_Estado_reproduciendo" xml:space="preserve"><value>reproduciendo</value></data>
+  <data name="Demo_Rep_Estado_terminado" xml:space="preserve"><value>terminada</value></data>
+  <data name="Demo_Rep_Marcador" xml:space="preserve"><value>Siguiente marcador</value></data>
+  <data name="Demo_Rep_Pausar" xml:space="preserve"><value>Pausar</value></data>
+  <data name="Demo_Rep_Periodo" xml:space="preserve"><value>Siguiente periodo</value></data>
+  <data name="Demo_Rep_Posicion" xml:space="preserve"><value>Posicion</value></data>
+  <data name="Demo_Rep_Reanudar" xml:space="preserve"><value>Reanudar</value></data>
+  <data name="Demo_Rep_Reproducir" xml:space="preserve"><value>Reproducir</value></data>
+  <data name="Demo_Rep_Saltar" xml:space="preserve"><value>Saltar</value></data>
+  <data name="Demo_Rep_Subtitulos" xml:space="preserve"><value>Subtitulos de la sesion</value></data>
+  <data name="Demo_Rep_TalCual" xml:space="preserve"><value>Reproduccion tal cual (los eventos salen en el mismo orden y con la misma separacion de tiempo).</value></data>
+  <data name="Demo_Rep_Velocidad" xml:space="preserve"><value>Velocidad</value></data>
+  <data name="Demo_Salir" xml:space="preserve"><value>Salir de la demo</value></data>
+  <data name="Demo_Sec_Actividad" xml:space="preserve"><value>Actividad de la banda</value></data>
+  <data name="Demo_Sec_Biblioteca" xml:space="preserve"><value>Biblioteca de sesiones</value></data>
+  <data name="Demo_Sec_Dificultad" xml:space="preserve"><value>Dificultad en caliente</value></data>
+  <data name="Demo_Sec_Escenario" xml:space="preserve"><value>Escenario</value></data>
+  <data name="Demo_Sec_Estado" xml:space="preserve"><value>Estado de la demo</value></data>
+  <data name="Demo_Sec_Fallos" xml:space="preserve"><value>Inyeccion de fallos del radio</value></data>
+  <data name="Demo_Sec_Grabacion" xml:space="preserve"><value>Grabacion de sesiones</value></data>
+  <data name="Demo_Sec_Kiosco" xml:space="preserve"><value>Modo kiosco</value></data>
+  <data name="Demo_Sec_Practica" xml:space="preserve"><value>Practica de contacto</value></data>
+  <data name="Demo_Sec_Reproductor" xml:space="preserve"><value>Reproductor</value></data>
+  <data name="Demo_Sec_Tutorial" xml:space="preserve"><value>Tutorial del primer contacto</value></data>
+  <data name="Demo_Semilla" xml:space="preserve"><value>Semilla (misma semilla, misma banda)</value></data>
+  <data name="Demo_Si" xml:space="preserve"><value>Si</value></data>
+  <data name="Demo_SinAudio_desactivado" xml:space="preserve"><value>Audio sintetico desactivado: se usan decodificaciones directas (ajuste Demo:UsarAudioSintetico).</value></data>
+  <data name="Demo_SinAudio_ft8lib" xml:space="preserve"><value>Sin audio: no esta el codificador de FT8; se usan decodificaciones directas.</value></data>
+  <data name="Demo_Terminada" xml:space="preserve"><value>Has salido del modo demo. La radio real no se reconecta sola.</value></data>
+  <data name="Demo_Titulo" xml:space="preserve"><value>Modo demo y sesiones</value></data>
+  <data name="Demo_Transmitir" xml:space="preserve"><value>Transmitir (simulado)</value></data>
+  <data name="Demo_Tut_1" xml:space="preserve"><value>Elige el escenario Primer contacto guiado.</value></data>
+  <data name="Demo_Tut_1_Por" xml:space="preserve"><value>Es una banda tranquila con senales claras, ideal para aprender sin prisa.</value></data>
+  <data name="Demo_Tut_2" xml:space="preserve"><value>Pulsa Iniciar demo.</value></data>
+  <data name="Demo_Tut_2_Por" xml:space="preserve"><value>Se conecta una radio simulada. Fijate en el aviso de SIMULADO que hay arriba: te recuerda que nada sale al exterior.</value></data>
+  <data name="Demo_Tut_3" xml:space="preserve"><value>Mira la actividad de la banda.</value></data>
+  <data name="Demo_Tut_3_Por" xml:space="preserve"><value>Cada linea es un mensaje decodificado: quien lo envia, a quien y con que nivel (SNR).</value></data>
+  <data name="Demo_Tut_4" xml:space="preserve"><value>Transmite una llamada general (CQ).</value></data>
+  <data name="Demo_Tut_4_Por" xml:space="preserve"><value>CQ significa que llamas a cualquiera que escuche. En FT8 se transmite en periodos de 15 segundos.</value></data>
+  <data name="Demo_Tut_5" xml:space="preserve"><value>Espera la respuesta de una estacion virtual y contesta con tu reporte.</value></data>
+  <data name="Demo_Tut_5_Por" xml:space="preserve"><value>El reporte (por ejemplo -05) dice con que fuerza la recibes. Usa el indicativo que aparece en la actividad de la banda.</value></data>
+  <data name="Demo_Tut_6" xml:space="preserve"><value>Cierra con RR73 y despues 73.</value></data>
+  <data name="Demo_Tut_6_Por" xml:space="preserve"><value>RR73 confirma tu reporte y se despide; 73 es el saludo final. Al terminar el contacto queda en el libro de practica.</value></data>
+  <data name="Demo_Tut_Cerrar" xml:space="preserve"><value>Cerrar tutorial</value></data>
+  <data name="Demo_Tut_Fin_Texto" xml:space="preserve"><value>Has hecho un contacto completo. Sigue practicando con el escenario de banda concurrida o prueba a grabar tu sesion.</value></data>
+  <data name="Demo_Tut_Fin_Titulo" xml:space="preserve"><value>Tutorial completado</value></data>
+  <data name="Demo_Tut_Iniciar" xml:space="preserve"><value>Iniciar tutorial</value></data>
+  <data name="Demo_Tut_Paso" xml:space="preserve"><value>Paso {0} de {1}</value></data>
+  <data name="Demo_Tut_Siguiente" xml:space="preserve"><value>Siguiente</value></data>
+  <data name="Demo_error_interno" xml:space="preserve"><value>Error interno.</value></data>
+  <data name="Demo_no_autorizado" xml:space="preserve"><value>No autorizado.</value></data>
+</root>

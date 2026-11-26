@@ -74,3 +74,21 @@ libman.json
 *.key
 DESPLIEGUE.md
 conexion_vm.txt
+
+## Copias de seguridad por bloque (Regla 4)
+.snapshots/
+
+## Binarios oficiales de Hamlib (Fase 8 de control-rig-hamlib): NUNCA se versionan; se pasan con -p:HamlibDir en el publish
+/hamlib-oficial/
+hamlib-oficial*/
+**/publish*/hamlib/
+
+## Carpetas de salida de publicacion (saneamiento-tecnico Fase 1): publish-deploy/, publish-servicio-*, publish-escritorio-*...
+publish-*/
+
+# Salida por defecto del banco de pruebas de decodificadores (informes reproducibles; no se versionan)
+informes-calidad/
+
+# Resultados de las pruebas con hardware real (prp-pruebas-hardware-real): informes, capturas IQ y historial de latencias; no se versionan
+/pruebas-hardware/resultados/*
+!/pruebas-hardware/resultados/LEEME.md

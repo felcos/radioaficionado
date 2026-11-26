@@ -45,8 +45,19 @@ public static class CatalogoSatelites
             indicativo: "RS0ISS",
             transponders: new List<TransponderSatelite>
             {
-                new("ARISS VHF Voz", Frecuencia.DesdeMHz(145.200), Frecuencia.DesdeMHz(145.800), ModoOperacion.FM, false),
+                new("ARISS VHF Voz", Frecuencia.DesdeMHz(145.200), Frecuencia.DesdeMHz(145.800), ModoOperacion.FM, false)
+                {
+                    Notas = "Solo activo durante contactos ARISS programados (consultar el calendario de ARISS)."
+                },
                 new("ARISS APRS", Frecuencia.DesdeMHz(145.825), Frecuencia.DesdeMHz(145.825), ModoOperacion.PKT, false)
+                {
+                    Notas = "Digipeater APRS de la ISS; activo segun el calendario de ARISS."
+                },
+                new("Repetidor FM U/V", Frecuencia.DesdeMHz(145.990), Frecuencia.DesdeMHz(437.800), ModoOperacion.FM, false)
+                {
+                    TonoAccesoHz = 67.0,
+                    Notas = "Repetidor cruzado de la ISS; no siempre activo."
+                }
             },
             activo: true),
 
@@ -58,6 +69,10 @@ public static class CatalogoSatelites
             transponders: new List<TransponderSatelite>
             {
                 new("FM Voz", Frecuencia.DesdeMHz(145.850), Frecuencia.DesdeMHz(436.795), ModoOperacion.FM, false)
+                {
+                    TonoAccesoHz = 67.0,
+                    Notas = "El tono de armado y el temporizador deben contrastarse con AMSAT."
+                }
             },
             activo: true),
 
@@ -68,7 +83,7 @@ public static class CatalogoSatelites
             indicativo: "NO-91",
             transponders: new List<TransponderSatelite>
             {
-                new("FM Voz U/V", Frecuencia.DesdeMHz(435.250), Frecuencia.DesdeMHz(145.960), ModoOperacion.FM, false)
+                new("FM Voz U/V", Frecuencia.DesdeMHz(435.250), Frecuencia.DesdeMHz(145.960), ModoOperacion.FM, false) { TonoAccesoHz = 67.0 }
             },
             activo: true),
 
@@ -79,7 +94,7 @@ public static class CatalogoSatelites
             indicativo: "NO-92",
             transponders: new List<TransponderSatelite>
             {
-                new("FM Voz U/V", Frecuencia.DesdeMHz(435.350), Frecuencia.DesdeMHz(145.880), ModoOperacion.FM, false)
+                new("FM Voz U/V", Frecuencia.DesdeMHz(435.350), Frecuencia.DesdeMHz(145.880), ModoOperacion.FM, false) { TonoAccesoHz = 67.0 }
             },
             activo: true),
 
@@ -90,7 +105,11 @@ public static class CatalogoSatelites
             indicativo: "CAS-4A",
             transponders: new List<TransponderSatelite>
             {
-                new("Lineal V/U", Frecuencia.DesdeMHz(145.855), Frecuencia.DesdeMHz(435.210), ModoOperacion.SSB, true)
+                new("Lineal U/V", Frecuencia.DesdeMHz(435.220), Frecuencia.DesdeMHz(145.865), ModoOperacion.SSB, true)
+                {
+                    AnchoBandaHz = 20000,
+                    Notas = "Corregido a U/V invertido (subida 435 MHz, bajada 145 MHz); contrastar con AMSAT."
+                }
             },
             activo: true),
 
@@ -112,8 +131,11 @@ public static class CatalogoSatelites
             indicativo: "RS-44",
             transponders: new List<TransponderSatelite>
             {
-                new("Lineal V/U", Frecuencia.DesdeMHz(145.935), Frecuencia.DesdeMHz(435.610), ModoOperacion.SSB, true),
+                new("Lineal V/U", Frecuencia.DesdeMHz(145.965), Frecuencia.DesdeMHz(435.610), ModoOperacion.SSB, true) { AnchoBandaHz = 60000 },
                 new("CW Baliza", Frecuencia.DesdeMHz(435.605), Frecuencia.DesdeMHz(435.605), ModoOperacion.CW, false)
+                {
+                    Notas = "Baliza continua (sin calendario)."
+                }
             },
             activo: true),
 
@@ -124,7 +146,7 @@ public static class CatalogoSatelites
             indicativo: "JO-29",
             transponders: new List<TransponderSatelite>
             {
-                new("Lineal V/U", Frecuencia.DesdeMHz(145.900), Frecuencia.DesdeMHz(435.800), ModoOperacion.SSB, true),
+                new("Lineal V/U", Frecuencia.DesdeMHz(145.950), Frecuencia.DesdeMHz(435.850), ModoOperacion.SSB, true) { AnchoBandaHz = 100000 },
                 new("CW Digital", Frecuencia.DesdeMHz(145.950), Frecuencia.DesdeMHz(435.850), ModoOperacion.CW, false)
             },
             activo: true),
@@ -136,7 +158,7 @@ public static class CatalogoSatelites
             indicativo: "XW-2A",
             transponders: new List<TransponderSatelite>
             {
-                new("Lineal V/U", Frecuencia.DesdeMHz(145.660), Frecuencia.DesdeMHz(435.030), ModoOperacion.SSB, true),
+                new("Lineal V/U", Frecuencia.DesdeMHz(145.675), Frecuencia.DesdeMHz(435.040), ModoOperacion.SSB, true) { AnchoBandaHz = 20000 },
                 new("CW Baliza", Frecuencia.DesdeMHz(435.030), Frecuencia.DesdeMHz(435.030), ModoOperacion.CW, false)
             },
             activo: true),
@@ -148,7 +170,7 @@ public static class CatalogoSatelites
             indicativo: "XW-2B",
             transponders: new List<TransponderSatelite>
             {
-                new("Lineal V/U", Frecuencia.DesdeMHz(145.725), Frecuencia.DesdeMHz(435.090), ModoOperacion.SSB, true)
+                new("Lineal V/U", Frecuencia.DesdeMHz(145.740), Frecuencia.DesdeMHz(435.100), ModoOperacion.SSB, true) { AnchoBandaHz = 20000 }
             },
             activo: true),
 
@@ -159,7 +181,7 @@ public static class CatalogoSatelites
             indicativo: "XW-2C",
             transponders: new List<TransponderSatelite>
             {
-                new("Lineal V/U", Frecuencia.DesdeMHz(145.790), Frecuencia.DesdeMHz(435.150), ModoOperacion.SSB, true)
+                new("Lineal V/U", Frecuencia.DesdeMHz(145.805), Frecuencia.DesdeMHz(435.160), ModoOperacion.SSB, true) { AnchoBandaHz = 20000 }
             },
             activo: true),
 
@@ -181,7 +203,11 @@ public static class CatalogoSatelites
             indicativo: "AO-73",
             transponders: new List<TransponderSatelite>
             {
-                new("Lineal V/U", Frecuencia.DesdeMHz(145.950), Frecuencia.DesdeMHz(435.150), ModoOperacion.SSB, true)
+                new("Lineal U/V", Frecuencia.DesdeMHz(435.140), Frecuencia.DesdeMHz(145.960), ModoOperacion.SSB, true)
+                {
+                    AnchoBandaHz = 20000,
+                    Notas = "FUNcube-1: transpondedor activo sobre todo en eclipse; contrastar con AMSAT."
+                }
             },
             activo: true),
 

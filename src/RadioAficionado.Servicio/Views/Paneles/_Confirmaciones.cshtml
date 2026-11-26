@@ -1,0 +1,165 @@
+<partial name="~/Views/Paneles/_ConfTextos.cshtml" />
+<div class="panel-confirmaciones-contenido" id="conf-raiz">
+    <details class="conf-ayuda">
+        <summary>@L["Conf_Ayuda_Titulo"]</summary>
+        <p>@L["Conf_Ayuda_Texto"]</p>
+    </details>
+
+    <div id="conf-mensaje" class="conf-mensaje" role="status" aria-live="polite" hidden></div>
+
+    <div id="conf-estado-carga" class="conf-estado" role="status">@L["Conf_Cargando"]</div>
+    <div id="conf-estado-error" class="conf-estado conf-estado-error" role="alert" hidden>
+        <span id="conf-estado-error-texto"></span>
+        <button type="button" class="btn btn-sm btn-outline-light" id="conf-reintentar">@L["Conf_Btn_Reintentar"]</button>
+    </div>
+
+    <section id="conf-contenido" hidden>
+        <h3 class="conf-titulo">@L["Conf_Resumen_Titulo"]</h3>
+        <div class="conf-tarjetas" id="conf-tarjetas"></div>
+
+        <div class="conf-vista" id="conf-vista" hidden>
+            <h4 class="conf-subtitulo">@L["Conf_Vista_Titulo"]</h4>
+            <p id="conf-vista-resumen"></p>
+            <ul id="conf-vista-incidencias" class="conf-lista"></ul>
+        </div>
+
+        <h3 class="conf-titulo">@L["Conf_Btn_Configurar"]</h3>
+
+        <fieldset class="conf-grupo" id="conf-grupo-lotw">
+            <legend>@L["Conf_Servicio_LoTW"]</legend>
+            <div class="conf-fila">
+                <label for="conf-lotw-usuario">@L["Conf_Campo_Usuario"]</label>
+                <input type="text" id="conf-lotw-usuario" class="form-control form-control-sm" maxlength="100" autocomplete="off" />
+            </div>
+            <div class="conf-fila">
+                <label for="conf-lotw-password">@L["Conf_Campo_Contrasena"]</label>
+                <input type="password" id="conf-lotw-password" class="form-control form-control-sm" maxlength="500" autocomplete="new-password" />
+                <button type="button" class="btn btn-sm btn-outline-light" data-conf-guardar-secreto="LoTW" data-conf-nombre="password" data-conf-campo="conf-lotw-password">@L["Conf_Btn_GuardarCredencial"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" data-conf-eliminar="LoTW">@L["Conf_Btn_Eliminar"]</button>
+            </div>
+            <p class="conf-nota" id="conf-lotw-credencial"></p>
+            <p class="conf-nota" id="conf-tqsl-estado"></p>
+            <div class="conf-fila">
+                <label for="conf-lotw-ruta">@L["Conf_Campo_RutaTqsl"]</label>
+                <input type="text" id="conf-lotw-ruta" class="form-control form-control-sm" maxlength="260" />
+            </div>
+            <div class="conf-fila">
+                <label for="conf-lotw-indicativo">@L["Conf_Campo_Indicativo"]</label>
+                <input type="text" id="conf-lotw-indicativo" class="form-control form-control-sm" maxlength="20" />
+            </div>
+            <div class="conf-fila">
+                <label for="conf-lotw-ubicacion">@L["Conf_Campo_Ubicacion"]</label>
+                <input type="text" id="conf-lotw-ubicacion" class="form-control form-control-sm" maxlength="100" />
+            </div>
+            <div class="conf-fila">
+                <label for="conf-lotw-plantilla">@L["Conf_Campo_Plantilla"]</label>
+                <input type="text" id="conf-lotw-plantilla" class="form-control form-control-sm" maxlength="300" />
+            </div>
+            <div class="conf-fila">
+                <label for="conf-lotw-tiempo">@L["Conf_Campo_TiempoTqsl"]</label>
+                <input type="number" id="conf-lotw-tiempo" class="form-control form-control-sm" min="10" max="600" />
+            </div>
+            <h4 class="conf-subtitulo">@L["Conf_Ubicaciones_Titulo"]</h4>
+            <div id="conf-ubicaciones" class="conf-ubicaciones"></div>
+            <button type="button" class="btn btn-sm btn-outline-light" id="conf-anadir-ubicacion">@L["Conf_Btn_AnadirUbicacion"]</button>
+        </fieldset>
+
+        <fieldset class="conf-grupo" id="conf-grupo-eqsl">
+            <legend>@L["Conf_Servicio_EQsl"]</legend>
+            <div class="conf-fila">
+                <label for="conf-eqsl-usuario">@L["Conf_Campo_Usuario"]</label>
+                <input type="text" id="conf-eqsl-usuario" class="form-control form-control-sm" maxlength="100" autocomplete="off" />
+            </div>
+            <div class="conf-fila">
+                <label for="conf-eqsl-password">@L["Conf_Campo_Contrasena"]</label>
+                <input type="password" id="conf-eqsl-password" class="form-control form-control-sm" maxlength="500" autocomplete="new-password" />
+                <button type="button" class="btn btn-sm btn-outline-light" data-conf-guardar-secreto="EQsl" data-conf-nombre="password" data-conf-campo="conf-eqsl-password">@L["Conf_Btn_GuardarCredencial"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" data-conf-eliminar="EQsl">@L["Conf_Btn_Eliminar"]</button>
+            </div>
+            <p class="conf-nota" id="conf-eqsl-credencial"></p>
+        </fieldset>
+
+        <fieldset class="conf-grupo" id="conf-grupo-clublog">
+            <legend>@L["Conf_Servicio_ClubLog"]</legend>
+            <div class="conf-fila">
+                <label for="conf-clublog-email">@L["Conf_Campo_Correo"]</label>
+                <input type="email" id="conf-clublog-email" class="form-control form-control-sm" maxlength="200" autocomplete="off" />
+            </div>
+            <div class="conf-fila">
+                <label for="conf-clublog-indicativo">@L["Conf_Campo_Indicativo"]</label>
+                <input type="text" id="conf-clublog-indicativo" class="form-control form-control-sm" maxlength="20" />
+            </div>
+            <div class="conf-fila">
+                <label for="conf-clublog-password">@L["Conf_Campo_Contrasena"]</label>
+                <input type="password" id="conf-clublog-password" class="form-control form-control-sm" maxlength="500" autocomplete="new-password" />
+                <button type="button" class="btn btn-sm btn-outline-light" data-conf-guardar-secreto="ClubLog" data-conf-nombre="password" data-conf-campo="conf-clublog-password">@L["Conf_Btn_GuardarCredencial"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" data-conf-eliminar="ClubLog">@L["Conf_Btn_Eliminar"]</button>
+            </div>
+            <p class="conf-nota" id="conf-clublog-credencial"></p>
+            <div class="conf-fila">
+                <label for="conf-clublog-apikey">@L["Conf_Campo_ClaveApi"]</label>
+                <input type="password" id="conf-clublog-apikey" class="form-control form-control-sm" maxlength="500" autocomplete="new-password" />
+                <button type="button" class="btn btn-sm btn-outline-light" data-conf-guardar-secreto="ClubLog" data-conf-nombre="apikey" data-conf-campo="conf-clublog-apikey">@L["Conf_Btn_GuardarClaveApi"]</button>
+            </div>
+            <p class="conf-nota" id="conf-clublog-clave"></p>
+        </fieldset>
+
+        <fieldset class="conf-grupo" id="conf-grupo-auto">
+            <legend>@L["Conf_Auto_Titulo"]</legend>
+            <div class="conf-fila">
+                <label for="conf-auto-modo">@L["Conf_Auto_Modo"]</label>
+                <select id="conf-auto-modo" class="form-select form-select-sm">
+                    <option value="Desactivado">@L["Conf_Auto_Modo_Desactivado"]</option>
+                    <option value="AlGuardar">@L["Conf_Auto_Modo_AlGuardar"]</option>
+                    <option value="Periodico">@L["Conf_Auto_Modo_Periodico"]</option>
+                </select>
+            </div>
+            <div class="conf-fila">
+                <label for="conf-auto-intervalo-envio">@L["Conf_Auto_IntervaloEnvio"]</label>
+                <input type="number" id="conf-auto-intervalo-envio" class="form-control form-control-sm" min="5" max="10080" />
+            </div>
+            <div class="conf-fila conf-fila-checks">
+                <span>@L["Conf_Auto_ServiciosEnvio"]</span>
+                <label><input type="checkbox" data-conf-auto-envio="LoTW" /> @L["Conf_Servicio_LoTW"]</label>
+                <label><input type="checkbox" data-conf-auto-envio="EQsl" /> @L["Conf_Servicio_EQsl"]</label>
+                <label><input type="checkbox" data-conf-auto-envio="ClubLog" /> @L["Conf_Servicio_ClubLog"]</label>
+            </div>
+            <div class="conf-fila conf-fila-checks">
+                <label><input type="checkbox" id="conf-auto-descarga" /> @L["Conf_Auto_Descarga"]</label>
+            </div>
+            <div class="conf-fila">
+                <label for="conf-auto-intervalo-descarga">@L["Conf_Auto_IntervaloDescarga"]</label>
+                <input type="number" id="conf-auto-intervalo-descarga" class="form-control form-control-sm" min="1" max="168" />
+            </div>
+            <div class="conf-fila conf-fila-checks">
+                <span>@L["Conf_Auto_ServiciosDescarga"]</span>
+                <label><input type="checkbox" data-conf-auto-descarga="LoTW" /> @L["Conf_Servicio_LoTW"]</label>
+                <label><input type="checkbox" data-conf-auto-descarga="EQsl" /> @L["Conf_Servicio_EQsl"]</label>
+            </div>
+            <div class="conf-fila conf-fila-checks">
+                <label><input type="checkbox" id="conf-auto-avisar" /> @L["Conf_Auto_Avisar"]</label>
+            </div>
+        </fieldset>
+
+        <div class="conf-acciones">
+            <button type="button" class="btn btn-sm btn-importar-adif" id="conf-guardar-ajustes">@L["Conf_Btn_Guardar"]</button>
+            <a class="btn btn-sm btn-outline-light" id="conf-exportar" href="/api/confirmaciones/exportar-pendientes" download>@L["Conf_Btn_Exportar"]</a>
+        </div>
+
+        <h3 class="conf-titulo">@L["Conf_Papel_Titulo"]</h3>
+        <div class="conf-papel">
+            <div>
+                <h4 class="conf-subtitulo">@L["Conf_Papel_PorEnviar"] <span id="conf-papel-total-enviar"></span></h4>
+                <ul id="conf-papel-enviar" class="conf-lista"></ul>
+            </div>
+            <div>
+                <h4 class="conf-subtitulo">@L["Conf_Papel_PorRecibir"] <span id="conf-papel-total-recibir"></span></h4>
+                <ul id="conf-papel-recibir" class="conf-lista"></ul>
+            </div>
+        </div>
+
+        <h3 class="conf-titulo">@L["Conf_Avisos_Titulo"]</h3>
+        <button type="button" class="btn btn-sm btn-outline-light" id="conf-leer-avisos">@L["Conf_Btn_LeerAvisos"]</button>
+        <ul id="conf-avisos" class="conf-lista"></ul>
+    </section>
+</div>

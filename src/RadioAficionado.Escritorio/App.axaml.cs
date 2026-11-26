@@ -8,6 +8,7 @@ using Serilog;
 using RadioAficionado.Aplicacion;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Infraestructura;
+using RadioAficionado.Infraestructura.Confirmaciones;
 using RadioAficionado.Infraestructura.Persistencia;
 using RadioAficionado.Infraestructura.Sqlite;
 using RadioAficionado.Nativo.Audio;
@@ -17,8 +18,11 @@ using RadioAficionado.Nativo.Rotador;
 using RadioAficionado.Nativo.Sdr;
 using RadioAficionado.Nativo.ModosDigitales;
 using RadioAficionado.IA;
+using RadioAficionado.Escritorio.Rig;
 using RadioAficionado.Escritorio.ViewModels;
 using RadioAficionado.Escritorio.Vistas;
+using RadioAficionado.Compartido.Temas;
+using RadioAficionado.Interfaz.Temas;
 
 namespace RadioAficionado.Escritorio;
 
@@ -31,6 +35,8 @@ public class App : Application
     /// Contenedor de servicios de la aplicación.
     /// </summary>
     public static ServiceProvider? Servicios { get; private set; }
+
+    private static CancellationTokenSource? _cancelacionAutomatizacion;
 
     /// <summary>
     /// Inicializa los recursos XAML de la aplicación.
@@ -58,13 +64,96 @@ public class App : Application
         Servicios = coleccion.BuildServiceProvider();
 
         AplicarMigraciones(Servicios);
+        AplicarIdiomaConfigurado(Servicios);
+
+        // Tema inicial: se aplica el de por defecto (o el del sistema si pide contraste) de forma sincrona,
+        // antes de crear la ventana, para que ningun {DynamicResource Tema*} quede sin valor. Despues se carga
+        // la preferencia guardada (asincrono) y se cambia en caliente si es distinta.
+        IServicioTemas servicioTemas = Servicios.GetRequiredService<IServicioTemas>();
+        servicioTemas.ReevaluarSistema();
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime escritorio)
         {
             escritorio.MainWindow = new VentanaPrincipal();
         }
 
+        _ = InicializarTemasAsync(servicioTemas);
+        IniciarAutomatizacionConfirmaciones(Servicios);
+
         base.OnFrameworkInitializationCompleted();
+    }
+
+    /// <summary>
+    /// Aplica el idioma de la interfaz guardado en la configuración a los textos localizados de los paneles nuevos.
+    /// Un fallo deja el español por defecto.
+    /// </summary>
+    /// <param name="proveedor">Proveedor de servicios de la aplicación.</param>
+    private static void AplicarIdiomaConfigurado(ServiceProvider proveedor)
+    {
+        try
+        {
+            IServicioConfiguracion configuracion = proveedor.GetRequiredService<IServicioConfiguracion>();
+            RadioAficionado.Dominio.Configuracion.ConfiguracionCompleta completa = configuracion.CargarAsync().GetAwaiter().GetResult();
+            TextosConfirmaciones.Instancia.EstablecerIdioma(completa.General.IdiomaInterfaz);
+            TextosRig.Instancia.EstablecerIdioma(completa.General.IdiomaInterfaz);
+            TextosEscritorio.Instancia.EstablecerIdioma(completa.General.IdiomaInterfaz);
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "No se pudo leer el idioma de la configuración; se usa español.");
+        }
+    }
+
+    /// <summary>
+    /// Arranca el bucle de automatización de confirmaciones (envío y descarga programados). Está desactivado por defecto:
+    /// con los ajustes por defecto cada ciclo no hace nada. Se detiene al cerrar la aplicación.
+    /// </summary>
+    /// <param name="proveedor">Proveedor de servicios de la aplicación.</param>
+    private void IniciarAutomatizacionConfirmaciones(ServiceProvider proveedor)
+    {
+        try
+        {
+            _cancelacionAutomatizacion = new CancellationTokenSource();
+            BucleAutomatizacionConfirmaciones bucle = proveedor.GetRequiredService<BucleAutomatizacionConfirmaciones>();
+            CancellationToken token = _cancelacionAutomatizacion.Token;
+            _ = Task.Run(() => bucle.EjecutarAsync(token), token);
+
+            if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime escritorio)
+            {
+                escritorio.Exit += (_, _) => _cancelacionAutomatizacion?.Cancel();
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "No se pudo iniciar la automatización de confirmaciones.");
+        }
+    }
+
+    /// <summary>
+    /// Carga la preferencia de tema guardada, la aplica en caliente y vigila los cambios de modo
+    /// oscuro o contraste del sistema. Un fallo no impide arrancar (degradacion elegante, Art. 19).
+    /// </summary>
+    /// <param name="servicioTemas">Servicio de temas.</param>
+    private static async Task InicializarTemasAsync(IServicioTemas servicioTemas)
+    {
+        try
+        {
+            await servicioTemas.InicializarAsync();
+            DetectorPreferenciasSistemaAvalonia.Suscribir(servicioTemas.ReevaluarSistema);
+
+            // Tamano de texto: el elegido por el usuario y la escala propia del tema (proyector) se aplican como zoom de la interfaz.
+            servicioTemas.TemaCambiado += (_, tema) => RadioAficionado.Escritorio.Controles.ZoomInterfaz.EstablecerEscalaDeTema(tema.EscalaTexto);
+            RadioAficionado.Escritorio.Controles.ZoomInterfaz.EstablecerEscalaDeTema(servicioTemas.TemaActivo.EscalaTexto);
+            if (Servicios is not null)
+            {
+                RadioAficionado.Dominio.Configuracion.ConfiguracionCompleta completa = await Servicios.GetRequiredService<IServicioConfiguracion>().CargarAsync();
+                RadioAficionado.Escritorio.Controles.ZoomInterfaz.EstablecerTexto(completa.General.TamanoTexto);
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "No se pudo cargar la preferencia de tema; se mantiene el tema por defecto.");
+        }
     }
 
     /// <summary>
@@ -101,10 +190,12 @@ public class App : Application
         servicios.AgregarCapaDeAplicacion();
         servicios.AgregarCapaDeInfraestructura();
         servicios.AgregarSqlite();
+        servicios.AgregarTemasAvalonia();
 
         // Servicios nativos
-        // IControlRig ya no se registra aqui — PanelRigViewModel crea
-        // ClienteCatSerial o ClienteRigctld segun la seleccion del usuario.
+        // Control de radio: Escritorio es un CLIENTE del Servicio (PRP control-rig-hamlib, Fase 6). IControlRig se registra como
+        // ClienteRigServicio (SignalR); ya no se crean ClienteCatSerial ni ClienteRigctld desde Escritorio.
+        servicios.AgregarControlRigEscritorio();
 
         servicios.AddSingleton<IControlRotador>(sp =>
         {
@@ -113,6 +204,7 @@ public class App : Application
         });
 
         servicios.AddSingleton<IAudioPipeline, PipelineAudioNAudio>();
+        servicios.AddSingleton<RadioAficionado.Dominio.Sdr.ISalidaAudioSdr, SalidaAudioSdrNAudio>();
         servicios.AddSingleton<IServicioWaterfall, ServicioWaterfall>();
         servicios.AgregarCapaDeSdr();
         servicios.AgregarModosDigitales();
@@ -129,6 +221,10 @@ public class App : Application
         servicios.AddTransient<PanelActivacionesViewModel>();
         servicios.AddTransient<PanelPropagacionViewModel>();
         servicios.AddTransient<PanelDxccViewModel>();
+        servicios.AddTransient<PanelConfirmacionesViewModel>();
+        servicios.AddTransient<PanelRosterViewModel>();
+        servicios.AddSingleton<RadioAficionado.Escritorio.Satelites.IClienteSeguimiento>(sp => new RadioAficionado.Escritorio.Satelites.ClienteSeguimientoServicio(
+            sp.GetRequiredService<RadioAficionado.Escritorio.Rig.OpcionesServicioLocal>()));
         servicios.AddTransient<PanelSatelitesViewModel>();
         servicios.AddTransient<PanelAprsViewModel>();
         servicios.AddTransient<PanelSdrViewModel>();

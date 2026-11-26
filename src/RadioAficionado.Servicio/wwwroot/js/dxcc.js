@@ -8,6 +8,23 @@ const Dxcc = (function () {
     let continenteActual = '';
     let mapaInstance = null;
     let marcadores = [];
+    let capaTeselas = null;
+
+    // Teselas: variante clara u oscura del mismo proveedor segun el tema.
+    function urlTeselas() {
+        const variante = RaTemas.esquema() === 'oscuro' ? 'dark_all' : 'light_all';
+        return 'https://{s}.basemaps.cartocdn.com/' + variante + '/{z}/{x}/{y}{r}.png';
+    }
+
+    // Al cambiar de tema: otra variante de teselas y marcadores con la paleta nueva (sin recargar).
+    function alCambiarTema() {
+        if (capaTeselas) { capaTeselas.setUrl(urlTeselas()); }
+        const paleta = RaTemas.paleta();
+        for (let i = 0; i < marcadores.length; i++) {
+            const color = marcadores[i].raConfirmado ? paleta.correcto : paleta.aviso;
+            marcadores[i].setStyle({ fillColor: color, color: color });
+        }
+    }
 
     /** Limites aproximados de latitud/longitud por continente DXCC */
     const limitesContinente = {
@@ -197,11 +214,12 @@ const Dxcc = (function () {
             attributionControl: true
         });
 
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        capaTeselas = L.tileLayer(urlTeselas(), {
             attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
             subdomains: 'abcd',
             maxZoom: 19
         }).addTo(mapaInstance);
+        RaTemas.alCambiar(alCambiarTema);
     }
 
     /**
@@ -260,7 +278,7 @@ const Dxcc = (function () {
             if (!coord) { continue; }
 
             const esConfirmado = estadoGeneral === 'confirmado';
-            const color = esConfirmado ? '#3fb950' : '#d4a017';
+            const color = esConfirmado ? RaTemas.paleta().correcto : RaTemas.paleta().aviso;
             const radio = esConfirmado ? 4 : 3;
 
             const marcador = L.circleMarker(coord, {
@@ -277,11 +295,12 @@ const Dxcc = (function () {
             const textoEstado = esConfirmado ? 'Confirmado' : 'Trabajado';
             marcador.bindPopup(
                 '<strong>' + nombreEntidad + '</strong><br>' +
-                'Prefijo: ' + prefijo + '<br>' +
-                'Estado: <span style="color:' + color + ';">' + textoEstado + '</span>'
+                RA.i18n.t('js.dxcc.prefijo') + ': ' + prefijo + '<br>' +
+                RA.i18n.t('js.dxcc.estado') + ': <span style="color:' + color + ';">' + textoEstado + '</span>'
             );
 
             marcador.addTo(mapaInstance);
+            marcador.raConfirmado = esConfirmado;
             marcadores.push(marcador);
         }
     }

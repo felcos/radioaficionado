@@ -1,13 +1,13 @@
 @model PerfilPublicoViewModel
 @{
-    ViewData["Title"] = $"{Model.Indicativo} — Perfil";
+    ViewData["Title"] = L["Operadores_Perfil_Titulo", Model.Indicativo].Value;
 }
 
 <!-- Breadcrumb -->
 <nav aria-label="breadcrumb" class="mb-4">
     <ol class="breadcrumb">
         <li class="breadcrumb-item">
-            <a asp-controller="Operadores" asp-action="Index" class="text-ra-acento">Operadores</a>
+            <a asp-controller="Operadores" asp-action="Index" class="text-ra-acento">@L["Operadores_Index_Operadores"]</a>
         </li>
         <li class="breadcrumb-item active text-ra-suave" aria-current="page">
             @Model.Indicativo
@@ -32,18 +32,18 @@
                         @if (Model.RegionItu.HasValue)
                         {
                             <span class="badge bg-secondary fs-6">
-                                ITU Región @Model.RegionItu
+                                @L["Perfil_RegionItu_Etiqueta", Model.RegionItu!]
                                 @(Model.RegionItu switch
                                 {
-                                    1 => "— Europa, África, Oriente Medio",
-                                    2 => "— América",
-                                    3 => "— Asia, Oceanía",
+                                    1 => L["Perfil_RegionItu_Detalle1"].Value,
+                                    2 => L["Perfil_RegionItu_Detalle2"].Value,
+                                    3 => L["Perfil_RegionItu_Detalle3"].Value,
                                     _ => ""
                                 })
                             </span>
                         }
                         <div class="text-ra-suave mt-2">
-                            Miembro desde @Model.FechaRegistro.ToString("d 'de' MMMM 'de' yyyy", new System.Globalization.CultureInfo("es-ES"))
+                            @L["Operadores_Index_MiembroDesde", Model.FechaRegistro.ToString("D", System.Globalization.CultureInfo.CurrentCulture)]
                         </div>
                     </div>
                     <div class="col-md-4 text-md-end mt-3 mt-md-0">
@@ -51,12 +51,12 @@
                             <div class="text-center text-md-end">
                                 <span class="display-6 fw-bold text-ra-acento">@Model.TotalQsos</span>
                                 <br />
-                                <span class="text-ra-suave small">QSOs totales</span>
+                                <span class="text-ra-suave small">@L["Operadores_Perfil_QsosTotales"]</span>
                             </div>
                             <div class="text-center text-md-end">
                                 <span class="h4 fw-bold text-light">@Model.IndicativosUnicos</span>
                                 <br />
-                                <span class="text-ra-suave small">Indicativos únicos</span>
+                                <span class="text-ra-suave small">@L["Operadores_Perfil_IndicativosUnicos"]</span>
                             </div>
                         </div>
                     </div>
@@ -69,29 +69,29 @@
             <div class="col-6 col-md-3">
                 <div class="card bg-ra-tarjeta border-ra-borde text-center p-3">
                     <span class="h3 fw-bold text-ra-acento">@Model.TotalQsos</span>
-                    <span class="text-ra-suave small">Total QSOs</span>
+                    <span class="text-ra-suave small">@L["Estadisticas_Index_TotalQsos"]</span>
                 </div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="card bg-ra-tarjeta border-ra-borde text-center p-3">
                     <span class="h3 fw-bold text-light">@Model.IndicativosUnicos</span>
-                    <span class="text-ra-suave small">Indicativos Únicos</span>
+                    <span class="text-ra-suave small">@L["Operadores_Perfil_IndicativosUnicos2"]</span>
                 </div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="card bg-ra-tarjeta border-ra-borde text-center p-3">
                     <span class="h3 fw-bold text-light">
-                        @Model.FechaRegistro.ToString("dd/MM/yyyy")
+                        @Model.FechaRegistro.ToString("d", System.Globalization.CultureInfo.CurrentCulture)
                     </span>
-                    <span class="text-ra-suave small">Fecha Registro</span>
+                    <span class="text-ra-suave small">@L["Operadores_Perfil_FechaRegistro"]</span>
                 </div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="card bg-ra-tarjeta border-ra-borde text-center p-3">
                     <span class="h3 fw-bold text-light">
-                        @(Model.RegionItu.HasValue ? $"Región {Model.RegionItu}" : "—")
+                        @(Model.RegionItu.HasValue ? L["Cuenta_Perfil_RegionNumero", Model.RegionItu!].Value : "—")
                     </span>
-                    <span class="text-ra-suave small">Región ITU</span>
+                    <span class="text-ra-suave small">@L["Cuenta_Perfil_RegionItu"]</span>
                 </div>
             </div>
         </div>
@@ -101,7 +101,7 @@
             <div class="col-md-8">
                 <div class="card bg-ra-tarjeta border-ra-borde h-100">
                     <div class="card-header border-ra-borde">
-                        <h3 class="h5 mb-0 text-ra-acento">Biografía</h3>
+                        <h3 class="h5 mb-0 text-ra-acento">@L["Cuenta_Perfil_Biografia"]</h3>
                     </div>
                     <div class="card-body">
                         @if (!string.IsNullOrWhiteSpace(Model.Biografia))
@@ -110,7 +110,7 @@
                         }
                         else
                         {
-                            <p class="text-ra-suave fst-italic mb-0">Este operador no ha añadido una biografía todavía.</p>
+                            <p class="text-ra-suave fst-italic mb-0">@L["Operadores_Perfil_EsteOperadorNoHaAnadido"]</p>
                         }
                     </div>
                 </div>
@@ -120,7 +120,7 @@
             <div class="col-md-4">
                 <div class="card bg-ra-tarjeta border-ra-borde h-100">
                     <div class="card-header border-ra-borde">
-                        <h3 class="h5 mb-0 text-ra-acento">Bandas favoritas</h3>
+                        <h3 class="h5 mb-0 text-ra-acento">@L["Operadores_Perfil_BandasFavoritas"]</h3>
                     </div>
                     <div class="card-body">
                         @if (Model.BandasFavoritas.Count > 0)
@@ -148,7 +148,7 @@
                         }
                         else
                         {
-                            <p class="text-ra-suave fst-italic mb-0">Sin QSOs registrados.</p>
+                            <p class="text-ra-suave fst-italic mb-0">@L["Operadores_Perfil_SinQsosRegistrados"]</p>
                         }
                     </div>
                 </div>
@@ -158,7 +158,7 @@
         <!-- Últimos QSOs -->
         <div class="card bg-ra-tarjeta border-ra-borde mt-4">
             <div class="card-header border-ra-borde">
-                <h3 class="h5 mb-0 text-ra-acento">Últimos contactos</h3>
+                <h3 class="h5 mb-0 text-ra-acento">@L["Operadores_Perfil_UltimosContactos"]</h3>
             </div>
             <div class="card-body">
                 @if (Model.UltimosQsos.Count > 0)
@@ -167,11 +167,11 @@
                         <table class="table table-dark table-striped table-hover tabla-ra mb-0">
                             <thead>
                                 <tr>
-                                    <th>Fecha/Hora (UTC)</th>
-                                    <th>Indicativo contacto</th>
-                                    <th>Frecuencia</th>
-                                    <th>Banda</th>
-                                    <th>Modo</th>
+                                    <th>@L["Logbook_Index_FechaHoraUtc"]</th>
+                                    <th>@L["Operadores_Perfil_IndicativoContacto"]</th>
+                                    <th>@L["Logbook_Detalle_Frecuencia"]</th>
+                                    <th>@L["ControlRemoto_Index_Banda"]</th>
+                                    <th>@L["ControlRemoto_Index_Modo"]</th>
                                     <th></th>
                                 </tr>
                             </thead>
@@ -179,7 +179,7 @@
                                 @foreach (QsoResumenViewModel qso in Model.UltimosQsos)
                                 {
                                     <tr>
-                                        <td>@qso.FechaHora.ToString("dd/MM/yyyy HH:mm")</td>
+                                        <td>@qso.FechaHora.ToString("g", System.Globalization.CultureInfo.CurrentCulture)</td>
                                         <td class="fw-bold text-ra-acento">@qso.IndicativoContacto</td>
                                         <td>@qso.Frecuencia</td>
                                         <td>@(qso.Banda ?? "—")</td>
@@ -187,7 +187,7 @@
                                         <td>
                                             <a asp-controller="Logbook" asp-action="Detalle" asp-route-id="@qso.Id"
                                                class="btn btn-sm btn-outline-ra-acento">
-                                                Ver
+                                                @L["Logbook_Index_Ver"]
                                             </a>
                                         </td>
                                     </tr>
@@ -198,7 +198,7 @@
                 }
                 else
                 {
-                    <p class="text-ra-suave fst-italic mb-0">Este operador no tiene contactos registrados.</p>
+                    <p class="text-ra-suave fst-italic mb-0">@L["Operadores_Perfil_EsteOperadorNoTieneContactos"]</p>
                 }
             </div>
         </div>
@@ -206,7 +206,7 @@
         <!-- Mapa de contactos -->
         <div class="card bg-ra-tarjeta border-ra-borde mt-4">
             <div class="card-header border-ra-borde">
-                <h3 class="h5 mb-0 text-ra-acento">Mapa de contactos</h3>
+                <h3 class="h5 mb-0 text-ra-acento">@L["Operadores_Perfil_MapaDeContactos"]</h3>
             </div>
             <div class="card-body p-0">
                 <div id="mapa-contactos-operador" style="height: 450px; border-radius: 0 0 8px 8px;"></div>
@@ -216,7 +216,7 @@
         <!-- Enlace para volver -->
         <div class="mt-4">
             <a asp-controller="Operadores" asp-action="Index" class="btn btn-outline-secondary">
-                Volver al directorio
+                @L["Operadores_Perfil_VolverAlDirectorio"]
             </a>
         </div>
 

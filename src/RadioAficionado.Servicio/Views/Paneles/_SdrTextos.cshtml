@@ -1,0 +1,6 @@
+@using System.Text.Json
+@{
+    // Textos de la pantalla del SDR para el JavaScript (i18n es/en): salen de los mismos recursos que las vistas.
+    Dictionary<string, string> textosSdr = ClavesSdr.Todas.ToDictionary(clave => clave, clave => L[clave].Value);
+}
+<script type="application/json" id="sdr-textos">@Html.Raw(JsonSerializer.Serialize(textosSdr))</script>

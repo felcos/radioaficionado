@@ -13,8 +13,15 @@ namespace RadioAficionado.Nativo.ModosDigitales.Wspr;
 /// 4. Determina el tono dominante de cada simbolo y genera la secuencia de simbolos.
 /// 5. Los mensajes WSPR contienen: indicativo, localizador (4 caracteres), potencia en dBm.
 /// </summary>
-public sealed class DecodificadorWspr : IDecodificadorDigital
+public sealed class DecodificadorWspr : IDecodificadorDigital, RadioAficionado.Dominio.Calidad.IDecodificadorAutodescrito
 {
+    /// <summary>Solo detecta simbolos: no entrega mensajes con texto (WSPR).</summary>
+    public RadioAficionado.Dominio.Calidad.CapacidadDecodificacion Capacidad => RadioAficionado.Dominio.Calidad.CapacidadDecodificacion.SoloSimbolos;
+
+    /// <summary>Motivo de la capacidad limitada.</summary>
+    public string? MotivoCapacidad => "decodifica_solo_simbolos";
+
+
     private readonly ConfiguracionWspr _configuracion;
     private readonly object _lockBuffer = new();
     private readonly object _lockEstado = new();

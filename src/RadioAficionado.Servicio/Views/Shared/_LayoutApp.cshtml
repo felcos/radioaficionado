@@ -1,31 +1,100 @@
+@inject IStringLocalizer<RecursoCorreo> LC
+@inject IStringLocalizer<RecursoEmergencias> LCEmg
+@using RadioAficionado.Compartido.Temas
+@using RadioAficionado.Compartido.Idiomas
+@inject RegistroIdiomas RegistroDeIdiomas
+@using RadioAficionado.Dominio.Configuracion
+@using RadioAficionado.Dominio.Interfaces
+@inject IServicioConfiguracion ConfiguracionTemas
+@inject RadioAficionado.Servicio.Seguridad.ServicioTokenSesionLocal TokenSesionLocal
+@inject RadioAficionado.Servicio.Accesibilidad.ServicioPreferenciasAccesibilidad PrefsAcc
+@inject RadioAficionado.Servicio.Apariencia.ServicioApariencia PrefsApariencia
+@inject IStringLocalizer<RadioAficionado.Servicio.Resources.RecursoApariencia> LApNav
+@inject IStringLocalizer<RadioAficionado.Servicio.Resources.RecursoDemo> LDemoNav
+@inject IStringLocalizer<RadioAficionado.Servicio.Resources.RecursoServiciosLinea> LSlNav
 @{
-    string culturaActual = Context.GetRouteValue("cultura")?.ToString() ?? "es";
-    string otraCultura = culturaActual == "en" ? "es" : "en";
-    string otraCulturaTexto = culturaActual == "en" ? "ES" : "EN";
-    string langHtml = culturaActual == "en" ? "en" : "es";
+    // Apariencia: el servidor escribe el tema en la etiqueta raiz (sin parpadeo). Sin eleccion explicita
+    // la preferencia queda vacia y el script de arranque decide (azul claro, o contraste si el sistema lo pide).
+    ConfiguracionGeneral aparienciaGeneral = (await ConfiguracionTemas.CargarAsync()).General;
+    string temaPreferido = aparienciaGeneral.TemaElegidoPorUsuario && CatalogoTemas.EsPreferenciaValida(aparienciaGeneral.Tema)
+        ? aparienciaGeneral.Tema.Trim().ToLowerInvariant()
+        : string.Empty;
+    // Tema programado por hora o puesta de sol (Apariencia): si hay programacion activa, manda sobre la preferencia guardada.
+    string? temaProgramado = PrefsApariencia.TemaProgramado((await ConfiguracionTemas.CargarAsync()).Estacion, DateTimeOffset.UtcNow);
+    if (temaProgramado is not null)
+    {
+        temaPreferido = temaProgramado;
+    }
+
+    DefinicionTema temaInicial = CatalogoTemas.Resolver(temaPreferido);
+    string esquemaInicial = temaInicial.Esquema == EsquemaColor.Oscuro ? "dark" : "light";
+    string versionTemas = ExportadorTemaCss.VersionDelCatalogo;
+    // Solo valores validados llegan a atributos escritos en bruto (la configuracion es un fichero editable).
+    string densidad = aparienciaGeneral.Densidad == "compacta" ? "compacta" : "comoda";
+    string atributosExtra = PrefsApariencia.AtributoRaiz();
+    if (aparienciaGeneral.ReducirMovimiento is "reducir" or "normal")
+    {
+        atributosExtra += " data-movimiento=\"" + aparienciaGeneral.ReducirMovimiento + "\"";
+    }
+
+    if (aparienciaGeneral.TamanoTexto is > 100 and <= 200)
+    {
+        atributosExtra += " style=\"font-size:" + aparienciaGeneral.TamanoTexto + "%\"";
+    }
+    // Accesibilidad (PRP plataforma-accesibilidad): el perfil de bajo consumo se escribe en la etiqueta raiz (sin parpadeo).
+    if (PrefsAcc.Obtener().BajoConsumo)
+    {
+        atributosExtra += " data-consumo=\"bajo\"";
+    }
+    // Idioma activo (PRP i18n-web): la ruta lo fija y el registro de idiomas lo valida; lang y dir salen de el.
+    string culturaActual = RegistroDeIdiomas.Resolver(Context.GetRouteValue("cultura")?.ToString());
+    string langHtml = culturaActual;
+    string direccionTexto = RegistroDeIdiomas.Buscar(culturaActual)?.Direccion ?? "ltr";
+    System.Collections.Generic.IReadOnlyList<DefinicionIdioma> idiomasSelector = RegistroDeIdiomas.Todos
+        .Where(i => i.Visible || i.Codigo == culturaActual)
+        .ToList();
 }
 <!DOCTYPE html>
-<html lang="@langHtml">
+<html lang="@langHtml" dir="@direccionTexto" data-tema="@temaInicial.Id" data-tema-pref="@temaPreferido" data-bs-theme="@esquemaInicial" data-densidad="@densidad"@Html.Raw(atributosExtra)>
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RadioAficionado</title>
+    <title>@L["Shared_LayoutApp_Radioaficionado"]</title>
+    @{
+        // Token de sesion local (aprobacion de perfiles de radio): solo se entrega a paginas servidas a este mismo equipo.
+        System.Net.IPAddress? origenPagina = Context.Connection.RemoteIpAddress;
+        bool paginaLocal = origenPagina is null || System.Net.IPAddress.IsLoopback(origenPagina);
+    }
+    @if (paginaLocal)
+    {
+        <meta name="ra-token-local" content="@TokenSesionLocal.Token" />
+    }
+    <!-- Arranque de temas: aplica el tema ANTES del primer pintado (sin parpadeo). Origen unico: Compartido. -->
+    <script>@Html.Raw(RecursosTemas.ScriptArranque)</script>
     <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/temas/temas.css?v=@versionTemas" />
     <link rel="stylesheet" href="~/css/sitio.css" />
     <link rel="stylesheet" href="~/css/operacion.css" />
     <link rel="stylesheet" href="~/css/paneles.css" />
+    <link rel="stylesheet" href="~/css/demo.css" />
+    <link rel="stylesheet" href="~/css/accesibilidad.css" />
     @await RenderSectionAsync("Estilos", required: false)
 </head>
-<body class="bg-dark text-light">
+<body>
+    <!-- Accesibilidad: salto al contenido, regiones de anuncios para lector de pantalla y avisos visuales -->
+    <a class="ra-salto-contenido" href="#contenido-principal">@LAcc["Acc_SaltarAlContenido"]</a>
+    <div id="ra-anuncios" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="ra-anuncios-urgente" class="visually-hidden" role="alert" aria-live="assertive" aria-atomic="true"></div>
+    <div id="ra-avisos-visuales" class="ra-avisos-visuales"></div>
     <!-- Boton hamburguesa movil (visible solo en <769px) -->
-    <button class="sidebar-toggle-movil" id="btn-sidebar-movil" title="@L["Nav_Menu"]">&#9776;</button>
+    <button class="sidebar-toggle-movil" id="btn-sidebar-movil" title="@L["Nav_Menu"]" aria-label="@L["Nav_Menu"]" aria-controls="sidebar">&#9776;</button>
     <!-- Overlay para cerrar sidebar en movil -->
     <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
     <div class="layout-con-sidebar">
         <!-- Sidebar de navegacion -->
-        <nav class="sidebar" id="sidebar">
-            <button class="sidebar-toggle" id="btn-sidebar-toggle" title="@L["Nav_ExpandirMenu"]">&#9776;</button>
+        <nav class="sidebar" id="sidebar" aria-label="@LAcc["Acc_Navegacion_Principal"]">
+            <button class="sidebar-toggle" id="btn-sidebar-toggle" title="@L["Nav_ExpandirMenu"]" aria-label="@L["Nav_ExpandirMenu"]" aria-controls="sidebar">&#9776;</button>
             <ul class="sidebar-nav">
                 <li>
                     <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "Index" })" class="@(ViewData["Seccion"]?.ToString() == "Operacion" ? "activa" : "")">
@@ -70,15 +139,87 @@
                     </a>
                 </li>
                 <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "Radio" })" class="@(ViewData["Seccion"]?.ToString() == "Radio" ? "activa" : "")">
+                        <span class="icono">&#127899;</span>
+                        <span class="texto-nav">@L["Nav_Radio"]</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "EstacionLocal", action = "Index" })" class="@(ViewData["Seccion"]?.ToString() == "EstacionCompartida" ? "activa" : "")">
+                        <span class="icono">&#128101;</span>
+                        <span class="texto-nav">@L["Nav_EstacionCompartida"]</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "Confirmaciones" })" class="@(ViewData["Seccion"]?.ToString() == "Confirmaciones" ? "activa" : "")">
+                        <span class="icono">&#9989;</span>
+                        <span class="texto-nav">@L["Nav_Confirmaciones"]</span>
+                    </a>
+                </li>
+                <li>
                     <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "Satelites" })" class="@(ViewData["Seccion"]?.ToString() == "Satelites" ? "activa" : "")">
                         <span class="icono">&#128752;</span>
                         <span class="texto-nav">@L["Nav_Satelites"]</span>
                     </a>
                 </li>
                 <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "SeguimientoSatelites" })" class="@(ViewData["Seccion"]?.ToString() == "SeguimientoSatelites" ? "activa" : "")">
+                        <span class="icono">&#128225;</span>
+                        <span class="texto-nav">@L["Nav_Seguimiento"]</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "Calidad" })" class="@(ViewData["Seccion"]?.ToString() == "Calidad" ? "activa" : "")">
+                        <span class="icono">&#128202;</span>
+                        <span class="texto-nav">@L["Nav_Calidad"]</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "Packet" })" class="@(ViewData["Seccion"]?.ToString() == "Packet" ? "activa" : "")">
+                        <span class="icono">&#128246;</span>
+                        <span class="texto-nav">@L["Nav_Packet"]</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Correo", action = "Index" })" class="@(ViewData["Seccion"]?.ToString() == "Correo" ? "activa" : "")">
+                        <span class="icono">&#9993;</span>
+                        <span class="texto-nav">@LC["Cor_Nav"]</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Emergencias", action = "Index" })" class="@(ViewData["Seccion"]?.ToString() == "Emergencias" ? "activa" : "")">
+                        <span class="icono">&#9888;</span>
+                        <span class="texto-nav">@LCEmg["Emg_Nav"]</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "Sdr" })" class="@(ViewData["Seccion"]?.ToString() == "Sdr" ? "activa" : "")">
+                        <span class="icono">&#128225;</span>
+                        <span class="texto-nav">@L["Nav_Sdr"]</span>
+                    </a>
+                </li>
+                <li>
                     <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "MapaQsos" })" class="@(ViewData["Seccion"]?.ToString() == "MapaQsos" ? "activa" : "")">
                         <span class="icono">&#127760;</span>
                         <span class="texto-nav">@L["Nav_MapaQsos"]</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "Roster" })" class="@(ViewData["Seccion"]?.ToString() == "Roster" ? "activa" : "")">
+                        <span class="icono">&#128226;</span>
+                        <span class="texto-nav">@L["Nav_Roster"]</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "MapaVivo" })" class="@(ViewData["Seccion"]?.ToString() == "MapaVivo" ? "activa" : "")">
+                        <span class="icono">&#128205;</span>
+                        <span class="texto-nav">@L["Nav_MapaVivo"]</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "Interoperabilidad" })" class="@(ViewData["Seccion"]?.ToString() == "Interop" ? "activa" : "")">
+                        <span class="icono">&#128256;</span>
+                        <span class="texto-nav">@L["Nav_Interop"]</span>
                     </a>
                 </li>
                 <li>
@@ -93,11 +234,53 @@
                         <span class="texto-nav">@L["Nav_Herramientas"]</span>
                     </a>
                 </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "Calculadoras" })" class="@(ViewData["Seccion"]?.ToString() == "Calculadoras" ? "activa" : "")">
+                        <span class="icono">&#128225;</span>
+                        <span class="texto-nav">@L["HX_Nav_Calculadoras"]</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "Memorias" })" class="@(ViewData["Seccion"]?.ToString() == "Memorias" ? "activa" : "")">
+                        <span class="icono">&#128190;</span>
+                        <span class="texto-nav">@L["HX_Nav_Memorias"]</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "HerramientasExternas" })" class="@(ViewData["Seccion"]?.ToString() == "HerramientasExternas" ? "activa" : "")">
+                        <span class="icono">&#128752;</span>
+                        <span class="texto-nav">@L["HX_Nav_Externas"]</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "Demo" })" class="@(ViewData["Seccion"]?.ToString() == "Demo" ? "activa" : "")">
+                        <span class="icono">&#127917;</span>
+                        <span class="texto-nav">@LDemoNav["Demo_Nav"]</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "ServiciosLinea" })" class="@(ViewData["Seccion"]?.ToString() == "ServiciosLinea" ? "activa" : "")">
+                        <span class="icono">&#127760;</span>
+                        <span class="texto-nav">@LSlNav["SL_Nav"]</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Accesibilidad", action = "Index" })" class="@(ViewData["Seccion"]?.ToString() == "Accesibilidad" ? "activa" : "")">
+                        <span class="icono">&#9855;</span>
+                        <span class="texto-nav">@LAcc["Acc_Nav"]</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Apariencia", action = "Index" })" class="@(ViewData["Seccion"]?.ToString() == "Apariencia" ? "activa" : "")">
+                        <span class="icono">&#127912;</span>
+                        <span class="texto-nav">@LApNav["Apa_Nav"]</span>
+                    </a>
+                </li>
             </ul>
             <!-- Busqueda global -->
             <div class="sidebar-busqueda">
                 <input type="text" id="busqueda-global" class="form-control form-control-sm bg-dark text-light"
-                       placeholder="Buscar indicativo..." autocomplete="off" />
+                       placeholder="@L["Logbook_BuscarIndicativo"]" autocomplete="off" />
                 <div class="busqueda-resultados" id="busqueda-resultados" style="display:none;"></div>
             </div>
 
@@ -107,20 +290,53 @@
                     string accionActual = Context.GetRouteValue("action")?.ToString() ?? "Index";
                     string controladorActual = Context.GetRouteValue("controller")?.ToString() ?? "Operacion";
                 }
-                <a href="@Url.RouteUrl("localizada", new { cultura = otraCultura, controller = controladorActual, action = accionActual })"
-                   class="btn-idioma" title="@L["Idioma_Titulo"]">
-                    <span class="icono">&#127760;</span>
-                    <span class="texto-nav">@otraCulturaTexto</span>
-                </a>
+                @foreach (DefinicionIdioma idiomaSelector in idiomasSelector)
+                {
+                    <a href="@Url.RouteUrl("localizada", new { cultura = idiomaSelector.Codigo, controller = controladorActual, action = accionActual })"
+                       class="btn-idioma@(idiomaSelector.Codigo == culturaActual ? " activo" : "")" title="@L["Idioma_Titulo"]"
+                       lang="@idiomaSelector.Codigo" hreflang="@idiomaSelector.Codigo" aria-current="@(idiomaSelector.Codigo == culturaActual ? "true" : null)">
+                        <span class="icono">&#127760;</span>
+                        <span class="texto-nav">@idiomaSelector.Autoglotonimo</span>
+                    </a>
+                }
+            </div>
+
+            <!-- Selector de tema (Art. 12: ayuda y estado visibles) -->
+            <div class="sidebar-tema" id="ra-selector-tema-contenedor"
+                 data-msg-guardado="@L["Tema_Guardado"]"
+                 data-msg-error="@L["Tema_Error"]"
+                 data-msg-solo-navegador="@L["Tema_SoloNavegador"]">
+                <button type="button" class="btn-tema" id="btn-tema-icono" title="@L["Tema_Etiqueta"]">
+                    <span class="icono">&#127912;</span>
+                    <span class="texto-nav">@L["Tema_Etiqueta"]</span>
+                </button>
+                <div class="tema-controles">
+                    <label for="ra-selector-tema" class="visually-hidden">@L["Tema_Etiqueta"]</label>
+                    <select id="ra-selector-tema" class="form-select form-select-sm" aria-describedby="ra-tema-ayuda ra-tema-estado">
+                        <option value="" data-descripcion="@L["Tema_PredeterminadoAyuda"]" selected="@(temaPreferido.Length == 0)">@L["Tema_Predeterminado"]</option>
+                        <option value="automatico" data-descripcion="@L["Tema_AutomaticoAyuda"]" selected="@(aparienciaGeneral.TemaElegidoPorUsuario && aparienciaGeneral.Tema == "automatico")">@L["Tema_Automatico"]</option>
+                        @foreach (DefinicionTema temaCatalogo in CatalogoTemas.Todos)
+                        {
+                            LocalizedString nombreTema = L[temaCatalogo.ClaveNombre];
+                            <option value="@temaCatalogo.Id" data-descripcion="@(L[temaCatalogo.ClaveNombre + "_Descripcion"].ResourceNotFound ? temaCatalogo.Descripcion : L[temaCatalogo.ClaveNombre + "_Descripcion"].Value)" selected="@(temaPreferido == temaCatalogo.Id)">@(nombreTema.ResourceNotFound ? temaCatalogo.Nombre : nombreTema.Value)</option>
+                        }
+                    </select>
+                    <small id="ra-tema-ayuda" class="tema-ayuda"></small>
+                    <small id="ra-tema-estado" class="tema-estado" role="status" aria-live="polite"></small>
+                </div>
             </div>
         </nav>
 
         <!-- Contenido principal -->
-        <div class="contenido-principal">
+        <main class="contenido-principal" id="contenido-principal" tabindex="-1">
+            <partial name="_AvisoSimulacion" />
             @RenderBody()
-        </div>
+        </main>
     </div>
 
+    @* Bloque antiguo de window.i18n (solo escapaba la comilla simple: una barra invertida o un salto de linea
+       rompian el script). Sustituido por el diccionario seguro de /i18n/{cultura}.js. Se conserva comentado hasta
+       que el usuario apruebe su borrado (PENDIENTES.md).
     <!-- i18n para JavaScript -->
     <script>
         'use strict';
@@ -161,8 +377,21 @@
         };
     </script>
 
+    *@
+
+    <!-- Textos de los scripts: diccionario del idioma activo (JSON serializado por el servidor, con ETag) y RA.i18n -->
+    <script src="/i18n/@(culturaActual).js"></script>
+    <script src="/i18n/ra-i18n.js?v=@RecursosIdiomas.VersionScriptI18n"></script>
+
     <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="~/lib/signalr/signalr.min.js"></script>
+    <!-- Temas: cambio en caliente, persistencia en la configuracion local y paleta de datos -->
+    <script src="/temas/ra-temas.js?v=@RecursosTemas.VersionScriptTemas"></script>
+    <script src="~/js/demoAviso.js"></script>
+    <script>
+        'use strict';
+        RaTemas.iniciar({ urlGuardar: '/api/configuracion/preferencias', metodo: 'POST', usarCookie: false });
+    </script>
     <!-- Sidebar toggle -->
     <script>
         'use strict';
@@ -204,6 +433,12 @@
 
             if (overlay) {
                 overlay.addEventListener('click', cerrarSidebar);
+            }
+
+            // El icono del tema abre la barra para mostrar el selector
+            const btnTema = document.getElementById('btn-tema-icono');
+            if (btnTema) {
+                btnTema.addEventListener('click', abrirSidebar);
             }
 
             // Cerrar sidebar al navegar en movil (click en enlace)
@@ -289,6 +524,24 @@
             }
         })();
     </script>
+    @{
+        // Configuracion de accesibilidad para los scripts (JSON seguro: System.Text.Json escapa los caracteres peligrosos).
+        ConfiguracionCompleta configuracionAcc = await ConfiguracionTemas.CargarAsync();
+        Dictionary<string, string> textosAcc = new();
+        foreach (string claveAcc in RadioAficionado.Servicio.Resources.ClavesAccesibilidad.TextosDeScript)
+        {
+            textosAcc[claveAcc] = LAcc[claveAcc].Value;
+        }
+
+        string jsonAcc = PrefsAcc.ComoJsonParaPagina(
+            c => LAcc[c.ClaveNombre].ResourceNotFound ? c.Nombre : LAcc[c.ClaveNombre].Value,
+            textosAcc,
+            configuracionAcc.Estacion.IndicativoPropio,
+            culturaActual);
+    }
+    <script id="ra-config-accesibilidad" type="application/json">@Html.Raw(jsonAcc)</script>
+    <script src="~/js/accesibilidad.js"></script>
+    <partial name="_Recorrido" model="aparienciaGeneral.OnboardingCompletado" />
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

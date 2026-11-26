@@ -22,6 +22,11 @@ class Waterfall {
         this.paleta = this._generarPaleta();
         this._ajustarTamano();
 
+        // Cambio de tema en caliente (paleta del tema activo)
+        if (typeof RaTemas !== 'undefined') {
+            RaTemas.alCambiar(() => this._alCambiarTema());
+        }
+
         // Observar cambios de tamano
         this._resizeObserver = new ResizeObserver(() => this._ajustarTamano());
         this._resizeObserver.observe(canvas.parentElement);
@@ -33,40 +38,52 @@ class Waterfall {
     }
 
     /**
-     * Genera paleta de 256 colores: negro -> azul -> cyan -> amarillo -> rojo.
-     * @returns {Uint8Array[]}
+     * Genera la paleta de 256 colores a partir de la rampa del tema activo (RaTemas.rampaWaterfall).
+     * Sin RaTemas (por ejemplo en una prueba aislada) usa una escala de grises calculada.
+     * @returns {number[][]} Lista de 256 colores [r, g, b].
      */
     _generarPaleta() {
-        const paleta = new Array(256);
-        for (let i = 0; i < 256; i++) {
-            let r, g, b;
-            if (i < 64) {
-                // Negro a azul oscuro
-                r = 0;
-                g = 0;
-                b = Math.floor(i * 2);
-            } else if (i < 128) {
-                // Azul a cyan
-                const t = (i - 64) / 64;
-                r = 0;
-                g = Math.floor(t * 255);
-                b = 128 + Math.floor(t * 127);
-            } else if (i < 192) {
-                // Cyan a amarillo
-                const t = (i - 128) / 64;
-                r = Math.floor(t * 255);
-                g = 255;
-                b = Math.floor(255 * (1 - t));
-            } else {
-                // Amarillo a rojo
-                const t = (i - 192) / 64;
-                r = 255;
-                g = Math.floor(255 * (1 - t));
-                b = 0;
-            }
-            paleta[i] = [r, g, b];
+        if (typeof RaTemas !== 'undefined') {
+            return RaTemas.rampaWaterfall(256);
         }
-        return paleta;
+        const gris = new Array(256);
+        for (let i = 0; i < 256; i++) {
+            gris[i] = [i, i, i];
+        }
+        return gris;
+    }
+
+    /**
+     * Cambio de tema en caliente: la zona ya dibujada se recolorea mapeando cada pixel de la
+     * paleta anterior a la misma posicion de la nueva (menos de 1 s para el tamano habitual).
+     */
+    _alCambiarTema() {
+        const paletaAnterior = this.paleta;
+        this.paleta = this._generarPaleta();
+
+        const ancho = this.canvas.width;
+        const alto = this.canvas.height;
+        if (ancho <= 0 || alto <= 0) { return; }
+
+        const indicePorColor = new Map();
+        for (let i = 0; i < paletaAnterior.length; i++) {
+            const clave = (paletaAnterior[i][0] << 16) | (paletaAnterior[i][1] << 8) | paletaAnterior[i][2];
+            if (!indicePorColor.has(clave)) { indicePorColor.set(clave, i); }
+        }
+
+        const imagen = this.ctx.getImageData(0, 0, ancho, alto);
+        const datos = imagen.data;
+        for (let p = 0; p < datos.length; p += 4) {
+            const clave = (datos[p] << 16) | (datos[p + 1] << 8) | datos[p + 2];
+            const indice = indicePorColor.get(clave);
+            if (indice !== undefined) {
+                const nuevo = this.paleta[indice];
+                datos[p] = nuevo[0];
+                datos[p + 1] = nuevo[1];
+                datos[p + 2] = nuevo[2];
+            }
+        }
+        this.ctx.putImageData(imagen, 0, 0);
     }
 
     /**
@@ -164,7 +181,17 @@ class Waterfall {
     }
 
     /**
-     * Dibuja los cursores de frecuencia TX (rojo) y RX (verde).
+     * Color de un cursor segun el tema (TX = error, RX = correcto); los cursores se distinguen
+     * ademas por su posicion y no solo por el color.
+     * @param {string} token Nombre del token de la paleta.
+     * @returns {string}
+     */
+    _colorCursor(token) {
+        return typeof RaTemas !== 'undefined' ? RaTemas.paleta()[token] : 'currentColor';
+    }
+
+    /**
+     * Dibuja los cursores de frecuencia TX y RX con los colores del tema.
      */
     _dibujarCursores() {
         const ancho = this.canvas.width;
@@ -175,7 +202,7 @@ class Waterfall {
         // Cursor TX (rojo)
         const xTx = ((this.frecuenciaTxHz - this.frecuenciaMinHz) / this.rangoFrecuenciaHz) * ancho;
         if (xTx >= 0 && xTx < ancho) {
-            this.ctx.strokeStyle = '#ff4444';
+            this.ctx.strokeStyle = this._colorCursor('error');
             this.ctx.lineWidth = 1;
             this.ctx.setLineDash([4, 4]);
             this.ctx.beginPath();
@@ -188,7 +215,7 @@ class Waterfall {
         // Cursor RX (verde)
         const xRx = ((this.frecuenciaRxHz - this.frecuenciaMinHz) / this.rangoFrecuenciaHz) * ancho;
         if (xRx >= 0 && xRx < ancho) {
-            this.ctx.strokeStyle = '#00ff41';
+            this.ctx.strokeStyle = this._colorCursor('correcto');
             this.ctx.lineWidth = 1;
             this.ctx.setLineDash([4, 4]);
             this.ctx.beginPath();

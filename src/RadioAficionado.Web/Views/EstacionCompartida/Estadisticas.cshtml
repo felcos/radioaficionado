@@ -1,0 +1,33 @@
+@model EstadisticasVm
+@{
+    ViewData["Title"] = L["Est_Stats_Titulo"].Value;
+    string Num(double valor) => valor.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+}
+<link rel="stylesheet" href="~/css/estacionCompartida.css" asp-append-version="true" />
+<div class="container est-panel">
+    <h1 class="h3 text-ra-acento mb-3">@L["Est_Stats_Titulo"] @Model.Miembro.Indicativo</h1>
+    <div class="row g-3 mb-3">
+        <div class="col-6 col-md-3"><div class="est-dato"><div class="est-dato-valor">@Num(Model.Datos.HorasConectado)</div><div class="est-dato-etiqueta">@L["Est_Stats_HorasConectado"]</div></div></div>
+        <div class="col-6 col-md-3"><div class="est-dato"><div class="est-dato-valor">@Num(Model.Datos.HorasTransmitidas)</div><div class="est-dato-etiqueta">@L["Est_Stats_HorasTransmitidas"]</div></div></div>
+        <div class="col-6 col-md-3"><div class="est-dato"><div class="est-dato-valor">@Model.Datos.Contactos</div><div class="est-dato-etiqueta">@L["Est_Stats_Contactos"]</div></div></div>
+        <div class="col-6 col-md-3"><div class="est-dato"><div class="est-dato-valor">@Model.Datos.Turnos</div><div class="est-dato-etiqueta">@L["Est_Stats_Turnos"]</div></div></div>
+    </div>
+    <p><strong>@L["Est_Stats_Bandas"]</strong> @(Model.Datos.Bandas.Count == 0 ? L["Est_Stats_Ninguna"].Value : string.Join(", ", Model.Datos.Bandas))</p>
+    <p><strong>@L["Est_Stats_Modos"]</strong> @(Model.Datos.Modos.Count == 0 ? L["Est_Stats_Ninguno"].Value : string.Join(", ", Model.Datos.Modos))</p>
+    <h2 class="h5 text-light mt-4">@L["Est_Stats_Sesiones"]</h2>
+    @if (Model.Datos.Sesiones.Count == 0)
+    {
+        <div class="est-vacio" role="status">@L["Est_Stats_SinSesiones"]</div>
+    }
+    else
+    {
+        <ul class="list-unstyled">
+            @foreach ((DateTimeOffset entrada, DateTimeOffset? salida) in Model.Datos.Sesiones.TakeLast(50))
+            {
+                <li class="small">@entrada.UtcDateTime.ToString("yyyy-MM-dd HH:mm") - @(salida?.UtcDateTime.ToString("HH:mm") ?? L["Est_Stats_EnCurso"].Value)</li>
+            }
+        </ul>
+    }
+    <p class="small text-ra-suave mt-3">@L["Est_Stats_AyudaContactos"]</p>
+    <a class="btn btn-outline-secondary btn-sm" asp-action="Index">@L["Est_Volver"]</a>
+</div>

@@ -1,0 +1,236 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RadioAficionado.Mobile.ViewModels"
+             xmlns:rem="using:RadioAficionado.Mobile.Remoto"
+             x:Class="RadioAficionado.Mobile.Vistas.PanelRadioMobile"
+             x:DataType="vm:PanelRadioMobileViewModel"
+             Background="{DynamicResource TemaFondo}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- Estado, medidores y listas: parte superior desplazable -->
+        <ScrollViewer Grid.Row="0">
+            <StackPanel Margin="12" Spacing="10">
+
+                <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Text="{Binding EstadoConexionTexto}" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TemaTexto}" VerticalAlignment="Center"
+                                   AutomationProperties.LiveSetting="Polite" />
+                        <Button Grid.Column="1" Content="{Binding Textos[estado.reintentar]}" Command="{Binding ReintentarCommand}"
+                                IsVisible="{Binding PuedeReintentar}" MinHeight="44" MinWidth="44" Margin="8,0,0,0"
+                                AutomationProperties.Name="{Binding Textos[estado.reintentar]}" />
+                    </Grid>
+                </Border>
+
+                <Border IsVisible="{Binding SwrAlto}" Background="{DynamicResource TemaErrorFondo}" CornerRadius="10" Padding="12">
+                    <TextBlock Text="{Binding AvisoSwr, StringFormat='&#x26A0; {0}'}" Foreground="{DynamicResource TemaErrorTexto}"
+                               TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive" />
+                </Border>
+
+                <TextBlock IsVisible="{Binding !HayDatos}" Text="{Binding Textos[radio.vacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+
+                <Border IsVisible="{Binding HayDatos}" Background="{DynamicResource TemaFondoElevado}" CornerRadius="12" Padding="16">
+                    <StackPanel Spacing="8" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding Frecuencia}" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource TemaAcento}" AutomationProperties.Name="{Binding Textos[radio.frecuencia]}" />
+                        <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center">
+                            <TextBlock Text="{Binding Modo}" FontSize="18" Foreground="{DynamicResource TemaTexto}" />
+                            <TextBlock Text="{Binding Banda}" FontSize="18" Foreground="{DynamicResource TemaTexto}" />
+                            <TextBlock Text="{Binding VfoActivo, StringFormat='VFO {0}'}" FontSize="18" Foreground="{DynamicResource TemaTextoTenue}" />
+                        </StackPanel>
+                        <Grid ColumnDefinitions="*,*,*,*" HorizontalAlignment="Stretch">
+                            <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                                <TextBlock Text="{Binding SMeter}" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="{DynamicResource TemaInfo}" />
+                                <TextBlock Text="{Binding Textos[radio.smeter]}" FontSize="12" HorizontalAlignment="Center" Foreground="{DynamicResource TemaTextoTenue}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                                <TextBlock Text="{Binding Swr}" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="{DynamicResource TemaTexto}" />
+                                <TextBlock Text="{Binding Textos[radio.swr]}" FontSize="12" HorizontalAlignment="Center" Foreground="{DynamicResource TemaTextoTenue}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                                <TextBlock Text="{Binding Alc}" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="{DynamicResource TemaTexto}" />
+                                <TextBlock Text="{Binding Textos[radio.alc]}" FontSize="12" HorizontalAlignment="Center" Foreground="{DynamicResource TemaTextoTenue}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                                <TextBlock Text="{Binding Potencia}" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="{DynamicResource TemaTexto}" />
+                                <TextBlock Text="{Binding Textos[radio.potencia]}" FontSize="12" HorizontalAlignment="Center" Foreground="{DynamicResource TemaTextoTenue}" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock IsVisible="{Binding Mensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                           Text="{Binding Mensaje}" Foreground="{DynamicResource TemaAvisoTexto}" TextWrapping="Wrap"
+                           AutomationProperties.LiveSetting="Assertive" />
+
+                <TextBlock IsVisible="{Binding EstadoSatelite, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                           Text="{Binding EstadoSatelite}" Foreground="{DynamicResource TemaInfoTexto}" TextWrapping="Wrap" />
+
+                <!-- Split, VFO y potencia -->
+                <Border IsVisible="{Binding ControlesHabilitados}" Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="12">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="{Binding Textos[radio.split]}" Command="{Binding AlternarSplitCommand}" MinHeight="{Binding AlturaBoton}" MinWidth="88"
+                                    AutomationProperties.Name="{Binding Textos[radio.split]}" />
+                            <Button Content="{Binding Textos[radio.vfo]}" Command="{Binding AlternarVfoCommand}" MinHeight="{Binding AlturaBoton}" MinWidth="88"
+                                    AutomationProperties.Name="{Binding Textos[radio.vfo]}" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding Textos[radio.potencia]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                        <Slider Minimum="0" Maximum="100" Value="{Binding PotenciaDeseada}" MinHeight="44"
+                                AutomationProperties.Name="{Binding Textos[radio.potencia]}" />
+                        <Button Content="{Binding Textos[radio.aplicarPotencia]}" Command="{Binding AplicarPotenciaCommand}" MinHeight="{Binding AlturaBoton}"
+                                AutomationProperties.Name="{Binding Textos[radio.aplicarPotencia]}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Bandas -->
+                <ItemsControl ItemsSource="{Binding Bandas}" IsVisible="{Binding ControlesHabilitados}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:BandaRapida">
+                            <Button Content="{Binding Nombre}" Click="AlPulsarBanda" MinHeight="44" MinWidth="64" Margin="0,0,6,6"
+                                    AutomationProperties.Name="{Binding Nombre}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Perfiles -->
+                <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="12">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="{Binding Textos[radio.perfiles]}" FontWeight="SemiBold" Foreground="{DynamicResource TemaTexto}" />
+                        <Button Content="{Binding Textos[radio.perfiles.cargar]}" Command="{Binding CargarPerfilesCommand}" MinHeight="{Binding AlturaBoton}"
+                                IsEnabled="{Binding ControlesHabilitados}" AutomationProperties.Name="{Binding Textos[radio.perfiles.cargar]}" />
+                        <TextBlock IsVisible="{Binding PerfilesCargando}" Text="..." Foreground="{DynamicResource TemaTextoTenue}" />
+                        <TextBlock Text="{Binding Textos[radio.perfiles.vacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap"
+                                   IsVisible="{Binding !HayPerfiles}" />
+                        <ItemsControl ItemsSource="{Binding Perfiles}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:PerfilMovil">
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,6">
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Nombre}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Descripcion}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Content="&#x2713;" IsVisible="{Binding Activo}" IsEnabled="False" MinHeight="44" MinWidth="44"
+                                                AutomationProperties.Name="{Binding EtiquetaActivo}" />
+                                        <Button Grid.Column="1" Content="&#x25B6;" IsVisible="{Binding !Activo}" Click="AlPulsarPerfil" MinHeight="44" MinWidth="44"
+                                                AutomationProperties.Name="{Binding AccionActivar}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Favoritas -->
+                <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="12">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="{Binding Textos[radio.favoritas]}" FontWeight="SemiBold" Foreground="{DynamicResource TemaTexto}" />
+                        <TextBox Text="{Binding NombreFavorita}" PlaceholderText="{Binding Textos[radio.favoritas.nombre]}" MaxLength="40" MinHeight="44"
+                                 AutomationProperties.Name="{Binding Textos[radio.favoritas.nombre]}" />
+                        <Button Content="{Binding Textos[radio.favoritas.guardar]}" Command="{Binding GuardarFavoritaCommand}" MinHeight="{Binding AlturaBoton}"
+                                AutomationProperties.Name="{Binding Textos[radio.favoritas.guardar]}" />
+                        <TextBlock Text="{Binding Textos[radio.favoritas.vacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap"
+                                   IsVisible="{Binding !HayFavoritas}" />
+                        <ItemsControl ItemsSource="{Binding Favoritas}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="rem:FrecuenciaFavorita">
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,6">
+                                        <Button Grid.Column="0" Click="AlPulsarFavorita" MinHeight="44" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                                AutomationProperties.Name="{Binding Nombre}">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Nombre}" Foreground="{DynamicResource TemaTexto}" />
+                                                <TextBlock Text="{Binding Modo}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" />
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Grid.Column="1" Content="&#x2715;" Click="AlQuitarFavorita" MinHeight="44" MinWidth="44" Margin="6,0,0,0"
+                                                AutomationProperties.Name="{Binding $parent[ItemsControl].((vm:PanelRadioMobileViewModel)DataContext).Textos[radio.favoritas.quitar]}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Zona del pulgar: frecuencia, modo y PTT, siempre a mano -->
+        <Border Grid.Row="1" Background="{DynamicResource TemaFondoElevado}" Padding="12,8" BorderBrush="{DynamicResource TemaBorde}" BorderThickness="0,1,0,0">
+            <ScrollViewer MaxHeight="340">
+                <StackPanel Spacing="8" HorizontalAlignment="{Binding AlineacionControles}" MinWidth="280">
+
+                    <Border IsVisible="{Binding AvisoRemotoVisible}" Background="{DynamicResource TemaAvisoFondo}" CornerRadius="10" Padding="12">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="{Binding Textos[ptt.aviso.titulo]}" FontWeight="Bold" Foreground="{DynamicResource TemaAvisoTexto}" />
+                            <TextBlock Text="{Binding Textos[ptt.aviso.texto]}" Foreground="{DynamicResource TemaAvisoTexto}" TextWrapping="Wrap" />
+                            <Button Content="{Binding Textos[ptt.aviso.aceptar]}" Command="{Binding AceptarAvisoRemotoCommand}" MinHeight="48"
+                                    AutomationProperties.Name="{Binding Textos[ptt.aviso.aceptar]}" />
+                            <Button Content="{Binding Textos[radio.perfiles.cancelar]}" Command="{Binding RechazarAvisoRemotoCommand}" MinHeight="48" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border IsVisible="{Binding ConfirmacionVisible}" Background="{DynamicResource TemaAvisoFondo}" CornerRadius="10" Padding="12">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="{Binding ConfirmacionTexto}" Foreground="{DynamicResource TemaAvisoTexto}" TextWrapping="Wrap" />
+                            <Button Content="{Binding Textos[radio.perfiles.confirmar]}" Command="{Binding ConfirmarCambioPerfilCommand}" MinHeight="48" />
+                            <Button Content="{Binding Textos[radio.perfiles.cancelar]}" Command="{Binding CancelarCambioPerfilCommand}" MinHeight="48" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- PTT: estado con texto e icono, nunca solo color -->
+                    <TextBlock Text="{Binding PttEstadoTexto}" TextWrapping="Wrap" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TemaTexto}" AutomationProperties.LiveSetting="Assertive"
+                               AutomationProperties.Name="{Binding PttEstadoTexto}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8" IsVisible="{Binding PttVisible}">
+                        <Button Grid.Column="0" Content="{Binding Textos[ptt.armar]}" Command="{Binding ArmarPttCommand}"
+                                IsVisible="{Binding !PttArmado}" MinHeight="{Binding AlturaBoton}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                AutomationProperties.Name="{Binding Textos[ptt.armar]}" />
+                        <Button Grid.Column="0" Content="{Binding Textos[ptt.desarmar]}" Command="{Binding DesarmarPttCommand}"
+                                IsVisible="{Binding PttArmado}" MinHeight="{Binding AlturaBoton}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                AutomationProperties.Name="{Binding Textos[ptt.desarmar]}" />
+                        <Button x:Name="BotonPtt" Grid.Column="1" MinHeight="{Binding AlturaBoton}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Background="{DynamicResource TemaError}" Foreground="{DynamicResource TemaSobreError}"
+                                IsEnabled="{Binding !PttOcupado}" AutomationProperties.Name="{Binding PttEstadoTexto}">
+                            <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                                <TextBlock Text="&#x25CF;" />
+                                <TextBlock Text="PTT" FontWeight="Bold" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <!-- Frecuencia -->
+                    <TextBlock Text="{Binding Textos[radio.ayuda.frecuencia]}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <TextBox Grid.Column="0" Text="{Binding FrecuenciaEntrada}" PlaceholderText="14.074" MinHeight="{Binding AlturaBoton}"
+                                 AutomationProperties.Name="{Binding Textos[radio.frecuencia]}" />
+                        <Button Grid.Column="1" Content="{Binding Textos[radio.sintonizar]}" Command="{Binding SintonizarCommand}"
+                                IsEnabled="{Binding ControlesHabilitados}" MinHeight="{Binding AlturaBoton}" MinWidth="96"
+                                AutomationProperties.Name="{Binding Textos[radio.sintonizar]}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                        <Button Grid.Column="0" Content="&#x25BC;" Command="{Binding BajarCommand}" IsEnabled="{Binding ControlesHabilitados}"
+                                MinHeight="{Binding AlturaBoton}" MinWidth="64" AutomationProperties.Name="{Binding Textos[radio.bajar]}" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Pasos}" SelectedItem="{Binding PasoSeleccionado}" HorizontalAlignment="Stretch"
+                                  MinHeight="{Binding AlturaBoton}" AutomationProperties.Name="{Binding Textos[radio.paso]}" />
+                        <Button Grid.Column="2" Content="&#x25B2;" Command="{Binding SubirCommand}" IsEnabled="{Binding ControlesHabilitados}"
+                                MinHeight="{Binding AlturaBoton}" MinWidth="64" AutomationProperties.Name="{Binding Textos[radio.subir]}" />
+                    </Grid>
+
+                    <!-- Modo -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <ComboBox Grid.Column="0" ItemsSource="{Binding Modos}" SelectedItem="{Binding ModoSeleccionado}" HorizontalAlignment="Stretch"
+                                  MinHeight="{Binding AlturaBoton}" AutomationProperties.Name="{Binding Textos[radio.modo]}" />
+                        <Button Grid.Column="1" Content="{Binding Textos[radio.modo]}" Command="{Binding AplicarModoCommand}" IsEnabled="{Binding ControlesHabilitados}"
+                                MinHeight="{Binding AlturaBoton}" MinWidth="96" AutomationProperties.Name="{Binding Textos[radio.modo]}" />
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

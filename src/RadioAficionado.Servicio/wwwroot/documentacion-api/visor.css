@@ -1,0 +1,58 @@
+/* Visor local de la interfaz del Servicio. Solo tokens semanticos del sistema de temas (sin colores sueltos). */
+body {
+    background: var(--tema-fondo, Canvas);
+    color: var(--tema-texto, CanvasText);
+}
+
+.doc-principal {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.doc-salto {
+    position: absolute;
+    left: -999px;
+}
+
+.doc-salto:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    padding: 0.5rem 1rem;
+    background: var(--tema-fondo, Canvas);
+    color: var(--tema-texto, CanvasText);
+    outline: 3px solid var(--tema-foco, Highlight);
+}
+
+.doc-fila {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.doc-punto {
+    border: 1px solid var(--tema-borde, currentColor);
+    border-radius: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.doc-punto > summary:focus-visible,
+.doc-principal input:focus-visible {
+    outline: 3px solid var(--tema-foco, Highlight);
+    outline-offset: 2px;
+}
+
+.doc-metodo {
+    display: inline-block;
+    min-width: 4.5rem;
+    font-weight: 700;
+}
+
+.doc-ejemplo {
+    overflow-x: auto;
+    padding: 0.5rem;
+    border: 1px solid var(--tema-borde, currentColor);
+}

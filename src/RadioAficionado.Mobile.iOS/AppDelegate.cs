@@ -18,6 +18,8 @@ public class AppDelegate : AvaloniaAppDelegate<App>
     /// <returns>AppBuilder configurado.</returns>
     protected override AppBuilder CustomizeAppBuilder(AppBuilder builder)
     {
+        // Servicios propios de iOS (Keychain, biometria, vibracion) antes de que arranque la app de Avalonia.
+        App.RegistrarPlataforma = PlataformaIos.Registrar;
         return base.CustomizeAppBuilder(builder);
     }
 }

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Conf_Titulo" xml:space="preserve"><value>Contact confirmations</value></data>
+  <data name="Conf_Ayuda" xml:space="preserve"><value>Status of this contact on LoTW, eQSL, Club Log and paper QSL, as sent by your home application.</value></data>
+  <data name="Conf_Vacio" xml:space="preserve"><value>There are no confirmation statuses for this contact yet. They appear when you enable synchronization in your home application.</value></data>
+  <data name="Conf_Servicio" xml:space="preserve"><value>Service</value></data>
+  <data name="Conf_Estado" xml:space="preserve"><value>Status</value></data>
+  <data name="Conf_Fecha" xml:space="preserve"><value>Date</value></data>
+  <data name="Conf_Servicio_LoTW" xml:space="preserve"><value>LoTW</value></data>
+  <data name="Conf_Servicio_EQsl" xml:space="preserve"><value>eQSL</value></data>
+  <data name="Conf_Servicio_ClubLog" xml:space="preserve"><value>Club Log</value></data>
+  <data name="Conf_Servicio_QslPapel" xml:space="preserve"><value>Paper QSL</value></data>
+  <data name="Conf_Estado_SinEnviar" xml:space="preserve"><value>Not sent</value></data>
+  <data name="Conf_Estado_Enviado" xml:space="preserve"><value>Sent</value></data>
+  <data name="Conf_Estado_Confirmado" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="Conf_Estado_Rechazado" xml:space="preserve"><value>Rejected</value></data>
+  <data name="Conf_Motivo" xml:space="preserve"><value>Reason: {0}</value></data>
+</root>

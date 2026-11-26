@@ -72,7 +72,7 @@ public sealed class ClienteEQsl : IClienteEQsl
             if (!respuesta.IsSuccessStatusCode)
             {
                 _logger.LogWarning("eQSL respondió con código {Codigo}: {Cuerpo}", (int)respuesta.StatusCode, cuerpoRespuesta);
-                return new ResultadoSubida(false, 0, 0, $"Error HTTP {(int)respuesta.StatusCode}: {cuerpoRespuesta}", ServicioExterno.EQsl);
+                return new ResultadoSubida(false, 0, 0, $"Error HTTP {(int)respuesta.StatusCode}: {cuerpoRespuesta}", ServicioExterno.EQsl, EsFalloTransitorio: (int)respuesta.StatusCode >= 500 || (int)respuesta.StatusCode == 429);
             }
 
             ResultadoSubida resultado = ParsearRespuestaSubida(cuerpoRespuesta);
@@ -87,12 +87,12 @@ public sealed class ClienteEQsl : IClienteEQsl
         catch (HttpRequestException ex)
         {
             _logger.LogError(ex, "Error de conexión al subir ADIF a eQSL.");
-            return new ResultadoSubida(false, 0, 0, $"Error de conexión: {ex.Message}", ServicioExterno.EQsl);
+            return new ResultadoSubida(false, 0, 0, $"Error de conexión: {ex.Message}", ServicioExterno.EQsl, EsFalloTransitorio: true);
         }
         catch (TaskCanceledException ex) when (ex.InnerException is TimeoutException)
         {
             _logger.LogError(ex, "Timeout al subir ADIF a eQSL.");
-            return new ResultadoSubida(false, 0, 0, "La conexión con eQSL ha expirado.", ServicioExterno.EQsl);
+            return new ResultadoSubida(false, 0, 0, "La conexión con eQSL ha expirado.", ServicioExterno.EQsl, EsFalloTransitorio: true);
         }
     }
 

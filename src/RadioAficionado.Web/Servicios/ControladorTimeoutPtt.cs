@@ -17,6 +17,8 @@ public sealed class ControladorTimeoutPtt : IDisposable
     private readonly RegistroServiciosConectados _registro;
     private readonly ILogger<ControladorTimeoutPtt> _logger;
     private readonly Timer _timerVerificacion;
+    private readonly TimeProvider _reloj;
+    private readonly int _timeoutSegundos;
     private bool _disposed;
 
     private const int TimeoutPttSegundos = 180;
@@ -28,11 +30,17 @@ public sealed class ControladorTimeoutPtt : IDisposable
     /// <param name="hubTunel">Contexto del hub de tunel (singleton) para enviar comandos al servicio local.</param>
     /// <param name="registro">Registro de servicios conectados (singleton) para resolver connection IDs.</param>
     /// <param name="logger">Logger para registrar eventos del controlador.</param>
+    /// <param name="reloj">Reloj (por defecto el del sistema; las pruebas usan uno controlable).</param>
+    /// <param name="timeoutSegundos">Limite de PTT en segundos (180 por defecto).</param>
     public ControladorTimeoutPtt(
         IHubContext<HubTunelServicio, IClienteHubTunel> hubTunel,
         RegistroServiciosConectados registro,
-        ILogger<ControladorTimeoutPtt> logger)
+        ILogger<ControladorTimeoutPtt> logger,
+        TimeProvider? reloj = null,
+        int? timeoutSegundos = null)
     {
+        _reloj = reloj ?? TimeProvider.System;
+        _timeoutSegundos = timeoutSegundos ?? TimeoutPttSegundos;
         _hubTunel = hubTunel ?? throw new ArgumentNullException(nameof(hubTunel));
         _registro = registro ?? throw new ArgumentNullException(nameof(registro));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
@@ -55,8 +63,23 @@ public sealed class ControladorTimeoutPtt : IDisposable
             return;
         }
 
-        _pttActivos[usuarioId] = DateTime.UtcNow;
+        _pttActivos[usuarioId] = _reloj.GetUtcNow().UtcDateTime;
         _logger.LogDebug("PTT activo registrado para usuario {UsuarioId}", usuarioId);
+    }
+
+    /// <summary>
+    /// Registra que un usuario esta transmitiendo SIN reiniciar el contador si ya estaba registrado (lo usa el informe de estado
+    /// del servicio local, para que el limite tambien cubra el PTT que no se pidio desde la web).
+    /// </summary>
+    /// <param name="usuarioId">Identificador del usuario.</param>
+    public void RegistrarPttActivoSiNoExiste(string usuarioId)
+    {
+        if (string.IsNullOrWhiteSpace(usuarioId))
+        {
+            return;
+        }
+
+        _pttActivos.TryAdd(usuarioId, _reloj.GetUtcNow().UtcDateTime);
     }
 
     /// <summary>
@@ -79,15 +102,16 @@ public sealed class ControladorTimeoutPtt : IDisposable
     /// <summary>
     /// Verifica si hay PTTs que han excedido el timeout maximo y los desactiva.
     /// </summary>
+    /// <remarks>Es la SEGUNDA barrera: la primera es el coordinador de PTT del servicio local, que tambien libera si cae el tunel.</remarks>
     public void VerificarTimeouts()
     {
-        DateTime ahora = DateTime.UtcNow;
+        DateTime ahora = _reloj.GetUtcNow().UtcDateTime;
         List<string> usuariosExcedidos = new();
 
         foreach (KeyValuePair<string, DateTime> entrada in _pttActivos)
         {
             double segundosActivo = (ahora - entrada.Value).TotalSeconds;
-            if (segundosActivo >= TimeoutPttSegundos)
+            if (segundosActivo >= _timeoutSegundos)
             {
                 usuariosExcedidos.Add(entrada.Key);
             }
@@ -149,7 +173,13 @@ public sealed class ControladorTimeoutPtt : IDisposable
             ComandoRemotoRig comando = ComandoRemotoRig.Crear(
                 TipoComandoRig.CambiarPtt,
                 usuarioId,
-                new Dictionary<string, string> { ["Activar"] = "false" });
+                new Dictionary<string, string>
+                {
+                    ["valor"] = "false",
+                    // El servicio local solo hace caso de "forzar" si lo anade el servidor web (el navegador no puede ponerlo).
+                    ["forzar"] = "true",
+                    ["clienteId"] = "web:limite-de-tiempo"
+                });
 
             await _hubTunel.Clients.Client(connectionId).EjecutarComandoRig(comando);
             _logger.LogInformation(

@@ -75,10 +75,27 @@ public static class ParserAprs
 
         TipoPaqueteAprs tipoPaquete = IdentificarTipoPaquete(contenido);
 
+        // El origen real de APRS lleva SSID ("EA4ABC-9"): el indicativo se valida sin el SSID, que se conserva aparte.
+        string indicativoTexto = origenTexto;
+        int? ssid = null;
+        int indiceGuion = origenTexto.LastIndexOf('-');
+        if (indiceGuion >= 0)
+        {
+            string textoSsid = origenTexto[(indiceGuion + 1)..];
+            if (!int.TryParse(textoSsid, NumberStyles.None, CultureInfo.InvariantCulture, out int ssidLeido)
+                || ssidLeido is < 0 or > 15)
+            {
+                return null;
+            }
+
+            ssid = ssidLeido;
+            indicativoTexto = origenTexto[..indiceGuion];
+        }
+
         Indicativo origen;
         try
         {
-            origen = new Indicativo(origenTexto);
+            origen = new Indicativo(indicativoTexto);
         }
         catch (ArgumentException)
         {
@@ -91,7 +108,8 @@ public static class ParserAprs
             ruta.AsReadOnly(),
             tipoPaquete,
             contenido,
-            DateTime.UtcNow);
+            DateTime.UtcNow,
+            ssid);
     }
 
     /// <summary>
@@ -128,6 +146,19 @@ public static class ParserAprs
     /// <param name="contenido">Campo de información del paquete con datos de posición.</param>
     /// <returns>La posición parseada, o null si no se puede interpretar.</returns>
     public static PosicionAprs? ParsearPosicion(string contenido)
+    {
+        try
+        {
+            return ParsearPosicionInterno(contenido);
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            // Coordenadas fuera de rango (por ejemplo latitud 99): la estacion se muestra sin colocarla en el mapa.
+            return null;
+        }
+    }
+
+    private static PosicionAprs? ParsearPosicionInterno(string contenido)
     {
         if (string.IsNullOrWhiteSpace(contenido) || contenido.Length < 2)
         {
@@ -403,6 +434,18 @@ public static class ParserAprs
     /// <param name="contenido">Campo de información completo del paquete.</param>
     /// <returns>El objeto parseado, o null si el formato no es válido.</returns>
     public static ObjetoAprs? ParsearObjeto(string contenido)
+    {
+        try
+        {
+            return ParsearObjetoInterno(contenido);
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            return null;
+        }
+    }
+
+    private static ObjetoAprs? ParsearObjetoInterno(string contenido)
     {
         if (string.IsNullOrWhiteSpace(contenido) || contenido.Length < 11)
         {

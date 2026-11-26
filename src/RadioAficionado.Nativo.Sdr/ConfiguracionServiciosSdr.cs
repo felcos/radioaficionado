@@ -30,6 +30,9 @@ public static class ConfiguracionServiciosSdr
         servicios.AddSingleton<IReceptorSdr, ReceptorSoapySdr>();
         servicios.AddSingleton<IConvertidorIqAAudio, ConvertidorIqAAudio>();
         servicios.AddSingleton<IServicioWaterfallSdr, ServicioWaterfallSdr>();
+        servicios.AddSingleton(new OpcionesMotorReceptores());
+        servicios.AddSingleton<MotorReceptores>();
+        servicios.AddSingleton<IMotorReceptores>(sp => sp.GetRequiredService<MotorReceptores>());
 
         return servicios;
     }

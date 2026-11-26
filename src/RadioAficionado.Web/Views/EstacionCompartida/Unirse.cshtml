@@ -1,0 +1,79 @@
+@model UnirseVm
+@using RadioAficionado.Dominio.Estaciones
+@using RadioAficionado.Aplicacion.Estaciones
+@{
+    ViewData["Title"] = L["Est_Unirse_Titulo"].Value;
+    string? error = TempData["Error"]?.ToString();
+}
+<meta name="referrer" content="no-referrer" />
+<link rel="stylesheet" href="~/css/estacionCompartida.css" asp-append-version="true" />
+
+<div class="container est-panel">
+    <h1 class="h3 text-ra-acento mb-3">@L["Est_Unirse_Titulo"]</h1>
+    @if (!string.IsNullOrWhiteSpace(error)) { <div class="alert alert-danger" role="alert">@error</div> }
+
+    <section class="card bg-ra-tarjeta border-ra-borde mb-3">
+        <div class="card-body">
+            <p>@L["Est_Unirse_Te_Invitan", Model.Vista.IndicativoEstacion, TextosEstacion.Rol(L, Model.Vista.Rol)]</p>
+            @if (!string.IsNullOrWhiteSpace(Model.Vista.MensajeBienvenida))
+            {
+                <h2 class="h6 text-light">@L["Est_Unirse_Mensaje"]</h2>
+                <p class="est-texto-libre">@Model.Vista.MensajeBienvenida</p>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.Vista.ReglasDeLaCasa))
+            {
+                <h2 class="h6 text-light">@L["Est_Unirse_Reglas"]</h2>
+                <p class="est-texto-libre">@Model.Vista.ReglasDeLaCasa</p>
+            }
+            @if (Model.Vista.ModoEstricto)
+            {
+                <p class="small text-warning">@L["Est_Unirse_EstrictoAviso"]</p>
+            }
+        </div>
+    </section>
+
+    <section class="card bg-ra-tarjeta border-ra-borde mb-3">
+        <div class="card-body">
+            <h2 class="h6 text-light">@L["Est_Legal_Titulo"] (@Model.Vista.VersionAvisoLegal)</h2>
+            <div class="alert alert-warning small" role="note">@L["Est_Legal_Texto"]</div>
+            <p class="small text-ra-suave">@L["Est_Aviso_NoVerifica"]</p>
+        </div>
+    </section>
+
+    <form asp-action="Unirse" method="post" class="card bg-ra-tarjeta border-ra-borde">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="codigo" value="@Model.Codigo" />
+        <input type="hidden" name="versionAviso" value="@Model.Vista.VersionAvisoLegal" />
+        <div class="card-body">
+            <h2 class="h6 text-light">@L["Est_Unirse_Declaracion"]</h2>
+            <div class="row g-2">
+                <div class="col-md-3">
+                    <label class="form-label text-ra-suave small" for="un-pais">@L["Est_Unirse_Pais"]</label>
+                    <input id="un-pais" type="text" name="pais" maxlength="2" minlength="2" required class="form-control form-control-sm bg-ra-input border-ra-borde text-light text-uppercase" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-ra-suave small" for="un-nivel">@L["Est_Unirse_Nivel"]</label>
+                    <select id="un-nivel" name="nivel" class="form-select form-select-sm bg-ra-input border-ra-borde text-light">
+                        <option value="">@L["Est_Unirse_SinLicencia"]</option>
+                        <option value="Basico">@L["Est_Nivel_Basico"]</option>
+                        <option value="Intermedio">@L["Est_Nivel_Intermedio"]</option>
+                        <option value="Avanzado">@L["Est_Nivel_Avanzado"]</option>
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label text-ra-suave small" for="un-caduca">@L["Est_Unirse_Caduca"]</label>
+                    <input id="un-caduca" type="date" name="licenciaCaducaEn" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+                </div>
+            </div>
+            <div class="form-check mt-3">
+                <input class="form-check-input" type="checkbox" id="un-legal" name="aceptaAvisoLegal" value="true" required />
+                <label class="form-check-label text-ra-suave" for="un-legal">@L["Est_Legal_Acepto"]</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="un-reglas" name="aceptaReglas" value="true" required />
+                <label class="form-check-label text-ra-suave" for="un-reglas">@L["Est_Unirse_AceptoReglas"]</label>
+            </div>
+            <button type="submit" class="btn btn-ra-acento mt-3">@L["Est_Unirse_Boton"]</button>
+        </div>
+    </form>
+</div>

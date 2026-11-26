@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SL_Alt_AvisoMovil" xml:space="preserve"><value>If the home station is off or not connected to the web, no mobile alerts are sent.</value></data>
+  <data name="SL_Alt_Banda" xml:space="preserve"><value>Band</value></data>
+  <data name="SL_Alt_Canal_Escritorio" xml:space="preserve"><value>Desktop</value></data>
+  <data name="SL_Alt_Canal_Movil" xml:space="preserve"><value>Mobile</value></data>
+  <data name="SL_Alt_Canal_Pantalla" xml:space="preserve"><value>Screen</value></data>
+  <data name="SL_Alt_Canal_Sonido" xml:space="preserve"><value>Sound</value></data>
+  <data name="SL_Alt_Canal_Webhook" xml:space="preserve"><value>Webhook</value></data>
+  <data name="SL_Alt_Canales" xml:space="preserve"><value>Channels</value></data>
+  <data name="SL_Alt_Eliminar" xml:space="preserve"><value>Delete</value></data>
+  <data name="SL_Alt_Eventos" xml:space="preserve"><value>Recent alerts</value></data>
+  <data name="SL_Alt_EventosVacio" xml:space="preserve"><value>No alert has fired yet.</value></data>
+  <data name="SL_Alt_Guardada" xml:space="preserve"><value>Rule saved.</value></data>
+  <data name="SL_Alt_Guardar" xml:space="preserve"><value>Save rule</value></data>
+  <data name="SL_Alt_Indicativo" xml:space="preserve"><value>Callsign</value></data>
+  <data name="SL_Alt_Modo" xml:space="preserve"><value>Mode</value></data>
+  <data name="SL_Alt_Motivo_limite_hora" xml:space="preserve"><value>hourly limit</value></data>
+  <data name="SL_Alt_Motivo_silencio" xml:space="preserve"><value>quiet hours</value></data>
+  <data name="SL_Alt_Nombre" xml:space="preserve"><value>Name</value></data>
+  <data name="SL_Alt_Nueva" xml:space="preserve"><value>New rule</value></data>
+  <data name="SL_Alt_Prefijo" xml:space="preserve"><value>Prefix</value></data>
+  <data name="SL_Alt_Referencia" xml:space="preserve"><value>Reference (park, summit or island)</value></data>
+  <data name="SL_Alt_Resumen" xml:space="preserve"><value>Summary of accumulated alerts (quiet hours or hourly limit)</value></data>
+  <data name="SL_Alt_ResumenVacio" xml:space="preserve"><value>No accumulated alerts.</value></data>
+  <data name="SL_Alt_Tipo" xml:space="preserve"><value>Type</value></data>
+  <data name="SL_Alt_Tipo_ActivacionPota" xml:space="preserve"><value>Park activation (POTA)</value></data>
+  <data name="SL_Alt_Tipo_ActivacionSota" xml:space="preserve"><value>Summit activation (SOTA)</value></data>
+  <data name="SL_Alt_Tipo_Banda" xml:space="preserve"><value>Band</value></data>
+  <data name="SL_Alt_Tipo_BandaYModo" xml:space="preserve"><value>Band and mode</value></data>
+  <data name="SL_Alt_Tipo_ConcursoProximo" xml:space="preserve"><value>Upcoming contest</value></data>
+  <data name="SL_Alt_Tipo_DxccNueva" xml:space="preserve"><value>New DXCC entity</value></data>
+  <data name="SL_Alt_Tipo_Indicativo" xml:space="preserve"><value>Callsign</value></data>
+  <data name="SL_Alt_Tipo_IslaNueva" xml:space="preserve"><value>New island</value></data>
+  <data name="SL_Alt_Tipo_Modo" xml:space="preserve"><value>Mode</value></data>
+  <data name="SL_Alt_Tipo_PrefijoNuevo" xml:space="preserve"><value>New prefix</value></data>
+  <data name="SL_Alt_Titulo" xml:space="preserve"><value>Extended alert rules</value></data>
+  <data name="SL_Alt_Vacio" xml:space="preserve"><value>No rules. Create one to get alerts for entities, parks, summits, islands, prefixes or contests.</value></data>
+  <data name="SL_Ayuda_Texto" xml:space="preserve"><value>Each service is used only if you enable it, respects its rate and daily cap, and falls back to the last copy when offline. Your passwords are stored encrypted on this computer and never leave it.</value></data>
+  <data name="SL_Ayuda_Titulo" xml:space="preserve"><value>How it works</value></data>
+  <data name="SL_Cal_Actualizar" xml:space="preserve"><value>Refresh</value></data>
+  <data name="SL_Cal_Atribucion" xml:space="preserve"><value>Source: WA7BNM Contest Calendar. UTC is always shown as the reference.</value></data>
+  <data name="SL_Cal_Copia" xml:space="preserve"><value>Last copy from {0}.</value></data>
+  <data name="SL_Cal_Exportar" xml:space="preserve"><value>Export to calendar (.ics)</value></data>
+  <data name="SL_Cal_Favorito" xml:space="preserve"><value>Favorite</value></data>
+  <data name="SL_Cal_FiltroBanda" xml:space="preserve"><value>Band</value></data>
+  <data name="SL_Cal_FiltroModo" xml:space="preserve"><value>Mode</value></data>
+  <data name="SL_Cal_Fin" xml:space="preserve"><value>End (UTC)</value></data>
+  <data name="SL_Cal_Inicio" xml:space="preserve"><value>Start (UTC)</value></data>
+  <data name="SL_Cal_Local" xml:space="preserve"><value>Local time</value></data>
+  <data name="SL_Cal_ModoConcurso" xml:space="preserve"><value>Available in contest mode</value></data>
+  <data name="SL_Cal_Nombre" xml:space="preserve"><value>Contest</value></data>
+  <data name="SL_Cal_Reglas" xml:space="preserve"><value>Rules</value></data>
+  <data name="SL_Cal_SoloFavoritos" xml:space="preserve"><value>Favorites only</value></data>
+  <data name="SL_Cal_Vacio" xml:space="preserve"><value>No contests in this period. Enable the calendar in Services and press Refresh.</value></data>
+  <data name="SL_Campo_cuadricula" xml:space="preserve"><value>Grid</value></data>
+  <data name="SL_Campo_estado" xml:space="preserve"><value>State or province</value></data>
+  <data name="SL_Campo_gestorQsl" xml:space="preserve"><value>QSL manager</value></data>
+  <data name="SL_Campo_isla" xml:space="preserve"><value>Island (IOTA)</value></data>
+  <data name="SL_Campo_localidad" xml:space="preserve"><value>Town</value></data>
+  <data name="SL_Campo_nombre" xml:space="preserve"><value>Name</value></data>
+  <data name="SL_Campo_pais" xml:space="preserve"><value>Country</value></data>
+  <data name="SL_Campo_zonaCq" xml:space="preserve"><value>CQ zone</value></data>
+  <data name="SL_Campo_zonaItu" xml:space="preserve"><value>ITU zone</value></data>
+  <data name="SL_Cargando" xml:space="preserve"><value>Loading...</value></data>
+  <data name="SL_Cat_aviso_de_alerta" xml:space="preserve"><value>alert notice</value></data>
+  <data name="SL_Cat_contrasena" xml:space="preserve"><value>password</value></data>
+  <data name="SL_Cat_indicativo_consultado" xml:space="preserve"><value>callsign looked up</value></data>
+  <data name="SL_Cat_ninguno" xml:space="preserve"><value>none</value></data>
+  <data name="SL_Cat_usuario" xml:space="preserve"><value>user name</value></data>
+  <data name="SL_Cerrar" xml:space="preserve"><value>Close</value></data>
+  <data name="SL_Cfg_BorrarHistorial" xml:space="preserve"><value>Clear history</value></data>
+  <data name="SL_Cfg_CacheVaciada" xml:space="preserve"><value>Cache cleared ({0} entries).</value></data>
+  <data name="SL_Cfg_CaducidadDatos" xml:space="preserve"><value>Cached data expiry (days)</value></data>
+  <data name="SL_Cfg_ContenidoMinimo" xml:space="preserve"><value>Minimal content in push and webhook (no callsigns or frequencies)</value></data>
+  <data name="SL_Cfg_Correcciones" xml:space="preserve"><value>Some values were corrected: {0}.</value></data>
+  <data name="SL_Cfg_Estricto" xml:space="preserve"><value>Strict cache (do not store callsign responses)</value></data>
+  <data name="SL_Cfg_Guardado" xml:space="preserve"><value>Settings saved.</value></data>
+  <data name="SL_Cfg_Guardar" xml:space="preserve"><value>Save settings</value></data>
+  <data name="SL_Cfg_GuardarDireccion" xml:space="preserve"><value>Keep the correspondent's address and email (direct QSL only)</value></data>
+  <data name="SL_Cfg_Historial" xml:space="preserve"><value>Lookup history (last 100)</value></data>
+  <data name="SL_Cfg_HistorialVacio" xml:space="preserve"><value>No lookups yet.</value></data>
+  <data name="SL_Cfg_IntervaloSpots" xml:space="preserve"><value>Spots interval (s, minimum 30)</value></data>
+  <data name="SL_Cfg_LimiteHora" xml:space="preserve"><value>Maximum alerts per hour</value></data>
+  <data name="SL_Cfg_Medida" xml:space="preserve"><value>Metered connection (less frequent requests)</value></data>
+  <data name="SL_Cfg_ModoSinConexion" xml:space="preserve"><value>Offline mode (no external requests)</value></data>
+  <data name="SL_Cfg_Silencio" xml:space="preserve"><value>Quiet hours</value></data>
+  <data name="SL_Cfg_SilencioA" xml:space="preserve"><value>to (UTC)</value></data>
+  <data name="SL_Cfg_SilencioDe" xml:space="preserve"><value>from (UTC)</value></data>
+  <data name="SL_Cfg_Titulo" xml:space="preserve"><value>Settings</value></data>
+  <data name="SL_Cfg_UrlCalendario" xml:space="preserve"><value>Alternative calendar (https, iCalendar format)</value></data>
+  <data name="SL_Cfg_VaciarCache" xml:space="preserve"><value>Clear callsign cache</value></data>
+  <data name="SL_Enr_Aceptar" xml:space="preserve"><value>I have read the notice and want to continue</value></data>
+  <data name="SL_Enr_Aviso" xml:space="preserve"><value>It will look up your logbook callsigns in the background, respecting rate and daily cap. Review the service's terms of use: some limit bulk lookups.</value></data>
+  <data name="SL_Enr_Cancelar" xml:space="preserve"><value>Cancel</value></data>
+  <data name="SL_Enr_Estado" xml:space="preserve"><value>Status: {0} ({1} of {2}; {3} with data)</value></data>
+  <data name="SL_Enr_Estado_Cancelado" xml:space="preserve"><value>cancelled</value></data>
+  <data name="SL_Enr_Estado_Completado" xml:space="preserve"><value>completed</value></data>
+  <data name="SL_Enr_Estado_EnCurso" xml:space="preserve"><value>running</value></data>
+  <data name="SL_Enr_Estado_Inactivo" xml:space="preserve"><value>idle</value></data>
+  <data name="SL_Enr_Estado_Pausado" xml:space="preserve"><value>paused</value></data>
+  <data name="SL_Enr_Estado_PausadoPorTope" xml:space="preserve"><value>paused by the daily cap</value></data>
+  <data name="SL_Enr_Iniciar" xml:space="preserve"><value>Start</value></data>
+  <data name="SL_Enr_Pausar" xml:space="preserve"><value>Pause</value></data>
+  <data name="SL_Enr_Reanudar" xml:space="preserve"><value>Resume</value></data>
+  <data name="SL_Enr_Titulo" xml:space="preserve"><value>Enrich my logbook (optional)</value></data>
+  <data name="SL_Err_403" xml:space="preserve"><value>Not authorized: reload the page.</value></data>
+  <data name="SL_Err_409" xml:space="preserve"><value>A process is already running.</value></data>
+  <data name="SL_Err_429" xml:space="preserve"><value>Daily cap or rate exceeded: wait for it to reset.</value></data>
+  <data name="SL_Err_502" xml:space="preserve"><value>The service rejected the credentials.</value></data>
+  <data name="SL_Err_503" xml:space="preserve"><value>Service down or offline.</value></data>
+  <data name="SL_Err_Generico" xml:space="preserve"><value>Something went wrong. Try again.</value></data>
+  <data name="SL_Err_credenciales_incompletas" xml:space="preserve"><value>User or password missing.</value></data>
+  <data name="SL_Err_falta_confirmacion_terminos" xml:space="preserve"><value>You must confirm the terms notice.</value></data>
+  <data name="SL_Err_filtro_invalido" xml:space="preserve"><value>The filter is not valid.</value></data>
+  <data name="SL_Err_formato_iota" xml:space="preserve"><value>Invalid island format (for example EU-005).</value></data>
+  <data name="SL_Err_formato_pota" xml:space="preserve"><value>Invalid park format (for example K-0039).</value></data>
+  <data name="SL_Err_formato_sota" xml:space="preserve"><value>Invalid summit format (for example W7W/LC-001).</value></data>
+  <data name="SL_Err_formato_zona_cq" xml:space="preserve"><value>The CQ zone must be between 1 and 40.</value></data>
+  <data name="SL_Err_regla_invalida" xml:space="preserve"><value>The rule is not valid.</value></data>
+  <data name="SL_Err_url_calendario_invalida" xml:space="preserve"><value>The calendar address must be https without parameters.</value></data>
+  <data name="SL_Err_url_webhook_invalida" xml:space="preserve"><value>The webhook address is not valid (http or https, no user info).</value></data>
+  <data name="SL_Error_Carga" xml:space="preserve"><value>Could not load. Check that the local service is running and try again.</value></data>
+  <data name="SL_Fuente_Calendario" xml:space="preserve"><value>Contest calendar</value></data>
+  <data name="SL_Fuente_HamQth" xml:space="preserve"><value>HamQTH</value></data>
+  <data name="SL_Fuente_Pota" xml:space="preserve"><value>POTA (parks)</value></data>
+  <data name="SL_Fuente_Push" xml:space="preserve"><value>Mobile push</value></data>
+  <data name="SL_Fuente_Qrz" xml:space="preserve"><value>QRZ.com</value></data>
+  <data name="SL_Fuente_Sota" xml:space="preserve"><value>SOTA (summits)</value></data>
+  <data name="SL_Fuente_Webhook" xml:space="preserve"><value>Webhook</value></data>
+  <data name="SL_Ind_Aproximado" xml:space="preserve"><value>Approximate data derived from the prefix.</value></data>
+  <data name="SL_Ind_Aviso_datos_aproximados" xml:space="preserve"><value>Approximate data.</value></data>
+  <data name="SL_Ind_Aviso_indicativo_con_sufijo" xml:space="preserve"><value>The base callsign was looked up: data may not match the current location.</value></data>
+  <data name="SL_Ind_Borrados" xml:space="preserve"><value>Data deleted ({0} entries).</value></data>
+  <data name="SL_Ind_BorrarDatos" xml:space="preserve"><value>Delete this correspondent's data</value></data>
+  <data name="SL_Ind_Campo" xml:space="preserve"><value>Field</value></data>
+  <data name="SL_Ind_Consultar" xml:space="preserve"><value>Look up</value></data>
+  <data name="SL_Ind_DeCache" xml:space="preserve"><value>(from cache, no external request)</value></data>
+  <data name="SL_Ind_Etiqueta" xml:space="preserve"><value>Callsign</value></data>
+  <data name="SL_Ind_Fuente" xml:space="preserve"><value>Source: {0}</value></data>
+  <data name="SL_Ind_Invalido" xml:space="preserve"><value>Invalid callsign.</value></data>
+  <data name="SL_Ind_Motivo_CredencialesRechazadas" xml:space="preserve"><value>The service rejected the credentials: check them in the Services tab.</value></data>
+  <data name="SL_Ind_Motivo_FormatoNoReconocido" xml:space="preserve"><value>The service changed its format: retries stopped. Test the service from Services.</value></data>
+  <data name="SL_Ind_Motivo_LimiteAlcanzado" xml:space="preserve"><value>Daily cap or rate reached: cache and prefix only until {0}.</value></data>
+  <data name="SL_Ind_Motivo_NoEncontradoEnServicios" xml:space="preserve"><value>The services do not know this callsign.</value></data>
+  <data name="SL_Ind_Motivo_SinConexion" xml:space="preserve"><value>Services offline or offline mode active.</value></data>
+  <data name="SL_Ind_Motivo_SinServicios" xml:space="preserve"><value>No service enabled: enable QRZ or HamQTH in the Services tab.</value></data>
+  <data name="SL_Ind_NoEncontrado" xml:space="preserve"><value>Not found in any service or by prefix.</value></data>
+  <data name="SL_Ind_Tuyo" xml:space="preserve"><value>Your value</value></data>
+  <data name="SL_Ind_Vacio" xml:space="preserve"><value>Type a callsign to see the correspondent's data.</value></data>
+  <data name="SL_Ind_Valor" xml:space="preserve"><value>Looked-up value</value></data>
+  <data name="SL_Nav" xml:space="preserve"><value>Online services</value></data>
+  <data name="SL_Nec_BandaNueva" xml:space="preserve"><value>New band</value></data>
+  <data name="SL_Nec_CumbreNueva" xml:space="preserve"><value>New summit</value></data>
+  <data name="SL_Nec_EntidadNueva" xml:space="preserve"><value>New entity</value></data>
+  <data name="SL_Nec_IslaNueva" xml:space="preserve"><value>New island</value></data>
+  <data name="SL_Nec_ParqueNuevo" xml:space="preserve"><value>New park</value></data>
+  <data name="SL_Nec_PrefijoNuevo" xml:space="preserve"><value>New prefix</value></data>
+  <data name="SL_No" xml:space="preserve"><value>no</value></data>
+  <data name="SL_Paq_Caducado" xml:space="preserve"><value>The pack has expired. Update it when you are back online.</value></data>
+  <data name="SL_Paq_NoHay" xml:space="preserve"><value>No pack prepared.</value></data>
+  <data name="SL_Paq_Preparado" xml:space="preserve"><value>Pack prepared.</value></data>
+  <data name="SL_Paq_Preparar" xml:space="preserve"><value>Prepare pack</value></data>
+  <data name="SL_Paq_Titulo" xml:space="preserve"><value>Offline pack for field trips</value></data>
+  <data name="SL_Paq_Vigente" xml:space="preserve"><value>Pack from {0}: {1} contests, {2} callsigns, {3} parks and summits. Expires {4}.</value></data>
+  <data name="SL_Pre_Anio" xml:space="preserve"><value>Calendar year</value></data>
+  <data name="SL_Pre_Confirmados" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="SL_Pre_ExportarAdif" xml:space="preserve"><value>Export ADIF with references</value></data>
+  <data name="SL_Pre_Faltantes" xml:space="preserve"><value>Missing</value></data>
+  <data name="SL_Pre_Importado" xml:space="preserve"><value>References saved: {0}. No matching contact: {1}. Rejected: {2}.</value></data>
+  <data name="SL_Pre_ImportarAdif" xml:space="preserve"><value>Import references from an ADIF</value></data>
+  <data name="SL_Pre_NoVerificada" xml:space="preserve"><value>Rules NOT verified against the official source: confirm at the link before trusting the result.</value></data>
+  <data name="SL_Pre_PorBanda" xml:space="preserve"><value>By band</value></data>
+  <data name="SL_Pre_PorModo" xml:space="preserve"><value>By mode</value></data>
+  <data name="SL_Pre_Reglas" xml:space="preserve"><value>Official rules</value></data>
+  <data name="SL_Pre_SinFaltantes" xml:space="preserve"><value>No missing list: no catalog is loaded for this award.</value></data>
+  <data name="SL_Pre_Total" xml:space="preserve"><value>of {0}</value></data>
+  <data name="SL_Pre_Trabajados" xml:space="preserve"><value>Worked</value></data>
+  <data name="SL_Pre_Umbrales" xml:space="preserve"><value>Thresholds</value></data>
+  <data name="SL_Pre_Vacio" xml:space="preserve"><value>No awards calculated yet. Import your logbook and references to see progress.</value></data>
+  <data name="SL_Pre_Verificada" xml:space="preserve"><value>Rules verified.</value></data>
+  <data name="SL_Si" xml:space="preserve"><value>yes</value></data>
+  <data name="SL_Sin_Conexion" xml:space="preserve"><value>Offline: showing the last copy. Check your network or the service status.</value></data>
+  <data name="SL_Spt_Actualizar" xml:space="preserve"><value>Refresh</value></data>
+  <data name="SL_Spt_BorrarFiltro" xml:space="preserve"><value>Delete filter</value></data>
+  <data name="SL_Spt_Copia" xml:space="preserve"><value>Showing the last copy from {0}.</value></data>
+  <data name="SL_Spt_Cuadricula" xml:space="preserve"><value>My grid (for distance and bearing)</value></data>
+  <data name="SL_Spt_Distancia" xml:space="preserve"><value>Distance and bearing</value></data>
+  <data name="SL_Spt_DistanciaMax" xml:space="preserve"><value>Maximum distance (km)</value></data>
+  <data name="SL_Spt_Exportar" xml:space="preserve"><value>Export CSV</value></data>
+  <data name="SL_Spt_FiltroGuardado" xml:space="preserve"><value>Filter saved.</value></data>
+  <data name="SL_Spt_FiltroNombre" xml:space="preserve"><value>Filter name</value></data>
+  <data name="SL_Spt_Filtros" xml:space="preserve"><value>Saved filters</value></data>
+  <data name="SL_Spt_Frecuencia" xml:space="preserve"><value>Frequency (kHz)</value></data>
+  <data name="SL_Spt_GuardarFiltro" xml:space="preserve"><value>Save filter</value></data>
+  <data name="SL_Spt_Hora" xml:space="preserve"><value>Time (UTC)</value></data>
+  <data name="SL_Spt_Indicativo" xml:space="preserve"><value>Callsign</value></data>
+  <data name="SL_Spt_Modo" xml:space="preserve"><value>Mode</value></data>
+  <data name="SL_Spt_Necesita" xml:space="preserve"><value>You need</value></data>
+  <data name="SL_Spt_Origen" xml:space="preserve"><value>Source</value></data>
+  <data name="SL_Spt_Origen_Cluster" xml:space="preserve"><value>Cluster</value></data>
+  <data name="SL_Spt_Origen_Pota" xml:space="preserve"><value>POTA</value></data>
+  <data name="SL_Spt_Origen_Sota" xml:space="preserve"><value>SOTA</value></data>
+  <data name="SL_Spt_Referencia" xml:space="preserve"><value>Reference</value></data>
+  <data name="SL_Spt_SinRadio" xml:space="preserve"><value>No radio connected: frequency {0} kHz (copied if the browser allows).</value></data>
+  <data name="SL_Spt_Sintonizado" xml:space="preserve"><value>Radio tuned to {0} kHz.</value></data>
+  <data name="SL_Spt_Sintonizar" xml:space="preserve"><value>Tune</value></data>
+  <data name="SL_Spt_SoloNuevos" xml:space="preserve"><value>Only spots I need</value></data>
+  <data name="SL_Spt_Texto" xml:space="preserve"><value>Search callsign or reference</value></data>
+  <data name="SL_Spt_Vacio" xml:space="preserve"><value>No spots. Enable POTA or SOTA in Services, or wait for the DX cluster.</value></data>
+  <data name="SL_Srv_Activa" xml:space="preserve"><value>Enabled</value></data>
+  <data name="SL_Srv_Atribucion" xml:space="preserve"><value>Displayed data always shows its source. It is not redistributed or bulk-extracted by default.</value></data>
+  <data name="SL_Srv_Borradas" xml:space="preserve"><value>Credentials and cached data deleted ({0} entries).</value></data>
+  <data name="SL_Srv_Borrar" xml:space="preserve"><value>Delete credentials and cache</value></data>
+  <data name="SL_Srv_Contrasena" xml:space="preserve"><value>Password</value></data>
+  <data name="SL_Srv_Credenciales_No" xml:space="preserve"><value>No credentials</value></data>
+  <data name="SL_Srv_Credenciales_Si" xml:space="preserve"><value>Credentials saved</value></data>
+  <data name="SL_Srv_Direccion" xml:space="preserve"><value>Webhook address</value></data>
+  <data name="SL_Srv_Formato" xml:space="preserve"><value>Unrecognized response format: it stopped retrying. Press Test to retry.</value></data>
+  <data name="SL_Srv_Guardadas" xml:space="preserve"><value>Credentials saved (encrypted).</value></data>
+  <data name="SL_Srv_Guardar" xml:space="preserve"><value>Save credentials</value></data>
+  <data name="SL_Srv_Nunca" xml:space="preserve"><value>never</value></data>
+  <data name="SL_Srv_Pausada" xml:space="preserve"><value>Paused after repeated failures; it retries by itself with growing delay.</value></data>
+  <data name="SL_Srv_Probar" xml:space="preserve"><value>Test</value></data>
+  <data name="SL_Srv_ProbarFallo" xml:space="preserve"><value>Not working: {0}. Check your details or connection.</value></data>
+  <data name="SL_Srv_ProbarOk" xml:space="preserve"><value>Configuration is correct ({0}).</value></data>
+  <data name="SL_Srv_Reloj" xml:space="preserve"><value>This computer's clock differs by {0} s from the service's. Sync the time: it affects contests and expiry.</value></data>
+  <data name="SL_Srv_RequiereCuenta" xml:space="preserve"><value>Account required</value></data>
+  <data name="SL_Srv_Sale" xml:space="preserve"><value>Data that leaves this computer</value></data>
+  <data name="SL_Srv_SinCuenta" xml:space="preserve"><value>No account</value></data>
+  <data name="SL_Srv_Titulo" xml:space="preserve"><value>Status and transparency</value></data>
+  <data name="SL_Srv_UltimoError" xml:space="preserve"><value>Last error</value></data>
+  <data name="SL_Srv_UltimoExito" xml:space="preserve"><value>Last success</value></data>
+  <data name="SL_Srv_UsoHoy" xml:space="preserve"><value>Today's usage</value></data>
+  <data name="SL_Srv_Usuario" xml:space="preserve"><value>User</value></data>
+  <data name="SL_Tab_Alertas" xml:space="preserve"><value>Alerts</value></data>
+  <data name="SL_Tab_Concursos" xml:space="preserve"><value>Contests</value></data>
+  <data name="SL_Tab_Indicativos" xml:space="preserve"><value>Callsigns</value></data>
+  <data name="SL_Tab_Paquete" xml:space="preserve"><value>Offline pack</value></data>
+  <data name="SL_Tab_Premios" xml:space="preserve"><value>Awards</value></data>
+  <data name="SL_Tab_Servicios" xml:space="preserve"><value>Services</value></data>
+  <data name="SL_Tab_Spots" xml:space="preserve"><value>Spots</value></data>
+  <data name="SL_Titulo" xml:space="preserve"><value>Online services</value></data>
+</root>

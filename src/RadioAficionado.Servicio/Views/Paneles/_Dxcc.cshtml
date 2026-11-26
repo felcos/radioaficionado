@@ -6,7 +6,7 @@
             <span class="dxcc-stat">@L["Dxcc_Meta"]: <strong>340</strong></span>
         </div>
         <div class="dxcc-filtros">
-            <select class="form-select form-select-sm" id="dxcc-filtro-banda" style="width: auto; display: inline-block;">
+            <select class="form-select form-select-sm" id="dxcc-filtro-banda" aria-label="@L["DxCluster_TodasBandas"]" style="width: auto; display: inline-block;">
                 <option value="">@L["DxCluster_TodasBandas"]</option>
                 <option value="160m">160m</option>
                 <option value="80m">80m</option>
@@ -16,7 +16,7 @@
                 <option value="10m">10m</option>
                 <option value="6m">6m</option>
             </select>
-            <select class="form-select form-select-sm" id="dxcc-filtro-estado" style="width: auto; display: inline-block;">
+            <select class="form-select form-select-sm" id="dxcc-filtro-estado" aria-label="@L["Dxcc_Todos"]" style="width: auto; display: inline-block;">
                 <option value="">@L["Dxcc_Todos"]</option>
                 <option value="necesitado">@L["Dxcc_Necesitados"]</option>
                 <option value="trabajado">@L["Dxcc_Trabajados"]</option>
@@ -61,7 +61,7 @@
         </table>
     </div>
     <div class="dxcc-mapa-contenedor" style="margin-top: 12px;">
-        <h6 style="color: #8b949e; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">@L["Dxcc_MapaDxcc"]</h6>
-        <div id="mapa-dxcc" style="height: 300px; border: 1px solid #30363d; border-radius: 6px;"></div>
+        <h6 style="color: var(--tema-texto-tenue); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">@L["Dxcc_MapaDxcc"]</h6>
+        <div id="mapa-dxcc" style="height: 300px; border: 1px solid var(--tema-borde-suave); border-radius: 6px;"></div>
     </div>
 </div>

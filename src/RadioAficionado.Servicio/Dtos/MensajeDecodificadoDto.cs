@@ -15,6 +15,7 @@ namespace RadioAficionado.Servicio.Dtos;
 /// <param name="Localizador">Localizador grid (si se pudo extraer).</param>
 /// <param name="ReporteSenal">Reporte de señal (si se pudo extraer).</param>
 /// <param name="ColorIndicativo">Color hex para el indicativo basado en estado DXCC.</param>
+/// <param name="ClaseNecesidad">Clase de necesidad calculada contra el logbook (entidad-nueva, entidad-banda, grid-nueva, trabajado...); la interfaz la traduce a color, icono y texto con los temas. Vacia si no aporta nada.</param>
 public sealed record MensajeDecodificadoDto(
     DateTimeOffset MarcaDeTiempo,
     int FrecuenciaAudioHz,
@@ -26,4 +27,5 @@ public sealed record MensajeDecodificadoDto(
     string? IndicativoDestinatario,
     string? Localizador,
     string? ReporteSenal,
-    string ColorIndicativo);
+    string ColorIndicativo,
+    string? ClaseNecesidad = null);

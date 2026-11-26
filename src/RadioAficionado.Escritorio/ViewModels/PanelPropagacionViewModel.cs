@@ -20,8 +20,8 @@ public sealed class PrediccionBandaVm
     /// <summary>Nivel de propagación como texto.</summary>
     public string Nivel { get; init; } = string.Empty;
 
-    /// <summary>Color asociado al nivel de propagación (#hex).</summary>
-    public string ColorNivel { get; init; } = "#888888";
+    /// <summary>Nombre del color de tema asociado al nivel de propagación (token: correcto, error, aviso, info, serie-N...).</summary>
+    public string ColorNivel { get; init; } = "texto-tenue";
 
     /// <summary>Descripción textual de las condiciones esperadas.</summary>
     public string Descripcion { get; init; } = string.Empty;
@@ -95,13 +95,13 @@ public partial class PanelPropagacionViewModel : ViewModelBase
     /// Color del indicador de SFI según su valor.
     /// </summary>
     [ObservableProperty]
-    private string _colorSfi = "#888888";
+    private string _colorSfi = "texto-tenue";
 
     /// <summary>
     /// Color del indicador de Kp según su valor.
     /// </summary>
     [ObservableProperty]
-    private string _colorKp = "#888888";
+    private string _colorKp = "texto-tenue";
 
     /// <summary>
     /// Texto descriptivo del estado geomagnético.
@@ -113,7 +113,7 @@ public partial class PanelPropagacionViewModel : ViewModelBase
     /// Color del estado geomagnético.
     /// </summary>
     [ObservableProperty]
-    private string _colorEstadoGeomagnetico = "#888888";
+    private string _colorEstadoGeomagnetico = "texto-tenue";
 
     /// <summary>
     /// Crea el ViewModel del panel de propagación con las dependencias inyectadas.
@@ -295,17 +295,17 @@ public partial class PanelPropagacionViewModel : ViewModelBase
     /// Obtiene el color hexadecimal asociado a un nivel de propagación.
     /// </summary>
     /// <param name="nivel">Nivel de propagación.</param>
-    /// <returns>Color hexadecimal.</returns>
+    /// <returns>Nombre de color de tema (token del catálogo o serie-N).</returns>
     private static string ObtenerColorNivel(NivelPropagacion nivel)
     {
         return nivel switch
         {
-            NivelPropagacion.Nulo => "#e94560",       // Rojo
-            NivelPropagacion.Pobre => "#ff8c00",      // Naranja
-            NivelPropagacion.Regular => "#ffd700",     // Amarillo
-            NivelPropagacion.Bueno => "#00c853",       // Verde
-            NivelPropagacion.Excelente => "#00e5ff",   // Cyan
-            _ => "#888888"
+            NivelPropagacion.Nulo => "error",       // Rojo
+            NivelPropagacion.Pobre => "serie-6",      // Naranja
+            NivelPropagacion.Regular => "aviso",     // Amarillo
+            NivelPropagacion.Bueno => "correcto",       // Verde
+            NivelPropagacion.Excelente => "info",   // Cyan
+            _ => "texto-tenue"
         };
     }
 
@@ -313,16 +313,16 @@ public partial class PanelPropagacionViewModel : ViewModelBase
     /// Calcula el color del indicador SFI según su valor.
     /// </summary>
     /// <param name="sfi">Valor de SFI.</param>
-    /// <returns>Color hexadecimal.</returns>
+    /// <returns>Nombre de color de tema (token del catálogo o serie-N).</returns>
     private static string CalcularColorSfi(int sfi)
     {
         return sfi switch
         {
-            >= 150 => "#00e5ff",    // Excelente — cyan
-            >= 120 => "#00c853",    // Bueno — verde
-            >= 90 => "#ffd700",     // Regular — amarillo
-            >= 70 => "#ff8c00",     // Pobre — naranja
-            _ => "#e94560"          // Nulo — rojo
+            >= 150 => "info",    // Excelente — cyan
+            >= 120 => "correcto",    // Bueno — verde
+            >= 90 => "aviso",     // Regular — amarillo
+            >= 70 => "serie-6",     // Pobre — naranja
+            _ => "error"          // Nulo — rojo
         };
     }
 
@@ -331,16 +331,16 @@ public partial class PanelPropagacionViewModel : ViewModelBase
     /// Kp bajo = bueno para propagación.
     /// </summary>
     /// <param name="kp">Valor de Kp.</param>
-    /// <returns>Color hexadecimal.</returns>
+    /// <returns>Nombre de color de tema (token del catálogo o serie-N).</returns>
     private static string CalcularColorKp(int kp)
     {
         return kp switch
         {
-            <= 1 => "#00e5ff",     // Tranquilo — cyan
-            <= 2 => "#00c853",     // Estable — verde
-            <= 3 => "#ffd700",     // Inestable — amarillo
-            <= 5 => "#ff8c00",     // Tormenta menor — naranja
-            _ => "#e94560"         // Tormenta severa — rojo
+            <= 1 => "info",     // Tranquilo — cyan
+            <= 2 => "correcto",     // Estable — verde
+            <= 3 => "aviso",     // Inestable — amarillo
+            <= 5 => "serie-6",     // Tormenta menor — naranja
+            _ => "error"         // Tormenta severa — rojo
         };
     }
 
@@ -353,19 +353,19 @@ public partial class PanelPropagacionViewModel : ViewModelBase
     {
         if (indices.CondicionesPerturbadas)
         {
-            return ("Perturbado", "#e94560");
+            return ("Perturbado", "error");
         }
 
         if (indices.FlujoSolarAlto)
         {
-            return ("Excelente", "#00e5ff");
+            return ("Excelente", "info");
         }
 
         if (indices.FlujoSolarBajo)
         {
-            return ("Bajo", "#ff8c00");
+            return ("Bajo", "serie-6");
         }
 
-        return ("Estable", "#00c853");
+        return ("Estable", "correcto");
     }
 }

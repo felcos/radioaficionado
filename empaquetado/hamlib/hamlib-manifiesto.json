@@ -1,0 +1,18 @@
+{
+  "_aviso": "MANIFIESTO CON VALORES POR RELLENAR. Los campos vacios (versionHamlib y cada sha256) los rellena una persona con los datos de la release OFICIAL de Hamlib (https://github.com/Hamlib/Hamlib/releases), nunca con valores de otra procedencia. Mientras haya algun valor obligatorio vacio, la verificacion falla a proposito (codigo de salida 2). Ayuda: VerificarHamlib --directorio <carpeta> --mostrar-hashes lista las huellas de lo que hay en una carpeta para COMPARARLAS con las oficiales. La lista de archivos es la esperada y hay que confirmarla contra el zip oficial elegido (ver docs/adr/ADR-009).",
+  "formato": "radioaficionado-hamlib-manifiesto",
+  "versionManifiesto": 1,
+  "versionHamlib": "",
+  "plataforma": "windows-x64",
+  "origen": "https://github.com/Hamlib/Hamlib/releases",
+  "archivos": [
+    { "nombre": "rigctld.exe", "sha256": "", "obligatorio": true, "nota": "Demonio de control (GPL-2.0). Se lanza como proceso aparte." },
+    { "nombre": "rigctl.exe", "sha256": "", "obligatorio": true, "nota": "Lista modelos y capacidades (rigctl -l, -u)." },
+    { "nombre": "rotctld.exe", "sha256": "", "obligatorio": false, "nota": "VERIFICAR que la distribucion oficial lo incluye: lo usa prp-satelites-doppler-rotor. La copia de WSJT-X solo trae rigctld-wsjtx.exe. Si no esta, el publish avisa (o falla con --exigir-rotctld)." },
+    { "nombre": "libhamlib-4.dll", "sha256": "", "obligatorio": true, "nota": "Biblioteca (LGPL-2.1). Confirmar el nombre exacto en el zip oficial." }
+  ],
+  "licencias": [
+    { "nombre": "COPYING", "sha256": "", "obligatorio": true, "nota": "Texto de la licencia GPL de las utilidades, tal como viene en la release oficial. Confirmar el nombre exacto." },
+    { "nombre": "COPYING.LIB", "sha256": "", "obligatorio": true, "nota": "Texto de la licencia LGPL de la biblioteca, tal como viene en la release oficial. Confirmar el nombre exacto." }
+  ]
+}

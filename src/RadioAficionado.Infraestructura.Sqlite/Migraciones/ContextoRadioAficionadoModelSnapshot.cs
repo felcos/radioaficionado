@@ -27,16 +27,18 @@ namespace RadioAficionado.Infraestructura.Sqlite.Migraciones
                         .HasMaxLength(15)
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTimeOffset>("FechaCreacion")
+                    b.Property<string>("FechaCreacion")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTimeOffset?>("FechaFin")
+                    b.Property<string>("FechaFin")
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTimeOffset>("FechaInicio")
+                    b.Property<string>("FechaInicio")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTimeOffset?>("FechaModificacion")
+                    b.Property<string>("FechaModificacion")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("IndicativoActivador")
@@ -74,7 +76,52 @@ namespace RadioAficionado.Infraestructura.Sqlite.Migraciones
 
                     b.HasIndex("TipoActivacion");
 
-                    b.ToTable("Activaciones", (string)null);
+                    b.ToTable("Activaciones");
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Confirmaciones.RegistroConfirmacion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FechaConfirmacion")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FechaEnvio")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Motivo")
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("QsoId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Servicio")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QsoId", "Servicio")
+                        .IsUnique();
+
+                    b.HasIndex("Servicio", "Estado");
+
+                    b.ToTable("RegistrosConfirmacion", t =>
+                        {
+                            t.HasCheckConstraint("CK_RegistrosConfirmacion_Estado", "Estado IN ('SinEnviar','Enviado','Confirmado','Rechazado')");
+
+                            t.HasCheckConstraint("CK_RegistrosConfirmacion_Motivo", "Estado <> 'Rechazado' OR Motivo IS NOT NULL");
+
+                            t.HasCheckConstraint("CK_RegistrosConfirmacion_Servicio", "Servicio IN ('LoTW','EQsl','ClubLog','QslPapel','Wavelog')");
+                        });
                 });
 
             modelBuilder.Entity("RadioAficionado.Dominio.Entidades.Qso", b =>
@@ -85,16 +132,18 @@ namespace RadioAficionado.Infraestructura.Sqlite.Migraciones
                     b.Property<Guid?>("ActivacionId")
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTimeOffset>("FechaCreacion")
+                    b.Property<string>("FechaCreacion")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTimeOffset?>("FechaHoraFin")
+                    b.Property<string>("FechaHoraFin")
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTimeOffset>("FechaHoraInicio")
+                    b.Property<string>("FechaHoraInicio")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTimeOffset?>("FechaModificacion")
+                    b.Property<string>("FechaModificacion")
                         .HasColumnType("TEXT");
 
                     b.Property<long>("Frecuencia")
@@ -155,7 +204,149 @@ namespace RadioAficionado.Infraestructura.Sqlite.Migraciones
 
                     b.HasIndex("Sincronizado");
 
-                    b.ToTable("Qsos", (string)null);
+                    b.ToTable("Qsos");
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.HerramientasExtra.MemoriaRadio", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("CodigoDtcs")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Duplex")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FechaCreacion")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("FrecuenciaHz")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Grupo")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Modo")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Notas")
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Orden")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double?>("PotenciaVatios")
+                        .HasColumnType("REAL");
+
+                    b.Property<long?>("SeparacionHz")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("TipoTono")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("TonoRxHz10")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("TonoTxHz10")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Grupo", "Nombre", "FrecuenciaHz", "Modo");
+
+                    b.ToTable("MemoriasRadio", t =>
+                        {
+                            t.HasCheckConstraint("CK_MemoriasRadio_Duplex", "Duplex IN ('Ninguno','Mas','Menos','Split')");
+
+                            t.HasCheckConstraint("CK_MemoriasRadio_Frecuencia", "FrecuenciaHz > 0");
+
+                            t.HasCheckConstraint("CK_MemoriasRadio_TipoTono", "TipoTono IN ('Ninguno','Tono','TSQL','DTCS','Cruzado')");
+                        });
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Interoperabilidad.CamposAdifQso", b =>
+                {
+                    b.Property<Guid>("QsoId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CamposJson")
+                        .IsRequired()
+                        .HasMaxLength(8192)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("QsoId");
+
+                    b.ToTable("CamposAdifQsos");
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Interoperabilidad.EntregaQso", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Destino")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FechaEnvio")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Intentos")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Motivo")
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("QsoId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Destino", "Estado");
+
+                    b.HasIndex("QsoId", "Destino")
+                        .IsUnique();
+
+                    b.ToTable("EntregasQso", t =>
+                        {
+                            t.HasCheckConstraint("CK_EntregasQso_Destino", "Destino IN ('Wavelog','N1mm','AdifUdp')");
+
+                            t.HasCheckConstraint("CK_EntregasQso_Estado", "Estado IN ('Pendiente','Enviado','Rechazado','Duplicado')");
+
+                            t.HasCheckConstraint("CK_EntregasQso_Motivo", "Estado <> 'Rechazado' OR Motivo IS NOT NULL");
+                        });
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Confirmaciones.RegistroConfirmacion", b =>
+                {
+                    b.HasOne("RadioAficionado.Dominio.Entidades.Qso", null)
+                        .WithMany()
+                        .HasForeignKey("QsoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("RadioAficionado.Dominio.Entidades.Qso", b =>
@@ -164,6 +355,24 @@ namespace RadioAficionado.Infraestructura.Sqlite.Migraciones
                         .WithMany("Qsos")
                         .HasForeignKey("ActivacionId")
                         .OnDelete(DeleteBehavior.SetNull);
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Interoperabilidad.CamposAdifQso", b =>
+                {
+                    b.HasOne("RadioAficionado.Dominio.Entidades.Qso", null)
+                        .WithMany()
+                        .HasForeignKey("QsoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Interoperabilidad.EntregaQso", b =>
+                {
+                    b.HasOne("RadioAficionado.Dominio.Entidades.Qso", null)
+                        .WithMany()
+                        .HasForeignKey("QsoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("RadioAficionado.Dominio.Activaciones.Activacion", b =>

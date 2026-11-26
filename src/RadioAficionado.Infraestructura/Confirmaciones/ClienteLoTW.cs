@@ -14,6 +14,8 @@ public sealed class ClienteLoTW : IClienteLoTW
     private readonly HttpClient _httpClient;
     private readonly ConfiguracionLoTW _configuracion;
     private readonly ILogger<ClienteLoTW> _logger;
+    private readonly IFirmadorLoTW? _firmador;
+    private readonly IAlmacenCredenciales? _almacen;
 
     /// <summary>
     /// Inicializa una nueva instancia de <see cref="ClienteLoTW"/>.
@@ -21,7 +23,14 @@ public sealed class ClienteLoTW : IClienteLoTW
     /// <param name="httpClient">Cliente HTTP inyectado por la fábrica.</param>
     /// <param name="configuracion">Configuración de conexión a LoTW.</param>
     /// <param name="logger">Logger para registrar operaciones.</param>
-    public ClienteLoTW(HttpClient httpClient, ConfiguracionLoTW configuracion, ILogger<ClienteLoTW> logger)
+    /// <param name="firmador">Firmador de ADIF (TQSL). Sin firmador no se envía nada: LoTW solo acepta contactos firmados.</param>
+    /// <param name="almacen">Almacén de credenciales protegido (opcional).</param>
+    public ClienteLoTW(
+        HttpClient httpClient,
+        ConfiguracionLoTW configuracion,
+        ILogger<ClienteLoTW> logger,
+        IFirmadorLoTW? firmador = null,
+        IAlmacenCredenciales? almacen = null)
     {
         ArgumentNullException.ThrowIfNull(httpClient);
         ArgumentNullException.ThrowIfNull(configuracion);
@@ -30,35 +39,66 @@ public sealed class ClienteLoTW : IClienteLoTW
         _httpClient = httpClient;
         _configuracion = configuracion;
         _logger = logger;
+        _firmador = firmador;
+        _almacen = almacen;
     }
 
     /// <inheritdoc />
-    public async Task<ResultadoSubida> SubirAdifAsync(string contenidoAdif, CancellationToken ct = default)
+    public Task<ResultadoSubida> SubirAdifAsync(string contenidoAdif, CancellationToken ct = default)
+    {
+        return SubirAdifAsync(contenidoAdif, null, ct);
+    }
+
+    /// <inheritdoc />
+    public async Task<ResultadoSubida> SubirAdifAsync(string contenidoAdif, string? indicativoPropio, CancellationToken ct = default)
     {
         if (string.IsNullOrWhiteSpace(contenidoAdif))
         {
-            return new ResultadoSubida(false, 0, 0, "El contenido ADIF no puede estar vacío.", ServicioExterno.LoTW);
+            return new ResultadoSubida(false, 0, 0, "El contenido ADIF no puede estar vacío.", ServicioExterno.LoTW, NoSeEnvioNada: true);
         }
+
+        if (_firmador is null)
+        {
+            return new ResultadoSubida(
+                false, 0, 0,
+                "No hay firmador de LoTW disponible: LoTW solo acepta contactos firmados con tu certificado. Instala TQSL y configúralo; no se ha enviado nada.",
+                ServicioExterno.LoTW,
+                NoSeEnvioNada: true);
+        }
+
+        string indicativo = string.IsNullOrWhiteSpace(indicativoPropio) ? _configuracion.IndicativoPropio : indicativoPropio;
 
         try
         {
-            _logger.LogInformation("Iniciando subida de ADIF a LoTW para el indicativo {Indicativo}.", _configuracion.IndicativoPropio);
+            ResultadoFirma firma = await _firmador.FirmarAsync(contenidoAdif, indicativo, ct).ConfigureAwait(false);
+            if (!firma.Exitoso || firma.Contenido is null)
+            {
+                _logger.LogWarning("No se pudo firmar para LoTW ({Error}); no se envía nada.", firma.Error);
+                return new ResultadoSubida(false, 0, 0, firma.Mensaje, ServicioExterno.LoTW, NoSeEnvioNada: true);
+            }
 
-            string urlSubida = $"{_configuracion.UrlBase.TrimEnd('/')}/lotwuser/upload";
+            _logger.LogInformation("Iniciando subida firmada a LoTW para el indicativo {Indicativo}.", indicativo);
+
+            string rutaSubida = _configuracion.RutaSubida.StartsWith('/') ? _configuracion.RutaSubida : "/" + _configuracion.RutaSubida;
+            string urlSubida = $"{_configuracion.UrlBase.TrimEnd('/')}{rutaSubida}";
 
             using MultipartFormDataContent contenidoMultiparte = new();
-            byte[] bytesAdif = Encoding.UTF8.GetBytes(contenidoAdif);
-            ByteArrayContent contenidoArchivo = new(bytesAdif);
+            ByteArrayContent contenidoArchivo = new(firma.Contenido);
             contenidoArchivo.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
-            contenidoMultiparte.Add(contenidoArchivo, "upfile", "upload.adi");
+            contenidoMultiparte.Add(contenidoArchivo, "upfile", "upload.tq8");
 
             HttpResponseMessage respuesta = await _httpClient.PostAsync(urlSubida, contenidoMultiparte, ct).ConfigureAwait(false);
             string cuerpoRespuesta = await respuesta.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
 
             if (!respuesta.IsSuccessStatusCode)
             {
-                _logger.LogWarning("LoTW respondió con código {Codigo}: {Cuerpo}", (int)respuesta.StatusCode, cuerpoRespuesta);
-                return new ResultadoSubida(false, 0, 0, $"Error HTTP {(int)respuesta.StatusCode}: {cuerpoRespuesta}", ServicioExterno.LoTW);
+                int codigo = (int)respuesta.StatusCode;
+                _logger.LogWarning("LoTW respondió con código {Codigo}.", codigo);
+                return new ResultadoSubida(
+                    false, 0, 0,
+                    $"Error HTTP {codigo}: {cuerpoRespuesta}",
+                    ServicioExterno.LoTW,
+                    EsFalloTransitorio: codigo >= 500 || codigo == 429);
             }
 
             ResultadoSubida resultado = ParsearRespuestaSubida(cuerpoRespuesta);
@@ -72,13 +112,13 @@ public sealed class ClienteLoTW : IClienteLoTW
         }
         catch (HttpRequestException ex)
         {
-            _logger.LogError(ex, "Error de conexión al subir ADIF a LoTW.");
-            return new ResultadoSubida(false, 0, 0, $"Error de conexión: {ex.Message}", ServicioExterno.LoTW);
+            _logger.LogError(ex, "Error de conexión al subir a LoTW.");
+            return new ResultadoSubida(false, 0, 0, $"Error de conexión: {ex.Message}", ServicioExterno.LoTW, EsFalloTransitorio: true);
         }
-        catch (TaskCanceledException ex) when (ex.InnerException is TimeoutException)
+        catch (TaskCanceledException ex) when (!ct.IsCancellationRequested)
         {
-            _logger.LogError(ex, "Timeout al subir ADIF a LoTW.");
-            return new ResultadoSubida(false, 0, 0, "La conexión con LoTW ha expirado.", ServicioExterno.LoTW);
+            _logger.LogError(ex, "Timeout al subir a LoTW.");
+            return new ResultadoSubida(false, 0, 0, "La conexión con LoTW ha expirado.", ServicioExterno.LoTW, EsFalloTransitorio: true);
         }
     }
 
@@ -89,9 +129,19 @@ public sealed class ClienteLoTW : IClienteLoTW
         {
             _logger.LogInformation("Descargando confirmaciones de LoTW para {Indicativo}.", _configuracion.IndicativoPropio);
 
+            string password = await ResolutorCredenciales.ObtenerPasswordAsync(
+                _almacen,
+                ServicioExterno.LoTW,
+                _configuracion.Usuario,
+                _configuracion.Password,
+                () => _configuracion.Password = string.Empty,
+                ct).ConfigureAwait(false);
+
+            // La API de LoTW exige login y password en la query (HTTPS). La URL NUNCA se registra:
+            // los clientes HTTP de confirmaciones se registran sin los registradores de peticiones.
             string urlDescarga = $"{_configuracion.UrlBase.TrimEnd('/')}/lotwuser/lotwreport.adi" +
                                  $"?login={Uri.EscapeDataString(_configuracion.Usuario)}" +
-                                 $"&password={Uri.EscapeDataString(_configuracion.Password)}" +
+                                 $"&password={Uri.EscapeDataString(password)}" +
                                  "&qso_query=1&qso_qsl=yes&qso_qsldetail=yes&qso_withown=yes";
 
             HttpResponseMessage respuesta = await _httpClient.GetAsync(urlDescarga, ct).ConfigureAwait(false);

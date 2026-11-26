@@ -17,6 +17,23 @@ public sealed record ComandoRemotoRig(
     DateTime FechaCreacion)
 {
     /// <summary>
+    /// Quien ordena realmente (estacion compartida). Si es nulo o igual a <see cref="UsuarioId"/>, ordena el propietario. Solo lo pone el
+    /// servidor web a partir de la sesion autenticada y de la membresia; la estacion rechaza a cualquier actor que no este en su politica.
+    /// </summary>
+    public string? ActorId { get; init; }
+
+    /// <summary>Estacion compartida a la que va el comando (null = la propia del usuario).</summary>
+    public Guid? EstacionId { get; init; }
+
+    /// <summary>Quien ordena: el actor, o el propietario si no hay actor.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string ActorEfectivo => string.IsNullOrWhiteSpace(ActorId) ? UsuarioId : ActorId;
+
+    /// <summary>True si la orden la da una persona distinta del propietario de la estacion.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool EsDeTercero => !string.IsNullOrWhiteSpace(ActorId) && !string.Equals(ActorId, UsuarioId, StringComparison.Ordinal);
+
+    /// <summary>
     /// Crea un comando con ID y fecha generados automaticamente.
     /// </summary>
     public static ComandoRemotoRig Crear(TipoComandoRig tipo, string usuarioId, Dictionary<string, string>? payload = null)

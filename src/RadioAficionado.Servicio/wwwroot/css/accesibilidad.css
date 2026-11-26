@@ -1,0 +1,238 @@
+/* accesibilidad.css: estilos de accesibilidad de la app de casa (PRP de plataforma y accesibilidad).
+   Todos los colores salen de los tokens del tema (--tema-*); nada de colores fijos. */
+
+/* ---------- Enlace de salto al contenido: solo visible al recibir el foco del teclado ---------- */
+.ra-salto-contenido {
+    position: absolute;
+    left: 0.5rem;
+    top: -4rem;
+    z-index: 3000;
+    padding: 0.6rem 1rem;
+    background: var(--tema-fondo-elevado);
+    color: var(--tema-texto);
+    border: 2px solid var(--tema-foco);
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.ra-salto-contenido:focus,
+.ra-salto-contenido:focus-visible {
+    top: 0.5rem;
+    outline: 2px solid var(--tema-foco);
+    outline-offset: 2px;
+}
+
+/* El contenido principal recibe el foco por programa (salto): no necesita anillo. */
+main[tabindex="-1"]:focus {
+    outline: none;
+}
+
+/* ---------- Objetivos tactiles: al menos 24 px en botones y controles (WCAG 2.5.8) ---------- */
+.btn,
+.form-select,
+.form-control {
+    min-height: 24px;
+}
+
+.btn {
+    min-width: 24px;
+}
+
+/* ---------- Avisos visuales (alternativa a la voz y a los anuncios) ---------- */
+.ra-avisos-visuales {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 2500;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: min(28rem, calc(100vw - 2rem));
+    pointer-events: none;
+}
+
+.ra-aviso-visual {
+    padding: 0.6rem 0.9rem;
+    background: var(--tema-info-fondo);
+    color: var(--tema-info-texto);
+    border: 1px solid var(--tema-info);
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.ra-aviso-visual::before {
+    content: "\2139\00a0";
+}
+
+/* ---------- Dialogos nativos (ayuda de atajos y paleta de comandos) ---------- */
+.ra-dialogo {
+    width: min(40rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 4rem);
+    padding: 0;
+    background: var(--tema-fondo-elevado);
+    color: var(--tema-texto);
+    border: 2px solid var(--tema-borde);
+    border-radius: 8px;
+    overflow: auto;
+}
+
+.ra-dialogo::backdrop {
+    background: var(--tema-fondo-hundido);
+    opacity: 0.8;
+}
+
+.ra-dialogo-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--tema-borde);
+}
+
+.ra-dialogo-cabecera h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.ra-dialogo-cuerpo {
+    padding: 1rem;
+}
+
+.ra-tabla-atajos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+}
+
+.ra-tabla-atajos th,
+.ra-tabla-atajos td {
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid var(--tema-borde-suave);
+    text-align: left;
+    font-weight: 400;
+}
+
+.ra-tabla-atajos thead th {
+    font-weight: 700;
+    border-bottom: 2px solid var(--tema-borde);
+}
+
+.ra-tabla-atajos tbody th {
+    font-weight: 600;
+}
+
+kbd {
+    padding: 0.1rem 0.45rem;
+    background: var(--tema-fondo-hundido);
+    color: var(--tema-texto);
+    border: 1px solid var(--tema-borde);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.9em;
+}
+
+.ra-paleta-lista {
+    list-style: none;
+    margin: 0.5rem 0;
+    padding: 0;
+    max-height: 18rem;
+    overflow: auto;
+}
+
+.ra-paleta-opcion {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.ra-paleta-opcion.activa {
+    background: var(--tema-fondo-hover);
+    border-color: var(--tema-acento);
+    font-weight: 600;
+}
+
+.ra-paleta-vacia {
+    margin: 0.5rem 0 0;
+    color: var(--tema-texto-tenue);
+}
+
+/* ---------- Perfil de bajo consumo: sin animaciones, transiciones, sombras difusas ni desenfoques ---------- */
+:root[data-consumo="bajo"] *,
+:root[data-consumo="bajo"] *::before,
+:root[data-consumo="bajo"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* ---------- Colores forzados (alto contraste del sistema): los dialogos conservan su borde ---------- */
+@media (forced-colors: active) {
+    .ra-dialogo,
+    .ra-aviso-visual,
+    kbd {
+        border: 2px solid CanvasText;
+    }
+
+    .ra-paleta-opcion.activa {
+        outline: 2px solid Highlight;
+    }
+}
+
+/* ---------- Pantalla de accesibilidad ---------- */
+.acc-pagina {
+    max-width: 62rem;
+}
+
+.acc-seccion {
+    margin-bottom: 2rem;
+    padding: 1rem 1.25rem;
+    background: var(--tema-fondo-elevado);
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 8px;
+}
+
+.acc-seccion h3 {
+    margin-top: 0;
+    font-size: 1.15rem;
+}
+
+.acc-ayuda {
+    color: var(--tema-texto-tenue);
+    margin: 0.25rem 0 0.75rem;
+}
+
+.acc-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.acc-estado {
+    min-height: 1.5em;
+    font-weight: 600;
+}
+
+.acc-estado[data-tipo="error"]::before { content: "\00d7\00a0"; color: var(--tema-error-texto); }
+.acc-estado[data-tipo="ok"]::before { content: "\2713\00a0"; color: var(--tema-correcto-texto); }
+.acc-estado[data-tipo="aviso"]::before { content: "!\00a0"; color: var(--tema-aviso-texto); }
+
+.acc-tabla-atajos input[type="text"] {
+    max-width: 12rem;
+}
+
+.acc-conflictos {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+}
+
+.acc-rango {
+    width: min(20rem, 100%);
+}

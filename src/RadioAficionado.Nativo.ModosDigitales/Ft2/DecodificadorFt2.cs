@@ -13,8 +13,15 @@ namespace RadioAficionado.Nativo.ModosDigitales.Ft2;
 /// 4. FT2 es similar a FT8 pero con ventana mas corta (6s vs 12.64s), disenado para
 ///    contactos rapidos en condiciones de senal debil.
 /// </summary>
-public sealed class DecodificadorFt2 : IDecodificadorDigital
+public sealed class DecodificadorFt2 : IDecodificadorDigital, RadioAficionado.Dominio.Calidad.IDecodificadorAutodescrito
 {
+    /// <summary>Solo detecta simbolos: no entrega mensajes con texto (FT2).</summary>
+    public RadioAficionado.Dominio.Calidad.CapacidadDecodificacion Capacidad => RadioAficionado.Dominio.Calidad.CapacidadDecodificacion.SoloSimbolos;
+
+    /// <summary>Motivo de la capacidad limitada.</summary>
+    public string? MotivoCapacidad => "decodifica_solo_simbolos";
+
+
     private readonly ConfiguracionFt2 _configuracion;
     private readonly object _lockBuffer = new();
     private readonly object _lockEstado = new();

@@ -1,0 +1,392 @@
+/* RadioAficionado - Emergencias (EmComm).
+   Todos los colores salen de los tokens del tema (--tema-*). El estado nunca depende solo del color: cada estado lleva texto y, en las listas, un
+   prefijo entre corchetes. Objetivos tactiles de al menos 44 px. Funciona a 200 % de texto y en pantalla estrecha (las columnas pasan a una).
+   En modo emergencia (html[data-modo-emergencia]) se oculta la navegacion, se agrandan los objetivos y se usa el tema de alto contraste. */
+
+.panel-emergencias {
+    color: var(--tema-texto);
+}
+
+.panel-emergencias [hidden] {
+    display: none !important;
+}
+
+.emg-aviso-oficial {
+    margin: 0 0 8px;
+    padding: 8px 12px;
+    border: 2px solid var(--tema-aviso);
+    border-radius: 4px;
+    background: var(--tema-fondo-elevado);
+}
+
+.emg-banner-ejercicio,
+.emg-banner-emergencia {
+    margin: 6px 0;
+    padding: 10px 12px;
+    border: 3px solid currentColor;
+    border-radius: 4px;
+    background: var(--tema-fondo-elevado);
+    color: var(--tema-texto);
+    font-weight: 700;
+    text-align: center;
+}
+
+.emg-banner-ejercicio {
+    border-style: dashed;
+}
+
+.emg-mensaje {
+    display: block;
+    margin: 6px 0;
+    padding: 6px 10px;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 4px;
+    background: var(--tema-fondo-elevado);
+}
+
+.emg-mensaje[data-tipo="error"] {
+    border-color: var(--tema-error);
+}
+
+.emg-mensaje[data-tipo="ok"] {
+    border-color: var(--tema-correcto);
+}
+
+.emg-mensaje[data-tipo="aviso"] {
+    border-color: var(--tema-aviso);
+}
+
+.emg-barra-modos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.emg-boton {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--tema-borde);
+    background: var(--tema-fondo-elevado);
+    color: var(--tema-texto);
+}
+
+.emg-boton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.emg-boton[aria-pressed="true"] {
+    border-width: 3px;
+    font-weight: 700;
+}
+
+.emg-peligro {
+    border: 2px solid var(--tema-error);
+}
+
+.emg-etiqueta {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid var(--tema-borde);
+    border-radius: 10px;
+    background: var(--tema-fondo-hundido);
+    color: var(--tema-texto);
+    font-size: 0.9em;
+}
+
+.emg-etiqueta:empty {
+    display: none;
+}
+
+.emg-pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 1px solid var(--tema-borde);
+    margin-bottom: 10px;
+}
+
+.emg-pestana {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    background: transparent;
+    color: var(--tema-texto-tenue);
+    cursor: pointer;
+}
+
+.emg-pestana[aria-selected="true"] {
+    border-color: var(--tema-borde);
+    background: var(--tema-fondo-elevado);
+    color: var(--tema-texto);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.emg-pestana:focus-visible,
+.emg-boton:focus-visible,
+.emg-boton-fila:focus-visible,
+.panel-emergencias input:focus-visible,
+.panel-emergencias select:focus-visible,
+.panel-emergencias textarea:focus-visible {
+    outline: 3px solid var(--tema-acento);
+    outline-offset: 2px;
+}
+
+.emg-columnas {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) minmax(300px, 1.6fr);
+    gap: 14px;
+}
+
+.emg-columna h3,
+.emg-panel h3 {
+    margin: 12px 0 6px;
+    font-size: 1.1em;
+}
+
+.emg-lista {
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+}
+
+.emg-item {
+    margin: 4px 0;
+    padding: 6px 8px;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 4px;
+    background: var(--tema-fondo-elevado);
+}
+
+.emg-boton-formulario,
+.emg-boton-fila {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid var(--tema-borde);
+    border-radius: 4px;
+    background: var(--tema-fondo-hundido);
+    color: var(--tema-texto);
+    text-align: start;
+    cursor: pointer;
+}
+
+.emg-nota,
+.emg-fuente,
+.emg-ayuda {
+    margin: 4px 0;
+    color: var(--tema-texto-tenue);
+}
+
+.emg-fuente {
+    font-size: 0.85em;
+}
+
+.emg-vacio {
+    margin: 6px 0;
+    padding: 8px;
+    border: 1px dashed var(--tema-borde);
+    border-radius: 4px;
+    color: var(--tema-texto-tenue);
+}
+
+.emg-cuentas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0;
+}
+
+.emg-filtros {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 8px;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.emg-rejilla {
+    display: grid;
+    grid-template-columns: minmax(120px, auto) 1fr;
+    gap: 6px 10px;
+    align-items: center;
+    margin: 6px 0;
+}
+
+.emg-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.emg-grupo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 4px;
+}
+
+.emg-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.emg-entrada,
+.panel-emergencias .form-control,
+.panel-emergencias .form-select {
+    min-height: 44px;
+}
+
+.emg-casilla,
+.emg-casilla-entrada {
+    min-height: 44px;
+}
+
+.emg-casilla {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.emg-casilla-entrada {
+    width: 28px;
+    height: 28px;
+}
+
+.emg-acciones,
+.emg-botones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.emg-entregas {
+    margin: 8px 0;
+}
+
+.emg-voz {
+    margin: 8px 0;
+    padding: 10px;
+    border: 2px solid var(--tema-borde);
+    border-radius: 4px;
+    background: var(--tema-fondo-hundido);
+    color: var(--tema-texto);
+    font-size: 1.15em;
+    white-space: pre-wrap;
+}
+
+.emg-pin-grande {
+    margin: 4px 0;
+    font-size: 2em;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+}
+
+.emg-dialogo {
+    max-width: 640px;
+    padding: 16px;
+    border: 3px solid var(--tema-borde);
+    border-radius: 6px;
+    background: var(--tema-fondo-elevado);
+    color: var(--tema-texto);
+}
+
+.emg-dialogo::backdrop {
+    background: color-mix(in srgb, var(--tema-fondo) 70%, transparent);
+}
+
+.emg-pin {
+    max-width: 420px;
+}
+
+/* Modo emergencia: pantalla simplificada. */
+html[data-modo-emergencia] .sidebar,
+html[data-modo-emergencia] .sidebar-toggle-movil,
+html[data-modo-emergencia] .sidebar-overlay {
+    display: none !important;
+}
+
+html[data-modo-emergencia] .contenido-principal {
+    margin-inline-start: 0 !important;
+    width: 100% !important;
+}
+
+html[data-modo-emergencia] .panel-emergencias {
+    font-size: 1.15rem;
+}
+
+html[data-modo-emergencia] .emg-boton,
+html[data-modo-emergencia] .emg-pestana,
+html[data-modo-emergencia] .emg-boton-formulario,
+html[data-modo-emergencia] .emg-boton-fila {
+    min-height: 56px;
+}
+
+html[data-modo-emergencia] .emg-nota,
+html[data-modo-emergencia] .emg-fuente {
+    color: var(--tema-texto);
+}
+
+@media (max-width: 800px) {
+    .emg-columnas {
+        grid-template-columns: 1fr;
+    }
+
+    .emg-rejilla,
+    .emg-filtros {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel-emergencias * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media print {
+    html[data-modo-emergencia] .emg-boton,
+    .emg-pestanas,
+    .emg-barra-modos {
+        display: none !important;
+    }
+}
+
+@media (forced-colors: active) {
+    .emg-boton,
+    .emg-pestana,
+    .emg-item,
+    .emg-etiqueta,
+    .emg-dialogo,
+    .emg-voz {
+        border: 2px solid CanvasText;
+        forced-color-adjust: none;
+        background: Canvas;
+        color: CanvasText;
+    }
+
+    .emg-pestana[aria-selected="true"] {
+        border-color: Highlight;
+    }
+}
+
+@media (prefers-contrast: more) {
+    .emg-etiqueta,
+    .emg-item,
+    .emg-boton {
+        border-width: 2px;
+    }
+}

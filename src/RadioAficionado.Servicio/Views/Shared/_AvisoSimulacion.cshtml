@@ -1,0 +1,16 @@
+@using RadioAficionado.Dominio.Demo
+@using RadioAficionado.Servicio.Resources
+@inject IServicioModoDemo ModoDemo
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RecursoDemo> LD
+@{
+    // Aviso permanente de simulacion: siempre esta en el DOM (oculto en operacion real) y se muestra con texto e icono, no solo con color.
+    // El script demoAviso.js lo actualiza sin recargar cuando se entra o se sale de la demo.
+    bool simulado = ModoDemo.EsSimulado;
+    string textoAviso = ModoDemo.Modo == ModoAplicacion.Reproduccion ? LD["Demo_Aviso_Reproduccion"].Value : LD["Demo_Aviso_Demo"].Value;
+}
+<div id="aviso-simulacion" class="aviso-simulacion" role="status" aria-live="polite" data-modo="@ModoDemo.Modo.ToString().ToLowerInvariant()" @(simulado ? "" : "hidden")
+     data-texto-demo="@LD["Demo_Aviso_Demo"]" data-texto-reproduccion="@LD["Demo_Aviso_Reproduccion"]" data-texto-remota="@LD["Demo_Aviso_Remota"]">
+    <span class="aviso-simulacion-icono" aria-hidden="true">&#9888;</span>
+    <strong class="aviso-simulacion-etiqueta">@LD["Demo_Aviso_Simulado"]</strong>
+    <span class="aviso-simulacion-texto" id="aviso-simulacion-texto">@textoAviso</span>
+</div>

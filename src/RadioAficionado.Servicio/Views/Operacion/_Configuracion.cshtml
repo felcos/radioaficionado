@@ -23,13 +23,13 @@
                 <div id="config-cat" class="config-seccion">
                     <div class="row g-2">
                         <div class="col-md-4">
-                            <label class="form-label">@L["Config_PuertoCom"]</label>
+                            <label class="form-label" for="config-puerto">@L["Config_PuertoCom"]</label>
                             <select class="form-select form-select-sm bg-dark text-light" id="config-puerto">
                             </select>
                             <button class="btn btn-sm btn-outline-secondary mt-1" id="btn-refrescar-puertos">@L["Config_Refrescar"]</button>
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label">@L["Config_Baudios"]</label>
+                            <label class="form-label" for="config-baudios">@L["Config_Baudios"]</label>
                             <select class="form-select form-select-sm bg-dark text-light" id="config-baudios">
                                 <option value="4800">4800</option>
                                 <option value="9600">9600</option>
@@ -40,36 +40,36 @@
                             </select>
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label">@L["Config_Modelo"]</label>
+                            <label class="form-label" for="config-modelo">@L["Config_Modelo"]</label>
                             <select class="form-select form-select-sm bg-dark text-light" id="config-modelo">
                                 <option value="Automatico" selected>@L["Config_Automatico"]</option>
-                                <option value="YaesuFt991">Yaesu FT-991</option>
-                                <option value="YaesuFt991A">Yaesu FT-991A</option>
-                                <option value="YaesuFt891">Yaesu FT-891</option>
-                                <option value="YaesuFt710">Yaesu FT-710</option>
-                                <option value="YaesuFtdx10">Yaesu FTDX-10</option>
-                                <option value="YaesuFtdx101">Yaesu FTDX-101</option>
-                                <option value="IcomIc7300">Icom IC-7300</option>
-                                <option value="IcomIc7100">Icom IC-7100</option>
-                                <option value="IcomIc705">Icom IC-705</option>
-                                <option value="IcomIc9700">Icom IC-9700</option>
-                                <option value="KenwoodTs890">Kenwood TS-890</option>
-                                <option value="KenwoodTs590">Kenwood TS-590</option>
-                                <option value="ElecraftK3">Elecraft K3</option>
-                                <option value="ElecraftKx3">Elecraft KX3</option>
+                                <option value="YaesuFt991">@L["Operacion_Configuracion_YaesuFt991"]</option>
+                                <option value="YaesuFt991A">@L["Operacion_Configuracion_YaesuFt991a"]</option>
+                                <option value="YaesuFt891">@L["Operacion_Configuracion_YaesuFt891"]</option>
+                                <option value="YaesuFt710">@L["Operacion_Configuracion_YaesuFt710"]</option>
+                                <option value="YaesuFtdx10">@L["Operacion_Configuracion_YaesuFtdx10"]</option>
+                                <option value="YaesuFtdx101">@L["Operacion_Configuracion_YaesuFtdx101"]</option>
+                                <option value="IcomIc7300">@L["Operacion_Configuracion_IcomIc7300"]</option>
+                                <option value="IcomIc7100">@L["Operacion_Configuracion_IcomIc7100"]</option>
+                                <option value="IcomIc705">@L["Operacion_Configuracion_IcomIc705"]</option>
+                                <option value="IcomIc9700">@L["Operacion_Configuracion_IcomIc9700"]</option>
+                                <option value="KenwoodTs890">@L["Operacion_Configuracion_KenwoodTs890"]</option>
+                                <option value="KenwoodTs590">@L["Operacion_Configuracion_KenwoodTs590"]</option>
+                                <option value="ElecraftK3">@L["Operacion_Configuracion_ElecraftK3"]</option>
+                                <option value="ElecraftKx3">@L["Operacion_Configuracion_ElecraftKx3"]</option>
                             </select>
                         </div>
                     </div>
                     <div class="row g-2 mt-2">
                         <div class="col-md-3">
-                            <label class="form-label">@L["Config_BitsDatos"]</label>
+                            <label class="form-label" for="config-bits-datos">@L["Config_BitsDatos"]</label>
                             <select class="form-select form-select-sm bg-dark text-light" id="config-bits-datos">
                                 <option value="7">7</option>
                                 <option value="8" selected>8</option>
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label">@L["Config_StopBits"]</label>
+                            <label class="form-label" for="config-stop-bits">@L["Config_StopBits"]</label>
                             <select class="form-select form-select-sm bg-dark text-light" id="config-stop-bits">
                                 <option value="1" selected>1</option>
                                 <option value="2">1.5</option>
@@ -77,15 +77,15 @@
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label">@L["Config_Paridad"]</label>
+                            <label class="form-label" for="config-paridad">@L["Config_Paridad"]</label>
                             <select class="form-select form-select-sm bg-dark text-light" id="config-paridad">
-                                <option value="None" selected>None</option>
-                                <option value="Even">Even</option>
-                                <option value="Odd">Odd</option>
+                                <option value="None" selected>@L["Operacion_Configuracion_None"]</option>
+                                <option value="Even">@L["Operacion_Configuracion_Even"]</option>
+                                <option value="Odd">@L["Operacion_Configuracion_Odd"]</option>
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label">PTT</label>
+                            <label class="form-label" for="config-ptt">PTT</label>
                             <select class="form-select form-select-sm bg-dark text-light" id="config-ptt">
                                 <option value="CAT" selected>CAT</option>
                                 <option value="DTR">DTR</option>
@@ -108,7 +108,7 @@
                             </div>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label">@L["Config_Polling"]</label>
+                            <label class="form-label" for="config-polling">@L["Config_Polling"]</label>
                             <input type="number" class="form-control form-control-sm bg-dark text-light" id="config-polling" value="200" min="100" max="2000">
                         </div>
                     </div>
@@ -118,11 +118,11 @@
                 <div id="config-rigctld" class="config-seccion" style="display:none;">
                     <div class="row g-2">
                         <div class="col-md-8">
-                            <label class="form-label">@L["Config_Host"]</label>
+                            <label class="form-label" for="config-host">@L["Config_Host"]</label>
                             <input type="text" class="form-control form-control-sm bg-dark text-light" id="config-host" value="localhost">
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label">@L["Config_Puerto"]</label>
+                            <label class="form-label" for="config-puerto-tcp">@L["Config_Puerto"]</label>
                             <input type="number" class="form-control form-control-sm bg-dark text-light" id="config-puerto-tcp" value="4532">
                         </div>
                     </div>
@@ -132,13 +132,13 @@
 
                 <!-- Audio -->
                 <div class="mb-3">
-                    <label class="form-label">@L["Config_AudioEntrada"]</label>
+                    <label class="form-label" for="config-audio">@L["Config_AudioEntrada"]</label>
                     <select class="form-select form-select-sm bg-dark text-light" id="config-audio">
                     </select>
                     <button class="btn btn-sm btn-outline-secondary mt-1" id="btn-refrescar-audio">@L["Config_Refrescar"]</button>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">@L["Config_TasaMuestreo"]</label>
+                    <label class="form-label" for="config-sample-rate">@L["Config_TasaMuestreo"]</label>
                     <select class="form-select form-select-sm bg-dark text-light" id="config-sample-rate">
                         <option value="12000">12000 Hz</option>
                         <option value="24000">24000 Hz</option>
@@ -150,19 +150,19 @@
 
                 <!-- Preferencias generales -->
                 <div class="mb-3">
-                    <label class="form-label">Formato de fecha</label>
+                    <label class="form-label" for="config-formato-fecha">@L["Operacion_Configuracion_FormatoDeFecha"]</label>
                     <select class="form-select form-select-sm bg-dark text-light" id="config-formato-fecha">
-                        <option value="dd/MM/yyyy" selected>dd/MM/yyyy (Europeo)</option>
-                        <option value="MM/dd/yyyy">MM/dd/yyyy (Americano)</option>
-                        <option value="yyyy-MM-dd">yyyy-MM-dd (ISO 8601)</option>
+                        <option value="dd/MM/yyyy" selected>@L["Operacion_Configuracion_DdMmYyyyEuropeo"]</option>
+                        <option value="MM/dd/yyyy">@L["Operacion_Configuracion_MmDdYyyyAmericano"]</option>
+                        <option value="yyyy-MM-dd">@L["Operacion_Configuracion_YyyyMmDdIso8601"]</option>
                     </select>
                 </div>
 
                 <!-- Notas de estacion -->
                 <div class="mb-3">
-                    <label class="form-label">Notas de estacion</label>
+                    <label class="form-label" for="config-notas-estacion">@L["Operacion_Configuracion_NotasDeEstacion"]</label>
                     <textarea class="form-control form-control-sm bg-dark text-light" id="config-notas-estacion"
-                              rows="3" placeholder="Equipo, antenas, QTH, etc."></textarea>
+                              rows="3" placeholder="@L["Operacion_Configuracion_EquipoAntenasQthEtc"]"></textarea>
                 </div>
 
                 <!-- Backup -->
@@ -170,9 +170,9 @@
                     <div class="d-flex align-items-center gap-2">
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" id="config-backup-auto" checked>
-                            <label class="form-check-label" for="config-backup-auto">Backup automatico</label>
+                            <label class="form-check-label" for="config-backup-auto">@L["Operacion_Configuracion_BackupAutomatico"]</label>
                         </div>
-                        <button class="btn btn-sm btn-outline-info" id="btn-backup-manual">Crear backup ahora</button>
+                        <button class="btn btn-sm btn-outline-info" id="btn-backup-manual">@L["Operacion_Configuracion_CrearBackupAhora"]</button>
                         <span class="text-muted small" id="backup-resultado"></span>
                     </div>
                 </div>

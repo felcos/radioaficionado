@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Apa_Acerca_Ayuda" xml:space="preserve"><value>Recursos de terceros usados como base, con sus avisos de licencia.</value></data>
+  <data name="Apa_Acerca_Enlace" xml:space="preserve"><value>Ver los avisos de licencia</value></data>
+  <data name="Apa_Acerca_Titulo" xml:space="preserve"><value>Acerca de y licencias de terceros</value></data>
+  <data name="Apa_Ajustes_Ayuda" xml:space="preserve"><value>Estos ajustes se cambian en la pantalla de Accesibilidad (un solo origen para los dos sistemas).</value></data>
+  <data name="Apa_Ajustes_Enlace" xml:space="preserve"><value>Tamaño del texto, densidad y movimiento</value></data>
+  <data name="Apa_Comp_Cargando" xml:space="preserve"><value>Cargando...</value></data>
+  <data name="Apa_Comp_ErrorMensaje" xml:space="preserve"><value>Ocurrió un error inesperado.</value></data>
+  <data name="Apa_Comp_ErrorTitulo" xml:space="preserve"><value>No se pudo cargar</value></data>
+  <data name="Apa_Comp_Reintentar" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="Apa_Comp_VacioMensaje" xml:space="preserve"><value>Cuando haya datos, aparecerán en esta zona.</value></data>
+  <data name="Apa_Comp_VacioTitulo" xml:space="preserve"><value>Todavía no hay nada aquí</value></data>
+  <data name="Apa_Comp_VistaPreviaConfirmar" xml:space="preserve"><value>Confirmar</value></data>
+  <data name="Apa_Comp_VistaPreviaDeshacer" xml:space="preserve"><value>Deshacer</value></data>
+  <data name="Apa_Comp_VistaPreviaEtiqueta" xml:space="preserve"><value>Vista previa del tema</value></data>
+  <data name="Apa_Comp_VistaPreviaMensaje" xml:space="preserve"><value>Estás viendo una vista previa del tema.</value></data>
+  <data name="Apa_Informe_Ayuda" xml:space="preserve"><value>Contraste medido de cada par de colores de cada tema (AA 4,5:1 y AAA 7:1 en alto contraste).</value></data>
+  <data name="Apa_Informe_Enlace" xml:space="preserve"><value>Ver el informe de contraste por tema</value></data>
+  <data name="Apa_Informe_Titulo" xml:space="preserve"><value>Informe de contraste</value></data>
+  <data name="Apa_Intro" xml:space="preserve"><value>Temas, vista previa, programación por hora o puesta de sol, simulador de daltonismo, temas propios y avisos de licencia. Los cambios se aplican al instante.</value></data>
+  <data name="Apa_Js_ErrorRed" xml:space="preserve"><value>No se pudo contactar con el servidor.</value></data>
+  <data name="Apa_Muestrario_AvisoAviso" xml:space="preserve"><value>Aviso: la potencia está cerca del límite de tu licencia.</value></data>
+  <data name="Apa_Muestrario_AvisoCorrecto" xml:space="preserve"><value>Correcto: la conexión con la radio está activa.</value></data>
+  <data name="Apa_Muestrario_AvisoError" xml:space="preserve"><value>Error: no se pudo contactar con el servidor.</value></data>
+  <data name="Apa_Muestrario_AvisoInfo" xml:space="preserve"><value>Información: la configuración se guardó en este equipo.</value></data>
+  <data name="Apa_Muestrario_Avisos" xml:space="preserve"><value>Avisos (el estado se indica también con icono y texto)</value></data>
+  <data name="Apa_Muestrario_Botones" xml:space="preserve"><value>Botones y formularios</value></data>
+  <data name="Apa_Muestrario_Campo" xml:space="preserve"><value>Campo de texto</value></data>
+  <data name="Apa_Muestrario_ColBanda" xml:space="preserve"><value>Banda</value></data>
+  <data name="Apa_Muestrario_ColIndicativo" xml:space="preserve"><value>Indicativo</value></data>
+  <data name="Apa_Muestrario_ColModo" xml:space="preserve"><value>Modo</value></data>
+  <data name="Apa_Muestrario_Enlace" xml:space="preserve"><value>Ver el muestrario de componentes</value></data>
+  <data name="Apa_Muestrario_Estados" xml:space="preserve"><value>Estados de pantalla</value></data>
+  <data name="Apa_Muestrario_Intro" xml:space="preserve"><value>Todos los componentes comunes en el tema activo. Cambia de tema y comprueba que ninguno pierde legibilidad.</value></data>
+  <data name="Apa_Muestrario_Lista" xml:space="preserve"><value>Lista desplegable</value></data>
+  <data name="Apa_Muestrario_Marca" xml:space="preserve"><value>Casilla de verificación</value></data>
+  <data name="Apa_Muestrario_Primario" xml:space="preserve"><value>Acción principal</value></data>
+  <data name="Apa_Muestrario_Secundario" xml:space="preserve"><value>Acción secundaria</value></data>
+  <data name="Apa_Muestrario_Tabla" xml:space="preserve"><value>Tabla</value></data>
+  <data name="Apa_Muestrario_Tarjeta" xml:space="preserve"><value>Tarjeta</value></data>
+  <data name="Apa_Muestrario_TarjetaTexto" xml:space="preserve"><value>Contenido de ejemplo dentro de una tarjeta con texto atenuado.</value></data>
+  <data name="Apa_Muestrario_Titulo" xml:space="preserve"><value>Muestrario de componentes</value></data>
+  <data name="Apa_Nav" xml:space="preserve"><value>Apariencia</value></data>
+  <data name="Apa_Prog_Ahora" xml:space="preserve"><value>Ahora toca: {0}</value></data>
+  <data name="Apa_Prog_Ayuda" xml:space="preserve"><value>Cambia solo entre un tema de día y otro de noche, sin recargar la página.</value></data>
+  <data name="Apa_Prog_Desactivada" xml:space="preserve"><value>Desactivada</value></data>
+  <data name="Apa_Prog_Desplazamiento" xml:space="preserve"><value>Adelanto o retraso en minutos (modo sol)</value></data>
+  <data name="Apa_Prog_Dia" xml:space="preserve"><value>Tema de día</value></data>
+  <data name="Apa_Prog_Error" xml:space="preserve"><value>No se guardó la programación: {0}</value></data>
+  <data name="Apa_Prog_Fin" xml:space="preserve"><value>Termina la noche a las</value></data>
+  <data name="Apa_Prog_Guardado" xml:space="preserve"><value>Programación guardada.</value></data>
+  <data name="Apa_Prog_Guardar" xml:space="preserve"><value>Guardar programación</value></data>
+  <data name="Apa_Prog_Hora" xml:space="preserve"><value>Por hora local</value></data>
+  <data name="Apa_Prog_Inicio" xml:space="preserve"><value>Empieza la noche a las</value></data>
+  <data name="Apa_Prog_Modo" xml:space="preserve"><value>Modo</value></data>
+  <data name="Apa_Prog_Noche" xml:space="preserve"><value>Tema de noche</value></data>
+  <data name="Apa_Prog_Sol" xml:space="preserve"><value>Por salida y puesta de sol de la estación</value></data>
+  <data name="Apa_Prog_SolAyuda" xml:space="preserve"><value>El modo sol usa las coordenadas o el localizador de la estación (Configuración). Si faltan, se usa la franja horaria.</value></data>
+  <data name="Apa_Prog_Titulo" xml:space="preserve"><value>Tema automático por hora o puesta de sol</value></data>
+  <data name="Apa_Propios_Ayuda" xml:space="preserve"><value>Un tema se exporta como fichero de solo datos (colores y una suma de control). Al importar se comprueban el formato, los colores y el contraste; un fichero alterado o inválido no se aplica y se explica el motivo.</value></data>
+  <data name="Apa_Propios_Exportar" xml:space="preserve"><value>Exportar el tema activo</value></data>
+  <data name="Apa_Propios_Fichero" xml:space="preserve"><value>Fichero de tema a importar</value></data>
+  <data name="Apa_Propios_Grande" xml:space="preserve"><value>El fichero supera los 64 KB.</value></data>
+  <data name="Apa_Propios_Importado" xml:space="preserve"><value>Tema importado: {0}.</value></data>
+  <data name="Apa_Propios_Importar" xml:space="preserve"><value>Importar tema</value></data>
+  <data name="Apa_Propios_Lista" xml:space="preserve"><value>Temas propios importados</value></data>
+  <data name="Apa_Propios_Previsualizar" xml:space="preserve"><value>Previsualizar</value></data>
+  <data name="Apa_Propios_Quitado" xml:space="preserve"><value>Tema quitado.</value></data>
+  <data name="Apa_Propios_Quitar" xml:space="preserve"><value>Quitar</value></data>
+  <data name="Apa_Propios_Rechazado" xml:space="preserve"><value>El tema no se aplicó: {0}</value></data>
+  <data name="Apa_Propios_Titulo" xml:space="preserve"><value>Temas propios</value></data>
+  <data name="Apa_Propios_VacioMensaje" xml:space="preserve"><value>Exporta el tema activo, edita sus colores y vuelve a importarlo, o importa uno que te hayan pasado.</value></data>
+  <data name="Apa_Propios_VacioTitulo" xml:space="preserve"><value>Todavía no has importado ningún tema</value></data>
+  <data name="Apa_Recorrido_Ayuda" xml:space="preserve"><value>Repasa lo esencial de la aplicación: navegación, atajos, apariencia y ayuda.</value></data>
+  <data name="Apa_Recorrido_Relanzar" xml:space="preserve"><value>Repetir el recorrido inicial</value></data>
+  <data name="Apa_Recorrido_Titulo" xml:space="preserve"><value>Recorrido inicial</value></data>
+  <data name="Apa_Sim_Activa" xml:space="preserve"><value>Simulación activa: {0}</value></data>
+  <data name="Apa_Sim_Ayuda" xml:space="preserve"><value>Muestra esta pantalla como la verían personas con la deficiencia elegida, para comprobar que nada depende solo del color. Se quita al cerrar la pestaña.</value></data>
+  <data name="Apa_Sim_Deuteranopia" xml:space="preserve"><value>Deuteranopia (sin verde)</value></data>
+  <data name="Apa_Sim_Etiqueta" xml:space="preserve"><value>Simulación</value></data>
+  <data name="Apa_Sim_Inactiva" xml:space="preserve"><value>Simulación desactivada.</value></data>
+  <data name="Apa_Sim_Ninguno" xml:space="preserve"><value>Sin simulación</value></data>
+  <data name="Apa_Sim_Protanopia" xml:space="preserve"><value>Protanopia (sin rojo)</value></data>
+  <data name="Apa_Sim_Titulo" xml:space="preserve"><value>Simulador de daltonismo</value></data>
+  <data name="Apa_Sim_Tritanopia" xml:space="preserve"><value>Tritanopia (sin azul)</value></data>
+  <data name="Apa_Tema_Ayuda" xml:space="preserve"><value>La vista previa no guarda nada: puedes confirmar el tema o deshacerlo y volver al anterior.</value></data>
+  <data name="Apa_Tema_Etiqueta" xml:space="preserve"><value>Tema para previsualizar</value></data>
+  <data name="Apa_Tema_Previsualizar" xml:space="preserve"><value>Ver vista previa</value></data>
+  <data name="Apa_Tema_Titulo" xml:space="preserve"><value>Tema y vista previa</value></data>
+  <data name="Apa_Titulo" xml:space="preserve"><value>Apariencia</value></data>
+  <data name="Rec_Anterior" xml:space="preserve"><value>Anterior</value></data>
+  <data name="Rec_Etiqueta" xml:space="preserve"><value>Recorrido inicial</value></data>
+  <data name="Rec_Progreso" xml:space="preserve"><value>Paso {0} de {1}</value></data>
+  <data name="Rec_Saltar" xml:space="preserve"><value>Saltar el recorrido</value></data>
+  <data name="Rec_Siguiente" xml:space="preserve"><value>Siguiente</value></data>
+  <data name="Rec_Terminar" xml:space="preserve"><value>Terminar</value></data>
+  <data name="Rec_Texto_1" xml:space="preserve"><value>Esta aplicación reúne la operación, el libro de contactos, el DX Cluster, los satélites y mucho más. En unos pasos verás lo esencial; puedes saltarlo y repetirlo cuando quieras desde Apariencia.</value></data>
+  <data name="Rec_Texto_2" xml:space="preserve"><value>El menú lateral lleva a cada panel. Con el teclado, pulsa g y una letra para saltar a un panel, ? para ver todos los atajos y Ctrl+K para abrir la paleta de comandos y buscar cualquier panel o acción.</value></data>
+  <data name="Rec_Texto_3" xml:space="preserve"><value>Elige entre varios temas (claro, oscuro, suaves para los ojos, alto contraste, daltonismo, sala nocturna y proyector) y ajusta el tamaño del texto y la densidad en Accesibilidad. Todo se aplica al instante.</value></data>
+  <data name="Rec_Texto_4" xml:space="preserve"><value>Cada pantalla explica qué muestra cuando está vacía, cargando o con un error. Puedes repetir este recorrido desde Apariencia y revisar los atajos con la tecla ?.</value></data>
+  <data name="Rec_Titulo_1" xml:space="preserve"><value>Bienvenido a RadioAficionado</value></data>
+  <data name="Rec_Titulo_2" xml:space="preserve"><value>Navegar con ratón y teclado</value></data>
+  <data name="Rec_Titulo_3" xml:space="preserve"><value>Apariencia a tu medida</value></data>
+  <data name="Rec_Titulo_4" xml:space="preserve"><value>Ayuda siempre a mano</value></data>
+</root>

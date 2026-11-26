@@ -241,4 +241,1774 @@
   <data name="Tab_PotaSota" xml:space="preserve"><value>POTA/SOTA</value></data>
   <data name="Tab_Contest" xml:space="preserve"><value>Contest</value></data>
   <data name="Tab_Satelites" xml:space="preserve"><value>Satellites</value></data>
+  <data name="Tema_Etiqueta" xml:space="preserve"><value>Theme</value></data>
+  <data name="Tema_Ayuda" xml:space="preserve"><value>Choose the look of the application. It applies instantly and is remembered.</value></data>
+  <data name="Tema_Guardado" xml:space="preserve"><value>Theme saved.</value></data>
+  <data name="Tema_Error" xml:space="preserve"><value>The theme could not be saved; it only applies to this session.</value></data>
+  <data name="Tema_SoloNavegador" xml:space="preserve"><value>Theme applied in this browser.</value></data>
+  <data name="Tema_Predeterminado" xml:space="preserve"><value>Default (light blue)</value></data>
+  <data name="Tema_PredeterminadoAyuda" xml:space="preserve"><value>Light blue, or high contrast if your system asks for it.</value></data>
+  <data name="Tema_Automatico" xml:space="preserve"><value>Automatic (follows the system)</value></data>
+  <data name="Tema_AutomaticoAyuda" xml:space="preserve"><value>Switches between light and dark following your operating system.</value></data>
+  <data name="Tema_Activo" xml:space="preserve"><value>Active theme</value></data>
+  <data name="Tema_AzulClaro" xml:space="preserve"><value>Light blue</value></data>
+  <data name="Tema_Oscuro" xml:space="preserve"><value>Dark</value></data>
+  <data name="Tema_SuaveOscuro" xml:space="preserve"><value>Soft dark</value></data>
+  <data name="Tema_SuaveCalido" xml:space="preserve"><value>Soft warm</value></data>
+  <data name="Tema_ContrasteClaro" xml:space="preserve"><value>Light high contrast</value></data>
+  <data name="Tema_ContrasteOscuro" xml:space="preserve"><value>Dark high contrast</value></data>
+  <data name="Tema_DaltonismoClaro" xml:space="preserve"><value>Light colour-blind</value></data>
+  <data name="Tema_DaltonismoOscuro" xml:space="preserve"><value>Dark colour-blind</value></data>
+
+  <!-- ==================== Confirmaciones (PRP confirmaciones-qso, Fase 5) ==================== -->
+  <data name="Nav_Confirmaciones" xml:space="preserve"><value>Confirmations</value></data>
+  <data name="Titulo_Confirmaciones" xml:space="preserve"><value>QSO confirmations</value></data>
+  <data name="Conf_Ayuda_Titulo" xml:space="preserve"><value>Help</value></data>
+  <data name="Conf_Ayuda_Texto" xml:space="preserve"><value>Send your contacts to LoTW, eQSL and Club Log and download confirmations. LoTW signs with TQSL (it must be installed, with your certificate and a station location). Passwords are stored encrypted on this computer and are never shown or sent to any other server. A contact only counts as confirmed once the service has confirmed it: "Sent" is not enough. Club Log does not return confirmations.</value></data>
+  <data name="Conf_Estado_SinEnviar" xml:space="preserve"><value>Not sent</value></data>
+  <data name="Conf_Estado_Enviado" xml:space="preserve"><value>Sent</value></data>
+  <data name="Conf_Estado_Confirmado" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="Conf_Estado_Rechazado" xml:space="preserve"><value>Rejected</value></data>
+  <data name="Conf_Servicio_LoTW" xml:space="preserve"><value>LoTW</value></data>
+  <data name="Conf_Servicio_EQsl" xml:space="preserve"><value>eQSL</value></data>
+  <data name="Conf_Servicio_ClubLog" xml:space="preserve"><value>Club Log</value></data>
+  <data name="Conf_Servicio_QslPapel" xml:space="preserve"><value>Paper QSL</value></data>
+  <data name="Conf_Resumen_Titulo" xml:space="preserve"><value>Services</value></data>
+  <data name="Conf_Configurado" xml:space="preserve"><value>Configured</value></data>
+  <data name="Conf_SinConfigurar" xml:space="preserve"><value>Not configured</value></data>
+  <data name="Conf_Pausado" xml:space="preserve"><value>Paused until {0}</value></data>
+  <data name="Conf_EnCurso" xml:space="preserve"><value>Sending in progress</value></data>
+  <data name="Conf_Contador_PorEnviar" xml:space="preserve"><value>To send</value></data>
+  <data name="Conf_Contador_Enviados" xml:space="preserve"><value>Sent</value></data>
+  <data name="Conf_Contador_Confirmados" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="Conf_Contador_Rechazados" xml:space="preserve"><value>Rejected</value></data>
+  <data name="Conf_Btn_Probar" xml:space="preserve"><value>Test</value></data>
+  <data name="Conf_Btn_VistaPrevia" xml:space="preserve"><value>Preview</value></data>
+  <data name="Conf_Btn_Enviar" xml:space="preserve"><value>Send</value></data>
+  <data name="Conf_Btn_Descargar" xml:space="preserve"><value>Download confirmations</value></data>
+  <data name="Conf_Btn_Configurar" xml:space="preserve"><value>Configure</value></data>
+  <data name="Conf_Btn_Guardar" xml:space="preserve"><value>Save settings</value></data>
+  <data name="Conf_Btn_GuardarCredencial" xml:space="preserve"><value>Save password</value></data>
+  <data name="Conf_Btn_GuardarClaveApi" xml:space="preserve"><value>Save API key</value></data>
+  <data name="Conf_Btn_Eliminar" xml:space="preserve"><value>Delete credentials</value></data>
+  <data name="Conf_Btn_Exportar" xml:space="preserve"><value>Export pending (CSV)</value></data>
+  <data name="Conf_Btn_Reintentar" xml:space="preserve"><value>Retry</value></data>
+  <data name="Conf_Btn_MarcarEnviada" xml:space="preserve"><value>Mark sent</value></data>
+  <data name="Conf_Btn_MarcarRecibida" xml:space="preserve"><value>Mark received</value></data>
+  <data name="Conf_Btn_LeerAvisos" xml:space="preserve"><value>Mark notices as read</value></data>
+  <data name="Conf_Btn_AnadirUbicacion" xml:space="preserve"><value>Add location</value></data>
+  <data name="Conf_Btn_Quitar" xml:space="preserve"><value>Remove</value></data>
+  <data name="Conf_Cargando" xml:space="preserve"><value>Loading…</value></data>
+  <data name="Conf_Error_Carga" xml:space="preserve"><value>Could not load the panel: {0}</value></data>
+  <data name="Conf_Error_Accion" xml:space="preserve"><value>The operation failed: {0}</value></data>
+  <data name="Conf_Vacio_Avisos" xml:space="preserve"><value>No notices.</value></data>
+  <data name="Conf_Vacio_Papel" xml:space="preserve"><value>No pending paper QSLs.</value></data>
+  <data name="Conf_Vacio_Incidencias" xml:space="preserve"><value>No problems: all pending contacts are valid.</value></data>
+  <data name="Conf_Campo_Usuario" xml:space="preserve"><value>Username</value></data>
+  <data name="Conf_Campo_Correo" xml:space="preserve"><value>Email</value></data>
+  <data name="Conf_Campo_Contrasena" xml:space="preserve"><value>Password</value></data>
+  <data name="Conf_Campo_ClaveApi" xml:space="preserve"><value>API key</value></data>
+  <data name="Conf_Campo_Indicativo" xml:space="preserve"><value>Callsign</value></data>
+  <data name="Conf_Campo_RutaTqsl" xml:space="preserve"><value>TQSL path (empty = auto-detect)</value></data>
+  <data name="Conf_Campo_Ubicacion" xml:space="preserve"><value>TQSL station location</value></data>
+  <data name="Conf_Campo_Plantilla" xml:space="preserve"><value>TQSL arguments (advanced)</value></data>
+  <data name="Conf_Campo_TiempoTqsl" xml:space="preserve"><value>TQSL timeout (s)</value></data>
+  <data name="Conf_Ubicaciones_Titulo" xml:space="preserve"><value>Locations per callsign (multiple callsigns)</value></data>
+  <data name="Conf_Credencial_Guardada" xml:space="preserve"><value>Password saved (encrypted)</value></data>
+  <data name="Conf_Credencial_Ausente" xml:space="preserve"><value>No password saved</value></data>
+  <data name="Conf_ClaveApi_Guardada" xml:space="preserve"><value>API key saved (encrypted)</value></data>
+  <data name="Conf_ClaveApi_Ausente" xml:space="preserve"><value>No API key saved</value></data>
+  <data name="Conf_Tqsl_Detectada" xml:space="preserve"><value>TQSL detected</value></data>
+  <data name="Conf_Tqsl_Ausente" xml:space="preserve"><value>TQSL not found</value></data>
+  <data name="Conf_Auto_Titulo" xml:space="preserve"><value>Automation (off by default)</value></data>
+  <data name="Conf_Auto_Modo" xml:space="preserve"><value>Automatic sending</value></data>
+  <data name="Conf_Auto_Modo_Desactivado" xml:space="preserve"><value>Off</value></data>
+  <data name="Conf_Auto_Modo_AlGuardar" xml:space="preserve"><value>When a contact is saved (within 60 s)</value></data>
+  <data name="Conf_Auto_Modo_Periodico" xml:space="preserve"><value>Periodic</value></data>
+  <data name="Conf_Auto_IntervaloEnvio" xml:space="preserve"><value>Send interval (minutes, minimum 5)</value></data>
+  <data name="Conf_Auto_Descarga" xml:space="preserve"><value>Periodic download of confirmations</value></data>
+  <data name="Conf_Auto_IntervaloDescarga" xml:space="preserve"><value>Download interval (hours)</value></data>
+  <data name="Conf_Auto_ServiciosEnvio" xml:space="preserve"><value>Send automatically to</value></data>
+  <data name="Conf_Auto_ServiciosDescarga" xml:space="preserve"><value>Download automatically from</value></data>
+  <data name="Conf_Auto_Avisar" xml:space="preserve"><value>Notify about news</value></data>
+  <data name="Conf_Papel_Titulo" xml:space="preserve"><value>Paper QSL</value></data>
+  <data name="Conf_Papel_PorEnviar" xml:space="preserve"><value>To send</value></data>
+  <data name="Conf_Papel_PorRecibir" xml:space="preserve"><value>Sent, awaiting reply</value></data>
+  <data name="Conf_Avisos_Titulo" xml:space="preserve"><value>Automation notices</value></data>
+  <data name="Conf_Vista_Titulo" xml:space="preserve"><value>Send preview</value></data>
+  <data name="Conf_Vista_Resumen" xml:space="preserve"><value>{0} contact(s) would be sent; {1} already sent; {2} with problems.</value></data>
+  <data name="Conf_Env_Resumen" xml:space="preserve"><value>Sent: {0} · Rejected: {1} · Pending: {2}</value></data>
+  <data name="Conf_Desc_Resumen" xml:space="preserve"><value>Downloaded: {0} · Newly confirmed: {1} · Already confirmed: {2} · Ignored: {3} · Duplicates: {4}</value></data>
+  <data name="Conf_Config_Guardada" xml:space="preserve"><value>Settings saved.</value></data>
+  <data name="Conf_Credencial_OK" xml:space="preserve"><value>Password saved and encrypted.</value></data>
+  <data name="Conf_Prueba_OK" xml:space="preserve"><value>Configuration is complete.</value></data>
+  <data name="Conf_Confirmar_Eliminar" xml:space="preserve"><value>Delete the saved credentials for this service?</value></data>
+  <data name="Conf_Confirmar_Enviar" xml:space="preserve"><value>Send pending contacts to {0}?</value></data>
+  <data name="Conf_Papel_Marcada" xml:space="preserve"><value>Paper QSL updated.</value></data>
+  <data name="Conf_Logbook_Filtro_Servicio" xml:space="preserve"><value>Service</value></data>
+  <data name="Conf_Logbook_Filtro_Estado" xml:space="preserve"><value>Status</value></data>
+  <data name="Conf_Logbook_Filtro_Todos" xml:space="preserve"><value>All</value></data>
+  <data name="Conf_Logbook_Filtro_Desde" xml:space="preserve"><value>Last sent from</value></data>
+  <data name="Conf_Logbook_Filtro_Hasta" xml:space="preserve"><value>to</value></data>
+  <data name="Conf_Logbook_Col_Estado" xml:space="preserve"><value>Confirmations</value></data>
+  <data name="Conf_Logbook_Vacio" xml:space="preserve"><value>No contacts match the filter.</value></data>
+  <data name="Conf_Logbook_Error" xml:space="preserve"><value>Could not load the logbook.</value></data>
+  <data name="Conf_Logbook_Cargando" xml:space="preserve"><value>Loading contacts…</value></data>
+  <data name="Conf_Motivo" xml:space="preserve"><value>Reason</value></data>
+  <data name="Conf_FechaEnvio" xml:space="preserve"><value>Sent on</value></data>
+  <data name="Conf_FechaConfirmacion" xml:space="preserve"><value>Confirmed on</value></data>
+  <data name="Nav_Radio" xml:space="preserve"><value>Radio</value></data>
+  <data name="Titulo_Radio" xml:space="preserve"><value>Radio setup</value></data>
+  <data name="Rig_Web_Titulo" xml:space="preserve"><value>Radio setup (remote)</value></data>
+  <data name="Rig_Ayuda_Titulo" xml:space="preserve"><value>Help</value></data>
+  <data name="Rig_Ayuda_Texto" xml:space="preserve"><value>Choose manufacturer, model and port, press “Test CAT” and save the profile. You can have several profiles (for example HF and VHF) and only one is active at a time. The home app controls the radio; every other screen is a client. Models marked Beta, Alpha or Untested may not work well.</value></data>
+  <data name="Rig_Ayuda_Texto_Remoto" xml:space="preserve"><value>From here you can create and edit profiles of your home radio. Every new or edited profile stays PENDING until you approve it on the home PC; that approval cannot be given from the web or from the phone. Tests only work with already approved profiles.</value></data>
+  <data name="Rig_Cargando" xml:space="preserve"><value>Loading radio settings…</value></data>
+  <data name="Rig_Error_Carga" xml:space="preserve"><value>Radio settings could not be loaded: {0}</value></data>
+  <data name="Rig_Error_Generico" xml:space="preserve"><value>The operation could not be completed: {0}</value></data>
+  <data name="Rig_Btn_Reintentar" xml:space="preserve"><value>Retry</value></data>
+  <data name="Rig_SinPerfiles" xml:space="preserve"><value>There are no radio profiles yet. Press “New profile” to create the first one.</value></data>
+  <data name="Rig_SinPuertos" xml:space="preserve"><value>No serial port was detected. Plug in the radio's USB cable and press “Refresh ports”.</value></data>
+  <data name="Rig_RadioNoDisponible" xml:space="preserve"><value>Radio not available: the home app is not connected. No commands are accepted.</value></data>
+  <data name="Rig_Sec_Estado" xml:space="preserve"><value>Radio status</value></data>
+  <data name="Rig_Sec_Perfiles" xml:space="preserve"><value>Radio profiles</value></data>
+  <data name="Rig_Sec_Editor" xml:space="preserve"><value>Profile</value></data>
+  <data name="Rig_Sec_Pendientes" xml:space="preserve"><value>Profiles awaiting approval</value></data>
+  <data name="Rig_Sec_Compartir" xml:space="preserve"><value>Share the radio with other programs on this computer</value></data>
+  <data name="Rig_Sec_Diagnostico" xml:space="preserve"><value>Live CAT diagnostics</value></data>
+  <data name="Rig_Sec_Auditoria" xml:space="preserve"><value>Commands received from the web and the phone</value></data>
+  <data name="Rig_Sec_Archivo" xml:space="preserve"><value>Export and import profiles</value></data>
+  <data name="Rig_Sec_Comunicacion" xml:space="preserve"><value>Radio communication</value></data>
+  <data name="Rig_Sec_Ptt" xml:space="preserve"><value>PTT (transmit)</value></data>
+  <data name="Rig_Sec_Frecuencia" xml:space="preserve"><value>Frequency, split and transverter</value></data>
+  <data name="Rig_Estado_Desconectado" xml:space="preserve"><value>Disconnected</value></data>
+  <data name="Rig_Estado_Conectando" xml:space="preserve"><value>Connecting…</value></data>
+  <data name="Rig_Estado_Conectado" xml:space="preserve"><value>Connected</value></data>
+  <data name="Rig_Estado_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Rig_PerfilActivo" xml:space="preserve"><value>Active profile: {0}</value></data>
+  <data name="Rig_SinPerfilActivo" xml:space="preserve"><value>No active profile</value></data>
+  <data name="Rig_ModoRespaldo" xml:space="preserve"><value>Fallback mode (direct serial control)</value></data>
+  <data name="Rig_Motor" xml:space="preserve"><value>Control engine: {0}</value></data>
+  <data name="Rig_MotorEstado_Detenido" xml:space="preserve"><value>stopped</value></data>
+  <data name="Rig_MotorEstado_Arrancando" xml:space="preserve"><value>starting</value></data>
+  <data name="Rig_MotorEstado_Funcionando" xml:space="preserve"><value>running</value></data>
+  <data name="Rig_MotorEstado_Reiniciando" xml:space="preserve"><value>restarting</value></data>
+  <data name="Rig_MotorEstado_NoDisponible" xml:space="preserve"><value>not available</value></data>
+  <data name="Rig_Catalogo_Info" xml:space="preserve"><value>Catalogue: {0} models ({1})</value></data>
+  <data name="Rig_Catalogo_Motor" xml:space="preserve"><value>from the engine</value></data>
+  <data name="Rig_Catalogo_CopiaLocal" xml:space="preserve"><value>last saved copy</value></data>
+  <data name="Rig_Catalogo_Respaldo" xml:space="preserve"><value>fallback models only</value></data>
+  <data name="Rig_Btn_NuevoPerfil" xml:space="preserve"><value>New profile</value></data>
+  <data name="Rig_Btn_Guardar" xml:space="preserve"><value>Save profile</value></data>
+  <data name="Rig_Btn_Cancelar" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Rig_Btn_Activar" xml:space="preserve"><value>Activate</value></data>
+  <data name="Rig_Btn_Editar" xml:space="preserve"><value>Edit</value></data>
+  <data name="Rig_Btn_Eliminar" xml:space="preserve"><value>Delete</value></data>
+  <data name="Rig_Btn_Aprobar" xml:space="preserve"><value>Approve</value></data>
+  <data name="Rig_Btn_Desconectar" xml:space="preserve"><value>Disconnect</value></data>
+  <data name="Rig_Btn_Respaldo" xml:space="preserve"><value>Use the fallback (direct control)</value></data>
+  <data name="Rig_Btn_ProbarCat" xml:space="preserve"><value>Test CAT</value></data>
+  <data name="Rig_Btn_ProbarPtt" xml:space="preserve"><value>Test PTT</value></data>
+  <data name="Rig_Btn_ActualizarPuertos" xml:space="preserve"><value>Refresh ports</value></data>
+  <data name="Rig_Btn_ActualizarCatalogo" xml:space="preserve"><value>Refresh catalogue</value></data>
+  <data name="Rig_Btn_Actualizar" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Rig_Btn_Exportar" xml:space="preserve"><value>Export profiles</value></data>
+  <data name="Rig_Btn_Importar" xml:space="preserve"><value>Import profiles</value></data>
+  <data name="Rig_Btn_Copiar" xml:space="preserve"><value>Copy</value></data>
+  <data name="Rig_Btn_CompartirActivar" xml:space="preserve"><value>Turn on “share radio”</value></data>
+  <data name="Rig_Btn_CompartirDesactivar" xml:space="preserve"><value>Turn off “share radio”</value></data>
+  <data name="Rig_Btn_ProponerValores" xml:space="preserve"><value>Use the model's recommended values</value></data>
+  <data name="Rig_Perfil_Activo" xml:space="preserve"><value>Active</value></data>
+  <data name="Rig_Perfil_Aprobado" xml:space="preserve"><value>Approved</value></data>
+  <data name="Rig_Perfil_Pendiente" xml:space="preserve"><value>Awaiting approval</value></data>
+  <data name="Rig_Perfil_Origen_Local" xml:space="preserve"><value>created on this computer</value></data>
+  <data name="Rig_Perfil_Origen_Remoto" xml:space="preserve"><value>created from the web or the phone</value></data>
+  <data name="Rig_Perfil_Origen_Importado" xml:space="preserve"><value>imported from a file</value></data>
+  <data name="Rig_Perfil_Origen_Migrado" xml:space="preserve"><value>migrated from the previous settings</value></data>
+  <data name="Rig_Perfil_Detalle" xml:space="preserve"><value>{0} · {1} · {2} baud</value></data>
+  <data name="Rig_Perfil_SinPuerto" xml:space="preserve"><value>no port</value></data>
+  <data name="Rig_Conexion_Hamlib" xml:space="preserve"><value>Hamlib</value></data>
+  <data name="Rig_Conexion_CatNativo" xml:space="preserve"><value>Direct control</value></data>
+  <data name="Rig_Conexion_RigctldExterno" xml:space="preserve"><value>external rigctld</value></data>
+  <data name="Rig_Campo_Nombre" xml:space="preserve"><value>Profile name</value></data>
+  <data name="Rig_Campo_Fabricante" xml:space="preserve"><value>Manufacturer</value></data>
+  <data name="Rig_Campo_Modelo" xml:space="preserve"><value>Model</value></data>
+  <data name="Rig_Campo_Puerto" xml:space="preserve"><value>Serial port</value></data>
+  <data name="Rig_Campo_Baudios" xml:space="preserve"><value>Speed (baud)</value></data>
+  <data name="Rig_Campo_BitsDatos" xml:space="preserve"><value>Data bits</value></data>
+  <data name="Rig_Campo_Paridad" xml:space="preserve"><value>Parity</value></data>
+  <data name="Rig_Campo_BitsParada" xml:space="preserve"><value>Stop bits</value></data>
+  <data name="Rig_Campo_Flujo" xml:space="preserve"><value>Flow control</value></data>
+  <data name="Rig_Campo_Dtr" xml:space="preserve"><value>DTR line on open</value></data>
+  <data name="Rig_Campo_Rts" xml:space="preserve"><value>RTS line on open</value></data>
+  <data name="Rig_Campo_MetodoPtt" xml:space="preserve"><value>PTT method</value></data>
+  <data name="Rig_Campo_PuertoPtt" xml:space="preserve"><value>PTT port (optional)</value></data>
+  <data name="Rig_Campo_Split" xml:space="preserve"><value>Split</value></data>
+  <data name="Rig_Campo_SplitDesplazamiento" xml:space="preserve"><value>Simulated split offset (Hz)</value></data>
+  <data name="Rig_Campo_Transverter" xml:space="preserve"><value>Transverter offset (Hz)</value></data>
+  <data name="Rig_Campo_Polling" xml:space="preserve"><value>Read interval (ms)</value></data>
+  <data name="Rig_Campo_Potencia" xml:space="preserve"><value>Radio maximum power (W)</value></data>
+  <data name="Rig_Campo_Civ" xml:space="preserve"><value>CI-V address (Icom only, optional)</value></data>
+  <data name="Rig_Campo_ModeloNativo" xml:space="preserve"><value>Direct-control equivalent</value></data>
+  <data name="Rig_Ayuda_Nombre" xml:space="preserve"><value>For example “HF - FT-891”. It must be unique.</value></data>
+  <data name="Rig_Ayuda_Modelo" xml:space="preserve"><value>Beta, Alpha or Untested models show a warning: they may fail. Choosing the model fills in the recommended settings.</value></data>
+  <data name="Rig_Ayuda_Puerto" xml:space="preserve"><value>Only ports that exist on this computer are accepted. The device name appears when the system knows it.</value></data>
+  <data name="Rig_Ayuda_Baudios" xml:space="preserve"><value>It must match the CAT speed configured in the radio's menu.</value></data>
+  <data name="Rig_Ayuda_Flujo" xml:space="preserve"><value>Hardware = CTS/RTS; Software = XON/XOFF. None if in doubt.</value></data>
+  <data name="Rig_Ayuda_Lineas" xml:space="preserve"><value>Some interfaces use DTR or RTS for PTT: leave them at “No change” unless your interface requires it.</value></data>
+  <data name="Rig_Ayuda_Ptt" xml:space="preserve"><value>CAT sends the command to the radio; DTR and RTS use that port line; VOX lets the radio transmit when it detects audio.</value></data>
+  <data name="Rig_Ayuda_PuertoPtt" xml:space="preserve"><value>Only for DTR or RTS PTT using a different port than the control port.</value></data>
+  <data name="Rig_Ayuda_Split" xml:space="preserve"><value>None; radio (uses VFO B); simulated (the program changes the frequency before transmitting and restores it).</value></data>
+  <data name="Rig_Ayuda_Transverter" xml:space="preserve"><value>Band frequency minus IF frequency. With an offset you see the band frequency and the radio receives the IF.</value></data>
+  <data name="Rig_Ayuda_Probar" xml:space="preserve"><value>“Test PTT” makes the radio transmit for 2 seconds at most: use an antenna or a dummy load.</value></data>
+  <data name="Rig_Opcion_Elegir" xml:space="preserve"><value>— choose —</value></data>
+  <data name="Rig_Opcion_TodosFabricantes" xml:space="preserve"><value>All manufacturers</value></data>
+  <data name="Rig_Paridad_Ninguna" xml:space="preserve"><value>None</value></data>
+  <data name="Rig_Paridad_Impar" xml:space="preserve"><value>Odd</value></data>
+  <data name="Rig_Paridad_Par" xml:space="preserve"><value>Even</value></data>
+  <data name="Rig_Paridad_Marca" xml:space="preserve"><value>Mark</value></data>
+  <data name="Rig_Paridad_Espacio" xml:space="preserve"><value>Space</value></data>
+  <data name="Rig_Flujo_Ninguno" xml:space="preserve"><value>None</value></data>
+  <data name="Rig_Flujo_Hardware" xml:space="preserve"><value>Hardware (CTS/RTS)</value></data>
+  <data name="Rig_Flujo_Software" xml:space="preserve"><value>Software (XON/XOFF)</value></data>
+  <data name="Rig_Linea_SinCambio" xml:space="preserve"><value>No change</value></data>
+  <data name="Rig_Linea_Alta" xml:space="preserve"><value>High</value></data>
+  <data name="Rig_Linea_Baja" xml:space="preserve"><value>Low</value></data>
+  <data name="Rig_Ptt_Cat" xml:space="preserve"><value>CAT (radio command)</value></data>
+  <data name="Rig_Ptt_Dtr" xml:space="preserve"><value>DTR line</value></data>
+  <data name="Rig_Ptt_Rts" xml:space="preserve"><value>RTS line</value></data>
+  <data name="Rig_Ptt_Vox" xml:space="preserve"><value>VOX</value></data>
+  <data name="Rig_Split_Ninguno" xml:space="preserve"><value>None</value></data>
+  <data name="Rig_Split_Radio" xml:space="preserve"><value>Handled by the radio</value></data>
+  <data name="Rig_Split_Simulado" xml:space="preserve"><value>Simulated by the program</value></data>
+  <data name="Rig_Estab_Estable" xml:space="preserve"><value>Stable</value></data>
+  <data name="Rig_Estab_Beta" xml:space="preserve"><value>Beta</value></data>
+  <data name="Rig_Estab_Alfa" xml:space="preserve"><value>Alpha</value></data>
+  <data name="Rig_Estab_SinProbar" xml:space="preserve"><value>Untested</value></data>
+  <data name="Rig_Estab_Desconocida" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Rig_Aviso_NoEstable" xml:space="preserve"><value>⚠ This model is marked “{0}”: it may not work well.</value></data>
+  <data name="Rig_Aviso_RespaldoSolo" xml:space="preserve"><value>This model only exists in direct control (fallback): it lacks the advanced Hamlib settings.</value></data>
+  <data name="Rig_Aviso_EditarAprobado" xml:space="preserve"><value>When saved, this profile will go back to awaiting approval on the home PC.</value></data>
+  <data name="Rig_Aviso_Pendiente" xml:space="preserve"><value>Pending profile: it cannot be activated or tested until it is approved on the home PC.</value></data>
+  <data name="Rig_Aviso_GuardarPrimero" xml:space="preserve"><value>Save the profile and wait for its approval to be able to test it.</value></data>
+  <data name="Rig_Val_NombreVacio" xml:space="preserve"><value>The name is required.</value></data>
+  <data name="Rig_Val_NombreLargo" xml:space="preserve"><value>The name allows 60 characters at most.</value></data>
+  <data name="Rig_Val_NombreRepetido" xml:space="preserve"><value>A profile with that name already exists.</value></data>
+  <data name="Rig_Val_ModeloVacio" xml:space="preserve"><value>Choose a model.</value></data>
+  <data name="Rig_Val_PuertoVacio" xml:space="preserve"><value>Choose a serial port.</value></data>
+  <data name="Rig_Val_Baudios" xml:space="preserve"><value>Choose a speed from the list.</value></data>
+  <data name="Rig_Val_Numero" xml:space="preserve"><value>Enter a valid number.</value></data>
+  <data name="Rig_Val_Polling" xml:space="preserve"><value>The interval must be between 100 and 5000 ms.</value></data>
+  <data name="Rig_Val_Potencia" xml:space="preserve"><value>Power must be between 1 and 5000 W.</value></data>
+  <data name="Rig_Val_Split" xml:space="preserve"><value>The offset must be between -20000 and 20000 Hz.</value></data>
+  <data name="Rig_Val_Civ" xml:space="preserve"><value>The CI-V address must be between 0 and 255.</value></data>
+  <data name="Rig_Val_Corrige" xml:space="preserve"><value>Fix the marked fields before saving.</value></data>
+  <data name="Rig_Conf_Eliminar" xml:space="preserve"><value>Delete profile “{0}”? This cannot be undone.</value></data>
+  <data name="Rig_Conf_EliminarActivo" xml:space="preserve"><value>It is the active profile: the radio will be disconnected before deleting it.</value></data>
+  <data name="Rig_Conf_ActivarTransmitiendo" xml:space="preserve"><value>The radio is transmitting. Release PTT and switch profile?</value></data>
+  <data name="Rig_Conf_Aprobar" xml:space="preserve"><value>Approve profile “{0}”? It came from “{1}” and, once approved, it can be activated and used to control your radio from the web and the phone. Check port, model and PTT method first.</value></data>
+  <data name="Rig_Conf_ProbarPtt" xml:space="preserve"><value>The PTT test makes the radio TRANSMIT briefly (2 s at most). Connect an antenna or dummy load. Continue?</value></data>
+  <data name="Rig_Conf_Importar" xml:space="preserve"><value>Imported profiles stay awaiting approval and without a port. Import?</value></data>
+  <data name="Rig_Conf_Compartir" xml:space="preserve"><value>Sharing the radio lets other programs on this computer read frequency and mode and request PTT (with the same 180 s limit). It does not accept connections from other computers. Turn it on?</value></data>
+  <data name="Rig_Conf_Desconectar" xml:space="preserve"><value>Disconnect the radio?</value></data>
+  <data name="Rig_Conf_EditarAprobado" xml:space="preserve"><value>This profile is approved. If you save changes it will go back to awaiting approval on the home PC. Continue?</value></data>
+  <data name="Rig_Msg_Guardado" xml:space="preserve"><value>Profile “{0}” saved.</value></data>
+  <data name="Rig_Msg_GuardadoPendiente" xml:space="preserve"><value>Profile “{0}” saved: it awaits approval on the home PC.</value></data>
+  <data name="Rig_Msg_Eliminado" xml:space="preserve"><value>Profile deleted.</value></data>
+  <data name="Rig_Msg_Aprobado" xml:space="preserve"><value>Profile approved: it can now be activated.</value></data>
+  <data name="Rig_Msg_Activado" xml:space="preserve"><value>Profile activated: {0}</value></data>
+  <data name="Rig_Msg_Desconectado" xml:space="preserve"><value>Radio disconnected.</value></data>
+  <data name="Rig_Msg_Importados" xml:space="preserve"><value>Profiles imported: {0}.</value></data>
+  <data name="Rig_Msg_Exportado" xml:space="preserve"><value>Profiles exported (without ports or credentials).</value></data>
+  <data name="Rig_Msg_Copiado" xml:space="preserve"><value>Copied to the clipboard.</value></data>
+  <data name="Rig_Msg_ProbandoCat" xml:space="preserve"><value>Testing CAT…</value></data>
+  <data name="Rig_Msg_ProbandoPtt" xml:space="preserve"><value>Testing PTT (the radio transmits briefly)…</value></data>
+  <data name="Rig_Msg_Procesando" xml:space="preserve"><value>Working…</value></data>
+  <data name="Rig_Msg_PruebaCatOk" xml:space="preserve"><value>CAT OK: {0} Hz read in {1} ms.</value></data>
+  <data name="Rig_Msg_PruebaCatFallo" xml:space="preserve"><value>CAT test failed: {0}</value></data>
+  <data name="Rig_Msg_PruebaPttOk" xml:space="preserve"><value>PTT OK: the radio transmitted briefly and PTT is released.</value></data>
+  <data name="Rig_Msg_PruebaPttFallo" xml:space="preserve"><value>PTT test failed: {0}</value></data>
+  <data name="Rig_Msg_Respaldo" xml:space="preserve"><value>Using direct control (fallback).</value></data>
+  <data name="Rig_Msg_ErrorHttp" xml:space="preserve"><value>Error {0}</value></data>
+  <data name="Rig_Msg_SinConexion" xml:space="preserve"><value>There is no connection with the home app.</value></data>
+  <data name="Rig_Msg_Pendiente409" xml:space="preserve"><value>The profile is awaiting approval on the home PC.</value></data>
+  <data name="Rig_Pend_Ayuda" xml:space="preserve"><value>These profiles came from the web, the phone or a file. They cannot be used until you approve them here, on this computer.</value></data>
+  <data name="Rig_Pend_Vacio" xml:space="preserve"><value>There are no profiles awaiting approval.</value></data>
+  <data name="Rig_Pend_SoloLocal" xml:space="preserve"><value>Approval can only be given on the home PC.</value></data>
+  <data name="Rig_Comp_Ayuda" xml:space="preserve"><value>Other programs on the same computer (loggers, scripts) can use the radio through a local port without opening the serial port. Read and change frequency, mode and PTT only; PTT follows the same arbitration and 180 s limit.</value></data>
+  <data name="Rig_Comp_Puerto" xml:space="preserve"><value>Local port (1024-65535)</value></data>
+  <data name="Rig_Comp_Activo" xml:space="preserve"><value>Shared radio active on 127.0.0.1:{0}</value></data>
+  <data name="Rig_Comp_Inactivo" xml:space="preserve"><value>Shared radio is off.</value></data>
+  <data name="Rig_Comp_Error" xml:space="preserve"><value>Could not turn on: {0}</value></data>
+  <data name="Rig_Comp_Limitacion" xml:space="preserve"><value>Limitation: Hamlib's “NET rigctl” client (model 2) cannot connect yet; programs that use the simple text commands work.</value></data>
+  <data name="Rig_Diag_Ayuda" xml:space="preserve"><value>Latest exchanges with the radio, with their time. They can be copied and contain no sensitive data.</value></data>
+  <data name="Rig_Diag_Vacio" xml:space="preserve"><value>No exchanges yet. Connect the radio to see them.</value></data>
+  <data name="Rig_Aud_Ayuda" xml:space="preserve"><value>Log of the commands that arrive from the web or the phone: user, time, action and result. It never includes keys or credentials.</value></data>
+  <data name="Rig_Aud_Vacio" xml:space="preserve"><value>No remote command has been received yet.</value></data>
+  <data name="Rig_Aud_Columna_Hora" xml:space="preserve"><value>Time (UTC)</value></data>
+  <data name="Rig_Aud_Columna_Usuario" xml:space="preserve"><value>User</value></data>
+  <data name="Rig_Aud_Columna_Accion" xml:space="preserve"><value>Action</value></data>
+  <data name="Rig_Aud_Columna_Resultado" xml:space="preserve"><value>Result</value></data>
+  <data name="Rig_Aud_Columna_Detalle" xml:space="preserve"><value>Detail</value></data>
+  <data name="Rig_Archivo_Ayuda" xml:space="preserve"><value>The exported file contains no ports or credentials. When imported, the profiles stay awaiting approval.</value></data>
+  <data name="Rig_Archivo_Invalido" xml:space="preserve"><value>The file is not a valid profiles JSON.</value></data>
+  <data name="Nav_Roster" xml:space="preserve"><value>Call roster</value></data>
+  <data name="Nav_MapaVivo" xml:space="preserve"><value>Live map</value></data>
+  <data name="Nav_Interop" xml:space="preserve"><value>Interoperability</value></data>
+  <data name="Titulo_Roster" xml:space="preserve"><value>Call roster</value></data>
+  <data name="Titulo_MapaVivo" xml:space="preserve"><value>Live decode map</value></data>
+  <data name="Titulo_Interop" xml:space="preserve"><value>Log interoperability</value></data>
+  <data name="Int_Cargando" xml:space="preserve"><value>Loading...</value></data>
+  <data name="Int_Reintentar" xml:space="preserve"><value>Retry</value></data>
+  <data name="Int_ErrorCarga" xml:space="preserve"><value>Could not load: {0}</value></data>
+  <data name="Int_Error" xml:space="preserve"><value>Error: {0}</value></data>
+  <data name="Int_Guardado" xml:space="preserve"><value>Settings saved.</value></data>
+  <data name="Int_Btn_Guardar" xml:space="preserve"><value>Save</value></data>
+  <data name="Int_Btn_Probar" xml:space="preserve"><value>Test</value></data>
+  <data name="Int_Btn_Limpiar" xml:space="preserve"><value>Clear</value></data>
+  <data name="Int_Si" xml:space="preserve"><value>Yes</value></data>
+  <data name="Int_No" xml:space="preserve"><value>No</value></data>
+  <data name="Int_Km" xml:space="preserve"><value>{0} km</value></data>
+  <data name="Int_Edad_Seg" xml:space="preserve"><value>{0} s</value></data>
+  <data name="Int_Edad_Min" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Int_Conexion_Conectado" xml:space="preserve"><value>Live</value></data>
+  <data name="Int_Conexion_Reconectando" xml:space="preserve"><value>Reconnecting...</value></data>
+  <data name="Int_Conexion_Desconectado" xml:space="preserve"><value>Not live</value></data>
+  <data name="Int_Estado_correcto" xml:space="preserve"><value>OK</value></data>
+  <data name="Int_Estado_aviso" xml:space="preserve"><value>Warning</value></data>
+  <data name="Int_Estado_error" xml:space="preserve"><value>Error</value></data>
+  <data name="Int_Estado_desactivado" xml:space="preserve"><value>Disabled</value></data>
+  <data name="Int_Roster_Ayuda_Titulo" xml:space="preserve"><value>How the roster works</value></data>
+  <data name="Int_Roster_Ayuda_Texto" xml:space="preserve"><value>Shows decoded stations live (from the built-in decoder or from the UDP of WSJT-X, JTDX and MSHV) with what each one adds to your logbook: new entity, new grid, new band or already worked. Every tag has an icon and text as well as colour. Press "Reply" to prepare the answer to a station.</value></data>
+  <data name="Int_Roster_Vacio" xml:space="preserve"><value>No decodes yet. To start, enable a digital mode in Operation or, if you use WSJT-X, JTDX or MSHV, enable the UDP receiver in Interoperability.</value></data>
+  <data name="Int_Roster_SinFiltro" xml:space="preserve"><value>No station matches the current filters.</value></data>
+  <data name="Int_Roster_SinLocalizador" xml:space="preserve"><value>Set your grid locator in the station settings to see distance and bearing.</value></data>
+  <data name="Int_Roster_SoloTrabajado" xml:space="preserve"><value>There is no confirmation data yet: only worked and not worked can be told apart.</value></data>
+  <data name="Int_Roster_Total" xml:space="preserve"><value>Stations: {0} of {1}</value></data>
+  <data name="Int_Roster_Limpiado" xml:space="preserve"><value>Roster cleared: {0}</value></data>
+  <data name="Int_Filtro_SoloCq" xml:space="preserve"><value>CQ only</value></data>
+  <data name="Int_Filtro_SoloNecesarias" xml:space="preserve"><value>Needed only</value></data>
+  <data name="Int_Filtro_SoloDx" xml:space="preserve"><value>DX only</value></data>
+  <data name="Int_Filtro_Banda" xml:space="preserve"><value>Band</value></data>
+  <data name="Int_Filtro_Modificador" xml:space="preserve"><value>CQ type</value></data>
+  <data name="Int_Filtro_TodasBandas" xml:space="preserve"><value>All bands</value></data>
+  <data name="Int_Filtro_TodosModificadores" xml:space="preserve"><value>All CQs</value></data>
+  <data name="Int_Preset_Etiqueta" xml:space="preserve"><value>Saved filter</value></data>
+  <data name="Int_Preset_Ninguno" xml:space="preserve"><value>No saved filter</value></data>
+  <data name="Int_Preset_Guardar" xml:space="preserve"><value>Save filter</value></data>
+  <data name="Int_Preset_Borrar" xml:space="preserve"><value>Delete filter</value></data>
+  <data name="Int_Preset_Nombre" xml:space="preserve"><value>Filter name</value></data>
+  <data name="Int_Preset_Guardado" xml:space="preserve"><value>Filter "{0}" saved.</value></data>
+  <data name="Int_Preset_Borrado" xml:space="preserve"><value>Filter "{0}" deleted.</value></data>
+  <data name="Int_Alertas_Silenciar" xml:space="preserve"><value>Mute alerts</value></data>
+  <data name="Int_Alertas_Activar" xml:space="preserve"><value>Unmute alerts</value></data>
+  <data name="Int_Alertas_Silenciadas" xml:space="preserve"><value>Alerts muted (tags stay visible).</value></data>
+  <data name="Int_Alertas_Titulo" xml:space="preserve"><value>Need alerts</value></data>
+  <data name="Int_Alertas_Sonido" xml:space="preserve"><value>With sound</value></data>
+  <data name="Int_Alertas_Maximo" xml:space="preserve"><value>Maximum alerts per minute</value></data>
+  <data name="Int_Alertas_Repeticion" xml:space="preserve"><value>Do not repeat the same call and band for (min)</value></data>
+  <data name="Int_Alertas_Categorias" xml:space="preserve"><value>Categories that alert</value></data>
+  <data name="Int_Aviso_Texto" xml:space="preserve"><value>New station: {0} on {1}: {2}</value></data>
+  <data name="Int_Caducidad" xml:space="preserve"><value>Roster expiry (min)</value></data>
+  <data name="Int_Col_Indicativo" xml:space="preserve"><value>Callsign</value></data>
+  <data name="Int_Col_Entidad" xml:space="preserve"><value>Entity</value></data>
+  <data name="Int_Col_Cuadricula" xml:space="preserve"><value>Grid</value></data>
+  <data name="Int_Col_Distancia" xml:space="preserve"><value>Distance / bearing</value></data>
+  <data name="Int_Col_Senal" xml:space="preserve"><value>SNR</value></data>
+  <data name="Int_Col_BandaModo" xml:space="preserve"><value>Band / mode</value></data>
+  <data name="Int_Col_Edad" xml:space="preserve"><value>Age</value></data>
+  <data name="Int_Col_Necesidades" xml:space="preserve"><value>Needs</value></data>
+  <data name="Int_Col_Acciones" xml:space="preserve"><value>Actions</value></data>
+  <data name="Int_Btn_Responder" xml:space="preserve"><value>Reply</value></data>
+  <data name="Int_Responder_Local" xml:space="preserve"><value>Reply prepared for {0}.</value></data>
+  <data name="Int_Responder_Udp" xml:space="preserve"><value>Request sent to the connected application for {0}.</value></data>
+  <data name="Int_Responder_Error" xml:space="preserve"><value>Could not reply: {0}</value></data>
+  <data name="Int_Cat_EntidadNueva" xml:space="preserve"><value>New entity</value></data>
+  <data name="Int_Cat_EntidadNuevaEnBanda" xml:space="preserve"><value>New entity on band</value></data>
+  <data name="Int_Cat_EntidadNuevaEnModo" xml:space="preserve"><value>New entity on mode</value></data>
+  <data name="Int_Cat_ZonaCqNueva" xml:space="preserve"><value>New CQ zone</value></data>
+  <data name="Int_Cat_CuadriculaNueva" xml:space="preserve"><value>New grid</value></data>
+  <data name="Int_Cat_CuadriculaNuevaEnBanda" xml:space="preserve"><value>New grid on band</value></data>
+  <data name="Int_Cat_ContinenteNuevo" xml:space="preserve"><value>New continent</value></data>
+  <data name="Int_Cat_YaTrabajado" xml:space="preserve"><value>Already worked</value></data>
+  <data name="Int_Cat_YaConfirmado" xml:space="preserve"><value>Already confirmed</value></data>
+  <data name="Int_Cat_EntidadDesconocida" xml:space="preserve"><value>Unknown entity</value></data>
+  <data name="Int_Cat_ZonaNoSegura" xml:space="preserve"><value>Zone not certain</value></data>
+  <data name="Int_Cat_Resaltada" xml:space="preserve"><value>Highlighted by another application</value></data>
+  <data name="Int_Cq_Cq" xml:space="preserve"><value>CQ</value></data>
+  <data name="Int_Cq_Dx" xml:space="preserve"><value>CQ DX</value></data>
+  <data name="Int_Cq_Pota" xml:space="preserve"><value>CQ POTA</value></data>
+  <data name="Int_Cq_Sota" xml:space="preserve"><value>CQ SOTA</value></data>
+  <data name="Int_Cq_Test" xml:space="preserve"><value>CQ TEST</value></data>
+  <data name="Int_Cq_Region" xml:space="preserve"><value>CQ {0}</value></data>
+  <data name="Int_Mapa_Ayuda" xml:space="preserve"><value>Decoded stations appear at their grid square, coloured by need or by band and with their age (they fade after half of the maximum age). The background is local: country outlines with no Internet connection. Colours follow the chosen theme.</value></data>
+  <data name="Int_Mapa_Vacio" xml:space="preserve"><value>There are no stations with a grid yet. They appear here as soon as one is decoded.</value></data>
+  <data name="Int_Mapa_SinQth" xml:space="preserve"><value>No own locator: paths are not drawn. Set it in the station settings.</value></data>
+  <data name="Int_Mapa_ColorPor" xml:space="preserve"><value>Colour by</value></data>
+  <data name="Int_Mapa_PorNecesidad" xml:space="preserve"><value>Need</value></data>
+  <data name="Int_Mapa_PorBanda" xml:space="preserve"><value>Band</value></data>
+  <data name="Int_Mapa_Trayectos" xml:space="preserve"><value>Paths</value></data>
+  <data name="Int_Mapa_LineaGris" xml:space="preserve"><value>Grey line</value></data>
+  <data name="Int_Mapa_Estaciones" xml:space="preserve"><value>Stations on the map: {0}</value></data>
+  <data name="Int_Mapa_Leyenda" xml:space="preserve"><value>Legend</value></data>
+  <data name="Int_Mapa_Fondo" xml:space="preserve"><value>Local country outline background (Natural Earth, public domain).</value></data>
+  <data name="Int_Mapa_Popup" xml:space="preserve"><value>{0} · {1} · {2} dB</value></data>
+  <data name="Int_Mapa_Teselas" xml:space="preserve"><value>Online tiles (explicit exception)</value></data>
+  <data name="Int_I_Ayuda_Titulo" xml:space="preserve"><value>What this screen does</value></data>
+  <data name="Int_I_Ayuda_Texto" xml:space="preserve"><value>Connects the log with other programs: announces your decodes and contacts to GridTracker, JTAlert or loggers over the WSJT-X UDP; brings in what WSJT-X, JTDX and MSHV do; uploads contacts to Wavelog; exchanges messages with N1MM Logger+; and imports or exports ADIF. Everything that leaves this computer is off until you enable it, and listening only serves this computer unless you decide otherwise.</value></data>
+  <data name="Int_I_Udp_Titulo" xml:space="preserve"><value>WSJT-X UDP</value></data>
+  <data name="Int_I_Udp_Ayuda" xml:space="preserve"><value>The sender makes the application behave like WSJT-X for other applications (own port, without taking 2237). The receiver does the opposite: it listens to WSJT-X, JTDX or MSHV and brings their decodes and contacts to the roster, the map and the logbook.</value></data>
+  <data name="Int_I_Emisor_Activo" xml:space="preserve"><value>Sender enabled (announce to other applications)</value></data>
+  <data name="Int_I_Destinos" xml:space="preserve"><value>Sender destinations (one per line, address:port)</value></data>
+  <data name="Int_I_Multicast" xml:space="preserve"><value>Also send by multicast</value></data>
+  <data name="Int_I_GrupoMulticast" xml:space="preserve"><value>Multicast group</value></data>
+  <data name="Int_I_Esquema" xml:space="preserve"><value>Maximum protocol schema (2 or 3)</value></data>
+  <data name="Int_I_OrdenesLocales" xml:space="preserve"><value>Accept transmit orders from this computer</value></data>
+  <data name="Int_I_OrdenesRed" xml:space="preserve"><value>Accept transmit orders from the local network (explicit permission)</value></data>
+  <data name="Int_I_EmisionDemo" xml:space="preserve"><value>Allow demo mode to send simulated contacts to other applications</value></data>
+  <data name="Int_I_Receptor_Activo" xml:space="preserve"><value>Receiver enabled (listen to WSJT-X, JTDX or MSHV)</value></data>
+  <data name="Int_I_PuertoReceptor" xml:space="preserve"><value>Receiver listening port</value></data>
+  <data name="Int_I_EscucharRed" xml:space="preserve"><value>Listen on the whole local network (default: this computer only)</value></data>
+  <data name="Int_I_AvisoRed" xml:space="preserve"><value>Warning: listening on the whole local network. Any computer on your network could send messages. Transmit orders stay disabled for those sources unless explicitly allowed.</value></data>
+  <data name="Int_I_ReceptorMulticast" xml:space="preserve"><value>Share the port by multicast</value></data>
+  <data name="Int_I_LimiteDatagramas" xml:space="preserve"><value>Datagram limit per second</value></data>
+  <data name="Int_I_LimiteBytes" xml:space="preserve"><value>Maximum datagram size (bytes)</value></data>
+  <data name="Int_I_ToleranciaDup" xml:space="preserve"><value>Time tolerance for duplicates (min)</value></data>
+  <data name="Int_I_GuardarContactos" xml:space="preserve"><value>Save contacts received over UDP in the logbook</value></data>
+  <data name="Int_I_Estado_Titulo" xml:space="preserve"><value>Status and diagnostics</value></data>
+  <data name="Int_I_Estado_Vacio" xml:space="preserve"><value>No information yet.</value></data>
+  <data name="Int_I_Clientes" xml:space="preserve"><value>Connected applications</value></data>
+  <data name="Int_I_SinClientes" xml:space="preserve"><value>No application connected over UDP yet.</value></data>
+  <data name="Int_I_Est_Recibidos" xml:space="preserve"><value>Received</value></data>
+  <data name="Int_I_Est_Procesados" xml:space="preserve"><value>Processed</value></data>
+  <data name="Int_I_Est_Emitidos" xml:space="preserve"><value>Sent</value></data>
+  <data name="Int_I_Est_Tamano" xml:space="preserve"><value>Dropped for size</value></data>
+  <data name="Int_I_Est_Frecuencia" xml:space="preserve"><value>Dropped for rate</value></data>
+  <data name="Int_I_Est_Malformados" xml:space="preserve"><value>Dropped for format</value></data>
+  <data name="Int_I_Est_Desconocidos" xml:space="preserve"><value>Unknown types</value></data>
+  <data name="Int_I_Est_Rechazadas" xml:space="preserve"><value>Orders rejected</value></data>
+  <data name="Int_I_Causa" xml:space="preserve"><value>Cause</value></data>
+  <data name="Int_I_Accion" xml:space="preserve"><value>What to do</value></data>
+  <data name="Int_I_Monitor_Titulo" xml:space="preserve"><value>UDP message monitor</value></data>
+  <data name="Int_I_Monitor_Vacio" xml:space="preserve"><value>No messages yet. They appear here live as soon as an application connects or something is sent.</value></data>
+  <data name="Int_I_Monitor_Copiar" xml:space="preserve"><value>Copy</value></data>
+  <data name="Int_I_Monitor_Copiado" xml:space="preserve"><value>Monitor copied to the clipboard.</value></data>
+  <data name="Int_I_Monitor_Pausar" xml:space="preserve"><value>Pause</value></data>
+  <data name="Int_I_Monitor_Reanudar" xml:space="preserve"><value>Resume</value></data>
+  <data name="Int_I_Probar_Titulo" xml:space="preserve"><value>Connection test result</value></data>
+  <data name="Int_I_Grab_Titulo" xml:space="preserve"><value>Record and replay UDP traffic</value></data>
+  <data name="Int_I_Grab_Ayuda" xml:space="preserve"><value>Records what goes in and out over UDP into a file and replays it later for tests and demonstrations without a radio: the roster and the map receive the messages with their original timing.</value></data>
+  <data name="Int_I_Grab_Nombre" xml:space="preserve"><value>Recording name</value></data>
+  <data name="Int_I_Grab_Iniciar" xml:space="preserve"><value>Start recording</value></data>
+  <data name="Int_I_Grab_Detener" xml:space="preserve"><value>Stop</value></data>
+  <data name="Int_I_Grab_Reproducir" xml:space="preserve"><value>Replay</value></data>
+  <data name="Int_I_Grab_Velocidad" xml:space="preserve"><value>Speed</value></data>
+  <data name="Int_I_Grab_Vacio" xml:space="preserve"><value>No recordings. Start one to create the first.</value></data>
+  <data name="Int_I_Grab_Grabando" xml:space="preserve"><value>Recording: {0} ({1} messages)</value></data>
+  <data name="Int_I_Grab_Reproduciendo" xml:space="preserve"><value>Replaying...</value></data>
+  <data name="Int_I_Grab_Iniciada" xml:space="preserve"><value>Recording started: {0}</value></data>
+  <data name="Int_I_Grab_Detenida" xml:space="preserve"><value>Recording stopped.</value></data>
+  <data name="Int_I_Grab_ReproduccionIniciada" xml:space="preserve"><value>Replay started ({0} messages).</value></data>
+  <data name="Int_I_N1mm_Titulo" xml:space="preserve"><value>N1MM Logger+</value></data>
+  <data name="Int_I_N1mm_Ayuda" xml:space="preserve"><value>Sends the contact message when a contact is saved and accepts the contact, replace, delete and radio messages from N1MM+ (recommended port 12060). A contact deleted or edited in N1MM+ is never removed from the log: it is marked with a note.</value></data>
+  <data name="Int_I_N1mm_Emision" xml:space="preserve"><value>Send contacts to N1MM+</value></data>
+  <data name="Int_I_N1mm_Destino" xml:space="preserve"><value>Send destination (address:port)</value></data>
+  <data name="Int_I_N1mm_Recepcion" xml:space="preserve"><value>Receive N1MM+ messages</value></data>
+  <data name="Int_I_N1mm_Puerto" xml:space="preserve"><value>Receive port</value></data>
+  <data name="Int_I_N1mm_EscucharRed" xml:space="preserve"><value>Listen on the whole local network</value></data>
+  <data name="Int_I_Wl_Titulo" xml:space="preserve"><value>Wavelog or Cloudlog</value></data>
+  <data name="Int_I_Wl_Ayuda" xml:space="preserve"><value>Uploads your contacts to your Wavelog or Cloudlog instance through its API: only the pending ones, with a status per contact and no duplicates. The address and key are stored encrypted on this computer and are not sent anywhere else.</value></data>
+  <data name="Int_I_Wl_Activo" xml:space="preserve"><value>Upload enabled</value></data>
+  <data name="Int_I_Wl_Auto" xml:space="preserve"><value>Upload each saved contact automatically</value></data>
+  <data name="Int_I_Wl_Perfil" xml:space="preserve"><value>Station profile id in Wavelog</value></data>
+  <data name="Int_I_Wl_Url" xml:space="preserve"><value>Instance address (https://...)</value></data>
+  <data name="Int_I_Wl_Clave" xml:space="preserve"><value>API key</value></data>
+  <data name="Int_I_Wl_ClaveGuardada" xml:space="preserve"><value>A key is stored (encrypted on this computer). Leave empty to keep it.</value></data>
+  <data name="Int_I_Wl_SinConfigurar" xml:space="preserve"><value>The instance address or key is missing.</value></data>
+  <data name="Int_I_Wl_Lote" xml:space="preserve"><value>Contacts per request</value></data>
+  <data name="Int_I_Wl_GuardarCred" xml:space="preserve"><value>Save address and key</value></data>
+  <data name="Int_I_Wl_EliminarCred" xml:space="preserve"><value>Delete credentials</value></data>
+  <data name="Int_I_Wl_Credenciales" xml:space="preserve"><value>Credentials saved (encrypted on this computer).</value></data>
+  <data name="Int_I_Wl_Eliminadas" xml:space="preserve"><value>Credentials deleted.</value></data>
+  <data name="Int_I_Wl_Probar" xml:space="preserve"><value>Test connection and key</value></data>
+  <data name="Int_I_Wl_ProbarOk" xml:space="preserve"><value>Connection and key are correct.</value></data>
+  <data name="Int_I_Wl_Subir" xml:space="preserve"><value>Upload pending</value></data>
+  <data name="Int_I_Wl_Reenviar" xml:space="preserve"><value>Resend a range</value></data>
+  <data name="Int_I_Wl_Desde" xml:space="preserve"><value>From</value></data>
+  <data name="Int_I_Wl_Hasta" xml:space="preserve"><value>To</value></data>
+  <data name="Int_I_Wl_Forzar" xml:space="preserve"><value>Force (include already sent)</value></data>
+  <data name="Int_I_Wl_Pendientes" xml:space="preserve"><value>Pending</value></data>
+  <data name="Int_I_Wl_Enviados" xml:space="preserve"><value>Sent</value></data>
+  <data name="Int_I_Wl_Duplicados" xml:space="preserve"><value>Duplicates</value></data>
+  <data name="Int_I_Wl_Rechazados" xml:space="preserve"><value>Rejected</value></data>
+  <data name="Int_I_Wl_EnCurso" xml:space="preserve"><value>Upload in progress...</value></data>
+  <data name="Int_I_Wl_Pausado" xml:space="preserve"><value>Paused after repeated failures until {0} UTC.</value></data>
+  <data name="Int_I_Wl_Iniciada" xml:space="preserve"><value>Upload started: follow its status in the counters.</value></data>
+  <data name="Int_I_Wl_Ultimo" xml:space="preserve"><value>Last upload</value></data>
+  <data name="Int_I_Adif_Titulo" xml:space="preserve"><value>ADIF and other logs</value></data>
+  <data name="Int_I_Adif_Ayuda" xml:space="preserve"><value>Imports and exports ADIF with per-program settings (Log4OM, WSJT-X, N1MM+ or generic). Fields the application does not know are kept and re-exported unchanged. The watched folder imports each new file only once.</value></data>
+  <data name="Int_I_Adif_Perfil" xml:space="preserve"><value>Per-program profile</value></data>
+  <data name="Int_I_Adif_Version" xml:space="preserve"><value>ADIF version of the export: {0}</value></data>
+  <data name="Int_I_Adif_Importar" xml:space="preserve"><value>Import ADIF file</value></data>
+  <data name="Int_I_Adif_Exportar" xml:space="preserve"><value>Export ADIF</value></data>
+  <data name="Int_I_Adif_Resumen" xml:space="preserve"><value>Summary: {0} new, {1} duplicates, {2} rejected.</value></data>
+  <data name="Int_I_Adif_Carpeta" xml:space="preserve"><value>Watched folder</value></data>
+  <data name="Int_I_Adif_Vigilancia" xml:space="preserve"><value>Watch the folder</value></data>
+  <data name="Int_I_Adif_Tolerancia" xml:space="preserve"><value>Time tolerance for duplicates (min)</value></data>
+  <data name="Int_I_Adif_Resumenes" xml:space="preserve"><value>Latest folder imports</value></data>
+  <data name="Int_I_Adif_SinResumenes" xml:space="preserve"><value>The watched folder has not imported any file yet.</value></data>
+  <data name="Int_I_Pref_Titulo" xml:space="preserve"><value>Prefix table</value></data>
+  <data name="Int_I_Pref_Ayuda" xml:space="preserve"><value>Load a standard prefix file (cty.dat) to tag entities and zones more accurately. If the file is damaged the previous table is kept.</value></data>
+  <data name="Int_I_Pref_Ruta" xml:space="preserve"><value>File path on this computer</value></data>
+  <data name="Int_I_Pref_Cargar" xml:space="preserve"><value>Load file</value></data>
+  <data name="Int_I_Pref_Restablecer" xml:space="preserve"><value>Use the built-in catalogue</value></data>
+  <data name="Int_I_Pref_Interna" xml:space="preserve"><value>The built-in entity catalogue is in use.</value></data>
+  <data name="Int_I_Pref_Cargada" xml:space="preserve"><value>Table loaded: version {0}, {1} entities.</value></data>
+  <data name="Int_Mapa_EdadMax" xml:space="preserve"><value>Maximum station age on the map (min)</value></data>
+  <data name="Conf_Servicio_Wavelog" xml:space="preserve"><value>Wavelog / Cloudlog</value></data>
+  <data name="Conf_Servicio_RelayWeb" xml:space="preserve"><value>Web relay key</value></data>
+  <data name="Conf_Servicio_AprsIs" xml:space="preserve"><value>APRS-IS passcode</value></data>
+  <data name="Conf_Servicio_Winlink" xml:space="preserve"><value>Winlink password</value></data>
+  <data name="Conf_Servicio_Qrz" xml:space="preserve"><value>QRZ.com password</value></data>
+  <data name="Conf_Servicio_HamQth" xml:space="preserve"><value>HamQTH password</value></data>
+  <data name="Conf_Servicio_Webhook" xml:space="preserve"><value>Alert webhook address</value></data>
+  <data name="Int_Btn_Recargar" xml:space="preserve"><value>Reload</value></data>
+  <!-- ==================== i18n-web: textos de scripts (js.*) ==================== -->
+  <data name="js.herr.gridLocatorInvalido" xml:space="preserve"><value>Invalid grid locator. Use a 4 or 6 character format (e.g. IN80 or IN80dk).</value></data>
+  <data name="js.herr.gridInvalido" xml:space="preserve"><value>Invalid grid.</value></data>
+  <data name="js.herr.coordenadasInvalidas" xml:space="preserve"><value>Invalid coordinates (lat: -90 to 90, lng: -180 to 180).</value></data>
+  <data name="js.herr.geoNoDisponible" xml:space="preserve"><value>Geolocation is not available in this browser.</value></data>
+  <data name="js.herr.errorUbicacion" xml:space="preserve"><value>Could not get the location: {error}</value></data>
+  <data name="js.herr.distancia" xml:space="preserve"><value>Distance</value></data>
+  <data name="js.herr.azimutAB" xml:space="preserve"><value>Bearing A→B</value></data>
+  <data name="js.herr.azimutBA" xml:space="preserve"><value>Bearing B→A</value></data>
+  <data name="js.herr.coordenadasA" xml:space="preserve"><value>Coordinates A</value></data>
+  <data name="js.herr.coordenadasB" xml:space="preserve"><value>Coordinates B</value></data>
+  <data name="js.herr.latitud" xml:space="preserve"><value>Latitude</value></data>
+  <data name="js.herr.longitud" xml:space="preserve"><value>Longitude</value></data>
+  <data name="js.herr.gridMaidenhead" xml:space="preserve"><value>Maidenhead grid</value></data>
+  <data name="js.solar.sinAlertas" xml:space="preserve"><value>No active alerts</value></data>
+  <data name="js.activ.sinActivas" xml:space="preserve"><value>There are no active activations</value></data>
+  <data name="js.dxcc.prefijo" xml:space="preserve"><value>Prefix</value></data>
+  <data name="js.dxcc.estado" xml:space="preserve"><value>Status</value></data>
+  <data name="js.logbook.importando" xml:space="preserve"><value>Importing...</value></data>
+  <data name="js.logbook.importarAdif" xml:space="preserve"><value>Import ADIF</value></data>
+  <data name="js.comun.errorEtiqueta" xml:space="preserve"><value>Error</value></data>
+  <data name="js.op.creandoBackup" xml:space="preserve"><value>Creating backup...</value></data>
+  <data name="js.op.conectando" xml:space="preserve"><value>Connecting...</value></data>
+  <data name="js.op.indicativoObligatorio" xml:space="preserve"><value>The call sign is required.</value></data>
+  <data name="js.op.rstObligatorios" xml:space="preserve"><value>The RST reports sent and received are required.</value></data>
+  <data name="js.op.qsoRegistrado" xml:space="preserve"><value>QSO logged with {indicativo}</value></data>
+  <data name="js.op.errorRegistrar" xml:space="preserve"><value>Error logging the QSO.</value></data>
+  <data name="js.op.errorRed" xml:space="preserve"><value>Network error: {error}</value></data>
+  <data name="js.prop.actualizado" xml:space="preserve"><value>Updated: {fecha}</value></data>
+  <data name="js.prop.sinDatos" xml:space="preserve"><value>No data</value></data>
+  <data name="js.sat.seleccione" xml:space="preserve"><value>Select a satellite to see its passes</value></data>
+  <data name="js.sat.proximoPase" xml:space="preserve"><value>Next pass</value></data>
+  <data name="js.sat.elevacionMax" xml:space="preserve"><value>Max elevation</value></data>
+  <data name="js.sat.duracion" xml:space="preserve"><value>Duration</value></data>
+  <data name="js.sat.altaElevacion" xml:space="preserve"><value>High-elevation pass — ideal for contacts</value></data>
+  <data name="js.comun.error" xml:space="preserve"><value>The operation could not be completed.</value></data>
+  <data name="js.comun.cargando" xml:space="preserve"><value>Loading…</value></data>
+  <data name="js.comun.sinDatos" xml:space="preserve"><value>No data.</value></data>
+  <data name="js.comun.reintentar" xml:space="preserve"><value>Retry</value></data>
+  <data name="js.comun.cerrar" xml:space="preserve"><value>Close</value></data>
+  <!-- ==================== i18n-web: textos de scripts (js.*) ==================== -->
+  <data name="Tema_AzulClaro_Descripcion" xml:space="preserve"><value>Starting theme: light bluish backgrounds and navy text. Comfortable in good light.</value></data>
+  <data name="Tema_Oscuro_Descripcion" xml:space="preserve"><value>General-purpose neutral dark. Reduces brightness in low light.</value></data>
+  <data name="Tema_SuaveOscuro_Descripcion" xml:space="preserve"><value>Dimmed dark that is easy on the eyes: no pure blacks or whites and restrained colors. For long night sessions.</value></data>
+  <data name="Tema_SuaveCalido_Descripcion" xml:space="preserve"><value>Low-brightness warm light, paper tone: no pure whites. For bright rooms without glare.</value></data>
+  <data name="Tema_ContrasteClaro_Descripcion" xml:space="preserve"><value>High contrast on a white background (AAA, 7:1). For low vision or strong light.</value></data>
+  <data name="Tema_ContrasteOscuro_Descripcion" xml:space="preserve"><value>High contrast on a black background (AAA, 7:1). For low vision or light sensitivity.</value></data>
+  <data name="Tema_DaltonismoClaro_Descripcion" xml:space="preserve"><value>Light without relying on red and green: success in navy and error in orange, with icons and text.</value></data>
+  <data name="Tema_DaltonismoOscuro_Descripcion" xml:space="preserve"><value>Dark without relying on red and green: success in light sky blue and error in orange, with icons and text.</value></data>
+  <!-- ==================== i18n-web: textos de vistas ==================== -->
+  <data name="Operacion_Configuracion_YaesuFt991" xml:space="preserve"><value>Yaesu FT-991</value></data>
+  <data name="Operacion_Configuracion_YaesuFt991a" xml:space="preserve"><value>Yaesu FT-991A</value></data>
+  <data name="Operacion_Configuracion_YaesuFt891" xml:space="preserve"><value>Yaesu FT-891</value></data>
+  <data name="Operacion_Configuracion_YaesuFt710" xml:space="preserve"><value>Yaesu FT-710</value></data>
+  <data name="Operacion_Configuracion_YaesuFtdx10" xml:space="preserve"><value>Yaesu FTDX-10</value></data>
+  <data name="Operacion_Configuracion_YaesuFtdx101" xml:space="preserve"><value>Yaesu FTDX-101</value></data>
+  <data name="Operacion_Configuracion_IcomIc7300" xml:space="preserve"><value>Icom IC-7300</value></data>
+  <data name="Operacion_Configuracion_IcomIc7100" xml:space="preserve"><value>Icom IC-7100</value></data>
+  <data name="Operacion_Configuracion_IcomIc705" xml:space="preserve"><value>Icom IC-705</value></data>
+  <data name="Operacion_Configuracion_IcomIc9700" xml:space="preserve"><value>Icom IC-9700</value></data>
+  <data name="Operacion_Configuracion_KenwoodTs890" xml:space="preserve"><value>Kenwood TS-890</value></data>
+  <data name="Operacion_Configuracion_KenwoodTs590" xml:space="preserve"><value>Kenwood TS-590</value></data>
+  <data name="Operacion_Configuracion_ElecraftK3" xml:space="preserve"><value>Elecraft K3</value></data>
+  <data name="Operacion_Configuracion_ElecraftKx3" xml:space="preserve"><value>Elecraft KX3</value></data>
+  <data name="Operacion_Configuracion_None" xml:space="preserve"><value>None</value></data>
+  <data name="Operacion_Configuracion_Even" xml:space="preserve"><value>Even</value></data>
+  <data name="Operacion_Configuracion_Odd" xml:space="preserve"><value>Odd</value></data>
+  <data name="Operacion_Configuracion_FormatoDeFecha" xml:space="preserve"><value>Date format</value></data>
+  <data name="Operacion_Configuracion_DdMmYyyyEuropeo" xml:space="preserve"><value>dd/MM/yyyy (European)</value></data>
+  <data name="Operacion_Configuracion_MmDdYyyyAmericano" xml:space="preserve"><value>MM/dd/yyyy (American)</value></data>
+  <data name="Operacion_Configuracion_YyyyMmDdIso8601" xml:space="preserve"><value>yyyy-MM-dd (ISO 8601)</value></data>
+  <data name="Operacion_Configuracion_NotasDeEstacion" xml:space="preserve"><value>Station notes</value></data>
+  <data name="Operacion_Configuracion_EquipoAntenasQthEtc" xml:space="preserve"><value>Equipment, antennas, QTH, etc.</value></data>
+  <data name="Operacion_Configuracion_BackupAutomatico" xml:space="preserve"><value>Automatic backup</value></data>
+  <data name="Operacion_Configuracion_CrearBackupAhora" xml:space="preserve"><value>Create backup now</value></data>
+  <data name="Operacion_PanelDecodificaciones_Freq" xml:space="preserve"><value>Freq</value></data>
+  <data name="Operacion_PanelQso_DxCall" xml:space="preserve"><value>DX Call</value></data>
+  <data name="Operacion_PanelQso_RptSent" xml:space="preserve"><value>Rpt Sent</value></data>
+  <data name="Operacion_PanelQso_RptRcvd" xml:space="preserve"><value>Rpt Rcvd</value></data>
+  <data name="Operacion_PanelQso_EnableTx" xml:space="preserve"><value>Enable TX</value></data>
+  <data name="Operacion_PanelQso_AutoSeq" xml:space="preserve"><value>Auto Seq</value></data>
+  <data name="Operacion_PanelQso_HaltTx" xml:space="preserve"><value>Halt TX</value></data>
+  <data name="Operacion_PanelTx_Tx1" xml:space="preserve"><value>Tx1</value></data>
+  <data name="Operacion_PanelTx_Tx2" xml:space="preserve"><value>Tx2</value></data>
+  <data name="Operacion_PanelTx_Tx3" xml:space="preserve"><value>Tx3</value></data>
+  <data name="Operacion_PanelTx_Tx4" xml:space="preserve"><value>Tx4</value></data>
+  <data name="Operacion_PanelTx_Tx5" xml:space="preserve"><value>Tx5</value></data>
+  <data name="Operacion_PanelTx_Tx6" xml:space="preserve"><value>Tx6</value></data>
+  <data name="Operacion_Espectro_Broadcasting" xml:space="preserve"><value>Broadcasting</value></data>
+  <data name="Operacion_Espectro_Telecom" xml:space="preserve"><value>Telecom</value></data>
+  <data name="Operacion_Herramientas_Ej50" xml:space="preserve"><value>E.g. 50</value></data>
+  <data name="Operacion_Herramientas_Watts" xml:space="preserve"><value>Watts</value></data>
+  <data name="Operacion_Herramientas_Ej100" xml:space="preserve"><value>E.g. 100</value></data>
+  <data name="Operacion_Herramientas_Ej100000" xml:space="preserve"><value>E.g. 100000</value></data>
+  <data name="Operacion_Herramientas_GridA" xml:space="preserve"><value>Grid A</value></data>
+  <data name="Operacion_Herramientas_EjIn80dk" xml:space="preserve"><value>E.g. IN80dk</value></data>
+  <data name="Operacion_Herramientas_GridB" xml:space="preserve"><value>Grid B</value></data>
+  <data name="Operacion_Herramientas_EjFn31pr" xml:space="preserve"><value>E.g. FN31pr</value></data>
+  <data name="Operacion_Herramientas_GridLocator" xml:space="preserve"><value>Grid Locator</value></data>
+  <data name="Operacion_Herramientas_Ej404168" xml:space="preserve"><value>E.g. 40.4168</value></data>
+  <data name="Operacion_Herramientas_Ej37038" xml:space="preserve"><value>E.g. -3.7038</value></data>
+  <data name="Operacion_Herramientas_CwExclusivo" xml:space="preserve"><value>CW only</value></data>
+  <data name="Operacion_Herramientas_Digital" xml:space="preserve"><value>Digital</value></data>
+  <data name="Operacion_Herramientas_SsbDigital" xml:space="preserve"><value>SSB / Digital</value></data>
+  <data name="Operacion_Herramientas_LsbPreferente" xml:space="preserve"><value>LSB preferred</value></data>
+  <data name="Operacion_Herramientas_DxWindowIntercontinental" xml:space="preserve"><value>Intercontinental DX window</value></data>
+  <data name="Operacion_Herramientas_UsbPreferente" xml:space="preserve"><value>USB preferred</value></data>
+  <data name="Operacion_Herramientas_CwYBalizas" xml:space="preserve"><value>CW and beacons</value></data>
+  <data name="Operacion_Herramientas_DigitalSsb" xml:space="preserve"><value>Digital / SSB</value></data>
+  <data name="Operacion_Herramientas_FmDigital" xml:space="preserve"><value>FM / Digital</value></data>
+  <data name="Operacion_Herramientas_FmYRepetidores" xml:space="preserve"><value>FM and repeaters</value></data>
+  <data name="Operacion_Herramientas_CwYReboteLunar" xml:space="preserve"><value>CW and moonbounce</value></data>
+  <data name="Operacion_Herramientas_DigitalBalizas" xml:space="preserve"><value>Digital / Beacons</value></data>
+  <data name="Operacion_Herramientas_Ilegible" xml:space="preserve"><value>Unreadable</value></data>
+  <data name="Operacion_Herramientas_ApenasLegiblePalabrasSueltas" xml:space="preserve"><value>Barely readable, isolated words</value></data>
+  <data name="Operacion_Herramientas_LegibleConDificultad" xml:space="preserve"><value>Readable with difficulty</value></data>
+  <data name="Operacion_Herramientas_LegibleSinDificultad" xml:space="preserve"><value>Readable without difficulty</value></data>
+  <data name="Operacion_Herramientas_PerfectamenteLegible" xml:space="preserve"><value>Perfectly readable</value></data>
+  <data name="Operacion_Herramientas_SenalApenasPerceptible" xml:space="preserve"><value>Barely perceptible signal</value></data>
+  <data name="Operacion_Herramientas_SenalMuyDebil" xml:space="preserve"><value>Very weak signal</value></data>
+  <data name="Operacion_Herramientas_SenalDebil" xml:space="preserve"><value>Weak signal</value></data>
+  <data name="Operacion_Herramientas_SenalAceptable" xml:space="preserve"><value>Fair signal</value></data>
+  <data name="Operacion_Herramientas_SenalModerada" xml:space="preserve"><value>Moderate signal</value></data>
+  <data name="Operacion_Herramientas_SenalBuena" xml:space="preserve"><value>Good signal</value></data>
+  <data name="Operacion_Herramientas_SenalModeradamenteFuerte" xml:space="preserve"><value>Moderately strong signal</value></data>
+  <data name="Operacion_Herramientas_SenalFuerte" xml:space="preserve"><value>Strong signal</value></data>
+  <data name="Operacion_Herramientas_SenalExtremadamenteFuerte" xml:space="preserve"><value>Extremely strong signal</value></data>
+  <data name="Operacion_Herramientas_ZumbidoMuyGrave60Hz" xml:space="preserve"><value>Very low hum, 60 Hz</value></data>
+  <data name="Operacion_Herramientas_ZumbidoGraveAcMuyAspero" xml:space="preserve"><value>Low hum, very rough AC</value></data>
+  <data name="Operacion_Herramientas_TonoBajoRectificacionAcAspera" xml:space="preserve"><value>Low tone, rough AC rectification</value></data>
+  <data name="Operacion_Herramientas_TonoCasiBuenoLigeroZumbido" xml:space="preserve"><value>Nearly good tone, slight hum</value></data>
+  <data name="Operacion_Herramientas_TonoModuladoMusicalmente" xml:space="preserve"><value>Musically modulated tone</value></data>
+  <data name="Operacion_Herramientas_TonoModuladoLigeroSilbido" xml:space="preserve"><value>Modulated tone, slight whistle</value></data>
+  <data name="Operacion_Herramientas_TonoCasiPuroLeveOndulacion" xml:space="preserve"><value>Near-pure tone, slight ripple</value></data>
+  <data name="Operacion_Herramientas_TonoCasiPerfectoMinimaOndulacion" xml:space="preserve"><value>Near-perfect tone, minimal ripple</value></data>
+  <data name="Operacion_Herramientas_TonoPerfectoSinOndulacion" xml:space="preserve"><value>Perfect tone, no ripple</value></data>
+  <data name="Operacion_Herramientas_Alpha" xml:space="preserve"><value>Alpha</value></data>
+  <data name="Operacion_Herramientas_AlFah" xml:space="preserve"><value>AL-fah</value></data>
+  <data name="Operacion_Herramientas_NoVemBer" xml:space="preserve"><value>no-VEM-ber</value></data>
+  <data name="Operacion_Herramientas_BrahVoh" xml:space="preserve"><value>BRAH-voh</value></data>
+  <data name="Operacion_Herramientas_OssCar" xml:space="preserve"><value>OSS-car</value></data>
+  <data name="Operacion_Herramientas_CharLee" xml:space="preserve"><value>CHAR-lee</value></data>
+  <data name="Operacion_Herramientas_PahPah" xml:space="preserve"><value>pah-PAH</value></data>
+  <data name="Operacion_Herramientas_DellTah" xml:space="preserve"><value>DELL-tah</value></data>
+  <data name="Operacion_Herramientas_KehBeck" xml:space="preserve"><value>keh-BECK</value></data>
+  <data name="Operacion_Herramientas_EckOh" xml:space="preserve"><value>ECK-oh</value></data>
+  <data name="Operacion_Herramientas_RowMeOh" xml:space="preserve"><value>ROW-me-oh</value></data>
+  <data name="Operacion_Herramientas_FoksTrot" xml:space="preserve"><value>FOKS-trot</value></data>
+  <data name="Operacion_Herramientas_SeeAirRah" xml:space="preserve"><value>see-AIR-rah</value></data>
+  <data name="Operacion_Herramientas_TangGo" xml:space="preserve"><value>TANG-go</value></data>
+  <data name="Operacion_Herramientas_HohTell" xml:space="preserve"><value>hoh-TELL</value></data>
+  <data name="Operacion_Herramientas_YouNeeForm" xml:space="preserve"><value>YOU-nee-form</value></data>
+  <data name="Operacion_Herramientas_InDeeAh" xml:space="preserve"><value>IN-dee-ah</value></data>
+  <data name="Operacion_Herramientas_VikTah" xml:space="preserve"><value>VIK-tah</value></data>
+  <data name="Operacion_Herramientas_JewLeeEtt" xml:space="preserve"><value>JEW-lee-ETT</value></data>
+  <data name="Operacion_Herramientas_WissKey" xml:space="preserve"><value>WISS-key</value></data>
+  <data name="Operacion_Herramientas_KeyLoh" xml:space="preserve"><value>KEY-loh</value></data>
+  <data name="Operacion_Herramientas_LeeMah" xml:space="preserve"><value>LEE-mah</value></data>
+  <data name="Operacion_Herramientas_YangKey" xml:space="preserve"><value>YANG-key</value></data>
+  <data name="Operacion_Herramientas_ZooLoo" xml:space="preserve"><value>ZOO-loo</value></data>
+  <data name="Operacion_Herramientas_Zero" xml:space="preserve"><value>Zero</value></data>
+  <data name="Operacion_Herramientas_ZeeRoh" xml:space="preserve"><value>ZEE-roh</value></data>
+  <data name="Operacion_Herramientas_One" xml:space="preserve"><value>One</value></data>
+  <data name="Operacion_Herramientas_Two" xml:space="preserve"><value>Two</value></data>
+  <data name="Operacion_Herramientas_Three" xml:space="preserve"><value>Three</value></data>
+  <data name="Operacion_Herramientas_Four" xml:space="preserve"><value>Four</value></data>
+  <data name="Operacion_Herramientas_FowEr" xml:space="preserve"><value>FOW-er</value></data>
+  <data name="Operacion_Herramientas_Five" xml:space="preserve"><value>Five</value></data>
+  <data name="Operacion_Herramientas_Six" xml:space="preserve"><value>Six</value></data>
+  <data name="Operacion_Herramientas_Seven" xml:space="preserve"><value>Seven</value></data>
+  <data name="Operacion_Herramientas_SevEnPron" xml:space="preserve"><value>SEV-en</value></data>
+  <data name="Operacion_Herramientas_Eight" xml:space="preserve"><value>Eight</value></data>
+  <data name="Operacion_Herramientas_Nine" xml:space="preserve"><value>Nine</value></data>
+  <data name="Operacion_Herramientas_NinEr" xml:space="preserve"><value>NIN-er</value></data>
+  <data name="Operacion_Interoperabilidad_GenericoGeneric" xml:space="preserve"><value>Generico / Generic</value></data>
+  <data name="Operacion_Interoperabilidad_Log4om" xml:space="preserve"><value>Log4OM</value></data>
+  <data name="Operacion_MapaQsos_Qsos" xml:space="preserve"><value>QSOs:</value></data>
+  <data name="Operacion_MapaQsos_Grids" xml:space="preserve"><value>Grids:</value></data>
+  <data name="Operacion_MapaQsos_Max" xml:space="preserve"><value>Max:</value></data>
+  <data name="Operacion_Propagacion_AIndex" xml:space="preserve"><value>A-Index</value></data>
+  <data name="Operacion_Propagacion_KIndex" xml:space="preserve"><value>K-Index</value></data>
+  <data name="Operacion_Propagacion_Bt" xml:space="preserve"><value>Bt</value></data>
+  <data name="Operacion_Propagacion_BzGsm" xml:space="preserve"><value>Bz (GSM)</value></data>
+  <data name="Operacion_Propagacion_AuroraVhf" xml:space="preserve"><value>Aurora VHF</value></data>
+  <data name="Operacion_Propagacion_ESkipEuropa" xml:space="preserve"><value>E-Skip Europa</value></data>
+  <data name="Operacion_Propagacion_ESkipNa" xml:space="preserve"><value>E-Skip NA</value></data>
+  <data name="Paneles_Activaciones_Qsos" xml:space="preserve"><value>QSOs</value></data>
+  <data name="Paneles_Contest_IaruHfChampionship" xml:space="preserve"><value>IARU HF Championship</value></data>
+  <data name="Paneles_Contest_Score" xml:space="preserve"><value>Score</value></data>
+  <data name="Paneles_Contest_Rate" xml:space="preserve"><value>Rate:</value></data>
+  <data name="Paneles_DxCluster_Indicativo" xml:space="preserve"><value>Indicativo...</value></data>
+  <data name="Paneles_DxCluster_0Spots" xml:space="preserve"><value>0 spots</value></data>
+  <data name="Paneles_Logbook_0Qsos" xml:space="preserve"><value>0 QSOs</value></data>
+  <data name="Paneles_Propagacion_AIndex" xml:space="preserve"><value>A-Index:</value></data>
+  <data name="Paneles_Propagacion_KIndex" xml:space="preserve"><value>K-Index:</value></data>
+  <data name="Paneles_Satelites_Ao91Fox1b" xml:space="preserve"><value>AO-91 (Fox-1B)</value></data>
+  <data name="Paneles_Satelites_Ao92Fox1d" xml:space="preserve"><value>AO-92 (Fox-1D)</value></data>
+  <data name="Paneles_Satelites_So50Saudisat1c" xml:space="preserve"><value>SO-50 (SaudiSat-1C)</value></data>
+  <data name="Paneles_Satelites_Qo100EsHail2" xml:space="preserve"><value>QO-100 (Es'hail 2)</value></data>
+  <data name="Shared_LayoutApp_Radioaficionado" xml:space="preserve"><value>RadioAficionado</value></data>
+  <!-- ==================== i18n-web: textos de scripts (js.*) ==================== -->
+  <data name="js.logbook.importados.one" xml:space="preserve"><value>{n} QSO imported</value></data>
+  <data name="js.logbook.importados.other" xml:space="preserve"><value>{n} QSOs imported</value></data>
+  <data name="js.logbook.erroresDuplicados" xml:space="preserve"><value>{n} error(s)/duplicate(s)</value></data>
+  <data name="js.mapaqso.banda" xml:space="preserve"><value>Band: {valor}</value></data>
+  <data name="js.mapaqso.modo" xml:space="preserve"><value>Mode: {valor}</value></data>
+  <data name="js.mapaqso.grid" xml:space="preserve"><value>Grid: {valor}</value></data>
+  <data name="js.mapaqso.distancia" xml:space="preserve"><value>Distance: {valor} km</value></data>
+  <data name="js.mapaqso.fecha" xml:space="preserve"><value>Date: {valor}</value></data>
+  <data name="js.op.errorGenerico" xml:space="preserve"><value>Error: {error}</value></data>
+  <data name="Nav_Seguimiento" xml:space="preserve"><value>Tracking</value></data>
+  <data name="Titulo_Seguimiento" xml:space="preserve"><value>Satellite tracking</value></data>
+  <data name="Seg_Cargando" xml:space="preserve"><value>Loading...</value></data>
+  <data name="Seg_Reintentar" xml:space="preserve"><value>Retry</value></data>
+  <data name="Seg_ErrorCarga" xml:space="preserve"><value>Could not load: {0}</value></data>
+  <data name="Seg_Guardado" xml:space="preserve"><value>Saved.</value></data>
+  <data name="Seg_Si" xml:space="preserve"><value>Yes</value></data>
+  <data name="Seg_No" xml:space="preserve"><value>No</value></data>
+  <data name="Seg_Km" xml:space="preserve"><value>{0} km</value></data>
+  <data name="Seg_Hz" xml:space="preserve"><value>{0} Hz</value></data>
+  <data name="Seg_Segundos" xml:space="preserve"><value>{0} s</value></data>
+  <data name="Seg_MinSeg" xml:space="preserve"><value>{0} min {1} s</value></data>
+  <data name="Seg_Conexion_Conectado" xml:space="preserve"><value>Live</value></data>
+  <data name="Seg_Conexion_Reconectando" xml:space="preserve"><value>Reconnecting...</value></data>
+  <data name="Seg_Conexion_Desconectado" xml:space="preserve"><value>No connection to the service</value></data>
+  <data name="Seg_Ayuda_Titulo" xml:space="preserve"><value>How tracking works</value></data>
+  <data name="Seg_Ayuda_Texto" xml:space="preserve"><value>Pick a satellite and a pass, press "Follow" and the program tunes the radio with Doppler correction and points the rotor for the whole pass. Tracking never keys the PTT: you transmit. If anything fails the rotor stops. The emergency stop halts the rotor and releases transmission. Movement orders can only be given from this computer.</value></data>
+  <data name="Seg_Vacio_Texto" xml:space="preserve"><value>There is no tracking yet. To start: 1) check your location in Settings, 2) update the orbital elements, 3) pick a pass from the list and press "Follow". With no radio or rotor you can use "Display only" or "Simulate a pass".</value></data>
+  <data name="Seg_SinUbicacion" xml:space="preserve"><value>Your station location (grid square or coordinates) is missing. Set it in Settings: no sample location is used.</value></data>
+  <data name="Seg_SinElementos" xml:space="preserve"><value>There are no orbital elements. Update them or import a file.</value></data>
+  <data name="Seg_SinPasos" xml:space="preserve"><value>No passes match these filters in the chosen period.</value></data>
+  <data name="Seg_Estado_inactivo" xml:space="preserve"><value>Idle</value></data>
+  <data name="Seg_Estado_preparando" xml:space="preserve"><value>Preparing</value></data>
+  <data name="Seg_Estado_siguiendo" xml:space="preserve"><value>Tracking</value></data>
+  <data name="Seg_Estado_pausado" xml:space="preserve"><value>Paused</value></data>
+  <data name="Seg_Estado_emergencia" xml:space="preserve"><value>EMERGENCY STOP</value></data>
+  <data name="Seg_Estado_finalizado" xml:space="preserve"><value>Pass finished</value></data>
+  <data name="Seg_Motivo_ninguno" xml:space="preserve"><value>No reason</value></data>
+  <data name="Seg_Motivo_usuario" xml:space="preserve"><value>Paused by the user</value></data>
+  <data name="Seg_Motivo_emergencia" xml:space="preserve"><value>Emergency stop</value></data>
+  <data name="Seg_Motivo_falloradio" xml:space="preserve"><value>Radio failure</value></data>
+  <data name="Seg_Motivo_fallorotor" xml:space="preserve"><value>The rotor does not respond</value></data>
+  <data name="Seg_Motivo_fallocalculo" xml:space="preserve"><value>Orbital calculation failure</value></data>
+  <data name="Seg_Motivo_cambiodeperfil" xml:space="preserve"><value>Radio profile changed: confirm to resume</value></data>
+  <data name="Seg_Motivo_mododemo" xml:space="preserve"><value>Demo mode active</value></data>
+  <data name="Seg_Motivo_sinlatido" xml:space="preserve"><value>Tracking stopped responding and the rotor was stopped</value></data>
+  <data name="Seg_Motivo_cierre" xml:space="preserve"><value>Application closing</value></data>
+  <data name="Seg_Equipo_nousado" xml:space="preserve"><value>Not used</value></data>
+  <data name="Seg_Equipo_correcto" xml:space="preserve"><value>OK</value></data>
+  <data name="Seg_Equipo_fallo" xml:space="preserve"><value>Failed</value></data>
+  <data name="Seg_Equipo_solomostrar" xml:space="preserve"><value>Display only</value></data>
+  <data name="Seg_Equipo_nodisponible" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="Seg_Btn_Seguir" xml:space="preserve"><value>Follow</value></data>
+  <data name="Seg_Btn_Pausar" xml:space="preserve"><value>Pause</value></data>
+  <data name="Seg_Btn_Reanudar" xml:space="preserve"><value>Resume</value></data>
+  <data name="Seg_Btn_Detener" xml:space="preserve"><value>Finish</value></data>
+  <data name="Seg_Btn_Emergencia" xml:space="preserve"><value>EMERGENCY STOP</value></data>
+  <data name="Seg_Btn_Actualizar" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Seg_Btn_Exportar" xml:space="preserve"><value>Export settings</value></data>
+  <data name="Seg_Btn_Importar" xml:space="preserve"><value>Import settings</value></data>
+  <data name="Seg_Btn_Probar" xml:space="preserve"><value>Test the rotor</value></data>
+  <data name="Seg_Btn_Guardar" xml:space="preserve"><value>Save settings</value></data>
+  <data name="Seg_Btn_Autodiagnostico" xml:space="preserve"><value>Self-check</value></data>
+  <data name="Seg_Btn_ConfirmarZona" xml:space="preserve"><value>I confirm the rotation area is clear (24 h)</value></data>
+  <data name="Seg_Btn_Imprimir" xml:space="preserve"><value>Print list</value></data>
+  <data name="Seg_Btn_Calendario" xml:space="preserve"><value>Download calendar (.ics)</value></data>
+  <data name="Seg_Btn_AnadirFavorito" xml:space="preserve"><value>Add to favorites</value></data>
+  <data name="Seg_Btn_Quitar" xml:space="preserve"><value>Remove</value></data>
+  <data name="Seg_Btn_ActualizarElementos" xml:space="preserve"><value>Update orbital elements</value></data>
+  <data name="Seg_Btn_ImportarElementos" xml:space="preserve"><value>Import elements file</value></data>
+  <data name="Seg_Btn_SeguirPaso" xml:space="preserve"><value>Follow this pass</value></data>
+  <data name="Seg_L_Satelite" xml:space="preserve"><value>Satellite</value></data>
+  <data name="Seg_L_Transpondedor" xml:space="preserve"><value>Transponder</value></data>
+  <data name="Seg_L_Azimut" xml:space="preserve"><value>Azimuth</value></data>
+  <data name="Seg_L_Elevacion" xml:space="preserve"><value>Elevation</value></data>
+  <data name="Seg_L_Distancia" xml:space="preserve"><value>Range</value></data>
+  <data name="Seg_L_VelRadial" xml:space="preserve"><value>Range rate</value></data>
+  <data name="Seg_L_DopplerBajada" xml:space="preserve"><value>Downlink Doppler</value></data>
+  <data name="Seg_L_DopplerSubida" xml:space="preserve"><value>Uplink Doppler</value></data>
+  <data name="Seg_L_Bajada" xml:space="preserve"><value>Downlink (radio)</value></data>
+  <data name="Seg_L_Subida" xml:space="preserve"><value>Uplink (radio)</value></data>
+  <data name="Seg_L_BajadaNominal" xml:space="preserve"><value>Nominal downlink</value></data>
+  <data name="Seg_L_SubidaNominal" xml:space="preserve"><value>Nominal uplink</value></data>
+  <data name="Seg_L_Rotor" xml:space="preserve"><value>Rotor</value></data>
+  <data name="Seg_L_Radio" xml:space="preserve"><value>Radio</value></data>
+  <data name="Seg_L_Restante" xml:space="preserve"><value>Time left in the pass</value></data>
+  <data name="Seg_L_ParaInicio" xml:space="preserve"><value>Time to start</value></data>
+  <data name="Seg_L_Tono" xml:space="preserve"><value>Access tone</value></data>
+  <data name="Seg_L_Avisos" xml:space="preserve"><value>Warnings</value></data>
+  <data name="Seg_L_RotorObjetivo" xml:space="preserve"><value>Rotor target</value></data>
+  <data name="Seg_L_Estado" xml:space="preserve"><value>State</value></data>
+  <data name="Seg_L_AjusteMando" xml:space="preserve"><value>Adjust the nominal downlink (kHz)</value></data>
+  <data name="Seg_S_Pasos" xml:space="preserve"><value>Upcoming passes</value></data>
+  <data name="Seg_S_Seguimiento" xml:space="preserve"><value>Tracking in progress</value></data>
+  <data name="Seg_S_Cielo" xml:space="preserve"><value>Sky view</value></data>
+  <data name="Seg_S_Mapa" xml:space="preserve"><value>Ground track map</value></data>
+  <data name="Seg_S_Ajustes" xml:space="preserve"><value>Tracking settings</value></data>
+  <data name="Seg_S_Rotor" xml:space="preserve"><value>Rotor and safety limits</value></data>
+  <data name="Seg_S_Favoritos" xml:space="preserve"><value>Favorite satellites</value></data>
+  <data name="Seg_S_Elementos" xml:space="preserve"><value>Orbital elements</value></data>
+  <data name="Seg_S_Alertas" xml:space="preserve"><value>Pass alerts</value></data>
+  <data name="Seg_S_Resumenes" xml:space="preserve"><value>Recently tracked passes</value></data>
+  <data name="Seg_S_Diagnostico" xml:space="preserve"><value>Pre-pass self-check</value></data>
+  <data name="Seg_S_Accesibilidad" xml:space="preserve"><value>Accessibility</value></data>
+  <data name="Seg_F_Satelite" xml:space="preserve"><value>Satellite</value></data>
+  <data name="Seg_F_ElevMin" xml:space="preserve"><value>Minimum elevation (°)</value></data>
+  <data name="Seg_F_SoloDia" xml:space="preserve"><value>Daytime passes only</value></data>
+  <data name="Seg_F_SoloAlta" xml:space="preserve"><value>High elevation only (45° or more)</value></data>
+  <data name="Seg_F_Desde" xml:space="preserve"><value>From (UTC hour)</value></data>
+  <data name="Seg_F_Hasta" xml:space="preserve"><value>To (UTC hour)</value></data>
+  <data name="Seg_F_Horas" xml:space="preserve"><value>Period (hours)</value></data>
+  <data name="Seg_F_Todos" xml:space="preserve"><value>My favorites</value></data>
+  <data name="Seg_C_Satelite" xml:space="preserve"><value>Satellite</value></data>
+  <data name="Seg_C_Inicio" xml:space="preserve"><value>Start (UTC)</value></data>
+  <data name="Seg_C_Fin" xml:space="preserve"><value>End (UTC)</value></data>
+  <data name="Seg_C_Elev" xml:space="preserve"><value>Max el.</value></data>
+  <data name="Seg_C_Direccion" xml:space="preserve"><value>Direction</value></data>
+  <data name="Seg_C_Duracion" xml:space="preserve"><value>Duration</value></data>
+  <data name="Seg_C_Accion" xml:space="preserve"><value>Action</value></data>
+  <data name="Seg_O_SoloMostrar" xml:space="preserve"><value>Display only (calculate without sending anything to radio or rotor)</value></data>
+  <data name="Seg_O_Simulacion" xml:space="preserve"><value>Simulate the pass (accelerated clock, no real equipment)</value></data>
+  <data name="Seg_O_ConfirmoElementos" xml:space="preserve"><value>I accept using orbital elements older than 30 days</value></data>
+  <data name="Seg_O_Transpondedor" xml:space="preserve"><value>Transponder</value></data>
+  <data name="Seg_O_Recomendado" xml:space="preserve"><value>Recommended (the first one)</value></data>
+  <data name="Seg_A_ElevMin" xml:space="preserve"><value>Minimum tracking elevation (°)</value></data>
+  <data name="Seg_A_Intervalo" xml:space="preserve"><value>Update interval (s, 0.2 to 10)</value></data>
+  <data name="Seg_A_PasoSsb" xml:space="preserve"><value>Minimum command step in SSB and CW (Hz)</value></data>
+  <data name="Seg_A_PasoFm" xml:space="preserve"><value>Minimum command step in FM (Hz)</value></data>
+  <data name="Seg_A_AntelAlerta" xml:space="preserve"><value>Alert lead time (min)</value></data>
+  <data name="Seg_A_AntelPrep" xml:space="preserve"><value>Prepare radio and rotor in advance (min)</value></data>
+  <data name="Seg_A_Offset" xml:space="preserve"><value>Doppler calibration offset (Hz)</value></data>
+  <data name="Seg_A_DesfaseRotor" xml:space="preserve"><value>Rotor time offset (s)</value></data>
+  <data name="Seg_A_Alertas" xml:space="preserve"><value>Alert me about my favorites' passes</value></data>
+  <data name="Seg_A_Automatico" xml:space="preserve"><value>Automatic pass tracking (off by default)</value></data>
+  <data name="Seg_A_ServidorHora" xml:space="preserve"><value>Time server (empty = do not check)</value></data>
+  <data name="Seg_A_DescargaTle" xml:space="preserve"><value>Download orbital elements automatically from CelesTrak</value></data>
+  <data name="Seg_A_ElevPred" xml:space="preserve"><value>Minimum elevation of predictions (°)</value></data>
+  <data name="Seg_A_AutomaticoAviso" xml:space="preserve"><value>Automatic tracking with a rotor requires confirming every 24 h that the rotation area is clear.</value></data>
+  <data name="Seg_R_Activado" xml:space="preserve"><value>Use a rotor</value></data>
+  <data name="Seg_R_Modelo" xml:space="preserve"><value>Hamlib rotor model (0 = rotctld already running)</value></data>
+  <data name="Seg_R_PuertoSerie" xml:space="preserve"><value>Controller serial port</value></data>
+  <data name="Seg_R_Baudios" xml:space="preserve"><value>Baud rate (0 = default)</value></data>
+  <data name="Seg_R_PuertoTcp" xml:space="preserve"><value>Local rotctld TCP port</value></data>
+  <data name="Seg_R_Ruta" xml:space="preserve"><value>rotctld path (empty = search)</value></data>
+  <data name="Seg_R_Limites" xml:space="preserve"><value>I have checked the limits and they are correct for my rotor</value></data>
+  <data name="Seg_R_AzMin" xml:space="preserve"><value>Minimum azimuth (°)</value></data>
+  <data name="Seg_R_AzMax" xml:space="preserve"><value>Maximum azimuth (° — 450 if the rotor turns 450°)</value></data>
+  <data name="Seg_R_ElMin" xml:space="preserve"><value>Minimum elevation (°)</value></data>
+  <data name="Seg_R_ElMax" xml:space="preserve"><value>Maximum elevation (° — 180 if it allows the flip)</value></data>
+  <data name="Seg_R_VelAz" xml:space="preserve"><value>Maximum azimuth speed (°/s, 0 = no limit)</value></data>
+  <data name="Seg_R_VelEl" xml:space="preserve"><value>Maximum elevation speed (°/s, 0 = no limit)</value></data>
+  <data name="Seg_R_SoportaAz" xml:space="preserve"><value>Has azimuth movement</value></data>
+  <data name="Seg_R_SoportaEl" xml:space="preserve"><value>Has elevation movement</value></data>
+  <data name="Seg_R_ReposoAz" xml:space="preserve"><value>Rest azimuth (°)</value></data>
+  <data name="Seg_R_ReposoEl" xml:space="preserve"><value>Rest elevation (°)</value></data>
+  <data name="Seg_R_Ayuda" xml:space="preserve"><value>With no confirmed limits the rotor never moves. If rotctld is missing, tracking carries on with the radio only.</value></data>
+  <data name="Seg_R_Probado" xml:space="preserve"><value>Rotor connection OK. Position: {0}</value></data>
+  <data name="Seg_Fav_Vacio" xml:space="preserve"><value>No favorites. Add satellites to get alerts and see their passes.</value></data>
+  <data name="Seg_Fav_Filtros" xml:space="preserve"><value>minimum elevation {0}°{1}{2}</value></data>
+  <data name="Seg_Fav_Dia" xml:space="preserve"><value>, daytime only</value></data>
+  <data name="Seg_Fav_Alta" xml:space="preserve"><value>, high elevation only</value></data>
+  <data name="Seg_E_Estado_reciente" xml:space="preserve"><value>Recent</value></data>
+  <data name="Seg_E_Estado_antiguo" xml:space="preserve"><value>Old: update recommended</value></data>
+  <data name="Seg_E_Estado_caducado" xml:space="preserve"><value>Expired (over 30 days): tracking asks for confirmation</value></data>
+  <data name="Seg_E_Estado_desconocido" xml:space="preserve"><value>No elements for this satellite</value></data>
+  <data name="Seg_E_Edad" xml:space="preserve"><value>Age: {0} days</value></data>
+  <data name="Seg_E_Resultado" xml:space="preserve"><value>{0} satellites loaded, {1} discarded. Source: {2}.</value></data>
+  <data name="Seg_E_SinConexion" xml:space="preserve"><value>No connection: the last saved copy is used.</value></data>
+  <data name="Seg_E_Origen_red" xml:space="preserve"><value>network</value></data>
+  <data name="Seg_E_Origen_cache" xml:space="preserve"><value>saved copy</value></data>
+  <data name="Seg_E_Origen_archivo" xml:space="preserve"><value>file</value></data>
+  <data name="Seg_E_NoVerificado" xml:space="preserve"><value>Frequencies not verified against AMSAT</value></data>
+  <data name="Seg_Alerta_Titulo" xml:space="preserve"><value>{0} pass in {1} min</value></data>
+  <data name="Seg_Alerta_Detalle" xml:space="preserve"><value>Max elevation {0}°, direction {1}, start {2} UTC</value></data>
+  <data name="Seg_Alerta_Auto" xml:space="preserve"><value>Automatic tracking: {0}</value></data>
+  <data name="Seg_Alerta_Auto_iniciado" xml:space="preserve"><value>started</value></data>
+  <data name="Seg_Alerta_Vacia" xml:space="preserve"><value>No alerts yet.</value></data>
+  <data name="Seg_Res_Vacio" xml:space="preserve"><value>You have not tracked any pass yet.</value></data>
+  <data name="Seg_Res_Linea" xml:space="preserve"><value>{0} — {1}: max elevation {2}°, {3}</value></data>
+  <data name="Seg_Res_completado" xml:space="preserve"><value>completed</value></data>
+  <data name="Seg_Res_detenido" xml:space="preserve"><value>finished by the user</value></data>
+  <data name="Seg_Res_emergencia" xml:space="preserve"><value>emergency stop</value></data>
+  <data name="Seg_Res_cierre" xml:space="preserve"><value>application closing</value></data>
+  <data name="Seg_Res_fallo" xml:space="preserve"><value>failure</value></data>
+  <data name="Seg_Locutor" xml:space="preserve"><value>{0}: elevation {1} degrees, {2} seconds left</value></data>
+  <data name="Seg_Locutor_Espera" xml:space="preserve"><value>{0}: starts in {1} seconds</value></data>
+  <data name="Seg_Sonidos" xml:space="preserve"><value>Sound cues (pass start, midpoint and end)</value></data>
+  <data name="Seg_Atajos" xml:space="preserve"><value>Shortcuts: Alt+S follow, Alt+P pause, Alt+R resume, Alt+X emergency stop.</value></data>
+  <data name="Seg_Emergencia_Hecha" xml:space="preserve"><value>Emergency stop done: rotor stopped and transmission released.</value></data>
+  <data name="Seg_Zona_Confirmada" xml:space="preserve"><value>Rotation area confirmed until {0}.</value></data>
+  <data name="Seg_X_IncluirUbicacion" xml:space="preserve"><value>Include the exact station location in the exported file?</value></data>
+  <data name="Seg_X_UbicacionImportada" xml:space="preserve"><value>The file contains a location ({0}). It is not applied automatically: set it in Settings if you want to use it.</value></data>
+  <data name="Seg_Print_Titulo" xml:space="preserve"><value>Satellite passes for my station</value></data>
+  <data name="Seg_Modo_Solo" xml:space="preserve"><value>DISPLAY ONLY</value></data>
+  <data name="Seg_Modo_Sim" xml:space="preserve"><value>SIMULATION</value></data>
+  <data name="Seg_Confirma_Auto" xml:space="preserve"><value>Automatic tracking will move the rotor without you pressing anything. Do you confirm you are responsible for keeping the rotation area clear?</value></data>
+  <data name="Seg_Confirma_Emergencia" xml:space="preserve"><value>Emergency stop</value></data>
+  <data name="Seg_D_ubicacion" xml:space="preserve"><value>Station location</value></data>
+  <data name="Seg_D_radio" xml:space="preserve"><value>Radio</value></data>
+  <data name="Seg_D_rotor" xml:space="preserve"><value>Rotor</value></data>
+  <data name="Seg_D_elementos" xml:space="preserve"><value>Orbital elements</value></data>
+  <data name="Seg_D_hora" xml:space="preserve"><value>Computer clock</value></data>
+  <data name="Seg_D_confirmacion" xml:space="preserve"><value>Rotation area clear</value></data>
+  <data name="Seg_Est_ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Seg_Est_aviso" xml:space="preserve"><value>Warning</value></data>
+  <data name="Seg_Est_error" xml:space="preserve"><value>Error</value></data>
+  <data name="Seg_Est_omitido" xml:space="preserve"><value>Not applicable</value></data>
+  <data name="Seg_Acc_configurar_ubicacion" xml:space="preserve"><value>Set your station grid square or coordinates.</value></data>
+  <data name="Seg_Acc_conectar_radio" xml:space="preserve"><value>Connect and activate a radio profile (or use "Display only").</value></data>
+  <data name="Seg_Acc_activar_rotor" xml:space="preserve"><value>Enable the rotor in the settings if you want automatic pointing.</value></data>
+  <data name="Seg_Acc_configurar_limites_rotor" xml:space="preserve"><value>Review and confirm the rotor limits: it will not move without them.</value></data>
+  <data name="Seg_Acc_instalar_rotctld" xml:space="preserve"><value>rotctld was not found: install Hamlib with rotctld or give its path.</value></data>
+  <data name="Seg_Acc_revisar_conexion_rotor" xml:space="preserve"><value>Check the rotor cable and port and test the connection.</value></data>
+  <data name="Seg_Acc_actualizar_elementos" xml:space="preserve"><value>Update the orbital elements.</value></data>
+  <data name="Seg_Acc_elegir_satelite" xml:space="preserve"><value>Pick a satellite to check its elements.</value></data>
+  <data name="Seg_Acc_configurar_servidor_hora" xml:space="preserve"><value>Give a time server to check the clock (optional).</value></data>
+  <data name="Seg_Acc_hora_sin_verificar" xml:space="preserve"><value>The clock could not be checked: no connection to the time server.</value></data>
+  <data name="Seg_Acc_sincronizar_reloj" xml:space="preserve"><value>The computer clock is off: synchronize it before the pass.</value></data>
+  <data name="Seg_Acc_confirmar_zona_despejada" xml:space="preserve"><value>Confirm the rotation area is clear (valid for 24 h).</value></data>
+  <data name="Seg_Err_seguimiento_en_curso" xml:space="preserve"><value>A tracking session is already in progress. Finish it before starting another.</value></data>
+  <data name="Seg_Err_modo_demo" xml:space="preserve"><value>Demo mode is active: only "Display only" or simulation is allowed.</value></data>
+  <data name="Seg_Err_sin_ubicacion" xml:space="preserve"><value>The station location is missing.</value></data>
+  <data name="Seg_Err_satelite_no_encontrado" xml:space="preserve"><value>Satellite not found.</value></data>
+  <data name="Seg_Err_transpondedor_no_encontrado" xml:space="preserve"><value>Transponder not found.</value></data>
+  <data name="Seg_Err_sin_elementos_orbitales" xml:space="preserve"><value>There are no orbital elements for this satellite.</value></data>
+  <data name="Seg_Err_elementos_caducados" xml:space="preserve"><value>The orbital elements are over 30 days old ({0}). Confirm explicitly to use them.</value></data>
+  <data name="Seg_Err_rotor_sin_limites" xml:space="preserve"><value>The rotor is enabled but its limits are not confirmed: it will not move.</value></data>
+  <data name="Seg_Err_confirmacion_zona_requerida" xml:space="preserve"><value>You must confirm the rotation area is clear (repeated every 24 h).</value></data>
+  <data name="Seg_Err_reloj_desfasado" xml:space="preserve"><value>The computer clock is off by more than allowed ({0} s).</value></data>
+  <data name="Seg_Err_reloj_sin_verificar" xml:space="preserve"><value>The computer clock could not be verified.</value></data>
+  <data name="Seg_Err_paso_no_encontrado" xml:space="preserve"><value>That pass was not found.</value></data>
+  <data name="Seg_Err_paso_imposible" xml:space="preserve"><value>This pass cannot be done without leaving the rotor limits.</value></data>
+  <data name="Seg_Err_error_calculo" xml:space="preserve"><value>Calculation error: {0}</value></data>
+  <data name="Seg_Err_sin_seguimiento_activo" xml:space="preserve"><value>There is no active tracking.</value></data>
+  <data name="Seg_Err_sin_pausa" xml:space="preserve"><value>Tracking is not paused.</value></data>
+  <data name="Seg_Err_radio_no_disponible" xml:space="preserve"><value>The radio is not available.</value></data>
+  <data name="Seg_Err_frecuencia_invalida" xml:space="preserve"><value>Invalid frequency.</value></data>
+  <data name="Seg_Err_parametros_invalidos" xml:space="preserve"><value>Invalid values: {0}</value></data>
+  <data name="Seg_Err_demasiados_comandos" xml:space="preserve"><value>Too many commands in a row. Wait a moment.</value></data>
+  <data name="Seg_Err_no_autorizado" xml:space="preserve"><value>Order not authorized: only accepted from this computer.</value></data>
+  <data name="Seg_Err_archivo_invalido" xml:space="preserve"><value>The file is not valid.</value></data>
+  <data name="Seg_Err_version_no_soportada" xml:space="preserve"><value>Unsupported file version.</value></data>
+  <data name="Seg_Err_valores_invalidos" xml:space="preserve"><value>The file contains out-of-range values.</value></data>
+  <data name="Seg_Err_rotctld_no_encontrado" xml:space="preserve"><value>rotctld was not found. The rotor is optional: install Hamlib with rotctld or give its path.</value></data>
+  <data name="Seg_Err_arranque_fallido" xml:space="preserve"><value>rotctld could not be started.</value></data>
+  <data name="Seg_Err_sin_respuesta_puerto" xml:space="preserve"><value>rotctld did not open port {0}.</value></data>
+  <data name="Seg_Err_perfil_incompleto" xml:space="preserve"><value>The rotor model or port is missing.</value></data>
+  <data name="Seg_Err_sin_conexion_rotctld" xml:space="preserve"><value>Could not connect to rotctld on port {0}.</value></data>
+  <data name="Seg_Err_no_disponible" xml:space="preserve"><value>The service is not available.</value></data>
+  <data name="Seg_Err_sin_elementos_validos" xml:space="preserve"><value>The file contains no valid orbital elements.</value></data>
+  <data name="Seg_Err_sin_conexion" xml:space="preserve"><value>No connection to the orbital elements source.</value></data>
+  <data name="Seg_Err_contenido_invalido" xml:space="preserve"><value>The download had no valid elements: the previous copy is kept.</value></data>
+  <data name="Seg_Err_espera_reintento" xml:space="preserve"><value>The source failed recently: it will be retried later.</value></data>
+  <data name="Seg_Err_url_no_https" xml:space="preserve"><value>The elements source must use HTTPS.</value></data>
+  <data name="Seg_Err_otro" xml:space="preserve"><value>Error: {0}</value></data>
+  <data name="Seg_Av_elementos_antiguos" xml:space="preserve"><value>Old orbital elements: accuracy is reduced, update them.</value></data>
+  <data name="Seg_Av_radio_no_conectado" xml:space="preserve"><value>Radio not connected: tracking without tuning.</value></data>
+  <data name="Seg_Av_rotor_no_disponible" xml:space="preserve"><value>Rotor unavailable (rotctld missing): Doppler only.</value></data>
+  <data name="Seg_Av_rotor_sin_conexion" xml:space="preserve"><value>Could not connect to the rotor: Doppler only.</value></data>
+  <data name="Seg_Av_solo_mostrar_forzado" xml:space="preserve"><value>No radio or rotor: "display only" mode.</value></data>
+  <data name="Seg_Av_reloj_desfasado" xml:space="preserve"><value>The computer clock is off: Doppler may be wrong.</value></data>
+  <data name="Seg_Av_reloj_sin_verificar" xml:space="preserve"><value>The computer clock could not be verified.</value></data>
+  <data name="Seg_Av_fuera_de_banda" xml:space="preserve"><value>The downlink is outside the transponder band.</value></data>
+  <data name="Seg_Av_subida_diferida" xml:space="preserve"><value>Uplink postponed while transmitting.</value></data>
+  <data name="Seg_Av_rotor_fuera_de_limites" xml:space="preserve"><value>The target is outside the rotor limits: not sent.</value></data>
+  <data name="Seg_Av_rotor_limitado_velocidad" xml:space="preserve"><value>Rotor speed-limited: pointing lags.</value></data>
+  <data name="Seg_Av_cenit" xml:space="preserve"><value>Near-zenith pass: pointing is lost in that stretch.</value></data>
+  <data name="Rig_Ptt_TarjetaCm108" xml:space="preserve"><value>USB sound card (CM108/CM119, HID)</value></data>
+  <data name="Rig_Ptt_PinGpio" xml:space="preserve"><value>Board pin (GPIO, Linux only)</value></data>
+  <data name="Rig_Ptt_NoDisponible" xml:space="preserve"><value>{0} (not available: {1})</value></data>
+  <data name="Rig_Ptt_SoloLocal" xml:space="preserve"><value>PTT through a sound card or a board pin can only be set up on the home PC; here the profile keeps the values it already has.</value></data>
+  <data name="Rig_Ptt_Sec_Avanzado" xml:space="preserve"><value>PTT settings (all methods)</value></data>
+  <data name="Rig_Ptt_Ayuda_Avanzado" xml:space="preserve"><value>Delay, tail, polarity and limit apply to the chosen method. VOX and the radio command have no polarity; DTR and RTS through the Hamlib engine cannot be inverted either.</value></data>
+  <data name="Rig_Ptt_Campo_Dispositivo" xml:space="preserve"><value>Device (card)</value></data>
+  <data name="Rig_Ptt_Ayuda_Dispositivo" xml:space="preserve"><value>Choose the USB sound card with a PTT output. Two identical cards are told apart by their USB path. Press "Refresh devices" after plugging it in.</value></data>
+  <data name="Rig_Ptt_Campo_PinTarjeta" xml:space="preserve"><value>Card output (1 to 8)</value></data>
+  <data name="Rig_Ptt_Ayuda_PinTarjeta" xml:space="preserve"><value>Most interfaces use output 3 (GPIO3). SSS1621/SSS1623 chips only have two.</value></data>
+  <data name="Rig_Ptt_Campo_Chip" xml:space="preserve"><value>GPIO chip</value></data>
+  <data name="Rig_Ptt_Ayuda_Chip" xml:space="preserve"><value>Usually gpiochip0 on a Raspberry Pi. If the list is empty, the board exposes no GPIO chips to this user.</value></data>
+  <data name="Rig_Ptt_Opcion_ChipPorDefecto" xml:space="preserve"><value>gpiochip0 (default)</value></data>
+  <data name="Rig_Ptt_Campo_Linea" xml:space="preserve"><value>GPIO line (number)</value></data>
+  <data name="Rig_Ptt_Ayuda_Linea" xml:space="preserve"><value>Line number of the chip (0 to 511). Careful: the board output cannot drive PTT directly; a transistor or an optocoupler is required.</value></data>
+  <data name="Rig_Ptt_Campo_Polaridad" xml:space="preserve"><value>Inverted polarity</value></data>
+  <data name="Rig_Ptt_Ayuda_Polaridad" xml:space="preserve"><value>Turn it on if the radio transmits when the port opens or at start-up: the idle line goes high and the active PTT goes low.</value></data>
+  <data name="Rig_Ptt_Campo_Retardo" xml:space="preserve"><value>Delay before audio (ms)</value></data>
+  <data name="Rig_Ptt_Ayuda_Retardo" xml:space="preserve"><value>Time between keying PTT and starting the audio (0 to 2000 ms).</value></data>
+  <data name="Rig_Ptt_Campo_Cola" xml:space="preserve"><value>Tail after audio (ms)</value></data>
+  <data name="Rig_Ptt_Ayuda_Cola" xml:space="preserve"><value>Time PTT is held after the audio ends before releasing it (0 to 2000 ms).</value></data>
+  <data name="Rig_Ptt_Campo_Limite" xml:space="preserve"><value>Transmission limit (s)</value></data>
+  <data name="Rig_Ptt_Ayuda_Limite" xml:space="preserve"><value>Between 10 and 180 s. PTT is released by itself at the limit; it can never exceed 180 s.</value></data>
+  <data name="Rig_Ptt_Campo_Pegado" xml:space="preserve"><value>Detect stuck PTT</value></data>
+  <data name="Rig_Ptt_Ayuda_Pegado" xml:space="preserve"><value>Forces release if the radio reports transmitting for more than 1 s without the application asking for it. Do not enable it if you use a hand microphone or a foot switch on the radio.</value></data>
+  <data name="Rig_Ptt_Btn_ActualizarDispositivos" xml:space="preserve"><value>Refresh devices</value></data>
+  <data name="Rig_Ptt_Campo_MostrarNoVerificados" xml:space="preserve"><value>Also show unverified HID devices</value></data>
+  <data name="Rig_Ptt_Opcion_Automatico" xml:space="preserve"><value>First compatible card</value></data>
+  <data name="Rig_Ptt_SinDispositivos" xml:space="preserve"><value>No compatible card was detected. Plug it in and press "Refresh devices".</value></data>
+  <data name="Rig_Ptt_Estado_Compatible" xml:space="preserve"><value>compatible</value></data>
+  <data name="Rig_Ptt_Estado_NoVerificado" xml:space="preserve"><value>unverified</value></data>
+  <data name="Rig_Ptt_Estado_Inaccesible" xml:space="preserve"><value>not accessible</value></data>
+  <data name="Rig_Ptt_Aviso_NoVerificada" xml:space="preserve"><value>This card is not on the list of known compatible cards ("unverified"). Run the dry test before transmitting.</value></data>
+  <data name="Rig_Ptt_Inaccesible" xml:space="preserve"><value>{0}: cannot be opened. {1}</value></data>
+  <data name="Rig_Ptt_Dispositivo_NoConectado" xml:space="preserve"><value>{0} (not connected)</value></data>
+  <data name="Rig_Ptt_Motivo_SinPermisos" xml:space="preserve"><value>Permission to open the device is missing.</value></data>
+  <data name="Rig_Ptt_Motivo_Ocupado" xml:space="preserve"><value>Another application is using the device: close it and refresh the list.</value></data>
+  <data name="Rig_Ptt_Motivo_NoExiste" xml:space="preserve"><value>The device is no longer connected.</value></data>
+  <data name="Rig_Ptt_Motivo_SoloLinux" xml:space="preserve"><value>only available on Linux</value></data>
+  <data name="Rig_Ptt_Motivo_SinChips" xml:space="preserve"><value>no GPIO chip was detected</value></data>
+  <data name="Rig_Ptt_Motivo_NoSePuedeEnumerar" xml:space="preserve"><value>HID devices cannot be listed on this system.</value></data>
+  <data name="Rig_Ptt_Guia_LinuxHid" xml:space="preserve"><value>On Linux create /etc/udev/rules.d/99-ptt-cm108.rules with the line: KERNEL=="hidraw*", ATTRS{idVendor}=="0d8c", MODE="0660", GROUP="plugdev"; add your user to the group (sudo usermod -aG plugdev $USER), reload the rules (sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger) and plug the card in again.</value></data>
+  <data name="Rig_Ptt_Guia_MacosHid" xml:space="preserve"><value>On macOS grant the application the "Input Monitoring" permission in System Settings &gt; Privacy &amp; Security, and restart it.</value></data>
+  <data name="Rig_Ptt_Guia_WindowsHid" xml:space="preserve"><value>On Windows close any other program that uses the card (WSJT-X, Direwolf...) and press "Refresh devices".</value></data>
+  <data name="Rig_Ptt_Guia_Gpio" xml:space="preserve"><value>Wiring: the pin gives 3.3 V and a few mA; put a transistor (for example a 2N2222 with a 1 kΩ base resistor) or an optocoupler between the pin and the radio. Linux permissions: sudo usermod -aG gpio $USER and log in again. Put a 10 kΩ resistor from the base to ground: when the application closes the system may release the line (with sysfs it stays an output at rest).</value></data>
+  <data name="Rig_Ptt_Btn_ProbarSeco" xml:space="preserve"><value>Dry test</value></data>
+  <data name="Rig_Ptt_Conf_ProbarSeco" xml:space="preserve"><value>The dry test activates and releases the PTT output for about 0.3 s WITHOUT audio and reads its state. If the radio is wired to that output it will transmit: unplug the PTT cable or use a dummy load. Continue?</value></data>
+  <data name="Rig_Ptt_Msg_SecoOk" xml:space="preserve"><value>Dry test passed. State read with the output active: {0}; after release: {1}.</value></data>
+  <data name="Rig_Ptt_Msg_SecoFallo" xml:space="preserve"><value>Dry test failed: {0}. PTT has been released.</value></data>
+  <data name="Rig_Ptt_Leido_Si" xml:space="preserve"><value>yes</value></data>
+  <data name="Rig_Ptt_Leido_No" xml:space="preserve"><value>no</value></data>
+  <data name="Rig_Ptt_Leido_NoDisponible" xml:space="preserve"><value>cannot be read on this device</value></data>
+  <data name="Rig_Ptt_Msg_Bloqueado" xml:space="preserve"><value>PTT is locked: turn the lock off to be able to transmit.</value></data>
+  <data name="Rig_Ptt_Sec_Vivo" xml:space="preserve"><value>PTT and safety</value></data>
+  <data name="Rig_Ptt_Estado_Libre" xml:space="preserve"><value>PTT free: the radio is not transmitting through the application.</value></data>
+  <data name="Rig_Ptt_Estado_Transmitiendo" xml:space="preserve"><value>TRANSMITTING ({0}). Limit: {1} s.</value></data>
+  <data name="Rig_Ptt_Bloqueo_Activo" xml:space="preserve"><value>PTT locked: nobody can transmit.</value></data>
+  <data name="Rig_Ptt_Bloqueo_Inactivo" xml:space="preserve"><value>PTT unlocked.</value></data>
+  <data name="Rig_Ptt_Bloqueo_Ayuda" xml:space="preserve"><value>The lock releases the current transmission and rejects every request to transmit (this screen, the web, the mobile app and connected programs). It is kept after a restart.</value></data>
+  <data name="Rig_Ptt_Btn_Bloquear" xml:space="preserve"><value>Lock PTT</value></data>
+  <data name="Rig_Ptt_Btn_Desbloquear" xml:space="preserve"><value>Unlock PTT</value></data>
+  <data name="Rig_Ptt_Conf_Bloquear" xml:space="preserve"><value>Locking PTT will release the current transmission and reject every request to transmit. Continue?</value></data>
+  <data name="Rig_Ptt_Arranque_Fallido" xml:space="preserve"><value>The safety release of PTT at start-up could not be confirmed. Nothing will transmit until you confirm.</value></data>
+  <data name="Rig_Ptt_Btn_ConfirmarArranque" xml:space="preserve"><value>Confirm and allow transmitting</value></data>
+  <data name="Rig_Ptt_Conf_ConfirmarArranque" xml:space="preserve"><value>Do you confirm that the radio is not transmitting and want to allow transmitting?</value></data>
+  <data name="Rig_Ptt_Aviso_Limite" xml:space="preserve"><value>Warning: you have been transmitting for a long time. {0} s left until the limit; PTT will release by itself.</value></data>
+  <data name="Rig_Ptt_Aviso_Desconectado" xml:space="preserve"><value>The PTT device was disconnected: PTT has been released.</value></data>
+  <data name="Rig_Ptt_Aviso_Pegado" xml:space="preserve"><value>The radio was transmitting without being asked (stuck PTT): release was forced.</value></data>
+  <data name="Rig_Ptt_Aviso_Arranque" xml:space="preserve"><value>The safety release of PTT at start-up failed: nothing will transmit until confirmed.</value></data>
+  <data name="Rig_Ptt_Aviso_Bloqueo" xml:space="preserve"><value>The PTT lock mode has changed.</value></data>
+  <data name="Rig_Ptt_Sec_Historial" xml:space="preserve"><value>Transmission history</value></data>
+  <data name="Rig_Ptt_Historial_Ayuda" xml:space="preserve"><value>Latest transmissions with their method and the reason they ended. It is only stored on this computer and holds no access data.</value></data>
+  <data name="Rig_Ptt_Historial_Vacio" xml:space="preserve"><value>There are no recorded transmissions yet.</value></data>
+  <data name="Rig_Ptt_Col_Inicio" xml:space="preserve"><value>Start</value></data>
+  <data name="Rig_Ptt_Col_Duracion" xml:space="preserve"><value>Duration</value></data>
+  <data name="Rig_Ptt_Col_Metodo" xml:space="preserve"><value>Method</value></data>
+  <data name="Rig_Ptt_Col_Origen" xml:space="preserve"><value>Origin</value></data>
+  <data name="Rig_Ptt_Col_Causa" xml:space="preserve"><value>Cause</value></data>
+  <data name="Rig_Ptt_Btn_ExportarHistorial" xml:space="preserve"><value>Export history (CSV)</value></data>
+  <data name="Rig_Ptt_Msg_Exportado" xml:space="preserve"><value>History exported.</value></data>
+  <data name="Rig_Ptt_Causa_Solicitada" xml:space="preserve"><value>Released</value></data>
+  <data name="Rig_Ptt_Causa_LimiteDeTiempo" xml:space="preserve"><value>Time limit</value></data>
+  <data name="Rig_Ptt_Causa_TitularDesconectado" xml:space="preserve"><value>Client disconnected</value></data>
+  <data name="Rig_Ptt_Causa_SinLatido" xml:space="preserve"><value>No heartbeat</value></data>
+  <data name="Rig_Ptt_Causa_ConexionPerdida" xml:space="preserve"><value>Connection lost</value></data>
+  <data name="Rig_Ptt_Causa_Forzada" xml:space="preserve"><value>Forced</value></data>
+  <data name="Rig_Ptt_Causa_RadioDesconectado" xml:space="preserve"><value>Radio disconnected</value></data>
+  <data name="Rig_Ptt_Causa_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Rig_Ptt_Causa_Suspension" xml:space="preserve"><value>Suspension</value></data>
+  <data name="Rig_Ptt_Causa_Bloqueo" xml:space="preserve"><value>Lock</value></data>
+  <data name="Rig_Ptt_Causa_CierreAplicacion" xml:space="preserve"><value>Application shutdown</value></data>
+  <data name="Rig_Ptt_Causa_DispositivoDesconectado" xml:space="preserve"><value>Device disconnected</value></data>
+  <data name="Rig_Ptt_Causa_PttPegado" xml:space="preserve"><value>Stuck PTT</value></data>
+  <data name="Rig_Ptt_Causa_Arranque" xml:space="preserve"><value>Start-up</value></data>
+  <data name="Rig_Val_PttLimite" xml:space="preserve"><value>The limit must be between 10 and 180 s.</value></data>
+  <data name="Rig_Val_PttTiempo" xml:space="preserve"><value>It must be between 0 and 2000 ms.</value></data>
+  <data name="Rig_Val_PttPin" xml:space="preserve"><value>The output must be between 1 and 8.</value></data>
+  <data name="Rig_Val_PttLinea" xml:space="preserve"><value>The line must be between 0 and 511.</value></data>
+  <data name="Rig_Val_PttChip" xml:space="preserve"><value>The chip must look like gpiochipN.</value></data>
+  <data name="Nav_Calidad" xml:space="preserve"><value>Decoder quality</value></data>
+  <data name="Titulo_Calidad" xml:space="preserve"><value>Decoder quality</value></data>
+  <data name="Cal_Cargando" xml:space="preserve"><value>Loading...</value></data>
+  <data name="Cal_Reintentar" xml:space="preserve"><value>Retry</value></data>
+  <data name="Cal_ErrorCarga" xml:space="preserve"><value>Could not load: {0}</value></data>
+  <data name="Cal_Si" xml:space="preserve"><value>Yes</value></data>
+  <data name="Cal_No" xml:space="preserve"><value>No</value></data>
+  <data name="Cal_Guardado" xml:space="preserve"><value>Settings saved.</value></data>
+  <data name="Cal_Ayuda_Titulo" xml:space="preserve"><value>How decoder quality works</value></data>
+  <data name="Cal_Ayuda_Texto" xml:space="preserve"><value>It measures with numbers how much the application decodes compared with WSJT-X (the industry reference) on your real recordings and on test signals with known noise. The reference is a comparison, not absolute truth; truth only exists in the synthetic material. Your recordings never leave this computer.</value></data>
+  <data name="Cal_Vacio_Informes" xml:space="preserve"><value>There are no reports yet. Choose the material, press Measure and wait for it to finish: the first report will appear here.</value></data>
+  <data name="Cal_Sec_Motor" xml:space="preserve"><value>Decoding engine</value></data>
+  <data name="Cal_Sec_Medir" xml:space="preserve"><value>Measure</value></data>
+  <data name="Cal_Sec_Informes" xml:space="preserve"><value>Reports</value></data>
+  <data name="Cal_Sec_Informe" xml:space="preserve"><value>Selected report</value></data>
+  <data name="Cal_Sec_Historial" xml:space="preserve"><value>WSJT-X history</value></data>
+  <data name="Cal_Sec_Wav" xml:space="preserve"><value>Decode a loose WAV</value></data>
+  <data name="Cal_Sec_Salud" xml:space="preserve"><value>Live decoding health</value></data>
+  <data name="Cal_Sec_Dorados" xml:space="preserve"><value>Golden cases</value></data>
+  <data name="Cal_Motor_Disponible" xml:space="preserve"><value>WSJT-X engine available (version {0}) in {1}.</value></data>
+  <data name="Cal_Motor_NoDisponible" xml:space="preserve"><value>WSJT-X engine not available: {0}. Install WSJT-X on your computer or enter its folder; without it the bench uses only the imported history and the synthetic material.</value></data>
+  <data name="Cal_Motor_VersionCambiada" xml:space="preserve"><value>The WSJT-X version changed from {0} to {1}: results may vary. Repeat the measurement.</value></data>
+  <data name="Cal_Motor_VersionVista" xml:space="preserve"><value>Understood</value></data>
+  <data name="Cal_Motor_VersionProbada" xml:space="preserve"><value>Tested version: {0}.</value></data>
+  <data name="Cal_Licencia_Aviso" xml:space="preserve"><value>WSJT-X is distributed under the GNU GPL 3.0 licence. This application uses it only as a separate program already installed by you (jt9, wsprd, ft8code): it does not include, link or redistribute it.</value></data>
+  <data name="Cal_Col_Modo" xml:space="preserve"><value>Mode</value></data>
+  <data name="Cal_Col_Propio" xml:space="preserve"><value>Own decoder</value></data>
+  <data name="Cal_Col_Motor" xml:space="preserve"><value>Engine</value></data>
+  <data name="Cal_Col_Fuente" xml:space="preserve"><value>Source</value></data>
+  <data name="Cal_Col_Material" xml:space="preserve"><value>Material</value></data>
+  <data name="Cal_Col_Referencia" xml:space="preserve"><value>Reference</value></data>
+  <data name="Cal_Col_Estado" xml:space="preserve"><value>Status</value></data>
+  <data name="Cal_Col_Periodos" xml:space="preserve"><value>Periods</value></data>
+  <data name="Cal_Col_RefMensajes" xml:space="preserve"><value>Reference messages</value></data>
+  <data name="Cal_Col_Obtenidos" xml:space="preserve"><value>Decoded</value></data>
+  <data name="Cal_Col_Perdidos" xml:space="preserve"><value>Missed</value></data>
+  <data name="Cal_Col_Extras" xml:space="preserve"><value>Extras</value></data>
+  <data name="Cal_Col_Plausibles" xml:space="preserve"><value>Plausible extras</value></data>
+  <data name="Cal_Col_Recuperacion" xml:space="preserve"><value>Recovery</value></data>
+  <data name="Cal_Col_Periodo" xml:space="preserve"><value>Period</value></data>
+  <data name="Cal_Col_Acciones" xml:space="preserve"><value>Actions</value></data>
+  <data name="Cal_Col_Texto" xml:space="preserve"><value>Message</value></data>
+  <data name="Cal_Col_Frecuencia" xml:space="preserve"><value>Frequency (Hz)</value></data>
+  <data name="Cal_Col_Snr" xml:space="preserve"><value>SNR (dB)</value></data>
+  <data name="Cal_Col_Dt" xml:space="preserve"><value>DT (s)</value></data>
+  <data name="Cal_Col_Fuentes" xml:space="preserve"><value>Sources</value></data>
+  <data name="Cal_Col_Dia" xml:space="preserve"><value>Day</value></data>
+  <data name="Cal_Col_Rx" xml:space="preserve"><value>Receive</value></data>
+  <data name="Cal_Col_Tx" xml:space="preserve"><value>Transmit</value></data>
+  <data name="Cal_Col_Segundos" xml:space="preserve"><value>Mean seconds</value></data>
+  <data name="Cal_Col_SegundosMax" xml:space="preserve"><value>Max seconds</value></data>
+  <data name="Cal_Col_Memoria" xml:space="preserve"><value>Peak memory (MB)</value></data>
+  <data name="Cal_Col_Retardo" xml:space="preserve"><value>Mean delay (s)</value></data>
+  <data name="Cal_Col_Umbral50" xml:space="preserve"><value>50 % threshold (dB)</value></data>
+  <data name="Cal_Col_Umbral90" xml:space="preserve"><value>90 % threshold (dB)</value></data>
+  <data name="Cal_Col_Banda" xml:space="preserve"><value>Band</value></data>
+  <data name="Cal_Col_Hora" xml:space="preserve"><value>UTC hour</value></data>
+  <data name="Cal_Col_Media" xml:space="preserve"><value>Mean per period</value></data>
+  <data name="Cal_Col_Consecutivos" xml:space="preserve"><value>Low periods in a row</value></data>
+  <data name="Cal_Motor_Propio" xml:space="preserve"><value>Own</value></data>
+  <data name="Cal_Motor_ExternoWsjtx" xml:space="preserve"><value>WSJT-X engine</value></data>
+  <data name="Cal_Motor_Ambos" xml:space="preserve"><value>Both (no duplicates)</value></data>
+  <data name="Cal_Capacidad_MensajesCompletos" xml:space="preserve"><value>Decodes messages</value></data>
+  <data name="Cal_Capacidad_SoloSimbolos" xml:space="preserve"><value>Detects symbols only</value></data>
+  <data name="Cal_Capacidad_NoDisponible" xml:space="preserve"><value>Not available</value></data>
+  <data name="Cal_Perfil" xml:space="preserve"><value>Performance profile</value></data>
+  <data name="Cal_Perfil_Ahorro" xml:space="preserve"><value>CPU saving (fewer passes)</value></data>
+  <data name="Cal_Perfil_Normal" xml:space="preserve"><value>Balanced</value></data>
+  <data name="Cal_Perfil_Maxima" xml:space="preserve"><value>Maximum sensitivity</value></data>
+  <data name="Cal_Umbral_Sugerencia" xml:space="preserve"><value>Suggest the external engine if it recovers at least (percentage points)</value></data>
+  <data name="Cal_Carpeta_Wsjtx" xml:space="preserve"><value>WSJT-X folder (optional)</value></data>
+  <data name="Cal_Carpeta_Wav" xml:space="preserve"><value>Recordings folder (optional)</value></data>
+  <data name="Cal_Carpeta_Ayuda" xml:space="preserve"><value>Absolute local path; never a network path.</value></data>
+  <data name="Cal_Btn_Guardar" xml:space="preserve"><value>Save settings</value></data>
+  <data name="Cal_Sugerencia_RecuperaMas" xml:space="preserve"><value>{0}: the WSJT-X engine recovers {1} points more than the own one. You can switch it above; it is not switched automatically.</value></data>
+  <data name="Cal_Sugerencia_PropioNoDisponible" xml:space="preserve"><value>{0}: the own decoder is not available and the WSJT-X engine recovers {1} %. You can choose it above.</value></data>
+  <data name="Cal_Medir_Material" xml:space="preserve"><value>Material</value></data>
+  <data name="Cal_Material_sintetico" xml:space="preserve"><value>Synthetic (known truth)</value></data>
+  <data name="Cal_Material_real" xml:space="preserve"><value>My recordings and history</value></data>
+  <data name="Cal_Material_ambos" xml:space="preserve"><value>Both</value></data>
+  <data name="Cal_Medir_Titulo" xml:space="preserve"><value>Report title</value></data>
+  <data name="Cal_Medir_MaxPeriodos" xml:space="preserve"><value>Maximum real periods</value></data>
+  <data name="Cal_Medir_Casos" xml:space="preserve"><value>Cases per noise level</value></data>
+  <data name="Cal_Medir_SnrMin" xml:space="preserve"><value>Minimum SNR (dB)</value></data>
+  <data name="Cal_Medir_SnrMax" xml:space="preserve"><value>Maximum SNR (dB)</value></data>
+  <data name="Cal_Medir_Paso" xml:space="preserve"><value>Step (dB)</value></data>
+  <data name="Cal_Medir_Densidades" xml:space="preserve"><value>Signals per period (comma separated)</value></data>
+  <data name="Cal_Medir_Viva" xml:space="preserve"><value>Also measure against re-run WSJT-X (live reference)</value></data>
+  <data name="Cal_Btn_Medir" xml:space="preserve"><value>Measure</value></data>
+  <data name="Cal_Btn_Cancelar" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Cal_Medicion_inactiva" xml:space="preserve"><value>No measurement running.</value></data>
+  <data name="Cal_Medicion_en_curso" xml:space="preserve"><value>Measuring: {0} {1}/{2} {3}</value></data>
+  <data name="Cal_Medicion_terminada" xml:space="preserve"><value>Measurement finished. Report: {0}.</value></data>
+  <data name="Cal_Medicion_cancelada" xml:space="preserve"><value>Measurement cancelled.</value></data>
+  <data name="Cal_Medicion_error" xml:space="preserve"><value>The measurement failed: {0}.</value></data>
+  <data name="Cal_Fase_preparacion" xml:space="preserve"><value>preparation</value></data>
+  <data name="Cal_Fase_seleccion" xml:space="preserve"><value>selection</value></data>
+  <data name="Cal_Fase_real" xml:space="preserve"><value>real material</value></data>
+  <data name="Cal_Fase_sintetico" xml:space="preserve"><value>synthetic material</value></data>
+  <data name="Cal_Fase_informe" xml:space="preserve"><value>report</value></data>
+  <data name="Cal_Btn_Ver" xml:space="preserve"><value>View</value></data>
+  <data name="Cal_Btn_Exportar" xml:space="preserve"><value>Export</value></data>
+  <data name="Cal_Btn_Comparar" xml:space="preserve"><value>Compare</value></data>
+  <data name="Cal_Informe_A" xml:space="preserve"><value>Previous report</value></data>
+  <data name="Cal_Informe_B" xml:space="preserve"><value>New report</value></data>
+  <data name="Cal_Export_csv" xml:space="preserve"><value>CSV table</value></data>
+  <data name="Cal_Export_md" xml:space="preserve"><value>Markdown summary</value></data>
+  <data name="Cal_Export_html" xml:space="preserve"><value>HTML report</value></data>
+  <data name="Cal_Export_json" xml:space="preserve"><value>JSON data</value></data>
+  <data name="Cal_Informe_Nota" xml:space="preserve"><value>The reference is WSJT-X output, not absolute truth: results are a comparison. Known truth only exists in the synthetic material.</value></data>
+  <data name="Cal_Informe_ResumenHablado" xml:space="preserve"><value>Spoken summary</value></data>
+  <data name="Cal_Habla_Medido" xml:space="preserve"><value>{0} with {1} on {2} material: recovers {3} of {4} reference messages, with {5} extras.</value></data>
+  <data name="Cal_Habla_Otro" xml:space="preserve"><value>{0} with {1} on {2} material: status {3}.</value></data>
+  <data name="Cal_Curvas" xml:space="preserve"><value>Sensitivity curves</value></data>
+  <data name="Cal_Curva_Descripcion" xml:space="preserve"><value>Chart of decoding probability versus SNR: {0}.</value></data>
+  <data name="Cal_Curva_Umbrales" xml:space="preserve"><value>{0}/{1}/{2} signals: 50 % threshold at {3} dB, 90 % at {4} dB.</value></data>
+  <data name="Cal_Curva_SinUmbral" xml:space="preserve"><value>not reached</value></data>
+  <data name="Cal_Col_Probabilidad" xml:space="preserve"><value>Probability</value></data>
+  <data name="Cal_Col_Intentos" xml:space="preserve"><value>Attempts</value></data>
+  <data name="Cal_Detalle" xml:space="preserve"><value>Periods with misses or extras</value></data>
+  <data name="Cal_Detalle_Vacio" xml:space="preserve"><value>No period with misses or extras.</value></data>
+  <data name="Cal_Perdido" xml:space="preserve"><value>Missed</value></data>
+  <data name="Cal_Extra" xml:space="preserve"><value>Extra</value></data>
+  <data name="Cal_Btn_Escuchar" xml:space="preserve"><value>Listen</value></data>
+  <data name="Cal_Btn_Espectro" xml:space="preserve"><value>Spectrum</value></data>
+  <data name="Cal_Btn_Dorado" xml:space="preserve"><value>Golden case</value></data>
+  <data name="Cal_Espectro_Descripcion" xml:space="preserve"><value>Average spectrum of period {0} between 0 and 3000 Hz.</value></data>
+  <data name="Cal_Omitidos" xml:space="preserve"><value>Omitted material</value></data>
+  <data name="Cal_Costes" xml:space="preserve"><value>Processing cost (machine dependent)</value></data>
+  <data name="Cal_Avisos" xml:space="preserve"><value>Warnings</value></data>
+  <data name="Cal_Entorno" xml:space="preserve"><value>Environment</value></data>
+  <data name="Cal_Comparacion" xml:space="preserve"><value>Comparison between reports</value></data>
+  <data name="Cal_Comparacion_Veredicto" xml:space="preserve"><value>Verdict</value></data>
+  <data name="Cal_Veredicto_mejora" xml:space="preserve"><value>improves</value></data>
+  <data name="Cal_Veredicto_empeora" xml:space="preserve"><value>worsens</value></data>
+  <data name="Cal_Veredicto_igual" xml:space="preserve"><value>same</value></data>
+  <data name="Cal_Veredicto_sin_dato" xml:space="preserve"><value>no data</value></data>
+  <data name="Cal_Comparacion_Periodos" xml:space="preserve"><value>{0} periods with differences.</value></data>
+  <data name="Cal_Verificacion_Ok" xml:space="preserve"><value>Thresholds and golden cases are met.</value></data>
+  <data name="Cal_Verificacion_Fallo" xml:space="preserve"><value>{0} threshold or golden case violations.</value></data>
+  <data name="Cal_Btn_Verificar" xml:space="preserve"><value>Check thresholds</value></data>
+  <data name="Cal_Estado_medido" xml:space="preserve"><value>measured</value></data>
+  <data name="Cal_Estado_no_disponible" xml:space="preserve"><value>not available</value></data>
+  <data name="Cal_Estado_solo_simbolos" xml:space="preserve"><value>symbols only</value></data>
+  <data name="Cal_Estado_sin_referencia" xml:space="preserve"><value>no reference</value></data>
+  <data name="Cal_Fuente_propio" xml:space="preserve"><value>own</value></data>
+  <data name="Cal_Fuente_externo" xml:space="preserve"><value>WSJT-X</value></data>
+  <data name="Cal_Ref_historial" xml:space="preserve"><value>history</value></data>
+  <data name="Cal_Ref_viva" xml:space="preserve"><value>re-run WSJT-X</value></data>
+  <data name="Cal_Ref_sintetica" xml:space="preserve"><value>synthetic truth</value></data>
+  <data name="Cal_Hist_Ayuda" xml:space="preserve"><value>Import your WSJT-X ALL.TXT or ALL_WSPR.TXT (only message lines are read; importing twice does not duplicate). Then compare a day with what the application decodes on that day's recordings.</value></data>
+  <data name="Cal_Hist_Fichero" xml:space="preserve"><value>History file</value></data>
+  <data name="Cal_Btn_Importar" xml:space="preserve"><value>Import</value></data>
+  <data name="Cal_Btn_ImportarLocal" xml:space="preserve"><value>Import WSJT-X ones from this computer</value></data>
+  <data name="Cal_Hist_Resumen" xml:space="preserve"><value>{0} lines: {1} new, {2} discarded, {3} duplicated.</value></data>
+  <data name="Cal_Hist_ResumenLocal" xml:space="preserve"><value>{0} files, {1} lines: {2} new, {3} discarded, {4} duplicated.</value></data>
+  <data name="Cal_Hist_SinDias" xml:space="preserve"><value>No imported history yet.</value></data>
+  <data name="Cal_Btn_CompararDia" xml:space="preserve"><value>Compare this day</value></data>
+  <data name="Cal_Wav_Ayuda" xml:space="preserve"><value>Drop a WAV here (16-bit mono PCM, up to 12 MB) or choose it. It is decoded without any radio.</value></data>
+  <data name="Cal_Wav_Zona" xml:space="preserve"><value>Drop the WAV here</value></data>
+  <data name="Cal_Wav_Fichero" xml:space="preserve"><value>WAV file</value></data>
+  <data name="Cal_Wav_Sin" xml:space="preserve"><value>No message was decoded.</value></data>
+  <data name="Cal_Wav_Resultado" xml:space="preserve"><value>{0} messages decoded.</value></data>
+  <data name="Cal_Salud_Ayuda" xml:space="preserve"><value>It compares messages per period with their average in that band and hour. If they fall below half for three periods in a row a warning is shown. Usual causes: antenna, audio level or computer clock.</value></data>
+  <data name="Cal_Salud_Sin" xml:space="preserve"><value>No live decoding data yet.</value></data>
+  <data name="Cal_Salud_Aviso" xml:space="preserve"><value>{0} UTC on {1}: {2} messages versus an average of {3}. Check antenna, audio level and clock.</value></data>
+  <data name="Cal_Reloj_Ok" xml:space="preserve"><value>Computer clock correct: offset of {0} s.</value></data>
+  <data name="Cal_Reloj_Desfasado" xml:space="preserve"><value>The computer clock differs {0} s from the time server: DT will be shifted and less will be decoded.</value></data>
+  <data name="Cal_Reloj_NoComprobado" xml:space="preserve"><value>Clock not checked: {0}.</value></data>
+  <data name="Cal_Dorados_Ayuda" xml:space="preserve"><value>A golden case is a message that must always be decoded in a period. If it stops being decoded, the check fails.</value></data>
+  <data name="Cal_Dorados_Vacio" xml:space="preserve"><value>No golden cases yet. Mark them from a report detail.</value></data>
+  <data name="Cal_Dorados_Anadido" xml:space="preserve"><value>Golden case saved.</value></data>
+  <data name="Cal_Aviso_carpeta_no_encontrada" xml:space="preserve"><value>The recordings folder does not exist.</value></data>
+  <data name="Cal_Aviso_motor_externo_fallo" xml:space="preserve"><value>The external engine failed in period {0}: {1}.</value></data>
+  <data name="Cal_Aviso_motor_externo_fallos" xml:space="preserve"><value>The external engine failed {1} times in {0}.</value></data>
+  <data name="Cal_Aviso_decodificador_propio_fallo" xml:space="preserve"><value>The own decoder failed in period {0}.</value></data>
+  <data name="Cal_Aviso_sin_decodificador_propio" xml:space="preserve"><value>There is no own decoder for this mode.</value></data>
+  <data name="Cal_Aviso_propio_solo_simbolos" xml:space="preserve"><value>The own decoder only detects symbols in this mode.</value></data>
+  <data name="Cal_Aviso_propio_no_disponible" xml:space="preserve"><value>The own decoder is not available: {0}.</value></data>
+  <data name="Cal_Aviso_motor_externo_no_disponible" xml:space="preserve"><value>The WSJT-X engine is not available: {0}.</value></data>
+  <data name="Cal_Aviso_modo_no_soportado_por_el_motor_externo" xml:space="preserve"><value>The WSJT-X engine does not support this mode.</value></data>
+  <data name="Cal_Aviso_tasa_no_esperada" xml:space="preserve"><value>The WAV sample rate does not match the decoder.</value></data>
+  <data name="Cal_Motivo_biblioteca_nativa_ausente" xml:space="preserve"><value>native library ft8_lib is missing</value></data>
+  <data name="Cal_Motivo_decodifica_solo_simbolos" xml:space="preserve"><value>detects symbols only</value></data>
+  <data name="Cal_Motivo_sin_historial_de_recepcion" xml:space="preserve"><value>no receive history for this mode</value></data>
+  <data name="Cal_Motivo_sin_decodificador_propio" xml:space="preserve"><value>no own decoder</value></data>
+  <data name="Cal_Motivo_wsjtx_no_instalado" xml:space="preserve"><value>WSJT-X is not installed</value></data>
+  <data name="Cal_Motivo_motor_externo_no_configurado" xml:space="preserve"><value>external engine not configured</value></data>
+  <data name="Cal_Motivo_modo_no_soportado_por_el_motor_externo" xml:space="preserve"><value>mode not supported by the external engine</value></data>
+  <data name="Cal_Motivo_generador" xml:space="preserve"><value>synthetic material cannot be generated: {0}</value></data>
+  <data name="Cal_Motivo_ft8code_no_encontrado" xml:space="preserve"><value>WSJT-X ft8code is missing</value></data>
+  <data name="Cal_Motivo_sin_codificador_para_el_modo" xml:space="preserve"><value>no encoder for this mode</value></data>
+  <data name="Cal_Motivo_sin_generador" xml:space="preserve"><value>no material generator</value></data>
+  <data name="Cal_Motivo_ruta_vacia" xml:space="preserve"><value>empty path</value></data>
+  <data name="Cal_Motivo_ruta_de_red_no_permitida" xml:space="preserve"><value>network path not allowed</value></data>
+  <data name="Cal_Motivo_ruta_no_absoluta" xml:space="preserve"><value>path is not absolute</value></data>
+  <data name="Cal_Motivo_nombre_de_fichero_no_valido" xml:space="preserve"><value>invalid file name</value></data>
+  <data name="Cal_Motivo_no_existe" xml:space="preserve"><value>does not exist</value></data>
+  <data name="Cal_Omitido_sin_wav" xml:space="preserve"><value>no WAV for that period</value></data>
+  <data name="Cal_Omitido_wav_truncado" xml:space="preserve"><value>truncated WAV (audio only in part of the period)</value></data>
+  <data name="Cal_Omitido_tasa_no_esperada" xml:space="preserve"><value>sample rate other than 12000 Hz</value></data>
+  <data name="Cal_Omitido_duracion_no_esperada" xml:space="preserve"><value>shorter than 15 s</value></data>
+  <data name="Cal_Omitido_formato_no_valido" xml:space="preserve"><value>invalid format</value></data>
+  <data name="Cal_Err_no_autorizado" xml:space="preserve"><value>Not authorized.</value></data>
+  <data name="Cal_Err_medicion_en_curso" xml:space="preserve"><value>A measurement is already running.</value></data>
+  <data name="Cal_Err_material_no_valido" xml:space="preserve"><value>Invalid material.</value></data>
+  <data name="Cal_Err_modo_no_valido" xml:space="preserve"><value>Invalid mode.</value></data>
+  <data name="Cal_Err_parametros_fuera_de_rango" xml:space="preserve"><value>Parameters out of range.</value></data>
+  <data name="Cal_Err_carpeta_wav_no_valida" xml:space="preserve"><value>The recordings folder is not a valid local path.</value></data>
+  <data name="Cal_Err_carpeta_wsjtx_no_valida" xml:space="preserve"><value>The WSJT-X folder is not a valid local path.</value></data>
+  <data name="Cal_Err_carpeta_wav_no_disponible" xml:space="preserve"><value>No recordings folder available.</value></data>
+  <data name="Cal_Err_carpeta_wsjtx_no_encontrada" xml:space="preserve"><value>The WSJT-X data folder was not found.</value></data>
+  <data name="Cal_Err_ajustes_fuera_de_rango" xml:space="preserve"><value>Settings out of range.</value></data>
+  <data name="Cal_Err_modo_o_motor_no_valido" xml:space="preserve"><value>Invalid mode or engine.</value></data>
+  <data name="Cal_Err_perfil_no_valido" xml:space="preserve"><value>Invalid profile.</value></data>
+  <data name="Cal_Err_fichero_vacio" xml:space="preserve"><value>The file is empty.</value></data>
+  <data name="Cal_Err_fichero_demasiado_grande" xml:space="preserve"><value>The file is too large.</value></data>
+  <data name="Cal_Err_historial_no_valido" xml:space="preserve"><value>The file does not look like a WSJT-X history.</value></data>
+  <data name="Cal_Err_wav_no_valido" xml:space="preserve"><value>The WAV is not 16-bit mono PCM.</value></data>
+  <data name="Cal_Err_motor_externo_no_disponible" xml:space="preserve"><value>The WSJT-X engine is not available.</value></data>
+  <data name="Cal_Err_dia_no_valido" xml:space="preserve"><value>Invalid day.</value></data>
+  <data name="Cal_Err_no_encontrado" xml:space="preserve"><value>Not found.</value></data>
+  <data name="Cal_Err_id_no_valido" xml:space="preserve"><value>Invalid identifier.</value></data>
+  <data name="Cal_Err_caso_dorado_no_valido" xml:space="preserve"><value>Invalid golden case.</value></data>
+  <data name="Cal_Err_formato_no_valido" xml:space="preserve"><value>Invalid format.</value></data>
+  <data name="Cal_Err_error_interno" xml:space="preserve"><value>Internal error.</value></data>
+  <data name="Cal_Err_cuerpo_vacio" xml:space="preserve"><value>The request body is missing.</value></data>
+  <data name="Cal_Err_motor_no_valido" xml:space="preserve"><value>Invalid engine.</value></data>
+  <data name="Cal_Motivo_sin_servidor_de_hora" xml:space="preserve"><value>no time server configured</value></data>
+  <data name="Cal_Motivo_sin_comprobador" xml:space="preserve"><value>no clock checker</value></data>
+  <data name="Titulo_Packet" xml:space="preserve"><value>Packet and APRS over radio</value></data>
+  <data name="Nav_Packet" xml:space="preserve"><value>Packet and APRS</value></data>
+  <data name="Pkt_Cargando" xml:space="preserve"><value>Loading...</value></data>
+  <data name="Pkt_Reintentar" xml:space="preserve"><value>Retry</value></data>
+  <data name="Pkt_ErrorCarga" xml:space="preserve"><value>Could not load. Check that the local service is running and retry.</value></data>
+  <data name="Pkt_Guardado" xml:space="preserve"><value>Saved.</value></data>
+  <data name="Pkt_Si" xml:space="preserve"><value>Yes</value></data>
+  <data name="Pkt_No" xml:space="preserve"><value>No</value></data>
+  <data name="Pkt_Ayuda_Titulo" xml:space="preserve"><value>What is this and how to use it</value></data>
+  <data name="Pkt_Ayuda_Texto" xml:space="preserve"><value>Here you receive and send APRS and packet through your own radio, using a hardware TNC or a program such as Direwolf. First choose the connection type, enter the address or port and press Test: the test tells you whether there is a connection, whether frames arrive and what to fix. Stations you hear over radio appear in the list and on the map next to the Internet ones. Everything that transmits (transmission, beacon, digipeater, iGate) is off by default: the app only listens until you turn it on and confirm the legal notice.</value></data>
+  <data name="Pkt_Sec_Enlace" xml:space="preserve"><value>TNC connection</value></data>
+  <data name="Pkt_Sec_Estaciones" xml:space="preserve"><value>Heard stations</value></data>
+  <data name="Pkt_Sec_Monitor" xml:space="preserve"><value>Frame monitor</value></data>
+  <data name="Pkt_Sec_Mensajes" xml:space="preserve"><value>APRS messages</value></data>
+  <data name="Pkt_Sec_Transmision" xml:space="preserve"><value>Transmission</value></data>
+  <data name="Pkt_Sec_Baliza" xml:space="preserve"><value>Own beacon</value></data>
+  <data name="Pkt_Sec_Digipeater" xml:space="preserve"><value>Digipeater (optional)</value></data>
+  <data name="Pkt_Sec_Igate" xml:space="preserve"><value>iGate (optional)</value></data>
+  <data name="Pkt_Sec_Direwolf" xml:space="preserve"><value>Direwolf (optional)</value></data>
+  <data name="Pkt_Sec_Captura" xml:space="preserve"><value>Replay a capture without a radio</value></data>
+  <data name="Pkt_Sec_Objetos" xml:space="preserve"><value>Objects and status</value></data>
+  <data name="Pkt_Sec_Frecuencia" xml:space="preserve"><value>APRS frequency</value></data>
+  <data name="Pkt_Tnc_Tipo" xml:space="preserve"><value>Connection type</value></data>
+  <data name="Pkt_Tnc_KissTcp" xml:space="preserve"><value>KISS over network (TCP)</value></data>
+  <data name="Pkt_Tnc_KissSerie" xml:space="preserve"><value>KISS over serial port</value></data>
+  <data name="Pkt_Tnc_Agw" xml:space="preserve"><value>AGW over network (TCP)</value></data>
+  <data name="Pkt_Tnc_Host" xml:space="preserve"><value>TNC address</value></data>
+  <data name="Pkt_Tnc_Puerto" xml:space="preserve"><value>TCP port (Direwolf: 8001 KISS, 8000 AGW)</value></data>
+  <data name="Pkt_Tnc_PuertoSerie" xml:space="preserve"><value>Serial port (COM3, /dev/ttyUSB0)</value></data>
+  <data name="Pkt_Tnc_Baudios" xml:space="preserve"><value>Serial port speed</value></data>
+  <data name="Pkt_Tnc_PuertoKiss" xml:space="preserve"><value>TNC KISS port (0 to 15)</value></data>
+  <data name="Pkt_Tnc_PuertoAgw" xml:space="preserve"><value>TNC AGW port (0 to 255)</value></data>
+  <data name="Pkt_Tnc_Reconectar" xml:space="preserve"><value>Reconnect by itself after a drop (waits of 1, 2, 4, 8 s up to a 15 s cap)</value></data>
+  <data name="Pkt_Tnc_Arrancar" xml:space="preserve"><value>Connect to the TNC when the service starts</value></data>
+  <data name="Pkt_Btn_Guardar" xml:space="preserve"><value>Save</value></data>
+  <data name="Pkt_Btn_Probar" xml:space="preserve"><value>Test</value></data>
+  <data name="Pkt_Btn_Conectar" xml:space="preserve"><value>Connect</value></data>
+  <data name="Pkt_Btn_Desconectar" xml:space="preserve"><value>Disconnect</value></data>
+  <data name="Pkt_Estado_Desconectado" xml:space="preserve"><value>Disconnected</value></data>
+  <data name="Pkt_Estado_Conectando" xml:space="preserve"><value>Connecting</value></data>
+  <data name="Pkt_Estado_Conectado" xml:space="preserve"><value>Connected</value></data>
+  <data name="Pkt_Estado_Reconectando" xml:space="preserve"><value>Reconnecting</value></data>
+  <data name="Pkt_Estado_Fallido" xml:space="preserve"><value>No connection (retries stopped)</value></data>
+  <data name="Pkt_Causa_Ninguna" xml:space="preserve"><value>No failure.</value></data>
+  <data name="Pkt_Causa_ConexionRechazada" xml:space="preserve"><value>Nobody is listening at that address and port: the TNC or Direwolf is not running.</value></data>
+  <data name="Pkt_Causa_DireccionInvalida" xml:space="preserve"><value>The address cannot be found.</value></data>
+  <data name="Pkt_Causa_PuertoSerieOcupado" xml:space="preserve"><value>The serial port is in use by another program.</value></data>
+  <data name="Pkt_Causa_PuertoSerieInexistente" xml:space="preserve"><value>The serial port does not exist.</value></data>
+  <data name="Pkt_Causa_SinRespuesta" xml:space="preserve"><value>The TNC did not answer in time.</value></data>
+  <data name="Pkt_Causa_ConexionPerdida" xml:space="preserve"><value>The connection to the TNC was lost.</value></data>
+  <data name="Pkt_Causa_LimiteDeReintentos" xml:space="preserve"><value>The limit of consecutive retries was reached.</value></data>
+  <data name="Pkt_Causa_Otra" xml:space="preserve"><value>Connection error.</value></data>
+  <data name="Pkt_Accion_correcto" xml:space="preserve"><value>All good: there is a connection and frames are arriving.</value></data>
+  <data name="Pkt_Accion_sin_tramas" xml:space="preserve"><value>There is a connection but no frames arrived in the last minute. Check the radio frequency, the TNC audio level and that there is activity on the air.</value></data>
+  <data name="Pkt_Accion_iniciar_tnc" xml:space="preserve"><value>Start the TNC or Direwolf (with KISS over TCP enabled) and test again.</value></data>
+  <data name="Pkt_Accion_iniciar_tnc_agw" xml:space="preserve"><value>Start Direwolf or another AGW-compatible TNC and test again.</value></data>
+  <data name="Pkt_Accion_cerrar_otro_programa" xml:space="preserve"><value>Close the other program using that serial port and retry.</value></data>
+  <data name="Pkt_Accion_revisar_puerto_serie" xml:space="preserve"><value>Check the port name and that the TNC is plugged in.</value></data>
+  <data name="Pkt_Accion_revisar_direccion" xml:space="preserve"><value>Check the TNC address.</value></data>
+  <data name="Pkt_Accion_sin_respuesta" xml:space="preserve"><value>The TNC does not answer: check that the port is correct and that the protocol (KISS or AGW) matches.</value></data>
+  <data name="Pkt_Accion_limite_reintentos" xml:space="preserve"><value>Retries stopped. Fix the cause and press Connect.</value></data>
+  <data name="Pkt_Accion_revisar_configuracion" xml:space="preserve"><value>Check the connection settings.</value></data>
+  <data name="Pkt_Stats" xml:space="preserve"><value>Frames: {0} received, {1} sent, {2} dropped for size, {3} for rate, {4} invalid, {5} with an invalid source; {6} reconnections.</value></data>
+  <data name="Pkt_Puertos_Agw" xml:space="preserve"><value>TNC ports: {0}</value></data>
+  <data name="Pkt_Frec_Radio" xml:space="preserve"><value>Radio frequency: {0} MHz.</value></data>
+  <data name="Pkt_Frec_Sin" xml:space="preserve"><value>No radio connected: the frequency cannot be checked.</value></data>
+  <data name="Pkt_Frec_Preset" xml:space="preserve"><value>APRS frequency for your region: {0}, {1} MHz.</value></data>
+  <data name="Pkt_Frec_Aviso" xml:space="preserve"><value>Informational notice: the radio is not on an APRS frequency of your region.</value></data>
+  <data name="Pkt_Region" xml:space="preserve"><value>Frequency region</value></data>
+  <data name="Pkt_Region_Auto" xml:space="preserve"><value>My station's region</value></data>
+  <data name="Pkt_Region_Region1" xml:space="preserve"><value>Region 1 (Europe and Africa)</value></data>
+  <data name="Pkt_Region_Region2" xml:space="preserve"><value>Region 2 (Americas)</value></data>
+  <data name="Pkt_Region_Region3" xml:space="preserve"><value>Region 3 (Asia-Pacific)</value></data>
+  <data name="Pkt_Sin_Indicativo" xml:space="preserve"><value>Your callsign is not set (Settings, Station): you cannot transmit without it.</value></data>
+  <data name="Pkt_Est_Filtro" xml:space="preserve"><value>Show</value></data>
+  <data name="Pkt_Est_Todas" xml:space="preserve"><value>All</value></data>
+  <data name="Pkt_Est_SoloRadio" xml:space="preserve"><value>Radio only</value></data>
+  <data name="Pkt_Est_SoloInternet" xml:space="preserve"><value>Internet only</value></data>
+  <data name="Pkt_Est_Vacio" xml:space="preserve"><value>No station has been heard yet. Connect the TNC or replay a sample capture.</value></data>
+  <data name="Pkt_Est_Limpiar" xml:space="preserve"><value>Clear the list</value></data>
+  <data name="Pkt_Est_Cantidad" xml:space="preserve"><value>{0} stations</value></data>
+  <data name="Pkt_Col_Estacion" xml:space="preserve"><value>Station</value></data>
+  <data name="Pkt_Col_Fuente" xml:space="preserve"><value>Source</value></data>
+  <data name="Pkt_Col_Posicion" xml:space="preserve"><value>Position</value></data>
+  <data name="Pkt_Col_Ultima" xml:space="preserve"><value>Last heard</value></data>
+  <data name="Pkt_Col_Datos" xml:space="preserve"><value>Data</value></data>
+  <data name="Pkt_Fuente_Radio" xml:space="preserve"><value>[RF] By radio</value></data>
+  <data name="Pkt_Fuente_Internet" xml:space="preserve"><value>[IS] By Internet</value></data>
+  <data name="Pkt_Fuente_Ambas" xml:space="preserve"><value>[RF+IS] Radio and Internet</value></data>
+  <data name="Pkt_Sin_Posicion" xml:space="preserve"><value>no position</value></data>
+  <data name="Pkt_Pos_Invalida" xml:space="preserve"><value>invalid position</value></data>
+  <data name="Pkt_MicE" xml:space="preserve"><value>Mic-E</value></data>
+  <data name="Pkt_Meteo" xml:space="preserve"><value>Weather: {0} °C, wind {1} km/h, humidity {2} %, pressure {3} hPa</value></data>
+  <data name="Pkt_Mapa_Sin" xml:space="preserve"><value>The map could not be loaded; the list still works.</value></data>
+  <data name="Pkt_Mon_Vacio" xml:space="preserve"><value>No frames yet. When the TNC delivers one it will appear here.</value></data>
+  <data name="Pkt_Mon_Filtro" xml:space="preserve"><value>Filter by text</value></data>
+  <data name="Pkt_Mon_Sentido" xml:space="preserve"><value>Direction</value></data>
+  <data name="Pkt_Mon_Todas" xml:space="preserve"><value>All</value></data>
+  <data name="Pkt_Mon_Rx" xml:space="preserve"><value>Received</value></data>
+  <data name="Pkt_Mon_Tx" xml:space="preserve"><value>Transmitted</value></data>
+  <data name="Pkt_Mon_Exportar" xml:space="preserve"><value>Export the log</value></data>
+  <data name="Pkt_Mon_Pausar" xml:space="preserve"><value>Pause</value></data>
+  <data name="Pkt_Mon_Reanudar" xml:space="preserve"><value>Resume</value></data>
+  <data name="Pkt_Col_Hora" xml:space="preserve"><value>Time (UTC)</value></data>
+  <data name="Pkt_Col_Sentido" xml:space="preserve"><value>Direction</value></data>
+  <data name="Pkt_Col_Trama" xml:space="preserve"><value>Frame</value></data>
+  <data name="Pkt_Sentido_RX" xml:space="preserve"><value>RX received</value></data>
+  <data name="Pkt_Sentido_TX" xml:space="preserve"><value>TX transmitted</value></data>
+  <data name="Pkt_Msg_Destinatario" xml:space="preserve"><value>Recipient (callsign or name)</value></data>
+  <data name="Pkt_Msg_Texto" xml:space="preserve"><value>Text (up to 67 characters)</value></data>
+  <data name="Pkt_Msg_Enviar" xml:space="preserve"><value>Send message</value></data>
+  <data name="Pkt_Msg_Salientes" xml:space="preserve"><value>Sent</value></data>
+  <data name="Pkt_Msg_Entrantes" xml:space="preserve"><value>Received</value></data>
+  <data name="Pkt_Msg_VacioSalientes" xml:space="preserve"><value>You have not sent any message yet.</value></data>
+  <data name="Pkt_Msg_VacioEntrantes" xml:space="preserve"><value>You have not received any message yet.</value></data>
+  <data name="Pkt_Msg_Marcar" xml:space="preserve"><value>Mark as read</value></data>
+  <data name="Pkt_Msg_Reintentar" xml:space="preserve"><value>Retry</value></data>
+  <data name="Pkt_Msg_Cancelar" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Pkt_Msg_Boletin" xml:space="preserve"><value>Bulletin</value></data>
+  <data name="Pkt_Msg_Nuevo" xml:space="preserve"><value>New message from {0}: {1}</value></data>
+  <data name="Pkt_Msg_Intentos" xml:space="preserve"><value>attempt {0} of {1}</value></data>
+  <data name="Pkt_Msg_Proximo" xml:space="preserve"><value>next retry: {0}</value></data>
+  <data name="Pkt_MsgEstado_Enviando" xml:space="preserve"><value>[...] Sending</value></data>
+  <data name="Pkt_MsgEstado_Confirmado" xml:space="preserve"><value>[OK] Confirmed</value></data>
+  <data name="Pkt_MsgEstado_SinConfirmar" xml:space="preserve"><value>[!] Unconfirmed</value></data>
+  <data name="Pkt_MsgEstado_Rechazado" xml:space="preserve"><value>[X] Rejected</value></data>
+  <data name="Pkt_MsgEstado_Cancelado" xml:space="preserve"><value>[-] Cancelled</value></data>
+  <data name="Pkt_MsgEstado_NoTransmitido" xml:space="preserve"><value>[!] Not transmitted</value></data>
+  <data name="Pkt_Err_destinatario_invalido" xml:space="preserve"><value>The recipient is not a valid APRS name (up to 9 characters).</value></data>
+  <data name="Pkt_Err_texto_vacio" xml:space="preserve"><value>The message is empty.</value></data>
+  <data name="Pkt_Tx_Activa" xml:space="preserve"><value>Transmission ON</value></data>
+  <data name="Pkt_Tx_Inactiva" xml:space="preserve"><value>Transmission off: the app only listens.</value></data>
+  <data name="Pkt_Tx_Activar" xml:space="preserve"><value>Turn transmission on</value></data>
+  <data name="Pkt_Tx_Desactivar" xml:space="preserve"><value>Turn transmission off</value></data>
+  <data name="Pkt_Tx_Acepto" xml:space="preserve"><value>I have read the legal notice for my region and accept it</value></data>
+  <data name="Pkt_Tx_Aviso_Region1" xml:space="preserve"><value>Transmitting over radio requires an amateur radio licence and complying with your country's rules: band, mode, power and, for beacons, digipeaters and iGates, the conditions set by your administration (in Region 1 each country sets them; check yours). You are responsible for what is transmitted with your callsign. The app limits the frame rate and logs everything, but it does not replace your responsibility.</value></data>
+  <data name="Pkt_Tx_Aviso_Region2" xml:space="preserve"><value>Transmitting over radio requires an amateur radio licence and complying with your country's rules: band, mode, power and, for beacons, digipeaters and iGates, the conditions set by your administration (in Region 2, for example the FCC in the United States or ISED in Canada; check yours). You are responsible for what is transmitted with your callsign. The app limits the frame rate and logs everything, but it does not replace your responsibility.</value></data>
+  <data name="Pkt_Tx_Aviso_Region3" xml:space="preserve"><value>Transmitting over radio requires an amateur radio licence and complying with your country's rules: band, mode, power and, for beacons, digipeaters and iGates, the conditions set by your administration (in Region 3 each country sets them; check yours). You are responsible for what is transmitted with your callsign. The app limits the frame rate and logs everything, but it does not replace your responsibility.</value></data>
+  <data name="Pkt_Tx_PttCoord" xml:space="preserve"><value>Ask the application's coordinator for PTT (clear it if your TNC drives its own PTT)</value></data>
+  <data name="Pkt_Tx_MaxMinuto" xml:space="preserve"><value>Maximum frames transmitted per minute</value></data>
+  <data name="Pkt_Tx_FueraBanda" xml:space="preserve"><value>I confirm I want to transmit even if the radio is outside my region's packet band plan</value></data>
+  <data name="Pkt_Tx_Reserva" xml:space="preserve"><value>Transmission reserved by {0}: beacon, digipeater and iGate paused.</value></data>
+  <data name="Pkt_Tx_Tramas" xml:space="preserve"><value>Frames transmitted in the last minute: {0}</value></data>
+  <data name="Pkt_Tx_PttActivo" xml:space="preserve"><value>Transmitting now</value></data>
+  <data name="Pkt_Tx_SoloEscucha" xml:space="preserve"><value>Transmission is off: no action on this page transmits.</value></data>
+  <data name="Pkt_Motivo_Desactivada" xml:space="preserve"><value>Transmission is off. Turn it on in the Transmission section.</value></data>
+  <data name="Pkt_Motivo_SinAvisoLegal" xml:space="preserve"><value>The legal notice for your region has not been accepted.</value></data>
+  <data name="Pkt_Motivo_SinIndicativo" xml:space="preserve"><value>Your callsign is missing from the station settings.</value></data>
+  <data name="Pkt_Motivo_FueraDeBanda" xml:space="preserve"><value>The radio is outside your region's packet band plan. Change frequency or explicitly confirm you want to transmit there.</value></data>
+  <data name="Pkt_Motivo_Reservada" xml:space="preserve"><value>Transmission is reserved by another function of the app.</value></data>
+  <data name="Pkt_Motivo_PttOcupado" xml:space="preserve"><value>Another client holds PTT right now.</value></data>
+  <data name="Pkt_Motivo_SinEnlace" xml:space="preserve"><value>There is no connection to the TNC.</value></data>
+  <data name="Pkt_Motivo_PttBloqueado" xml:space="preserve"><value>PTT lock mode is active.</value></data>
+  <data name="Pkt_Motivo_LimiteDeTasa" xml:space="preserve"><value>The frames-per-minute limit was reached; wait a moment.</value></data>
+  <data name="Pkt_Motivo_Error" xml:space="preserve"><value>Could not transmit.</value></data>
+  <data name="Pkt_Motivo_TramaInvalida" xml:space="preserve"><value>The frame is not valid.</value></data>
+  <data name="Pkt_Err_falta_aviso_legal" xml:space="preserve"><value>The legal notice must be confirmed to turn transmission on.</value></data>
+  <data name="Pkt_Err_sin_indicativo" xml:space="preserve"><value>Your callsign is missing.</value></data>
+  <data name="Pkt_Err_region_distinta" xml:space="preserve"><value>The confirmed region does not match the station's region.</value></data>
+  <data name="Pkt_Err_no_autorizado" xml:space="preserve"><value>Not authorised.</value></data>
+  <data name="Pkt_Err_configuracion_invalida" xml:space="preserve"><value>The settings are not valid: {0}</value></data>
+  <data name="Pkt_Err_espera_intervalo_minimo" xml:space="preserve"><value>The minimum interval since the last beacon has not passed yet.</value></data>
+  <data name="Pkt_Err_sin_posicion" xml:space="preserve"><value>There is no position: set the station locator or a fixed position in the beacon.</value></data>
+  <data name="Pkt_Err_baliza_no_activa" xml:space="preserve"><value>The beacon is not active.</value></data>
+  <data name="Pkt_Err_objeto_invalido" xml:space="preserve"><value>The object is not valid (name of 1 to 9 characters and a valid position).</value></data>
+  <data name="Pkt_Bal_Activa" xml:space="preserve"><value>Beacon on (only sends with transmission on)</value></data>
+  <data name="Pkt_Bal_Intervalo" xml:space="preserve"><value>Interval (minutes)</value></data>
+  <data name="Pkt_Bal_Minimo" xml:space="preserve"><value>Minimum interval (minutes)</value></data>
+  <data name="Pkt_Bal_Comentario" xml:space="preserve"><value>Comment</value></data>
+  <data name="Pkt_Bal_Simbolo" xml:space="preserve"><value>Symbol</value></data>
+  <data name="Pkt_Bal_Tabla" xml:space="preserve"><value>Symbol table (/ primary, \ alternate)</value></data>
+  <data name="Pkt_Bal_Ruta" xml:space="preserve"><value>Digipeater path</value></data>
+  <data name="Pkt_Bal_Destino" xml:space="preserve"><value>Destination (tocall)</value></data>
+  <data name="Pkt_Bal_Ssid" xml:space="preserve"><value>Own SSID (0 to 15)</value></data>
+  <data name="Pkt_Bal_Ambiguedad" xml:space="preserve"><value>Position precision</value></data>
+  <data name="Pkt_Bal_Ambiguedad_0" xml:space="preserve"><value>Exact</value></data>
+  <data name="Pkt_Bal_Ambiguedad_1" xml:space="preserve"><value>Reduced 1 (hundredths of a minute hidden)</value></data>
+  <data name="Pkt_Bal_Ambiguedad_2" xml:space="preserve"><value>Reduced 2 (tenths of a minute hidden)</value></data>
+  <data name="Pkt_Bal_Ambiguedad_3" xml:space="preserve"><value>Reduced 3 (minutes hidden)</value></data>
+  <data name="Pkt_Bal_Ambiguedad_4" xml:space="preserve"><value>Reduced 4 (degree only)</value></data>
+  <data name="Pkt_Bal_Comprimida" xml:space="preserve"><value>Compressed position (exact precision only)</value></data>
+  <data name="Pkt_Bal_Lat" xml:space="preserve"><value>Fixed latitude (empty: the station's)</value></data>
+  <data name="Pkt_Bal_Lon" xml:space="preserve"><value>Fixed longitude (empty: the station's)</value></data>
+  <data name="Pkt_Bal_Emitir" xml:space="preserve"><value>Send a beacon now</value></data>
+  <data name="Pkt_Bal_MinimoAplicado" xml:space="preserve"><value>The configured interval is below the minimum: the minimum of {0} minutes is applied.</value></data>
+  <data name="Pkt_Bal_Ultima" xml:space="preserve"><value>Last beacon: {0}</value></data>
+  <data name="Pkt_Bal_Proxima" xml:space="preserve"><value>Next beacon: {0}</value></data>
+  <data name="Pkt_Bal_Emitida" xml:space="preserve"><value>Beacon sent.</value></data>
+  <data name="Pkt_Dig_Activo" xml:space="preserve"><value>Digipeater on (relays other stations' frames; only sends with transmission on)</value></data>
+  <data name="Pkt_Dig_Aviso" xml:space="preserve"><value>A digipeater occupies everyone's frequency: turn it on only if your administration allows it, your station covers a useful area and you understand WIDEn-N paths. By default it only relays WIDE1-1 (fill-in), once, never repeating what was relayed in the last 30 s, with a per-minute limit.</value></data>
+  <data name="Pkt_Dig_Alias" xml:space="preserve"><value>Aliases to relay (comma separated, no SSID)</value></data>
+  <data name="Pkt_Dig_Ventana" xml:space="preserve"><value>Do not repeat within (seconds)</value></data>
+  <data name="Pkt_Dig_Limite" xml:space="preserve"><value>Maximum per minute</value></data>
+  <data name="Pkt_Dig_Stats" xml:space="preserve"><value>Relayed: {0}; ignored: {1}</value></data>
+  <data name="Pkt_Ig_Activo" xml:space="preserve"><value>iGate on</value></data>
+  <data name="Pkt_Ig_Aviso" xml:space="preserve"><value>The iGate passes what it hears over radio to the Internet and, towards the radio, only messages for stations heard here in the last 30 minutes. It needs Internet and your APRS-IS passcode, which is stored encrypted on this computer and is never shown or logged.</value></data>
+  <data name="Pkt_Ig_Passcode" xml:space="preserve"><value>APRS-IS passcode</value></data>
+  <data name="Pkt_Ig_Guardar" xml:space="preserve"><value>Save the passcode (encrypted)</value></data>
+  <data name="Pkt_Ig_Borrar" xml:space="preserve"><value>Delete the passcode</value></data>
+  <data name="Pkt_Ig_TieneCodigo" xml:space="preserve"><value>A passcode is saved.</value></data>
+  <data name="Pkt_Ig_SinCodigo" xml:space="preserve"><value>No passcode is saved.</value></data>
+  <data name="Pkt_Ig_Activar" xml:space="preserve"><value>Turn the iGate on</value></data>
+  <data name="Pkt_Ig_Desactivar" xml:space="preserve"><value>Turn the iGate off</value></data>
+  <data name="Pkt_Ig_Servidor" xml:space="preserve"><value>APRS-IS server</value></data>
+  <data name="Pkt_Ig_Puerto" xml:space="preserve"><value>Port</value></data>
+  <data name="Pkt_Ig_Ssid" xml:space="preserve"><value>iGate SSID (0 to 15)</value></data>
+  <data name="Pkt_Ig_Filtro" xml:space="preserve"><value>Server filter (Internet to radio)</value></data>
+  <data name="Pkt_Ig_InternetARadio" xml:space="preserve"><value>Pass Internet messages for stations heard here to radio</value></data>
+  <data name="Pkt_Ig_Ventana" xml:space="preserve"><value>A station is local if heard in the last (minutes)</value></data>
+  <data name="Pkt_Ig_Limite" xml:space="preserve"><value>Maximum per minute in each direction</value></data>
+  <data name="Pkt_Ig_Estado" xml:space="preserve"><value>iGate {0}; passed to Internet: {1}; to radio: {2}</value></data>
+  <data name="Pkt_Ig_Conectado" xml:space="preserve"><value>connected</value></data>
+  <data name="Pkt_Ig_Desconectado" xml:space="preserve"><value>disconnected</value></data>
+  <data name="Pkt_Err_sin_credenciales" xml:space="preserve"><value>Save your APRS-IS passcode first.</value></data>
+  <data name="Pkt_Err_sin_internet" xml:space="preserve"><value>There is no connection to APRS-IS: the iGate needs Internet and was not turned on.</value></data>
+  <data name="Pkt_Err_credenciales_rechazadas" xml:space="preserve"><value>The server rejected the credentials.</value></data>
+  <data name="Pkt_Err_credenciales_invalidas" xml:space="preserve"><value>The callsign is missing or the passcode is not a valid number.</value></data>
+  <data name="Pkt_Dw_Ayuda" xml:space="preserve"><value>Direwolf is a third-party program (GPL licence) that you install: this app neither includes nor downloads it. Enter the path of your executable and the app will launch it with a generated configuration, watch its output and close it with the app. If you prefer a Direwolf you already run, leave the path empty and connect over KISS or AGW.</value></data>
+  <data name="Pkt_Dw_Ruta" xml:space="preserve"><value>Direwolf executable path</value></data>
+  <data name="Pkt_Dw_Entrada" xml:space="preserve"><value>Audio input device</value></data>
+  <data name="Pkt_Dw_Salida" xml:space="preserve"><value>Audio output device</value></data>
+  <data name="Pkt_Dw_AudioAviso" xml:space="preserve"><value>An audio device can only be opened by one application at a time: with Direwolf, do not use it in another program too.</value></data>
+  <data name="Pkt_Dw_MetodoPtt" xml:space="preserve"><value>Direwolf PTT</value></data>
+  <data name="Pkt_Dw_Ptt_Ninguno" xml:space="preserve"><value>None (handled elsewhere)</value></data>
+  <data name="Pkt_Dw_Ptt_Serie" xml:space="preserve"><value>RTS line of a serial port</value></data>
+  <data name="Pkt_Dw_Ptt_Rigctld" xml:space="preserve"><value>Through rigctld</value></data>
+  <data name="Pkt_Dw_PuertoPtt" xml:space="preserve"><value>PTT serial port</value></data>
+  <data name="Pkt_Dw_Rigctld" xml:space="preserve"><value>rigctld address (host:port)</value></data>
+  <data name="Pkt_Dw_Iniciar" xml:space="preserve"><value>Start Direwolf</value></data>
+  <data name="Pkt_Dw_Detener" xml:space="preserve"><value>Stop Direwolf</value></data>
+  <data name="Pkt_Dw_Estado_Detenido" xml:space="preserve"><value>Stopped</value></data>
+  <data name="Pkt_Dw_Estado_Iniciando" xml:space="preserve"><value>Starting</value></data>
+  <data name="Pkt_Dw_Estado_EnMarcha" xml:space="preserve"><value>Running</value></data>
+  <data name="Pkt_Dw_Estado_DetenidoPorBucle" xml:space="preserve"><value>Stopped: it crashed several times in a row and restarts were cut</value></data>
+  <data name="Pkt_Dw_Estado_RutaInvalida" xml:space="preserve"><value>The path is not valid</value></data>
+  <data name="Pkt_Dw_Salida_Titulo" xml:space="preserve"><value>Recent Direwolf output</value></data>
+  <data name="Pkt_Err_ruta_vacia" xml:space="preserve"><value>Enter the Direwolf executable path.</value></data>
+  <data name="Pkt_Err_ruta_inexistente" xml:space="preserve"><value>The path does not exist (use a full path to a file).</value></data>
+  <data name="Pkt_Err_ruta_no_ejecutable" xml:space="preserve"><value>The path is not a valid Direwolf executable.</value></data>
+  <data name="Pkt_Err_ya_en_marcha" xml:space="preserve"><value>Direwolf is already running.</value></data>
+  <data name="Pkt_Err_error" xml:space="preserve"><value>Could not start Direwolf.</value></data>
+  <data name="Pkt_Cap_Ayuda" xml:space="preserve"><value>Paste APRS frames (one per line, for example EA4ABC-9&gt;APRS,WIDE1-1:!4025.00N/00341.00W&gt;Test) or the content of an exported log, and they will be replayed as if they arrived by radio, with their original timing. It transmits nothing and needs no radio.</value></data>
+  <data name="Pkt_Cap_Texto" xml:space="preserve"><value>Capture</value></data>
+  <data name="Pkt_Cap_Velocidad" xml:space="preserve"><value>Speed (1 = real time)</value></data>
+  <data name="Pkt_Cap_Reproducir" xml:space="preserve"><value>Replay</value></data>
+  <data name="Pkt_Cap_Detener" xml:space="preserve"><value>Stop</value></data>
+  <data name="Pkt_Cap_Ejemplo" xml:space="preserve"><value>Insert an example</value></data>
+  <data name="Pkt_Cap_Estado" xml:space="preserve"><value>{0} of {1} frames; {2} lines skipped as invalid.</value></data>
+  <data name="Pkt_Cap_Iniciada" xml:space="preserve"><value>Replay started: {0} frames, {1} lines skipped.</value></data>
+  <data name="Pkt_Err_captura_vacia" xml:space="preserve"><value>Paste the capture first.</value></data>
+  <data name="Pkt_Err_captura_demasiado_grande" xml:space="preserve"><value>The capture is too large (maximum 1 MB).</value></data>
+  <data name="Pkt_Err_captura_sin_tramas_validas" xml:space="preserve"><value>The capture has no valid frames.</value></data>
+  <data name="Pkt_Err_reproduccion_en_curso" xml:space="preserve"><value>A replay is already running.</value></data>
+  <data name="Pkt_Obj_Nombre" xml:space="preserve"><value>Object name (up to 9 characters)</value></data>
+  <data name="Pkt_Obj_Lat" xml:space="preserve"><value>Latitude</value></data>
+  <data name="Pkt_Obj_Lon" xml:space="preserve"><value>Longitude</value></data>
+  <data name="Pkt_Obj_Comentario" xml:space="preserve"><value>Comment</value></data>
+  <data name="Pkt_Obj_Vivo" xml:space="preserve"><value>Active (clear to remove it)</value></data>
+  <data name="Pkt_Obj_Enviar" xml:space="preserve"><value>Transmit the object</value></data>
+  <data name="Pkt_Obj_Estado" xml:space="preserve"><value>Status text</value></data>
+  <data name="Pkt_Obj_EnviarEstado" xml:space="preserve"><value>Transmit the status</value></data>
+  <data name="Pkt_Obj_Transmitido" xml:space="preserve"><value>Transmitted.</value></data>
+  <data name="Pkt_Obj_Oidos" xml:space="preserve"><value>Heard objects</value></data>
+  <data name="Pkt_Obj_Vacio" xml:space="preserve"><value>No object has been heard yet.</value></data>
+  <data name="Pkt_Cap_EjemploTexto" xml:space="preserve"><value>EA4XYZ-9&gt;APRS,WIDE1-1*:!4025.00N/00341.00W&gt;Mobile test
+EA1ABC&gt;APRS,WIDE1-1,WIDE2-1*:=4130.50N/00540.25W-Home in Salamanca
+EA4XYZ-9&gt;APRS:&gt;On the road
+EA3QRP-7&gt;APRS,WIDE2-1*:@092345z4120.10N/00210.20E_090/005g010t068r000p000P000h55b10132
+EA1ABC&gt;APRS::EA4XYZ-9 :Hello from the test{1</value></data>
+  <data name="Titulo_Sdr" xml:space="preserve"><value>SDR: virtual receivers</value></data>
+  <data name="Nav_Sdr" xml:space="preserve"><value>SDR</value></data>
+  <data name="Sdr_Cargando" xml:space="preserve"><value>Loading...</value></data>
+  <data name="Sdr_ErrorCarga" xml:space="preserve"><value>Could not load the SDR status. Check that the Service is running.</value></data>
+  <data name="Sdr_Reintentar" xml:space="preserve"><value>Retry</value></data>
+  <data name="Sdr_Si" xml:space="preserve"><value>Yes</value></data>
+  <data name="Sdr_No" xml:space="preserve"><value>No</value></data>
+  <data name="Sdr_Ayuda_Titulo" xml:space="preserve"><value>What is this and how to use it</value></data>
+  <data name="Sdr_Ayuda_Texto" xml:space="preserve"><value>Choose a signal source (a connected receiver, one over the network, a recording or the hardware-free demo mode), click a signal on the spectrum to create a virtual receiver and adjust mode, width, squelch and automatic gain. You can run several receivers at once, record the signal or the audio, scan a range and share the receiver with guests with limits and revocation. Receive only: this panel never transmits.</value></data>
+  <data name="Sdr_Sec_Fuente" xml:space="preserve"><value>Signal source</value></data>
+  <data name="Sdr_Sec_Espectro" xml:space="preserve"><value>Spectrum and waterfall</value></data>
+  <data name="Sdr_Sec_Receptores" xml:space="preserve"><value>Virtual receivers</value></data>
+  <data name="Sdr_Sec_Grabacion" xml:space="preserve"><value>Recording and playback</value></data>
+  <data name="Sdr_Sec_Memorias" xml:space="preserve"><value>Memories and scanning</value></data>
+  <data name="Sdr_Sec_Compartir" xml:space="preserve"><value>Share over the web</value></data>
+  <data name="Sdr_Sec_Avisos" xml:space="preserve"><value>Notices</value></data>
+  <data name="Sdr_Vacio_Titulo" xml:space="preserve"><value>No signal source</value></data>
+  <data name="Sdr_Vacio_Texto" xml:space="preserve"><value>Connect a receiver (SoapySDR, rtl_tcp, TCI, HPSDR), open a recording or try the demo mode to see the spectrum and listen.</value></data>
+  <data name="Sdr_Estado_Desconectada" xml:space="preserve"><value>[ ] Disconnected</value></data>
+  <data name="Sdr_Estado_Conectando" xml:space="preserve"><value>[...] Connecting</value></data>
+  <data name="Sdr_Estado_Activa" xml:space="preserve"><value>[OK] Active</value></data>
+  <data name="Sdr_Estado_Reintentando" xml:space="preserve"><value>[...] Retrying</value></data>
+  <data name="Sdr_Estado_Error" xml:space="preserve"><value>[X] Error</value></data>
+  <data name="Sdr_Estado_Finalizada" xml:space="preserve"><value>[ ] Finished</value></data>
+  <data name="Sdr_Estado_Pausada" xml:space="preserve"><value>[||] Paused</value></data>
+  <data name="Sdr_Fuente_Tipo" xml:space="preserve"><value>Source type</value></data>
+  <data name="Sdr_Fuente_Sintetica" xml:space="preserve"><value>Demo mode (no hardware)</value></data>
+  <data name="Sdr_Fuente_Soapy" xml:space="preserve"><value>SoapySDR (connected receiver)</value></data>
+  <data name="Sdr_Fuente_RtlTcp" xml:space="preserve"><value>rtl_tcp (RTL-SDR over network)</value></data>
+  <data name="Sdr_Fuente_ProcesoExterno" xml:space="preserve"><value>External program (rtl_sdr, rx_sdr...)</value></data>
+  <data name="Sdr_Fuente_Tci" xml:space="preserve"><value>TCI (ExpertSDR and compatibles)</value></data>
+  <data name="Sdr_Fuente_Hpsdr" xml:space="preserve"><value>HPSDR (protocol 1)</value></data>
+  <data name="Sdr_Fuente_Archivo" xml:space="preserve"><value>Recording file</value></data>
+  <data name="Sdr_Fuente_Host" xml:space="preserve"><value>Host or IP</value></data>
+  <data name="Sdr_Fuente_Puerto" xml:space="preserve"><value>Port</value></data>
+  <data name="Sdr_Fuente_Dispositivo" xml:space="preserve"><value>SoapySDR device</value></data>
+  <data name="Sdr_Fuente_Ruta" xml:space="preserve"><value>File path</value></data>
+  <data name="Sdr_Fuente_Ejecutable" xml:space="preserve"><value>External program</value></data>
+  <data name="Sdr_Fuente_Tasa" xml:space="preserve"><value>Sample rate (Hz)</value></data>
+  <data name="Sdr_Fuente_Frecuencia" xml:space="preserve"><value>Centre frequency (Hz)</value></data>
+  <data name="Sdr_Fuente_Ganancia" xml:space="preserve"><value>Gain (dB)</value></data>
+  <data name="Sdr_Fuente_Ppm" xml:space="preserve"><value>Oscillator offset (ppm)</value></data>
+  <data name="Sdr_Fuente_Conversor" xml:space="preserve"><value>Converter oscillator (Hz)</value></data>
+  <data name="Sdr_Btn_Conectar" xml:space="preserve"><value>Connect</value></data>
+  <data name="Sdr_Btn_Desconectar" xml:space="preserve"><value>Disconnect</value></data>
+  <data name="Sdr_Btn_Aplicar" xml:space="preserve"><value>Apply</value></data>
+  <data name="Sdr_Espectro_Alt" xml:space="preserve"><value>Receiver spectrum. Left and right arrows change the active receiver frequency; Enter creates a receiver at the centre.</value></data>
+  <data name="Sdr_Espectro_Lectura" xml:space="preserve"><value>Receiver {0}: {1} MHz, mode {2}</value></data>
+  <data name="Sdr_Espectro_SinSenal" xml:space="preserve"><value>Waiting for spectrum from the source...</value></data>
+  <data name="Sdr_Carga" xml:space="preserve"><value>Machine load: {0}%. Lost samples: {1}.</value></data>
+  <data name="Sdr_EspectroReducido" xml:space="preserve"><value>Spectrum resolution reduced due to load.</value></data>
+  <data name="Sdr_Rx_Nuevo" xml:space="preserve"><value>New receiver at the centre</value></data>
+  <data name="Sdr_Rx_Vacio" xml:space="preserve"><value>No virtual receivers. Click a signal on the spectrum to create one.</value></data>
+  <data name="Sdr_Rx_Frecuencia" xml:space="preserve"><value>Frequency (Hz)</value></data>
+  <data name="Sdr_Rx_Modo" xml:space="preserve"><value>Mode</value></data>
+  <data name="Sdr_Rx_Ancho" xml:space="preserve"><value>Filter width (Hz)</value></data>
+  <data name="Sdr_Rx_Volumen" xml:space="preserve"><value>Volume (dB)</value></data>
+  <data name="Sdr_Rx_Silenciador" xml:space="preserve"><value>Squelch</value></data>
+  <data name="Sdr_Rx_Umbral" xml:space="preserve"><value>Threshold (dBFS)</value></data>
+  <data name="Sdr_Rx_Agc" xml:space="preserve"><value>Automatic gain control</value></data>
+  <data name="Sdr_Rx_Nr" xml:space="preserve"><value>Noise reduction</value></data>
+  <data name="Sdr_Rx_Nb" xml:space="preserve"><value>Noise blanker</value></data>
+  <data name="Sdr_Rx_Notch" xml:space="preserve"><value>Notch (Hz, 0 = off)</value></data>
+  <data name="Sdr_Rx_Escuchar" xml:space="preserve"><value>Listen</value></data>
+  <data name="Sdr_Rx_Decodificar" xml:space="preserve"><value>Send to decoder</value></data>
+  <data name="Sdr_Rx_ModoDec" xml:space="preserve"><value>Digital mode</value></data>
+  <data name="Sdr_Rx_GrabarAudio" xml:space="preserve"><value>Record audio</value></data>
+  <data name="Sdr_Rx_Eliminar" xml:space="preserve"><value>Remove receiver</value></data>
+  <data name="Sdr_Rx_Nivel" xml:space="preserve"><value>Level {0} dBFS</value></data>
+  <data name="Sdr_Rx_Abierto" xml:space="preserve"><value>[OPEN]</value></data>
+  <data name="Sdr_Rx_Cerrado" xml:space="preserve"><value>[SQUELCHED]</value></data>
+  <data name="Sdr_Modo_Am" xml:space="preserve"><value>AM</value></data>
+  <data name="Sdr_Modo_FmEstrecha" xml:space="preserve"><value>Narrow FM</value></data>
+  <data name="Sdr_Modo_FmAncha" xml:space="preserve"><value>Wide FM</value></data>
+  <data name="Sdr_Modo_Usb" xml:space="preserve"><value>USB</value></data>
+  <data name="Sdr_Modo_Lsb" xml:space="preserve"><value>LSB</value></data>
+  <data name="Sdr_Modo_Cw" xml:space="preserve"><value>CW</value></data>
+  <data name="Sdr_Rx_Creado" xml:space="preserve"><value>Receiver created.</value></data>
+  <data name="Sdr_Rx_Eliminado" xml:space="preserve"><value>Receiver removed.</value></data>
+  <data name="Sdr_Grab_Formato" xml:space="preserve"><value>Format</value></data>
+  <data name="Sdr_Formato_SigMf" xml:space="preserve"><value>SigMF (open)</value></data>
+  <data name="Sdr_Formato_Wav" xml:space="preserve"><value>WAV (compatibility)</value></data>
+  <data name="Sdr_Grab_Estimar" xml:space="preserve"><value>Estimate space</value></data>
+  <data name="Sdr_Grab_Estimacion" xml:space="preserve"><value>One hour takes {0} GB; free {1} GB. {2}</value></data>
+  <data name="Sdr_Grab_Alcanza" xml:space="preserve"><value>Enough for one hour.</value></data>
+  <data name="Sdr_Grab_NoAlcanza" xml:space="preserve"><value>Not enough for one hour.</value></data>
+  <data name="Sdr_Grab_Grabar" xml:space="preserve"><value>Record signal</value></data>
+  <data name="Sdr_Grab_Detener" xml:space="preserve"><value>Stop recording</value></data>
+  <data name="Sdr_Grab_Grabando" xml:space="preserve"><value>[REC] Recording to {0}</value></data>
+  <data name="Sdr_Grab_Cerrada" xml:space="preserve"><value>Recording closed ({0} samples).</value></data>
+  <data name="Sdr_Circular_Segundos" xml:space="preserve"><value>Circular history (seconds, 0 = off)</value></data>
+  <data name="Sdr_Circular_Guardar" xml:space="preserve"><value>Save the last part</value></data>
+  <data name="Sdr_Circular_Activo" xml:space="preserve"><value>Circular history of {0} s</value></data>
+  <data name="Sdr_Circular_Guardado" xml:space="preserve"><value>Saved: {0} samples.</value></data>
+  <data name="Sdr_Repro_Pausa" xml:space="preserve"><value>Pause</value></data>
+  <data name="Sdr_Repro_Reanudar" xml:space="preserve"><value>Resume</value></data>
+  <data name="Sdr_Repro_Posicion" xml:space="preserve"><value>Position (s)</value></data>
+  <data name="Sdr_Repro_Saltar" xml:space="preserve"><value>Seek</value></data>
+  <data name="Sdr_Repro_Incompleto" xml:space="preserve"><value>The file was incomplete: playing as far as it is valid.</value></data>
+  <data name="Sdr_Mem_Nombre" xml:space="preserve"><value>Memory name</value></data>
+  <data name="Sdr_Mem_Guardar" xml:space="preserve"><value>Save memory of the active receiver</value></data>
+  <data name="Sdr_Mem_Vacio" xml:space="preserve"><value>No memories.</value></data>
+  <data name="Sdr_Mem_Aplicar" xml:space="preserve"><value>Tune</value></data>
+  <data name="Sdr_Mem_Borrar" xml:space="preserve"><value>Delete</value></data>
+  <data name="Sdr_Mem_Exportar" xml:space="preserve"><value>Export (CSV)</value></data>
+  <data name="Sdr_Mem_Importar" xml:space="preserve"><value>Import (JSON or CSV)</value></data>
+  <data name="Sdr_Mem_Importadas" xml:space="preserve"><value>Imported {0}, rejected {1}.</value></data>
+  <data name="Sdr_Scan_Desde" xml:space="preserve"><value>From (Hz)</value></data>
+  <data name="Sdr_Scan_Hasta" xml:space="preserve"><value>To (Hz)</value></data>
+  <data name="Sdr_Scan_Paso" xml:space="preserve"><value>Step (Hz)</value></data>
+  <data name="Sdr_Scan_Umbral" xml:space="preserve"><value>Threshold (dBFS)</value></data>
+  <data name="Sdr_Scan_Iniciar" xml:space="preserve"><value>Scan</value></data>
+  <data name="Sdr_Scan_Detener" xml:space="preserve"><value>Stop scanning</value></data>
+  <data name="Sdr_Comp_Etiqueta" xml:space="preserve"><value>Guest name</value></data>
+  <data name="Sdr_Comp_Minutos" xml:space="preserve"><value>Validity (minutes)</value></data>
+  <data name="Sdr_Comp_Oyentes" xml:space="preserve"><value>Simultaneous listeners</value></data>
+  <data name="Sdr_Comp_Crear" xml:space="preserve"><value>Create invitation</value></data>
+  <data name="Sdr_Comp_Token" xml:space="preserve"><value>Invitation token (shown only once; copy it now):</value></data>
+  <data name="Sdr_Comp_Vacio" xml:space="preserve"><value>No active invitations.</value></data>
+  <data name="Sdr_Comp_Revocar" xml:space="preserve"><value>Revoke</value></data>
+  <data name="Sdr_Comp_Expulsar" xml:space="preserve"><value>Remove</value></data>
+  <data name="Sdr_Comp_Invitados" xml:space="preserve"><value>Connected guests: {0}</value></data>
+  <data name="Sdr_Comp_Bandas" xml:space="preserve"><value>By default only the amateur bands of your region are shared.</value></data>
+  <data name="Sdr_Comp_Ampliar" xml:space="preserve"><value>Also share non-amateur bands (I read and accept the legal notice)</value></data>
+  <data name="Sdr_Comp_Revocada" xml:space="preserve"><value>Invitation revoked; sessions closed: {0}.</value></data>
+  <data name="Sdr_Comp_NoDisponible" xml:space="preserve"><value>Guest sharing paused: station not available.</value></data>
+  <data name="Sdr_Aviso_Error" xml:space="preserve"><value>Error: {0}</value></data>
+  <data name="Sdr_Aviso_Senal" xml:space="preserve"><value>Signal found.</value></data>
+  <data name="HX_Nav_Calculadoras" xml:space="preserve"><value>Antenna calculators</value></data>
+  <data name="HX_Nav_Memorias" xml:space="preserve"><value>Radio memories</value></data>
+  <data name="HX_Nav_Externas" xml:space="preserve"><value>External tools</value></data>
+  <data name="Nav_EstacionCompartida" xml:space="preserve"><value>Shared station</value></data>
+  <data name="Estl_Titulo" xml:space="preserve"><value>Shared station (home PC)</value></data>
+  <data name="Estl_Intro" xml:space="preserve"><value>From here you approve who is going to transmit (in strict mode this is the only way), block people, cut access for everyone and take the radio. It works without internet.</value></data>
+  <data name="Estl_Msg_SinConexion" xml:space="preserve"><value>There is no connection to the Service.</value></data>
+  <data name="Estl_Msg_Hecho" xml:space="preserve"><value>Done.</value></data>
+  <data name="Estl_Msg_Error" xml:space="preserve"><value>The action could not be completed.</value></data>
+  <data name="Estl_Msg_FirmaInvalida" xml:space="preserve"><value>The stored policy does not have a valid signature: it was discarded and nobody else can use the station until the web delivers a new one.</value></data>
+  <data name="Estl_Estado_Compartida" xml:space="preserve"><value>Shared</value></data>
+  <data name="Estl_Estado_NoCompartida" xml:space="preserve"><value>Not shared</value></data>
+  <data name="Estl_Estado_Estricto" xml:space="preserve"><value>Strict mode</value></data>
+  <data name="Estl_Estado_NoEstricto" xml:space="preserve"><value>Strict mode off</value></data>
+  <data name="Estl_Estado_CorteActivo" xml:space="preserve"><value>Web cut-off active</value></data>
+  <data name="Estl_Estado_CorteLocal" xml:space="preserve"><value>Local cut-off active</value></data>
+  <data name="Estl_Estado_Presente" xml:space="preserve"><value>Owner present</value></data>
+  <data name="Estl_Estado_Ausente" xml:space="preserve"><value>Owner absent</value></data>
+  <data name="Estl_Turno_Titulo" xml:space="preserve"><value>Transmit turn</value></data>
+  <data name="Estl_Turno_Titular" xml:space="preserve"><value>Holder:</value></data>
+  <data name="Estl_Turno_Cola" xml:space="preserve"><value>In queue:</value></data>
+  <data name="Estl_Turno_Libre" xml:space="preserve"><value>free</value></data>
+  <data name="Estl_Turno_Suspendido" xml:space="preserve"><value>suspended</value></data>
+  <data name="Estl_Corte_Cortar" xml:space="preserve"><value>Cut access for everyone</value></data>
+  <data name="Estl_Corte_Levantar" xml:space="preserve"><value>Lift the local cut-off</value></data>
+  <data name="Estl_Confirmar_Corte" xml:space="preserve"><value>PTT will be released and all third parties removed. Cut?</value></data>
+  <data name="Estl_Radio_Tomar" xml:space="preserve"><value>Take the radio</value></data>
+  <data name="Estl_Radio_Devolver" xml:space="preserve"><value>Give the radio back</value></data>
+  <data name="Estl_Pendientes_Titulo" xml:space="preserve"><value>Pending approval</value></data>
+  <data name="Estl_Pendientes_Ayuda" xml:space="preserve"><value>Approving freezes the permissions and declared licence the web shows now. If the web widens them later you must approve again.</value></data>
+  <data name="Estl_Pendientes_Vacio" xml:space="preserve"><value>Nobody is waiting for your approval.</value></data>
+  <data name="Estl_Miembros_Titulo" xml:space="preserve"><value>Members</value></data>
+  <data name="Estl_Miembros_Vacio" xml:space="preserve"><value>The policy has no members yet.</value></data>
+  <data name="Estl_Bloqueados_Titulo" xml:space="preserve"><value>Blocked on this computer</value></data>
+  <data name="Estl_Bloqueados_Vacio" xml:space="preserve"><value>Nobody is blocked locally.</value></data>
+  <data name="Estl_Aprobar" xml:space="preserve"><value>Approve</value></data>
+  <data name="Estl_Retirar" xml:space="preserve"><value>Withdraw approval</value></data>
+  <data name="Estl_Bloquear" xml:space="preserve"><value>Block</value></data>
+  <data name="Estl_Desbloquear" xml:space="preserve"><value>Unblock</value></data>
+  <data name="Estl_Conectado" xml:space="preserve"><value>connected</value></data>
+  <data name="Estl_Permisos" xml:space="preserve"><value>permissions:</value></data>
+  <data name="Tema_SalaNocturna" xml:space="preserve"><value>Night room</value></data>
+  <data name="Tema_SalaNocturna_Descripcion" xml:space="preserve"><value>Only dim red tones to preserve night vision at the station or in the field. No whites or blues.</value></data>
+  <data name="Tema_Proyector" xml:space="preserve"><value>Projector</value></data>
+  <data name="Tema_Proyector_Descripcion" xml:space="preserve"><value>High-brightness light theme with 25 % larger text, for club demonstrations and distant screens.</value></data>
 </root>

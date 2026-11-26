@@ -1,0 +1,183 @@
+@{
+    ViewData["Title"] = L["Titulo_Sdr"].Value;
+    ViewData["Seccion"] = "Sdr";
+}
+
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@L["Titulo_Sdr"]</h2>
+    </div>
+    <div class="pagina-panel-body panel-sdr" id="sdr-raiz">
+        <partial name="~/Views/Paneles/_SdrTextos.cshtml" />
+
+        <details class="sdr-ayuda">
+            <summary>@L["Sdr_Ayuda_Titulo"]</summary>
+            <p>@L["Sdr_Ayuda_Texto"]</p>
+        </details>
+
+        <div id="sdr-mensaje" class="ra-estado ra-estado--info sdr-mensaje" role="status" aria-live="polite" hidden></div>
+
+        <section class="sdr-seccion" aria-labelledby="sdr-h-fuente">
+            <h3 id="sdr-h-fuente">@L["Sdr_Sec_Fuente"]</h3>
+            <p id="sdr-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite">@L["Sdr_Cargando"]</p>
+            <p id="sdr-motivo" class="sdr-nota" aria-live="polite"></p>
+            <p id="sdr-carga" class="sdr-nota"></p>
+            <div id="sdr-vacio" class="sdr-vacio" hidden>
+                <strong>@L["Sdr_Vacio_Titulo"]</strong>
+                <p>@L["Sdr_Vacio_Texto"]</p>
+            </div>
+            <div class="sdr-formulario">
+                <label for="sdr-tipo">@L["Sdr_Fuente_Tipo"]</label>
+                <select id="sdr-tipo" class="form-select form-select-sm">
+                    <option value="Sintetica">@L["Sdr_Fuente_Sintetica"]</option>
+                    <option value="Soapy">@L["Sdr_Fuente_Soapy"]</option>
+                    <option value="RtlTcp">@L["Sdr_Fuente_RtlTcp"]</option>
+                    <option value="ProcesoExterno">@L["Sdr_Fuente_ProcesoExterno"]</option>
+                    <option value="Tci">@L["Sdr_Fuente_Tci"]</option>
+                    <option value="Hpsdr">@L["Sdr_Fuente_Hpsdr"]</option>
+                    <option value="Archivo">@L["Sdr_Fuente_Archivo"]</option>
+                </select>
+                <label for="sdr-host" data-grupo="red">@L["Sdr_Fuente_Host"]</label>
+                <input type="text" id="sdr-host" data-grupo="red" class="form-control form-control-sm" maxlength="253" autocomplete="off" />
+                <label for="sdr-puerto" data-grupo="red">@L["Sdr_Fuente_Puerto"]</label>
+                <input type="number" id="sdr-puerto" data-grupo="red" class="form-control form-control-sm" min="1" max="65535" />
+                <label for="sdr-dispositivo" data-grupo="soapy">@L["Sdr_Fuente_Dispositivo"]</label>
+                <input type="text" id="sdr-dispositivo" data-grupo="soapy" class="form-control form-control-sm" value="driver=rtlsdr" maxlength="200" autocomplete="off" />
+                <label for="sdr-ruta" data-grupo="archivo">@L["Sdr_Fuente_Ruta"]</label>
+                <input type="text" id="sdr-ruta" data-grupo="archivo" class="form-control form-control-sm" maxlength="500" autocomplete="off" />
+                <label for="sdr-ejecutable" data-grupo="proceso">@L["Sdr_Fuente_Ejecutable"]</label>
+                <input type="text" id="sdr-ejecutable" data-grupo="proceso" class="form-control form-control-sm" maxlength="500" autocomplete="off" />
+                <label for="sdr-tasa" data-grupo="radio">@L["Sdr_Fuente_Tasa"]</label>
+                <input type="number" id="sdr-tasa" data-grupo="radio" class="form-control form-control-sm" min="8000" max="20000000" />
+                <label for="sdr-frecuencia" data-grupo="radio">@L["Sdr_Fuente_Frecuencia"]</label>
+                <input type="number" id="sdr-frecuencia" data-grupo="radio" class="form-control form-control-sm" min="1000" value="7100000" />
+                <label for="sdr-ganancia" data-grupo="radio">@L["Sdr_Fuente_Ganancia"]</label>
+                <input type="number" id="sdr-ganancia" data-grupo="radio" class="form-control form-control-sm" min="0" max="100" value="30" />
+                <label for="sdr-ppm">@L["Sdr_Fuente_Ppm"]</label>
+                <input type="number" id="sdr-ppm" class="form-control form-control-sm" min="-500" max="500" step="0.1" value="0" />
+                <label for="sdr-conversor">@L["Sdr_Fuente_Conversor"]</label>
+                <input type="number" id="sdr-conversor" class="form-control form-control-sm" value="0" />
+                <div class="sdr-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="sdr-btn-conectar">@L["Sdr_Btn_Conectar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="sdr-btn-desconectar">@L["Sdr_Btn_Desconectar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="sdr-btn-aplicar">@L["Sdr_Btn_Aplicar"]</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="sdr-seccion" aria-labelledby="sdr-h-espectro">
+            <h3 id="sdr-h-espectro">@L["Sdr_Sec_Espectro"]</h3>
+            <p id="sdr-lectura" class="sdr-lectura" role="status" aria-live="polite"></p>
+            <div class="sdr-lienzos">
+                <canvas id="sdr-espectro" class="sdr-canvas-espectro" tabindex="0" role="img" aria-label="@L["Sdr_Espectro_Alt"]" width="1024" height="180"></canvas>
+                <canvas id="sdr-waterfall" class="sdr-canvas-waterfall" aria-hidden="true" width="1024" height="220"></canvas>
+            </div>
+            <p id="sdr-espectro-vacio" class="sdr-nota">@L["Sdr_Espectro_SinSenal"]</p>
+        </section>
+
+        <section class="sdr-seccion" aria-labelledby="sdr-h-rx">
+            <h3 id="sdr-h-rx">@L["Sdr_Sec_Receptores"]</h3>
+            <button type="button" class="btn btn-sm btn-outline-primary" id="sdr-btn-nuevo-rx">@L["Sdr_Rx_Nuevo"]</button>
+            <p id="sdr-rx-vacio" class="sdr-nota">@L["Sdr_Rx_Vacio"]</p>
+            <div id="sdr-receptores" class="sdr-receptores"></div>
+        </section>
+
+        <section class="sdr-seccion" aria-labelledby="sdr-h-grab">
+            <h3 id="sdr-h-grab">@L["Sdr_Sec_Grabacion"]</h3>
+            <div class="sdr-formulario">
+                <label for="sdr-formato">@L["Sdr_Grab_Formato"]</label>
+                <select id="sdr-formato" class="form-select form-select-sm"><option value="SigMf">@L["Sdr_Formato_SigMf"]</option><option value="Wav">@L["Sdr_Formato_Wav"]</option></select>
+                <div class="sdr-botones">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="sdr-btn-estimar">@L["Sdr_Grab_Estimar"]</button>
+                    <button type="button" class="btn btn-sm btn-danger" id="sdr-btn-grabar">@L["Sdr_Grab_Grabar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="sdr-btn-detener-grab">@L["Sdr_Grab_Detener"]</button>
+                </div>
+                <label for="sdr-circular">@L["Sdr_Circular_Segundos"]</label>
+                <input type="number" id="sdr-circular" class="form-control form-control-sm" min="0" max="600" value="0" />
+                <div class="sdr-botones">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="sdr-btn-circular">@L["Sdr_Btn_Aplicar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="sdr-btn-guardar-ultimo">@L["Sdr_Circular_Guardar"]</button>
+                </div>
+            </div>
+            <p id="sdr-grab-estado" class="sdr-nota" aria-live="polite"></p>
+            <div id="sdr-repro" class="sdr-formulario" hidden>
+                <div class="sdr-botones">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="sdr-btn-pausa">@L["Sdr_Repro_Pausa"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="sdr-btn-reanudar">@L["Sdr_Repro_Reanudar"]</button>
+                </div>
+                <label for="sdr-posicion">@L["Sdr_Repro_Posicion"]</label>
+                <input type="number" id="sdr-posicion" class="form-control form-control-sm" min="0" value="0" />
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="sdr-btn-saltar">@L["Sdr_Repro_Saltar"]</button>
+                <p id="sdr-repro-info" class="sdr-nota"></p>
+            </div>
+        </section>
+
+        <section class="sdr-seccion" aria-labelledby="sdr-h-mem">
+            <h3 id="sdr-h-mem">@L["Sdr_Sec_Memorias"]</h3>
+            <div class="sdr-formulario">
+                <label for="sdr-mem-nombre">@L["Sdr_Mem_Nombre"]</label>
+                <input type="text" id="sdr-mem-nombre" class="form-control form-control-sm" maxlength="60" autocomplete="off" />
+                <button type="button" class="btn btn-sm btn-outline-primary" id="sdr-btn-mem-guardar">@L["Sdr_Mem_Guardar"]</button>
+            </div>
+            <p id="sdr-mem-vacio" class="sdr-nota">@L["Sdr_Mem_Vacio"]</p>
+            <ul id="sdr-memorias" class="sdr-lista"></ul>
+            <div class="sdr-botones">
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="sdr-btn-mem-exportar">@L["Sdr_Mem_Exportar"]</button>
+                <label for="sdr-mem-importar">@L["Sdr_Mem_Importar"]</label>
+                <textarea id="sdr-mem-importar" class="form-control form-control-sm" rows="3" maxlength="100000"></textarea>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="sdr-btn-mem-importar">@L["Sdr_Btn_Aplicar"]</button>
+            </div>
+            <div class="sdr-formulario">
+                <label for="sdr-scan-desde">@L["Sdr_Scan_Desde"]</label>
+                <input type="number" id="sdr-scan-desde" class="form-control form-control-sm" value="7000000" />
+                <label for="sdr-scan-hasta">@L["Sdr_Scan_Hasta"]</label>
+                <input type="number" id="sdr-scan-hasta" class="form-control form-control-sm" value="7200000" />
+                <label for="sdr-scan-paso">@L["Sdr_Scan_Paso"]</label>
+                <input type="number" id="sdr-scan-paso" class="form-control form-control-sm" value="5000" />
+                <label for="sdr-scan-umbral">@L["Sdr_Scan_Umbral"]</label>
+                <input type="number" id="sdr-scan-umbral" class="form-control form-control-sm" value="-60" />
+                <div class="sdr-botones">
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="sdr-btn-scan">@L["Sdr_Scan_Iniciar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="sdr-btn-scan-parar">@L["Sdr_Scan_Detener"]</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="sdr-seccion" aria-labelledby="sdr-h-comp">
+            <h3 id="sdr-h-comp">@L["Sdr_Sec_Compartir"]</h3>
+            <p class="sdr-nota">@L["Sdr_Comp_Bandas"]</p>
+            <p id="sdr-comp-aviso" class="ra-estado ra-estado--aviso" role="note" hidden></p>
+            <div class="sdr-formulario">
+                <label for="sdr-comp-etiqueta">@L["Sdr_Comp_Etiqueta"]</label>
+                <input type="text" id="sdr-comp-etiqueta" class="form-control form-control-sm" maxlength="60" autocomplete="off" />
+                <label for="sdr-comp-minutos">@L["Sdr_Comp_Minutos"]</label>
+                <input type="number" id="sdr-comp-minutos" class="form-control form-control-sm" min="1" max="43200" value="60" />
+                <label for="sdr-comp-oyentes">@L["Sdr_Comp_Oyentes"]</label>
+                <input type="number" id="sdr-comp-oyentes" class="form-control form-control-sm" min="1" max="10" value="3" />
+                <label class="sdr-casilla"><input type="checkbox" id="sdr-comp-ampliar" /> @L["Sdr_Comp_Ampliar"]</label>
+                <button type="button" class="btn btn-sm btn-primary" id="sdr-btn-comp-crear">@L["Sdr_Comp_Crear"]</button>
+            </div>
+            <div id="sdr-comp-token-caja" hidden>
+                <p>@L["Sdr_Comp_Token"]</p>
+                <textarea id="sdr-comp-token" aria-label="@L["Sdr_Comp_Token"]" class="form-control form-control-sm" rows="3" readonly></textarea>
+            </div>
+            <p id="sdr-comp-vacio" class="sdr-nota">@L["Sdr_Comp_Vacio"]</p>
+            <ul id="sdr-invitaciones" class="sdr-lista"></ul>
+            <p id="sdr-comp-invitados" class="sdr-nota"></p>
+            <ul id="sdr-sesiones" class="sdr-lista"></ul>
+        </section>
+
+        <section class="sdr-seccion" aria-labelledby="sdr-h-avisos">
+            <h3 id="sdr-h-avisos">@L["Sdr_Sec_Avisos"]</h3>
+            <ul id="sdr-avisos" class="sdr-lista" aria-live="polite"></ul>
+        </section>
+    </div>
+</div>
+
+@section Estilos {
+    <link rel="stylesheet" href="~/css/sdr.css" />
+}
+
+@section Scripts {
+    <script src="~/js/sdr.js"></script>
+}

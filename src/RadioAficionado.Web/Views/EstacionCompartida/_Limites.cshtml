@@ -1,0 +1,73 @@
+@using RadioAficionado.Dominio.Estaciones
+@* Editor de limites reutilizable: invitacion, cambio de rol y plantilla. Todos los campos tienen valor por defecto "sin restriccion". *@
+@model LimitesOperador?
+@{
+    LimitesOperador l = Model ?? LimitesOperador.SinRestricciones;
+    string prefijo = ViewData["Prefijo"]?.ToString() ?? "lim";
+    string franjaDesde = l.Franjas.Count > 0 ? l.Franjas[0].Desde.ToString("HH:mm") : string.Empty;
+    string franjaHasta = l.Franjas.Count > 0 ? l.Franjas[0].Hasta.ToString("HH:mm") : string.Empty;
+}
+<fieldset class="est-limites">
+    <legend class="est-legend">@L["Est_Limites_Titulo"]</legend>
+    <div class="row g-2">
+        <div class="col-md-6">
+            <label class="form-label text-ra-suave small" for="@(prefijo)-bandas">@L["Est_Limites_Bandas"]</label>
+            <select id="@(prefijo)-bandas" name="Bandas" multiple size="6" class="form-select form-select-sm bg-ra-input border-ra-borde text-light">
+                @foreach (BandaRadio b in new[] { BandaRadio.Banda160m, BandaRadio.Banda80m, BandaRadio.Banda60m, BandaRadio.Banda40m, BandaRadio.Banda30m, BandaRadio.Banda20m, BandaRadio.Banda17m, BandaRadio.Banda15m, BandaRadio.Banda12m, BandaRadio.Banda10m, BandaRadio.Banda6m })
+                {
+                    <option value="@b" selected="@(l.Bandas.Contains(b))">@b.ToString().Replace("Banda", string.Empty)</option>
+                }
+            </select>
+            <div class="form-text text-ra-suave">@L["Est_Limites_AyudaBandas"]</div>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label text-ra-suave small" for="@(prefijo)-modos">@L["Est_Limites_Modos"]</label>
+            <select id="@(prefijo)-modos" name="Modos" multiple size="6" class="form-select form-select-sm bg-ra-input border-ra-borde text-light">
+                @foreach (ModoOperacion m in new[] { ModoOperacion.CW, ModoOperacion.FT8, ModoOperacion.FT4, ModoOperacion.FM, ModoOperacion.AM })
+                {
+                    <option value="@m" selected="@(l.Modos.Contains(m))">@m</option>
+                }
+            </select>
+            <div class="form-text text-ra-suave">@L["Est_Limites_AyudaModos"]</div>
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label text-ra-suave small" for="@(prefijo)-pot">@L["Est_Limites_Potencia"]</label>
+            <input id="@(prefijo)-pot" type="number" min="1" max="5000" step="1" name="PotenciaMaximaVatios" value="@l.PotenciaMaximaVatios" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+        </div>
+        <div class="col-6 col-md-3 d-flex align-items-end">
+            <div class="form-check">
+                <input id="@(prefijo)-recortar" type="checkbox" name="LimitarPotencia" value="true" class="form-check-input" checked="@l.LimitarPotencia" />
+                <label class="form-check-label text-ra-suave small" for="@(prefijo)-recortar">@L["Est_Limites_Recortar"]</label>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label text-ra-suave small" for="@(prefijo)-desde">@L["Est_Limites_FranjaDesde"]</label>
+            <input id="@(prefijo)-desde" type="time" name="FranjaDesde" value="@franjaDesde" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label text-ra-suave small" for="@(prefijo)-hasta">@L["Est_Limites_FranjaHasta"]</label>
+            <input id="@(prefijo)-hasta" type="time" name="FranjaHasta" value="@franjaHasta" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label text-ra-suave small" for="@(prefijo)-txd">@L["Est_Limites_TxDia"]</label>
+            <input id="@(prefijo)-txd" type="number" min="0" name="TransmisionMinutosDia" value="@l.Cuotas.TransmisionMinutosDia" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label text-ra-suave small" for="@(prefijo)-txs">@L["Est_Limites_TxSemana"]</label>
+            <input id="@(prefijo)-txs" type="number" min="0" name="TransmisionMinutosSemana" value="@l.Cuotas.TransmisionMinutosSemana" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label text-ra-suave small" for="@(prefijo)-txm">@L["Est_Limites_TxMes"]</label>
+            <input id="@(prefijo)-txm" type="number" min="0" name="TransmisionMinutosMes" value="@l.Cuotas.TransmisionMinutosMes" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label text-ra-suave small" for="@(prefijo)-cond">@L["Est_Limites_ConDia"]</label>
+            <input id="@(prefijo)-cond" type="number" min="0" name="ConexionMinutosDia" value="@l.Cuotas.ConexionMinutosDia" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label text-ra-suave small" for="@(prefijo)-ses">@L["Est_Limites_SesionesDia"]</label>
+            <input id="@(prefijo)-ses" type="number" min="0" name="SesionesDia" value="@l.Cuotas.SesionesDia" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+        </div>
+    </div>
+    <div class="form-text text-ra-suave mt-1">@L["Est_Limites_AyudaCero"]</div>
+</fieldset>

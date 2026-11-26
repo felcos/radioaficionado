@@ -1,0 +1,583 @@
+/* ==========================================================================
+   Puente Bootstrap 5.3 -> tokens de tema (--tema-*).
+   Bootstrap (local, 5.3.3) se mantiene y se reasigna a los valores del catalogo; no se reescribe
+   la interfaz. Solo contiene referencias var(--tema-*): ningun color fijo (lo vigila un test).
+   Va DESPUES de bootstrap.min.css y selecciona :root[data-bs-theme] (especificidad 0,2,0).
+   ========================================================================== */
+
+:root[data-bs-theme] {
+  --bs-body-bg: var(--tema-fondo);
+  --bs-body-bg-rgb: var(--tema-fondo-rgb);
+  --bs-body-color: var(--tema-texto);
+  --bs-body-color-rgb: var(--tema-texto-rgb);
+  --bs-emphasis-color: var(--tema-texto);
+  --bs-emphasis-color-rgb: var(--tema-texto-rgb);
+  --bs-secondary-color: var(--tema-texto-tenue);
+  --bs-secondary-color-rgb: var(--tema-texto-tenue-rgb);
+  --bs-tertiary-color: var(--tema-texto-tenue);
+  --bs-tertiary-color-rgb: var(--tema-texto-tenue-rgb);
+  --bs-secondary-bg: var(--tema-fondo-hover);
+  --bs-secondary-bg-rgb: var(--tema-fondo-hover-rgb);
+  --bs-tertiary-bg: var(--tema-fondo-hundido);
+  --bs-tertiary-bg-rgb: var(--tema-fondo-hundido-rgb);
+  --bs-border-color: var(--tema-borde-suave);
+  --bs-border-color-translucent: color-mix(in srgb, var(--tema-borde) 50%, transparent);
+  --bs-link-color: var(--tema-acento);
+  --bs-link-color-rgb: var(--tema-acento-rgb);
+  --bs-link-hover-color: var(--tema-acento-hover);
+  --bs-link-hover-color-rgb: var(--tema-acento-hover-rgb);
+  --bs-code-color: var(--tema-acento);
+  --bs-highlight-bg: var(--tema-aviso-fondo);
+  --bs-highlight-color: var(--tema-aviso-texto);
+  --bs-focus-ring-color: color-mix(in srgb, var(--tema-foco) 35%, transparent);
+
+  --bs-primary: var(--tema-acento);
+  --bs-primary-rgb: var(--tema-acento-rgb);
+  --bs-success: var(--tema-correcto);
+  --bs-success-rgb: var(--tema-correcto-rgb);
+  --bs-danger: var(--tema-error);
+  --bs-danger-rgb: var(--tema-error-rgb);
+  --bs-warning: var(--tema-aviso);
+  --bs-warning-rgb: var(--tema-aviso-rgb);
+  --bs-info: var(--tema-info);
+  --bs-info-rgb: var(--tema-info-rgb);
+  --bs-secondary: var(--tema-texto-tenue);
+  --bs-secondary-rgb: var(--tema-texto-tenue-rgb);
+  --bs-dark: var(--tema-fondo-hundido);
+  --bs-dark-rgb: var(--tema-fondo-hundido-rgb);
+  --bs-light: var(--tema-texto);
+  --bs-light-rgb: var(--tema-texto-rgb);
+
+  --bs-primary-text-emphasis: var(--tema-acento);
+  --bs-success-text-emphasis: var(--tema-correcto-texto);
+  --bs-danger-text-emphasis: var(--tema-error-texto);
+  --bs-warning-text-emphasis: var(--tema-aviso-texto);
+  --bs-info-text-emphasis: var(--tema-info-texto);
+  --bs-success-bg-subtle: var(--tema-correcto-fondo);
+  --bs-danger-bg-subtle: var(--tema-error-fondo);
+  --bs-warning-bg-subtle: var(--tema-aviso-fondo);
+  --bs-info-bg-subtle: var(--tema-info-fondo);
+  --bs-success-border-subtle: var(--tema-correcto);
+  --bs-danger-border-subtle: var(--tema-error);
+  --bs-warning-border-subtle: var(--tema-aviso);
+  --bs-info-border-subtle: var(--tema-info);
+}
+
+/* ---------- Botones ---------- */
+.btn-primary {
+  --bs-btn-color: var(--tema-sobre-acento);
+  --bs-btn-bg: var(--tema-acento);
+  --bs-btn-border-color: var(--tema-acento);
+  --bs-btn-hover-color: var(--tema-sobre-acento);
+  --bs-btn-hover-bg: var(--tema-acento-hover);
+  --bs-btn-hover-border-color: var(--tema-acento-hover);
+  --bs-btn-active-color: var(--tema-sobre-acento);
+  --bs-btn-active-bg: var(--tema-acento-hover);
+  --bs-btn-active-border-color: var(--tema-acento-hover);
+  --bs-btn-disabled-color: var(--tema-sobre-acento);
+  --bs-btn-disabled-bg: var(--tema-acento);
+  --bs-btn-disabled-border-color: var(--tema-acento);
+}
+
+.btn-success {
+  --bs-btn-color: var(--tema-sobre-correcto);
+  --bs-btn-bg: var(--tema-correcto);
+  --bs-btn-border-color: var(--tema-correcto);
+  --bs-btn-hover-color: var(--tema-sobre-correcto);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--tema-correcto) 85%, var(--tema-texto));
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--tema-correcto) 85%, var(--tema-texto));
+  --bs-btn-active-color: var(--tema-sobre-correcto);
+  --bs-btn-active-bg: color-mix(in srgb, var(--tema-correcto) 85%, var(--tema-texto));
+  --bs-btn-active-border-color: color-mix(in srgb, var(--tema-correcto) 85%, var(--tema-texto));
+  --bs-btn-disabled-color: var(--tema-sobre-correcto);
+  --bs-btn-disabled-bg: var(--tema-correcto);
+  --bs-btn-disabled-border-color: var(--tema-correcto);
+}
+
+.btn-danger {
+  --bs-btn-color: var(--tema-sobre-error);
+  --bs-btn-bg: var(--tema-error);
+  --bs-btn-border-color: var(--tema-error);
+  --bs-btn-hover-color: var(--tema-sobre-error);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--tema-error) 85%, var(--tema-texto));
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--tema-error) 85%, var(--tema-texto));
+  --bs-btn-active-color: var(--tema-sobre-error);
+  --bs-btn-active-bg: color-mix(in srgb, var(--tema-error) 85%, var(--tema-texto));
+  --bs-btn-active-border-color: color-mix(in srgb, var(--tema-error) 85%, var(--tema-texto));
+  --bs-btn-disabled-color: var(--tema-sobre-error);
+  --bs-btn-disabled-bg: var(--tema-error);
+  --bs-btn-disabled-border-color: var(--tema-error);
+}
+
+.btn-warning {
+  --bs-btn-color: var(--tema-sobre-aviso);
+  --bs-btn-bg: var(--tema-aviso);
+  --bs-btn-border-color: var(--tema-aviso);
+  --bs-btn-hover-color: var(--tema-sobre-aviso);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--tema-aviso) 85%, var(--tema-texto));
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--tema-aviso) 85%, var(--tema-texto));
+  --bs-btn-active-color: var(--tema-sobre-aviso);
+  --bs-btn-active-bg: color-mix(in srgb, var(--tema-aviso) 85%, var(--tema-texto));
+  --bs-btn-active-border-color: color-mix(in srgb, var(--tema-aviso) 85%, var(--tema-texto));
+  --bs-btn-disabled-color: var(--tema-sobre-aviso);
+  --bs-btn-disabled-bg: var(--tema-aviso);
+  --bs-btn-disabled-border-color: var(--tema-aviso);
+}
+
+.btn-info {
+  --bs-btn-color: var(--tema-sobre-info);
+  --bs-btn-bg: var(--tema-info);
+  --bs-btn-border-color: var(--tema-info);
+  --bs-btn-hover-color: var(--tema-sobre-info);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--tema-info) 85%, var(--tema-texto));
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--tema-info) 85%, var(--tema-texto));
+  --bs-btn-active-color: var(--tema-sobre-info);
+  --bs-btn-active-bg: color-mix(in srgb, var(--tema-info) 85%, var(--tema-texto));
+  --bs-btn-active-border-color: color-mix(in srgb, var(--tema-info) 85%, var(--tema-texto));
+  --bs-btn-disabled-color: var(--tema-sobre-info);
+  --bs-btn-disabled-bg: var(--tema-info);
+  --bs-btn-disabled-border-color: var(--tema-info);
+}
+
+.btn-secondary {
+  --bs-btn-color: var(--tema-texto);
+  --bs-btn-bg: var(--tema-fondo-hover);
+  --bs-btn-border-color: var(--tema-borde);
+  --bs-btn-hover-color: var(--tema-texto);
+  --bs-btn-hover-bg: var(--tema-fondo-hundido);
+  --bs-btn-hover-border-color: var(--tema-borde);
+  --bs-btn-active-color: var(--tema-texto);
+  --bs-btn-active-bg: var(--tema-fondo-hundido);
+  --bs-btn-active-border-color: var(--tema-borde);
+  --bs-btn-disabled-color: var(--tema-texto-tenue);
+  --bs-btn-disabled-bg: var(--tema-fondo-hover);
+  --bs-btn-disabled-border-color: var(--tema-borde-suave);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--tema-acento);
+  --bs-btn-border-color: var(--tema-acento);
+  --bs-btn-hover-color: var(--tema-sobre-acento);
+  --bs-btn-hover-bg: var(--tema-acento);
+  --bs-btn-hover-border-color: var(--tema-acento);
+  --bs-btn-active-color: var(--tema-sobre-acento);
+  --bs-btn-active-bg: var(--tema-acento);
+  --bs-btn-active-border-color: var(--tema-acento);
+}
+
+.btn-outline-success {
+  --bs-btn-color: var(--tema-correcto);
+  --bs-btn-border-color: var(--tema-correcto);
+  --bs-btn-hover-color: var(--tema-sobre-correcto);
+  --bs-btn-hover-bg: var(--tema-correcto);
+  --bs-btn-hover-border-color: var(--tema-correcto);
+  --bs-btn-active-color: var(--tema-sobre-correcto);
+  --bs-btn-active-bg: var(--tema-correcto);
+  --bs-btn-active-border-color: var(--tema-correcto);
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--tema-error);
+  --bs-btn-border-color: var(--tema-error);
+  --bs-btn-hover-color: var(--tema-sobre-error);
+  --bs-btn-hover-bg: var(--tema-error);
+  --bs-btn-hover-border-color: var(--tema-error);
+  --bs-btn-active-color: var(--tema-sobre-error);
+  --bs-btn-active-bg: var(--tema-error);
+  --bs-btn-active-border-color: var(--tema-error);
+}
+
+.btn-outline-warning {
+  --bs-btn-color: var(--tema-aviso);
+  --bs-btn-border-color: var(--tema-aviso);
+  --bs-btn-hover-color: var(--tema-sobre-aviso);
+  --bs-btn-hover-bg: var(--tema-aviso);
+  --bs-btn-hover-border-color: var(--tema-aviso);
+  --bs-btn-active-color: var(--tema-sobre-aviso);
+  --bs-btn-active-bg: var(--tema-aviso);
+  --bs-btn-active-border-color: var(--tema-aviso);
+}
+
+.btn-outline-info {
+  --bs-btn-color: var(--tema-info);
+  --bs-btn-border-color: var(--tema-info);
+  --bs-btn-hover-color: var(--tema-sobre-info);
+  --bs-btn-hover-bg: var(--tema-info);
+  --bs-btn-hover-border-color: var(--tema-info);
+  --bs-btn-active-color: var(--tema-sobre-info);
+  --bs-btn-active-bg: var(--tema-info);
+  --bs-btn-active-border-color: var(--tema-info);
+}
+
+.btn-outline-secondary,
+.btn-outline-light {
+  --bs-btn-color: var(--tema-texto);
+  --bs-btn-border-color: var(--tema-borde);
+  --bs-btn-hover-color: var(--tema-texto);
+  --bs-btn-hover-bg: var(--tema-fondo-hover);
+  --bs-btn-hover-border-color: var(--tema-borde);
+  --bs-btn-active-color: var(--tema-texto);
+  --bs-btn-active-bg: var(--tema-fondo-hover);
+  --bs-btn-active-border-color: var(--tema-borde);
+  --bs-btn-disabled-color: var(--tema-texto-tenue);
+  --bs-btn-disabled-border-color: var(--tema-borde-suave);
+}
+
+.btn-link {
+  --bs-btn-color: var(--tema-acento);
+  --bs-btn-hover-color: var(--tema-acento-hover);
+  --bs-btn-active-color: var(--tema-acento-hover);
+  --bs-btn-disabled-color: var(--tema-texto-tenue);
+}
+
+/* ---------- Formularios ---------- */
+.form-control,
+.form-select {
+  color: var(--tema-texto);
+  background-color: var(--tema-fondo-hundido);
+  border-color: var(--tema-borde);
+}
+
+.form-control:focus,
+.form-select:focus {
+  color: var(--tema-texto);
+  background-color: var(--tema-fondo-hundido);
+  border-color: var(--tema-foco);
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--tema-foco) 30%, transparent);
+}
+
+.form-control::placeholder {
+  color: var(--tema-texto-tenue);
+  opacity: 1;
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  color: var(--tema-texto-tenue);
+  background-color: var(--tema-fondo-hover);
+}
+
+.form-check-input {
+  background-color: var(--tema-fondo-hundido);
+  border-color: var(--tema-borde);
+}
+
+.form-check-input:checked,
+.form-check-input[type="checkbox"]:indeterminate {
+  background-color: var(--tema-acento);
+  border-color: var(--tema-acento);
+}
+
+.form-range::-webkit-slider-thumb {
+  background-color: var(--tema-acento);
+}
+
+.form-range::-moz-range-thumb {
+  background-color: var(--tema-acento);
+}
+
+.input-group-text {
+  color: var(--tema-texto);
+  background-color: var(--tema-fondo-hover);
+  border-color: var(--tema-borde);
+}
+
+/* ---------- Tablas ---------- */
+.table,
+.table-dark,
+.table-secondary {
+  --bs-table-color: var(--tema-texto);
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--tema-borde-suave);
+  --bs-table-striped-color: var(--tema-texto);
+  --bs-table-striped-bg: color-mix(in srgb, var(--tema-texto) 5%, transparent);
+  --bs-table-active-color: var(--tema-texto);
+  --bs-table-active-bg: color-mix(in srgb, var(--tema-acento) 15%, transparent);
+  --bs-table-hover-color: var(--tema-texto);
+  --bs-table-hover-bg: color-mix(in srgb, var(--tema-acento) 10%, transparent);
+}
+
+.table-dark {
+  --bs-table-bg: var(--tema-fondo-elevado);
+}
+
+.table-secondary {
+  --bs-table-bg: var(--tema-fondo-hover);
+}
+
+/* ---------- Tarjetas, menus, modales, listas ---------- */
+.card {
+  --bs-card-bg: var(--tema-fondo-elevado);
+  --bs-card-color: var(--tema-texto);
+  --bs-card-border-color: var(--tema-borde-suave);
+  --bs-card-cap-bg: color-mix(in srgb, var(--tema-texto) 4%, transparent);
+  --bs-card-cap-color: var(--tema-texto);
+}
+
+.dropdown-menu,
+.dropdown-menu-dark {
+  --bs-dropdown-bg: var(--tema-fondo-elevado);
+  --bs-dropdown-color: var(--tema-texto);
+  --bs-dropdown-border-color: var(--tema-borde-suave);
+  --bs-dropdown-divider-bg: var(--tema-borde-suave);
+  --bs-dropdown-link-color: var(--tema-texto);
+  --bs-dropdown-link-hover-color: var(--tema-texto);
+  --bs-dropdown-link-hover-bg: var(--tema-fondo-hover);
+  --bs-dropdown-link-active-color: var(--tema-sobre-acento);
+  --bs-dropdown-link-active-bg: var(--tema-acento);
+  --bs-dropdown-link-disabled-color: var(--tema-texto-tenue);
+  --bs-dropdown-header-color: var(--tema-texto-tenue);
+}
+
+.modal-content {
+  --bs-modal-bg: var(--tema-fondo-elevado);
+  --bs-modal-color: var(--tema-texto);
+  --bs-modal-border-color: var(--tema-borde-suave);
+  --bs-modal-header-border-color: var(--tema-borde-suave);
+  --bs-modal-footer-border-color: var(--tema-borde-suave);
+}
+
+.list-group {
+  --bs-list-group-bg: var(--tema-fondo-elevado);
+  --bs-list-group-color: var(--tema-texto);
+  --bs-list-group-border-color: var(--tema-borde-suave);
+  --bs-list-group-action-color: var(--tema-texto);
+  --bs-list-group-action-hover-color: var(--tema-texto);
+  --bs-list-group-action-hover-bg: var(--tema-fondo-hover);
+  --bs-list-group-active-bg: var(--tema-acento);
+  --bs-list-group-active-color: var(--tema-sobre-acento);
+  --bs-list-group-active-border-color: var(--tema-acento);
+}
+
+.popover,
+.tooltip {
+  --bs-popover-bg: var(--tema-fondo-elevado);
+  --bs-popover-border-color: var(--tema-borde-suave);
+  --bs-popover-body-color: var(--tema-texto);
+  --bs-popover-header-bg: var(--tema-fondo-hover);
+  --bs-popover-header-color: var(--tema-texto);
+  --bs-tooltip-bg: var(--tema-texto);
+  --bs-tooltip-color: var(--tema-fondo);
+}
+
+/* ---------- Pestanas, navegacion y barra superior ---------- */
+.nav {
+  --bs-nav-link-color: var(--tema-texto-tenue);
+  --bs-nav-link-hover-color: var(--tema-acento);
+  --bs-nav-link-disabled-color: var(--tema-texto-tenue);
+}
+
+.nav-tabs {
+  --bs-nav-tabs-border-color: var(--tema-borde-suave);
+  --bs-nav-tabs-link-hover-border-color: var(--tema-borde-suave);
+  --bs-nav-tabs-link-active-color: var(--tema-texto);
+  --bs-nav-tabs-link-active-bg: var(--tema-fondo);
+  --bs-nav-tabs-link-active-border-color: var(--tema-borde-suave);
+}
+
+.nav-pills {
+  --bs-nav-pills-link-active-color: var(--tema-sobre-acento);
+  --bs-nav-pills-link-active-bg: var(--tema-acento);
+}
+
+.navbar {
+  --bs-navbar-color: var(--tema-texto);
+  --bs-navbar-hover-color: var(--tema-acento);
+  --bs-navbar-disabled-color: var(--tema-texto-tenue);
+  --bs-navbar-active-color: var(--tema-acento);
+  --bs-navbar-brand-color: var(--tema-texto);
+  --bs-navbar-brand-hover-color: var(--tema-acento);
+  --bs-navbar-toggler-border-color: var(--tema-borde);
+}
+
+:root[data-bs-theme="light"] .navbar-dark .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* ---------- Avisos, insignias, barras de progreso ---------- */
+.alert-success {
+  --bs-alert-color: var(--tema-correcto-texto);
+  --bs-alert-bg: var(--tema-correcto-fondo);
+  --bs-alert-border-color: var(--tema-correcto);
+}
+
+.alert-danger {
+  --bs-alert-color: var(--tema-error-texto);
+  --bs-alert-bg: var(--tema-error-fondo);
+  --bs-alert-border-color: var(--tema-error);
+}
+
+.alert-warning {
+  --bs-alert-color: var(--tema-aviso-texto);
+  --bs-alert-bg: var(--tema-aviso-fondo);
+  --bs-alert-border-color: var(--tema-aviso);
+}
+
+.alert-info {
+  --bs-alert-color: var(--tema-info-texto);
+  --bs-alert-bg: var(--tema-info-fondo);
+  --bs-alert-border-color: var(--tema-info);
+}
+
+.badge {
+  --bs-badge-color: var(--tema-sobre-acento);
+}
+
+.badge.bg-success,
+.text-bg-success {
+  --bs-badge-color: var(--tema-sobre-correcto);
+  color: var(--tema-sobre-correcto) !important;
+}
+
+.badge.bg-danger,
+.text-bg-danger {
+  --bs-badge-color: var(--tema-sobre-error);
+  color: var(--tema-sobre-error) !important;
+}
+
+.badge.bg-warning,
+.text-bg-warning {
+  --bs-badge-color: var(--tema-sobre-aviso);
+  color: var(--tema-sobre-aviso) !important;
+}
+
+.badge.bg-info,
+.text-bg-info {
+  --bs-badge-color: var(--tema-sobre-info);
+  color: var(--tema-sobre-info) !important;
+}
+
+.badge.bg-secondary,
+.text-bg-secondary {
+  --bs-badge-color: var(--tema-fondo);
+  color: var(--tema-fondo) !important;
+}
+
+.badge.bg-primary,
+.text-bg-primary {
+  --bs-badge-color: var(--tema-sobre-acento);
+  color: var(--tema-sobre-acento) !important;
+}
+
+.badge.bg-dark {
+  --bs-badge-color: var(--tema-texto);
+  color: var(--tema-texto) !important;
+}
+
+.progress {
+  --bs-progress-bg: var(--tema-fondo-hundido);
+  --bs-progress-bar-bg: var(--tema-acento);
+  --bs-progress-bar-color: var(--tema-sobre-acento);
+}
+
+/* ---------- Utilidades con significado propio en esta aplicacion ---------- */
+.text-dark {
+  color: var(--tema-texto) !important;
+}
+
+.bg-success.text-dark {
+  color: var(--tema-sobre-correcto) !important;
+}
+
+.bg-danger.text-dark {
+  color: var(--tema-sobre-error) !important;
+}
+
+.bg-warning.text-dark {
+  color: var(--tema-sobre-aviso) !important;
+}
+
+.bg-info.text-dark {
+  color: var(--tema-sobre-info) !important;
+}
+
+.bg-primary.text-dark {
+  color: var(--tema-sobre-acento) !important;
+}
+
+.border-secondary {
+  border-color: var(--tema-borde-suave) !important;
+}
+
+hr {
+  color: var(--tema-borde-suave);
+  opacity: 1;
+}
+
+/* ---------- Foco visible, estados con icono y utilidades de tema ---------- */
+:focus-visible {
+  outline: 2px solid var(--tema-foco);
+  outline-offset: 2px;
+}
+
+.ra-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-weight: 600;
+}
+
+.ra-estado::before {
+  display: inline-block;
+  min-width: 1em;
+  text-align: center;
+  font-weight: 700;
+}
+
+.ra-estado--correcto { color: var(--tema-correcto); }
+.ra-estado--correcto::before { content: "\2713"; }
+.ra-estado--error { color: var(--tema-error); }
+.ra-estado--error::before { content: "\2715"; }
+.ra-estado--aviso { color: var(--tema-aviso); }
+.ra-estado--aviso::before { content: "\26A0"; }
+.ra-estado--info { color: var(--tema-info); }
+.ra-estado--info::before { content: "\2139"; }
+
+.ra-tema-estado-error {
+  color: var(--tema-error);
+}
+
+/* Teselas de mapa: el tema aplica un filtro sobre las teselas (Leaflet) */
+.leaflet-layer.ra-teselas-tema {
+  filter: var(--tema-mapa-filtro, none);
+}
+
+/* ---------- Preferencias del sistema ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-movimiento="normal"]) *,
+  :root:not([data-movimiento="normal"]) *::before,
+  :root:not([data-movimiento="normal"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root[data-movimiento="reducir"] *,
+:root[data-movimiento="reducir"] *::before,
+:root[data-movimiento="reducir"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (forced-colors: active) {
+  .card,
+  .btn,
+  .form-control,
+  .form-select,
+  .dropdown-menu,
+  .modal-content {
+    border: 1px solid CanvasText;
+  }
+
+  :focus-visible {
+    outline: 2px solid Highlight;
+  }
+
+  .ra-estado::before {
+    forced-color-adjust: none;
+  }
+}

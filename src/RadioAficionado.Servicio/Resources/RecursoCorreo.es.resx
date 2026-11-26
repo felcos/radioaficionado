@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- ==================== Sidebar ==================== -->
+  <data name="Cor_Titulo" xml:space="preserve"><value>Correo de radio (Winlink)</value></data>
+  <data name="Cor_Nav" xml:space="preserve"><value>Correo radio</value></data>
+  <data name="Cor_Ayuda_Titulo" xml:space="preserve"><value>Ayuda: cómo funciona el correo de radio</value></data>
+  <data name="Cor_Ayuda_Texto" xml:space="preserve"><value>Redacte y deje mensajes en la cola aunque no haya conexión; se envían cuando inicia una sesión. La sesión usa una pasarela externa (Pat) que usted instala y elige. El buzón es suyo, vive en este equipo y no existe en la web pública.</value></data>
+  <data name="Cor_Ayuda_SinCifrarAire" xml:space="preserve"><value>Importante: el cifrado del buzón solo protege lo guardado en este equipo y su contraseña. Lo que se transmite por radio NO se cifra: la radioafición no permite ocultar el sentido de los mensajes. No incluya tráfico comercial ni datos que no deban ser públicos.</value></data>
+  <data name="Cor_Demo_Aviso" xml:space="preserve"><value>Modo de demostración activo: las sesiones usan un servidor simulado local. No sale nada a Internet ni a la radio.</value></data>
+  <data name="Cor_SinPasarela_Aviso" xml:space="preserve"><value>La pasarela no está instalada o la ruta no es correcta. Puede redactar y dejar mensajes en cola; para enviarlos instale Pat y indique su ruta en Ajustes.</value></data>
+  <data name="Cor_Modulo_NoDisponible" xml:space="preserve"><value>El buzón de correo de radio no está disponible. El resto de la aplicación sigue funcionando; revise el registro del servicio.</value></data>
+  <data name="Cor_Cargando" xml:space="preserve"><value>Cargando...</value></data>
+  <data name="Cor_Reintentar" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="Cor_Pestanas" xml:space="preserve"><value>Secciones del correo</value></data>
+  <data name="Cor_Carpetas" xml:space="preserve"><value>Carpetas</value></data>
+  <data name="Cor_Lista" xml:space="preserve"><value>Mensajes</value></data>
+  <data name="Cor_Tab_Bandeja" xml:space="preserve"><value>Bandeja</value></data>
+  <data name="Cor_Tab_Redactar" xml:space="preserve"><value>Redactar</value></data>
+  <data name="Cor_Tab_Plantillas" xml:space="preserve"><value>Plantillas</value></data>
+  <data name="Cor_Tab_Libreta" xml:space="preserve"><value>Libreta</value></data>
+  <data name="Cor_Tab_Sesiones" xml:space="preserve"><value>Sesiones</value></data>
+  <data name="Cor_Tab_Ajustes" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="Cor_Carpeta_Entrada" xml:space="preserve"><value>Entrada</value></data>
+  <data name="Cor_Carpeta_Salida" xml:space="preserve"><value>Salida</value></data>
+  <data name="Cor_Carpeta_Enviados" xml:space="preserve"><value>Enviados</value></data>
+  <data name="Cor_Carpeta_Borradores" xml:space="preserve"><value>Borradores</value></data>
+  <data name="Cor_Carpeta_Archivo" xml:space="preserve"><value>Archivo</value></data>
+  <data name="Cor_Carpeta_Papelera" xml:space="preserve"><value>Papelera</value></data>
+  <data name="Cor_Vacio_Entrada" xml:space="preserve"><value>No hay mensajes recibidos. Inicie una sesión para descargar el correo pendiente.</value></data>
+  <data name="Cor_Vacio_Salida" xml:space="preserve"><value>La cola de salida está vacía. Los mensajes que ponga en cola aparecerán aquí hasta que se envíen.</value></data>
+  <data name="Cor_Vacio_Enviados" xml:space="preserve"><value>Todavía no se ha entregado ningún mensaje.</value></data>
+  <data name="Cor_Vacio_Borradores" xml:space="preserve"><value>No hay borradores. Lo que escriba se guarda aquí automáticamente.</value></data>
+  <data name="Cor_Vacio_Archivo" xml:space="preserve"><value>El archivo está vacío. Archive aquí los mensajes que quiera conservar fuera de la entrada.</value></data>
+  <data name="Cor_Vacio_Papelera" xml:space="preserve"><value>La papelera está vacía. Los mensajes borrados se pueden recuperar hasta que la vacíe.</value></data>
+  <data name="Cor_Vacio_Busqueda" xml:space="preserve"><value>Ningún mensaje coincide con la búsqueda.</value></data>
+  <data name="Cor_Vacio_Plantillas" xml:space="preserve"><value>No hay plantillas. Cree una abajo.</value></data>
+  <data name="Cor_Vacio_Libreta" xml:space="preserve"><value>La libreta está vacía. Guarde aquí a las estaciones con las que escribe.</value></data>
+  <data name="Cor_Vacio_Sesiones" xml:space="preserve"><value>Todavía no hay sesiones. Pulse Iniciar sesión en la bandeja.</value></data>
+  <data name="Cor_Lector_Vacio" xml:space="preserve"><value>Elija un mensaje de la lista para leerlo.</value></data>
+  <data name="Cor_SinAsunto" xml:space="preserve"><value>(sin asunto)</value></data>
+  <data name="Cor_Estado_Borrador" xml:space="preserve"><value>Borrador</value></data>
+  <data name="Cor_Estado_EnCola" xml:space="preserve"><value>En cola</value></data>
+  <data name="Cor_Estado_Enviando" xml:space="preserve"><value>Enviando</value></data>
+  <data name="Cor_Estado_Enviado" xml:space="preserve"><value>Enviado</value></data>
+  <data name="Cor_Estado_Recibido" xml:space="preserve"><value>Recibido</value></data>
+  <data name="Cor_Estado_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Cor_Resultado_Correcta" xml:space="preserve"><value>Correcta</value></data>
+  <data name="Cor_Resultado_Parcial" xml:space="preserve"><value>Parcial</value></data>
+  <data name="Cor_Resultado_Fallida" xml:space="preserve"><value>Fallida</value></data>
+  <data name="Cor_Transporte_Internet" xml:space="preserve"><value>Internet</value></data>
+  <data name="Cor_Transporte_Packet" xml:space="preserve"><value>Packet (radio)</value></data>
+  <data name="Cor_Transporte_Ardop" xml:space="preserve"><value>ARDOP (radio)</value></data>
+  <data name="Cor_Pasarela_NoExiste" xml:space="preserve"><value>no instalada</value></data>
+  <data name="Cor_Pasarela_NoEsperado" xml:space="preserve"><value>ruta incorrecta</value></data>
+  <data name="Cor_Pasarela_PrimerUso" xml:space="preserve"><value>pendiente de confirmar</value></data>
+  <data name="Cor_Pasarela_Cambiado" xml:space="preserve"><value>cambió: confirmar</value></data>
+  <data name="Cor_Pasarela_Confirmado" xml:space="preserve"><value>confirmada</value></data>
+  <data name="Cor_Pasarela_Demostracion" xml:space="preserve"><value>simulada</value></data>
+  <data name="Cor_Res_Cuenta" xml:space="preserve"><value>Cuenta: {0}</value></data>
+  <data name="Cor_Res_SinCuenta" xml:space="preserve"><value>Sin cuenta configurada</value></data>
+  <data name="Cor_Res_Transporte" xml:space="preserve"><value>Transporte: {0}</value></data>
+  <data name="Cor_Res_Pasarela" xml:space="preserve"><value>Pasarela: {0}</value></data>
+  <data name="Cor_Res_SesionEnCurso" xml:space="preserve"><value>Sesión en curso</value></data>
+  <data name="Cor_Btn_IniciarSesion" xml:space="preserve"><value>Iniciar sesión</value></data>
+  <data name="Cor_Btn_CancelarSesion" xml:space="preserve"><value>Cancelar sesión</value></data>
+  <data name="Cor_Buscar_Etiqueta" xml:space="preserve"><value>Buscar en el buzón</value></data>
+  <data name="Cor_Buscar_Placeholder" xml:space="preserve"><value>Buscar remitente, destinatario o asunto</value></data>
+  <data name="Cor_Buscar_Cuerpo" xml:space="preserve"><value>Buscar también en el cuerpo</value></data>
+  <data name="Cor_Buscar_CuerpoNoDisponible" xml:space="preserve"><value>La búsqueda en el cuerpo solo está disponible con el cifrado del buzón desactivado; se ha buscado en remitente, destinatario y asunto.</value></data>
+  <data name="Cor_Btn_Importar" xml:space="preserve"><value>Importar mensaje</value></data>
+  <data name="Cor_Btn_VaciarPapelera" xml:space="preserve"><value>Vaciar la papelera</value></data>
+  <data name="Cor_Btn_Descargar" xml:space="preserve"><value>Descargar</value></data>
+  <data name="Cor_Btn_Editar" xml:space="preserve"><value>Editar</value></data>
+  <data name="Cor_Btn_Responder" xml:space="preserve"><value>Responder</value></data>
+  <data name="Cor_Btn_ResponderTodos" xml:space="preserve"><value>Responder a todos</value></data>
+  <data name="Cor_Btn_Reenviar" xml:space="preserve"><value>Reenviar</value></data>
+  <data name="Cor_Btn_Archivar" xml:space="preserve"><value>Archivar</value></data>
+  <data name="Cor_Btn_NoLeido" xml:space="preserve"><value>Marcar no leído</value></data>
+  <data name="Cor_Btn_GuardarContacto" xml:space="preserve"><value>Guardar remitente</value></data>
+  <data name="Cor_Btn_Recuperar" xml:space="preserve"><value>Recuperar</value></data>
+  <data name="Cor_Btn_Borrar" xml:space="preserve"><value>Borrar</value></data>
+  <data name="Cor_Btn_ExportarB2f" xml:space="preserve"><value>Exportar (Winlink)</value></data>
+  <data name="Cor_Btn_ExportarTxt" xml:space="preserve"><value>Exportar (texto)</value></data>
+  <data name="Cor_L_De" xml:space="preserve"><value>De: {0}</value></data>
+  <data name="Cor_L_Para" xml:space="preserve"><value>Para: {0}</value></data>
+  <data name="Cor_L_Copia" xml:space="preserve"><value>Copia: {0}</value></data>
+  <data name="Cor_L_Fecha" xml:space="preserve"><value>Fecha: {0}</value></data>
+  <data name="Cor_L_Estado" xml:space="preserve"><value>Estado: {0}</value></data>
+  <data name="Cor_L_Motivo" xml:space="preserve"><value>Motivo: {0}</value></data>
+  <data name="Cor_L_Modulo" xml:space="preserve"><value>Origen: {0}</value></data>
+  <data name="Cor_L_Adjuntos" xml:space="preserve"><value>Adjuntos</value></data>
+  <data name="Cor_Msg_archivar" xml:space="preserve"><value>Mensaje archivado.</value></data>
+  <data name="Cor_Msg_borrar" xml:space="preserve"><value>Mensaje enviado a la papelera.</value></data>
+  <data name="Cor_Msg_recuperar" xml:space="preserve"><value>Mensaje recuperado.</value></data>
+  <data name="Cor_Msg_PapeleraVaciada" xml:space="preserve"><value>Papelera vaciada ({0} mensajes eliminados).</value></data>
+  <data name="Cor_Msg_Importado" xml:space="preserve"><value>Mensaje importado.</value></data>
+  <data name="Cor_Msg_ImportadoDuplicado" xml:space="preserve"><value>Ese mensaje ya estaba en el buzón: no se ha duplicado.</value></data>
+  <data name="Cor_Msg_ContactoGuardado" xml:space="preserve"><value>Contacto guardado.</value></data>
+  <data name="Cor_R_Plantilla" xml:space="preserve"><value>Plantilla</value></data>
+  <data name="Cor_R_SinPlantilla" xml:space="preserve"><value>(sin plantilla)</value></data>
+  <data name="Cor_R_Para" xml:space="preserve"><value>Para (separe con ; o ,)</value></data>
+  <data name="Cor_R_Copia" xml:space="preserve"><value>Copia</value></data>
+  <data name="Cor_R_Asunto" xml:space="preserve"><value>Asunto</value></data>
+  <data name="Cor_R_Cuerpo" xml:space="preserve"><value>Mensaje</value></data>
+  <data name="Cor_R_Adjuntos" xml:space="preserve"><value>Adjuntos</value></data>
+  <data name="Cor_R_SinGuardar" xml:space="preserve"><value>Cambios sin guardar (se guardan solos).</value></data>
+  <data name="Cor_R_Guardado" xml:space="preserve"><value>Borrador guardado a las {0}.</value></data>
+  <data name="Cor_Btn_Encolar" xml:space="preserve"><value>Poner en cola de salida</value></data>
+  <data name="Cor_Btn_GuardarBorrador" xml:space="preserve"><value>Guardar borrador</value></data>
+  <data name="Cor_Btn_Nuevo" xml:space="preserve"><value>Mensaje nuevo</value></data>
+  <data name="Cor_Btn_Quitar" xml:space="preserve"><value>Quitar</value></data>
+  <data name="Cor_Btn_EncolarIgual" xml:space="preserve"><value>Poner en cola de todos modos</value></data>
+  <data name="Cor_Btn_Revisar" xml:space="preserve"><value>Revisar el mensaje</value></data>
+  <data name="Cor_Estim_Tamano" xml:space="preserve"><value>Tamaño: {0} (máximo {1}). Tiempo estimado de envío:</value></data>
+  <data name="Cor_Estim_Aviso" xml:space="preserve"><value>Aviso: el mensaje es grande para enlaces de radio.</value></data>
+  <data name="Cor_Confirmar_Tamano" xml:space="preserve"><value>El mensaje ocupa {0} y supera el umbral de aviso. Tiempo estimado por modo:</value></data>
+  <data name="Cor_Detalle_Tamano" xml:space="preserve"><value>(máximo {0}, recibido {1}).</value></data>
+  <data name="Cor_Dur_Segundos" xml:space="preserve"><value>{0} s</value></data>
+  <data name="Cor_Dur_Minutos" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Cor_Dur_Horas" xml:space="preserve"><value>{0} h</value></data>
+  <data name="Cor_Msg_BorradorGuardado" xml:space="preserve"><value>Borrador guardado.</value></data>
+  <data name="Cor_Msg_Encolado" xml:space="preserve"><value>Mensaje en la cola de salida: se enviará en la próxima sesión.</value></data>
+  <data name="Cor_Msg_BorradorRecuperado" xml:space="preserve"><value>Se ha recuperado el último borrador. Revíselo en Redactar.</value></data>
+  <data name="Cor_Pl_Nueva" xml:space="preserve"><value>Nueva plantilla</value></data>
+  <data name="Cor_Pl_Nombre" xml:space="preserve"><value>Nombre</value></data>
+  <data name="Cor_Pl_Categoria" xml:space="preserve"><value>Categoría</value></data>
+  <data name="Cor_Pl_AyudaCampos" xml:space="preserve"><value>Use {{campo}} en el asunto o en el texto para dejar datos por rellenar al usarla.</value></data>
+  <data name="Cor_Pl_DeFabrica" xml:space="preserve"><value>de fábrica</value></data>
+  <data name="Cor_Btn_Usar" xml:space="preserve"><value>Usar</value></data>
+  <data name="Cor_Btn_Ocultar" xml:space="preserve"><value>Ocultar</value></data>
+  <data name="Cor_Btn_Guardar" xml:space="preserve"><value>Guardar</value></data>
+  <data name="Cor_Msg_PlantillaOculta" xml:space="preserve"><value>Plantilla de fábrica oculta (no se borra).</value></data>
+  <data name="Cor_Msg_PlantillaBorrada" xml:space="preserve"><value>Plantilla borrada.</value></data>
+  <data name="Cor_Msg_PlantillaGuardada" xml:space="preserve"><value>Plantilla guardada.</value></data>
+  <data name="Cor_Li_Nuevo" xml:space="preserve"><value>Nuevo contacto</value></data>
+  <data name="Cor_Li_Direccion" xml:space="preserve"><value>Indicativo o correo</value></data>
+  <data name="Cor_Btn_Escribir" xml:space="preserve"><value>Escribir</value></data>
+  <data name="Cor_Sesion_Iniciando" xml:space="preserve"><value>Iniciando sesión...</value></data>
+  <data name="Cor_Sesion_Cola" xml:space="preserve"><value>Mensajes en la cola: {0}.</value></data>
+  <data name="Cor_Sesion_Fin" xml:space="preserve"><value>Sesión terminada: {2}. Enviados {0}, recibidos {1}.</value></data>
+  <data name="Cor_Se_Detalle" xml:space="preserve"><value>Enviados {0}, recibidos {1}, {2} enviados y {3} recibidos.</value></data>
+  <data name="Cor_Btn_Diagnostico" xml:space="preserve"><value>Exportar informe de diagnóstico</value></data>
+  <data name="Cor_Btn_Refrescar" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="Cor_Msg_DiagnosticoExportado" xml:space="preserve"><value>Informe exportado: no contiene contraseñas ni cuerpos de mensajes.</value></data>
+  <data name="Cor_Notif_Nuevos" xml:space="preserve"><value>Mensajes nuevos: {0}</value></data>
+  <data name="Cor_A_Indicativo" xml:space="preserve"><value>Indicativo de la cuenta de Winlink</value></data>
+  <data name="Cor_A_Transporte" xml:space="preserve"><value>Transporte</value></data>
+  <data name="Cor_A_Ruta" xml:space="preserve"><value>Ruta de la pasarela (Pat)</value></data>
+  <data name="Cor_A_Destino" xml:space="preserve"><value>Estación o servidor de destino (opcional)</value></data>
+  <data name="Cor_A_Demo" xml:space="preserve"><value>Modo de demostración (servidor simulado, nada sale a Internet ni a la radio)</value></data>
+  <data name="Cor_A_GuardarPass" xml:space="preserve"><value>Guardar la contraseña cifrada en este equipo</value></data>
+  <data name="Cor_A_Pass" xml:space="preserve"><value>Contraseña de Winlink</value></data>
+  <data name="Cor_A_PassAyuda" xml:space="preserve"><value>Solo se escribe: nunca se muestra. Si no la guarda, escríbala aquí antes de cada sesión (no se persiste).</value></data>
+  <data name="Cor_A_Cifrar" xml:space="preserve"><value>Cifrar cuerpo y adjuntos del buzón en reposo</value></data>
+  <data name="Cor_A_Umbral" xml:space="preserve"><value>Umbral de aviso de tamaño (bytes)</value></data>
+  <data name="Cor_A_Maximo" xml:space="preserve"><value>Tamaño máximo por mensaje (bytes)</value></data>
+  <data name="Cor_A_Tiempo" xml:space="preserve"><value>Tiempo máximo de sesión (minutos)</value></data>
+  <data name="Cor_A_Programadas" xml:space="preserve"><value>Sesiones programadas por Internet</value></data>
+  <data name="Cor_A_Intervalo" xml:space="preserve"><value>Intervalo de las sesiones programadas (minutos, mínimo 15)</value></data>
+  <data name="Cor_A_Notif" xml:space="preserve"><value>Avisar de mensajes nuevos</value></data>
+  <data name="Cor_A_Sonido" xml:space="preserve"><value>Con sonido</value></data>
+  <data name="Cor_A_Autoguardado" xml:space="preserve"><value>Autoguardado del borrador (segundos)</value></data>
+  <data name="Cor_A_Backup" xml:space="preserve"><value>Incluir el buzón en la copia de seguridad (la contraseña nunca se incluye)</value></data>
+  <data name="Cor_A_PuertoArdop" xml:space="preserve"><value>Puerto del módem ARDOP en este equipo</value></data>
+  <data name="Cor_Btn_Probar" xml:space="preserve"><value>Probar</value></data>
+  <data name="Cor_Btn_BorrarPass" xml:space="preserve"><value>Borrar contraseña guardada</value></data>
+  <data name="Cor_Btn_ConfirmarEjecutable" xml:space="preserve"><value>Confirmar este ejecutable</value></data>
+  <data name="Cor_Msg_AjustesGuardados" xml:space="preserve"><value>Ajustes guardados.</value></data>
+  <data name="Cor_Aviso_IntervaloMinimo" xml:space="preserve"><value>El intervalo era menor que el mínimo y se ha ajustado a {0} minutos.</value></data>
+  <data name="Cor_Aviso_CifradoActivo" xml:space="preserve"><value>Cifrado activado: guarde una copia de la clave (abajo) fuera del equipo.</value></data>
+  <data name="Cor_Aviso_CifradoInactivo" xml:space="preserve"><value>Cifrado desactivado: los mensajes nuevos se guardan en claro; los anteriores siguen cifrados.</value></data>
+  <data name="Cor_Confirmar_SinCifrado" xml:space="preserve"><value>Va a desactivar el cifrado del buzón: los mensajes nuevos se guardarán en claro en el disco. ¿Continuar?</value></data>
+  <data name="Cor_Transp_NoDisponible" xml:space="preserve"><value>No disponible: {0}</value></data>
+  <data name="Cor_Prueba_Pasarela_Ok" xml:space="preserve"><value>Pasarela correcta ({0}).</value></data>
+  <data name="Cor_Prueba_Transporte_Ok" xml:space="preserve"><value>Transporte disponible.</value></data>
+  <data name="Cor_Prueba_Pass_Guardada" xml:space="preserve"><value>La contraseña se toma del almacén cifrado.</value></data>
+  <data name="Cor_Prueba_Pass_Sesion" xml:space="preserve"><value>La contraseña se pide en cada sesión.</value></data>
+  <data name="Cor_Huella_Primera" xml:space="preserve"><value>Primer uso de este ejecutable: compruebe que es el programa que instaló.</value></data>
+  <data name="Cor_Huella_Cambiada" xml:space="preserve"><value>El ejecutable ha cambiado desde la última vez (nueva versión o sustitución).</value></data>
+  <data name="Cor_Huella_Datos" xml:space="preserve"><value>Versión: {0}. Huella SHA-256: {1}.</value></data>
+  <data name="Cor_Huella_SinVersion" xml:space="preserve"><value>desconocida</value></data>
+  <data name="Cor_Msg_EjecutableConfirmado" xml:space="preserve"><value>Ejecutable confirmado.</value></data>
+  <data name="Cor_Msg_PassBorrada" xml:space="preserve"><value>Contraseña borrada.</value></data>
+  <data name="Cor_Legal_Titulo" xml:space="preserve"><value>Aviso legal de radio</value></data>
+  <data name="Cor_Legal_Texto" xml:space="preserve"><value>Antes de transmitir por radio: respete las reglas de su país sobre tráfico de terceros y contenido (sin tráfico comercial). Lo transmitido no se cifra. Esta aplicación no sustituye al operador, que es responsable de lo que se emite.</value></data>
+  <data name="Cor_Legal_Aceptado" xml:space="preserve"><value>Aviso legal aceptado.</value></data>
+  <data name="Cor_Legal_Pendiente" xml:space="preserve"><value>Aviso legal pendiente: hay que aceptarlo antes de la primera sesión de radio.</value></data>
+  <data name="Cor_Btn_AceptarAviso" xml:space="preserve"><value>He leído y acepto el aviso</value></data>
+  <data name="Cor_Msg_AvisoAceptado" xml:space="preserve"><value>Aviso legal aceptado.</value></data>
+  <data name="Cor_Clave_Titulo" xml:space="preserve"><value>Clave de cifrado del buzón</value></data>
+  <data name="Cor_Clave_Texto" xml:space="preserve"><value>Si pierde la clave de este equipo, el contenido cifrado no se podrá leer. Exporte una copia protegida con una frase de paso (mínimo 8 caracteres) y guárdela fuera del equipo.</value></data>
+  <data name="Cor_Clave_Frase" xml:space="preserve"><value>Frase de paso</value></data>
+  <data name="Cor_Clave_Fichero" xml:space="preserve"><value>Copia de la clave (para importar)</value></data>
+  <data name="Cor_Btn_ExportarClave" xml:space="preserve"><value>Exportar copia de la clave</value></data>
+  <data name="Cor_Btn_ImportarClave" xml:space="preserve"><value>Importar copia de la clave</value></data>
+  <data name="Cor_Msg_ClaveExportada" xml:space="preserve"><value>Copia de la clave exportada: guárdela fuera del equipo.</value></data>
+  <data name="Cor_Msg_ClaveImportada" xml:space="preserve"><value>Clave importada.</value></data>
+  <data name="Cor_Msg_FaltaFichero" xml:space="preserve"><value>Elija primero el fichero de la copia.</value></data>
+  <data name="Cor_Causa_tnc_sin_respuesta" xml:space="preserve"><value>el TNC no está conectado (configúrelo en Packet).</value></data>
+  <data name="Cor_Causa_modem_no_disponible" xml:space="preserve"><value>el módem ARDOP externo no responde en el puerto indicado.</value></data>
+  <data name="Cor_Causa_transmision_desactivada" xml:space="preserve"><value>la transmisión está desactivada o falta aceptar su aviso legal (en Packet).</value></data>
+  <data name="Cor_Err_pasarela_ausente" xml:space="preserve"><value>No se encuentra la pasarela.</value></data>
+  <data name="Cor_Accion_pasarela_ausente" xml:space="preserve"><value>Instale Pat y escriba su ruta en Ajustes; mientras tanto puede redactar y dejar en cola.</value></data>
+  <data name="Cor_Err_pasarela_no_esperada" xml:space="preserve"><value>La ruta no es el ejecutable esperado de la pasarela.</value></data>
+  <data name="Cor_Accion_pasarela_no_esperada" xml:space="preserve"><value>Corrija la ruta en Ajustes (debe apuntar a Pat).</value></data>
+  <data name="Cor_Err_huella_cambiada" xml:space="preserve"><value>El ejecutable de la pasarela debe confirmarse antes de usarlo.</value></data>
+  <data name="Cor_Accion_huella_cambiada" xml:space="preserve"><value>Pulse Probar en Ajustes y confirme la versión y la huella.</value></data>
+  <data name="Cor_Err_credenciales_rechazadas" xml:space="preserve"><value>Winlink rechazó las credenciales.</value></data>
+  <data name="Cor_Accion_credenciales_rechazadas" xml:space="preserve"><value>Revise el indicativo y la contraseña; los mensajes siguen en cola.</value></data>
+  <data name="Cor_Err_sin_conexion" xml:space="preserve"><value>No hay conexión con el servidor.</value></data>
+  <data name="Cor_Accion_sin_conexion" xml:space="preserve"><value>Compruebe su conexión a Internet y reintente; los mensajes siguen en cola.</value></data>
+  <data name="Cor_Err_tnc_sin_respuesta" xml:space="preserve"><value>El TNC no responde.</value></data>
+  <data name="Cor_Accion_tnc_sin_respuesta" xml:space="preserve"><value>Revise el enlace con el TNC en Packet; los mensajes siguen en cola.</value></data>
+  <data name="Cor_Err_modem_no_disponible" xml:space="preserve"><value>El módem ARDOP externo no está disponible.</value></data>
+  <data name="Cor_Accion_modem_no_disponible" xml:space="preserve"><value>Inicie el módem en este equipo y compruebe el puerto en Ajustes.</value></data>
+  <data name="Cor_Err_tiempo_agotado" xml:space="preserve"><value>Se superó el tiempo máximo de la sesión.</value></data>
+  <data name="Cor_Accion_tiempo_agotado" xml:space="preserve"><value>Reintente más tarde o amplíe el tiempo máximo en Ajustes; lo entregado no se repite.</value></data>
+  <data name="Cor_Err_cancelada" xml:space="preserve"><value>La sesión se canceló.</value></data>
+  <data name="Cor_Accion_cancelada" xml:space="preserve"><value>Vuelva a iniciarla cuando quiera; los mensajes pendientes siguen en cola.</value></data>
+  <data name="Cor_Err_pasarela_error" xml:space="preserve"><value>La pasarela terminó con un error.</value></data>
+  <data name="Cor_Accion_pasarela_error" xml:space="preserve"><value>Exporte el informe de diagnóstico y revise Pat; los mensajes siguen en cola.</value></data>
+  <data name="Cor_Err_falta_contrasena" xml:space="preserve"><value>Falta la contraseña de Winlink.</value></data>
+  <data name="Cor_Accion_falta_contrasena" xml:space="preserve"><value>Escríbala en Ajustes (guárdela cifrada o escríbala antes de cada sesión).</value></data>
+  <data name="Cor_Err_transporte_no_disponible" xml:space="preserve"><value>El transporte elegido no está disponible.</value></data>
+  <data name="Cor_Accion_transporte_no_disponible" xml:space="preserve"><value>Elija otro transporte o complete su configuración.</value></data>
+  <data name="Cor_Err_transmision_desactivada" xml:space="preserve"><value>La transmisión por radio está desactivada.</value></data>
+  <data name="Cor_Accion_transmision_desactivada" xml:space="preserve"><value>Actívela y acepte su aviso legal en Packet.</value></data>
+  <data name="Cor_Err_aviso_legal_pendiente" xml:space="preserve"><value>Falta aceptar el aviso legal de radio.</value></data>
+  <data name="Cor_Accion_aviso_legal_pendiente" xml:space="preserve"><value>Léalo y acéptelo en Ajustes antes de transmitir.</value></data>
+  <data name="Cor_Err_sesion_en_curso" xml:space="preserve"><value>Ya hay una sesión en curso.</value></data>
+  <data name="Cor_Accion_sesion_en_curso" xml:space="preserve"><value>Espere a que termine o cancélela.</value></data>
+  <data name="Cor_Err_radio_ocupada" xml:space="preserve"><value>La transmisión está reservada por otra función.</value></data>
+  <data name="Cor_Accion_radio_ocupada" xml:space="preserve"><value>Espere a que termine esa función y reintente.</value></data>
+  <data name="Cor_Err_sin_indicativo" xml:space="preserve"><value>Falta el indicativo de la cuenta.</value></data>
+  <data name="Cor_Accion_sin_indicativo" xml:space="preserve"><value>Escríbalo en Ajustes.</value></data>
+  <data name="Cor_Err_campo_invalido" xml:space="preserve"><value>Hay un dato que no es válido.</value></data>
+  <data name="Cor_Accion_campo_invalido" xml:space="preserve"><value>Revise destinatarios, asunto y adjuntos.</value></data>
+  <data name="Cor_Err_no_encontrado" xml:space="preserve"><value>No se ha encontrado.</value></data>
+  <data name="Cor_Accion_no_encontrado" xml:space="preserve"><value>Actualice la lista.</value></data>
+  <data name="Cor_Err_mensaje_demasiado_grande" xml:space="preserve"><value>El mensaje o el adjunto supera el tamaño máximo.</value></data>
+  <data name="Cor_Accion_mensaje_demasiado_grande" xml:space="preserve"><value>Quite adjuntos o aumente el máximo en Ajustes.</value></data>
+  <data name="Cor_Err_fichero_invalido" xml:space="preserve"><value>El fichero no es un mensaje de Winlink válido.</value></data>
+  <data name="Cor_Accion_fichero_invalido" xml:space="preserve"><value>Elija un fichero .b2f; el buzón no se ha modificado.</value></data>
+  <data name="Cor_Err_clave_no_disponible" xml:space="preserve"><value>El contenido está cifrado y la clave de este equipo no está disponible.</value></data>
+  <data name="Cor_Accion_clave_no_disponible" xml:space="preserve"><value>Importe la copia de la clave en Ajustes.</value></data>
+  <data name="Cor_Err_modulo_no_disponible" xml:space="preserve"><value>El buzón de correo de radio no está disponible.</value></data>
+  <data name="Cor_Accion_modulo_no_disponible" xml:space="preserve"><value>Revise el registro del servicio y reinicie.</value></data>
+  <data name="Cor_Err_mensaje_enviando" xml:space="preserve"><value>El mensaje se está enviando ahora.</value></data>
+  <data name="Cor_Accion_mensaje_enviando" xml:space="preserve"><value>Espere a que termine la sesión.</value></data>
+  <data name="Cor_Err_solo_local" xml:space="preserve"><value>El correo de radio solo se ofrece en este equipo.</value></data>
+  <data name="Cor_Accion_solo_local" xml:space="preserve"><value>Ábralo desde el propio equipo.</value></data>
+  <data name="Cor_Err_no_autorizado" xml:space="preserve"><value>No autorizado.</value></data>
+  <data name="Cor_Accion_no_autorizado" xml:space="preserve"><value>Abra la página desde la aplicación.</value></data>
+  <data name="Cor_Err_error_interno" xml:space="preserve"><value>Error interno.</value></data>
+  <data name="Cor_Accion_error_interno" xml:space="preserve"><value>Reintente; si persiste, exporte el informe de diagnóstico.</value></data>
+  <data name="Cor_Err_sin_conexion_local" xml:space="preserve"><value>No se pudo hablar con el servicio local.</value></data>
+  <data name="Cor_Accion_sin_conexion_local" xml:space="preserve"><value>Compruebe que el servicio está en marcha y reintente.</value></data>
+</root>

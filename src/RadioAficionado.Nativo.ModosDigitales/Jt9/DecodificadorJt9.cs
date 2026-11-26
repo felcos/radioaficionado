@@ -13,8 +13,15 @@ namespace RadioAficionado.Nativo.ModosDigitales.Jt9;
 /// 4. Determina el tono dominante de cada simbolo y genera la secuencia de simbolos.
 /// 5. Retorna mensajes con la informacion decodificada.
 /// </summary>
-public sealed class DecodificadorJt9 : IDecodificadorDigital
+public sealed class DecodificadorJt9 : IDecodificadorDigital, RadioAficionado.Dominio.Calidad.IDecodificadorAutodescrito
 {
+    /// <summary>Solo detecta simbolos: no entrega mensajes con texto (JT9).</summary>
+    public RadioAficionado.Dominio.Calidad.CapacidadDecodificacion Capacidad => RadioAficionado.Dominio.Calidad.CapacidadDecodificacion.SoloSimbolos;
+
+    /// <summary>Motivo de la capacidad limitada.</summary>
+    public string? MotivoCapacidad => "decodifica_solo_simbolos";
+
+
     private readonly ConfiguracionJt9 _configuracion;
     private readonly object _lockBuffer = new();
     private readonly object _lockEstado = new();

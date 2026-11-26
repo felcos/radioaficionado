@@ -1,0 +1,199 @@
+@{
+    ViewData["Title"] = LAcc["Acc_Titulo"].Value;
+    ViewData["Seccion"] = "Accesibilidad";
+}
+@section Scripts {
+    <script src="~/js/accesibilidadPagina.js"></script>
+}
+<div class="pagina-panel acc-pagina" id="acc-raiz">
+    <div class="pagina-panel-header">
+        <h2>@LAcc["Acc_Titulo"]</h2>
+    </div>
+    <div class="pagina-panel-body">
+        <p class="acc-ayuda">@LAcc["Acc_Intro"]</p>
+        <p id="acc-mensaje" class="acc-estado" role="status" aria-live="polite"></p>
+        <p id="acc-cargando" class="acc-ayuda" role="status">@LAcc["Acc_Cargando"]</p>
+
+        <!-- Apariencia: tamano de texto, densidad y movimiento (la API de preferencias ya existe) -->
+        <section class="acc-seccion" aria-labelledby="acc-h-apariencia">
+            <h3 id="acc-h-apariencia">@LAcc["Acc_Apariencia_Titulo"]</h3>
+            <p class="acc-ayuda">@LAcc["Acc_Apariencia_Ayuda"]</p>
+            <div class="acc-fila">
+                <label for="acc-tamano-texto">@LAcc["Acc_Texto_Etiqueta"]</label>
+                <input type="range" id="acc-tamano-texto" class="acc-rango" min="100" max="200" step="10" value="100" aria-describedby="acc-tamano-valor" />
+                <output id="acc-tamano-valor" for="acc-tamano-texto">100 %</output>
+            </div>
+            <div class="acc-fila">
+                <label for="acc-densidad">@LAcc["Acc_Densidad_Etiqueta"]</label>
+                <select id="acc-densidad" class="form-select form-select-sm" style="width:auto">
+                    <option value="comoda">@LAcc["Acc_Densidad_Comoda"]</option>
+                    <option value="compacta">@LAcc["Acc_Densidad_Compacta"]</option>
+                </select>
+            </div>
+            <div class="acc-fila">
+                <label for="acc-movimiento">@LAcc["Acc_Movimiento_Etiqueta"]</label>
+                <select id="acc-movimiento" class="form-select form-select-sm" style="width:auto" aria-describedby="acc-movimiento-ayuda">
+                    <option value="sistema">@LAcc["Acc_Movimiento_Sistema"]</option>
+                    <option value="reducir">@LAcc["Acc_Movimiento_Reducir"]</option>
+                    <option value="normal">@LAcc["Acc_Movimiento_Normal"]</option>
+                </select>
+            </div>
+            <p id="acc-movimiento-ayuda" class="acc-ayuda">@LAcc["Acc_Movimiento_Ayuda"]</p>
+            <p class="acc-ayuda">@LAcc["Acc_Tema_Ayuda"]</p>
+        </section>
+
+        <!-- Lector de pantalla -->
+        <section class="acc-seccion" aria-labelledby="acc-h-lector">
+            <h3 id="acc-h-lector">@LAcc["Acc_Lector_Titulo"]</h3>
+            <p class="acc-ayuda">@LAcc["Acc_Lector_Ayuda"]</p>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="acc-anuncios" />
+                <label class="form-check-label" for="acc-anuncios">@LAcc["Acc_Lector_Anuncios"]</label>
+            </div>
+            <div class="acc-fila mt-2">
+                <button type="button" class="btn btn-sm btn-outline-light" id="acc-probar-anuncio">@LAcc["Acc_Lector_Probar"]</button>
+            </div>
+        </section>
+
+        <!-- Avisos por voz -->
+        <section class="acc-seccion" aria-labelledby="acc-h-voz">
+            <h3 id="acc-h-voz">@LAcc["Acc_Voz_Titulo"]</h3>
+            <p class="acc-ayuda">@LAcc["Acc_Voz_Ayuda"]</p>
+            <p id="acc-voz-no-disponible" class="acc-estado" data-tipo="aviso" hidden>@LAcc["Acc_Voz_NoDisponible"]</p>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="acc-voz-activar" />
+                <label class="form-check-label" for="acc-voz-activar">@LAcc["Acc_Voz_Activar"]</label>
+            </div>
+            <fieldset class="mt-2" id="acc-voz-eventos">
+                <legend class="fs-6">@LAcc["Acc_Voz_Eventos"]</legend>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="acc-voz-llamada" data-evento="llamada" />
+                    <label class="form-check-label" for="acc-voz-llamada">@LAcc["Acc_Voz_Evento_Llamada"]</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="acc-voz-mensaje" data-evento="mensaje" />
+                    <label class="form-check-label" for="acc-voz-mensaje">@LAcc["Acc_Voz_Evento_Mensaje"]</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="acc-voz-alertadx" data-evento="alertaDx" />
+                    <label class="form-check-label" for="acc-voz-alertadx">@LAcc["Acc_Voz_Evento_AlertaDx"]</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="acc-voz-transmision" data-evento="transmision" />
+                    <label class="form-check-label" for="acc-voz-transmision">@LAcc["Acc_Voz_Evento_Transmision"]</label>
+                </div>
+            </fieldset>
+            <div class="acc-fila mt-2">
+                <button type="button" class="btn btn-sm btn-outline-light" id="acc-probar-voz">@LAcc["Acc_Voz_Probar"]</button>
+            </div>
+        </section>
+
+        <!-- Rendimiento -->
+        <section class="acc-seccion" aria-labelledby="acc-h-consumo">
+            <h3 id="acc-h-consumo">@LAcc["Acc_Consumo_Titulo"]</h3>
+            <p class="acc-ayuda">@LAcc["Acc_Consumo_Ayuda"]</p>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="acc-bajo-consumo" aria-describedby="acc-consumo-detalle" />
+                <label class="form-check-label" for="acc-bajo-consumo">@LAcc["Acc_Consumo_Activar"]</label>
+            </div>
+            <p id="acc-consumo-detalle" class="acc-ayuda mt-2" data-plantilla="@LAcc["Acc_Consumo_Detalle"]"></p>
+        </section>
+
+        <!-- Atajos de teclado -->
+        <section class="acc-seccion" id="atajos" aria-labelledby="acc-h-atajos">
+            <h3 id="acc-h-atajos">@LAcc["Acc_Atajos_Titulo"]</h3>
+            <p class="acc-ayuda">@LAcc["Acc_Atajos_Ayuda"]</p>
+            <div class="acc-fila">
+                <label for="acc-esquema">@LAcc["Acc_Atajos_Esquema"]</label>
+                <select id="acc-esquema" class="form-select form-select-sm" style="width:auto"></select>
+                <button type="button" class="btn btn-sm btn-outline-light" id="acc-esquema-nuevo">@LAcc["Acc_Atajos_Nuevo"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="acc-esquema-eliminar">@LAcc["Acc_Atajos_Eliminar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="acc-esquema-restaurar">@LAcc["Acc_Atajos_Restaurar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="acc-esquema-exportar">@LAcc["Acc_Atajos_Exportar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="acc-esquema-importar">@LAcc["Acc_Atajos_Importar"]</button>
+                <input type="file" id="acc-esquema-fichero" accept=".json,application/json" hidden />
+            </div>
+            <p id="acc-esquema-fabrica" class="acc-ayuda" hidden>@LAcc["Acc_Atajos_Fabrica"]</p>
+            <p id="acc-atajos-estado" class="acc-estado" role="status" aria-live="polite"></p>
+            <table class="table table-sm acc-tabla-atajos" aria-labelledby="acc-h-atajos">
+                <thead>
+                    <tr>
+                        <th scope="col">@LAcc["Acc_Atajo_Col_Accion"]</th>
+                        <th scope="col">@LAcc["Acc_Atajo_Col_Atajo"]</th>
+                        <th scope="col">@LAcc["Acc_Atajos_Col_Acciones"]</th>
+                    </tr>
+                </thead>
+                <tbody id="acc-atajos-filas"></tbody>
+            </table>
+            <div id="acc-conflictos-caja" hidden>
+                <h4 class="fs-6">@LAcc["Acc_Atajos_Conflictos"]</h4>
+                <ul id="acc-conflictos" class="acc-conflictos"></ul>
+            </div>
+        </section>
+
+        <p class="acc-ayuda">@LAcc["Acc_Revision_Manual"]</p>
+    </div>
+</div>
+
+<!-- Dialogo de conflicto de atajo: el conflicto nunca se guarda sin aviso -->
+<dialog id="acc-dialogo-conflicto" class="ra-dialogo" aria-labelledby="acc-conflicto-titulo">
+    <div class="ra-dialogo-cabecera">
+        <h2 id="acc-conflicto-titulo">@LAcc["Acc_Conflicto_Titulo"]</h2>
+    </div>
+    <div class="ra-dialogo-cuerpo">
+        <p id="acc-conflicto-texto"></p>
+        <div class="acc-fila">
+            <button type="button" class="btn btn-sm btn-primary" id="acc-conflicto-sustituir">@LAcc["Acc_Conflicto_Sustituir"]</button>
+            <button type="button" class="btn btn-sm btn-outline-light" id="acc-conflicto-cancelar">@LAcc["Acc_Conflicto_Cancelar"]</button>
+        </div>
+    </div>
+</dialog>
+
+<!-- Dialogo de captura de teclas -->
+<dialog id="acc-dialogo-captura" class="ra-dialogo" aria-labelledby="acc-captura-titulo">
+    <div class="ra-dialogo-cabecera">
+        <h2 id="acc-captura-titulo">@LAcc["Acc_Captura_Titulo"]</h2>
+    </div>
+    <div class="ra-dialogo-cuerpo">
+        <p id="acc-captura-ayuda">@LAcc["Acc_Captura_Ayuda"]</p>
+        <p><kbd id="acc-captura-valor" tabindex="0" role="status" aria-live="polite">&nbsp;</kbd></p>
+        <div class="acc-fila">
+            <button type="button" class="btn btn-sm btn-primary" id="acc-captura-aceptar">@LAcc["Acc_Captura_Aceptar"]</button>
+            <button type="button" class="btn btn-sm btn-outline-light" id="acc-captura-cancelar">@LAcc["Acc_Captura_Cancelar"]</button>
+        </div>
+    </div>
+</dialog>
+
+<!-- Textos del script de la pantalla -->
+<script id="acc-textos" type="application/json">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, string>
+{
+    ["guardado"] = LAcc["Acc_Js_Guardado"].Value,
+    ["errorGuardar"] = LAcc["Acc_Js_ErrorGuardar"].Value,
+    ["errorRed"] = LAcc["Acc_Js_ErrorRed"].Value,
+    ["conflicto"] = LAcc["Acc_Js_Conflicto"].Value,
+    ["invalido"] = LAcc["Acc_Js_Invalido"].Value,
+    ["reservado"] = LAcc["Acc_Js_Reservado"].Value,
+    ["fabrica"] = LAcc["Acc_Js_Fabrica"].Value,
+    ["asignado"] = LAcc["Acc_Js_Asignado"].Value,
+    ["quitado"] = LAcc["Acc_Js_Quitado"].Value,
+    ["sinAtajo"] = LAcc["Acc_Atajo_Sin"].Value,
+    ["cambiar"] = LAcc["Acc_Atajos_Cambiar"].Value,
+    ["quitar"] = LAcc["Acc_Atajos_Quitar"].Value,
+    ["escribir"] = LAcc["Acc_Atajos_Escribir"].Value,
+    ["nombreEsquema"] = LAcc["Acc_Js_NombreEsquema"].Value,
+    ["esquemaCreado"] = LAcc["Acc_Js_EsquemaCreado"].Value,
+    ["esquemaEliminado"] = LAcc["Acc_Js_EsquemaEliminado"].Value,
+    ["confirmarEliminar"] = LAcc["Acc_Js_ConfirmarEliminar"].Value,
+    ["restaurado"] = LAcc["Acc_Js_Restaurado"].Value,
+    ["importado"] = LAcc["Acc_Js_Importado"].Value,
+    ["importErrorFormato"] = LAcc["Acc_Js_ImportErrorFormato"].Value,
+    ["importErrorTamano"] = LAcc["Acc_Js_ImportErrorTamano"].Value,
+    ["importErrorVersion"] = LAcc["Acc_Js_ImportErrorVersion"].Value,
+    ["conflictoConDetalle"] = LAcc["Acc_Js_ConflictoConDetalle"].Value,
+    ["prefijo"] = LAcc["Acc_Js_Prefijo"].Value,
+    ["igual"] = LAcc["Acc_Js_Igual"].Value,
+    ["pruebaAnuncio"] = LAcc["Acc_Js_PruebaAnuncio"].Value,
+    ["pruebaVoz"] = LAcc["Acc_Js_PruebaVoz"].Value,
+    ["capturando"] = LAcc["Acc_Js_Capturando"].Value,
+    ["accionPara"] = LAcc["Acc_Js_AccionPara"].Value
+}))</script>

@@ -3,7 +3,9 @@ using System.IO.Ports;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
+using RadioAficionado.Dominio.ControlRig;
 using RadioAficionado.Dominio.Interfaces;
+using RadioAficionado.Escritorio.Rig;
 using RadioAficionado.Dominio.ObjetosDeValor;
 using RadioAficionado.Nativo.Audio;
 using RadioAficionado.Nativo.Rig;
@@ -23,6 +25,8 @@ public partial class PanelRigViewModel : ViewModelBase, IDisposable
     private readonly IAudioPipeline _audioPipeline;
     private readonly IServicioWaterfall _servicioWaterfall;
     private readonly ConfiguracionConexionRig _configPersistida;
+    private readonly IClientePerfilesRig? _clientePerfiles;
+    private Guid? _confirmacionPendienteDePerfil;
     private PeriodicTimer? _timerPolling;
     private CancellationTokenSource? _ctsPolling;
     private bool _disposed;
@@ -285,12 +289,248 @@ public partial class PanelRigViewModel : ViewModelBase, IDisposable
     }
 
     // ================================================================
+    // MODO "CLIENTE DEL SERVICIO" (PRP control-rig-hamlib, Fase 6)
+    // ================================================================
+
+    /// <summary>
+    /// True cuando el panel es un cliente del Servicio: el hardware lo controla el Servicio y aqui solo se elige el perfil.
+    /// En este modo la configuracion de hardware antigua (puerto, baudios, modelo...) no se usa.
+    /// </summary>
+    public bool ModoServicio => _clientePerfiles is not null;
+
+    /// <summary>Perfiles de radio del Servicio.</summary>
+    public ObservableCollection<PerfilRigVm> PerfilesDisponibles { get; } = new();
+
+    /// <summary>Perfil elegido en la lista.</summary>
+    [ObservableProperty] private PerfilRigVm? _perfilSeleccionado;
+
+    /// <summary>True mientras se cargan los perfiles.</summary>
+    [ObservableProperty] private bool _cargandoPerfiles;
+
+    /// <summary>True si el Servicio trabaja con el control directo (respaldo): la pantalla lo indica.</summary>
+    [ObservableProperty] private bool _modoRespaldo;
+
+    /// <summary>Mensaje de error de la carga o de la ultima operacion con el Servicio (vacio si no hay).</summary>
+    [ObservableProperty] private string _errorServicio = string.Empty;
+
+    /// <summary>Textos localizados (es/en).</summary>
+    public TextosRig Textos => TextosRig.Instancia;
+
+    /// <summary>Direccion de la pantalla de radio del Servicio, para los textos de ayuda.</summary>
+    public string DireccionPantallaRadio => TextosRig.DireccionPantallaRadio;
+
+    /// <summary>Texto de ayuda: donde se configura el radio.</summary>
+    public string TextoAyudaRadio => Textos.Formatear("Rig_Ayuda", DireccionPantallaRadio);
+
+    /// <summary>Texto del estado vacio (sin perfiles).</summary>
+    public string TextoSinPerfiles => Textos.Formatear("Rig_Vacio_Perfiles", DireccionPantallaRadio);
+
+    /// <summary>Texto del aviso de modo respaldo.</summary>
+    public string TextoModoRespaldo => Textos.Formatear("Rig_ModoRespaldo");
+
+    /// <summary>True si hay que mostrar el estado vacio (cargado, sin errores y sin perfiles).</summary>
+    public bool MostrarEstadoVacio => ModoServicio && !CargandoPerfiles && PerfilesDisponibles.Count == 0
+                                      && string.IsNullOrEmpty(ErrorServicio);
+
+    /// <summary>Tarea de la carga inicial de perfiles (para esperarla en las pruebas).</summary>
+    public Task TareaInicial { get; private set; } = Task.CompletedTask;
+
+    partial void OnCargandoPerfilesChanged(bool value) => OnPropertyChanged(nameof(MostrarEstadoVacio));
+
+    partial void OnErrorServicioChanged(string value) => OnPropertyChanged(nameof(MostrarEstadoVacio));
+
+    // ================================================================
     // CONSTRUCTOR
     // ================================================================
 
     /// <summary>
-    /// Crea el ViewModel cargando la configuracion persistida.
+    /// Crea el panel como cliente del Servicio (es el constructor que usa la inyeccion de dependencias). No abre ningun puerto serie
+    /// ni crea clientes de hardware: todo el control del radio va por <paramref name="controlRigServicio"/>.
+    /// El audio y el waterfall siguen siendo locales a Escritorio.
     /// </summary>
+    /// <param name="audioPipeline">Captura de audio local.</param>
+    /// <param name="servicioWaterfall">Waterfall local.</param>
+    /// <param name="logger">Registro.</param>
+    /// <param name="controlRigServicio">Control del radio a traves del Servicio.</param>
+    /// <param name="clientePerfiles">Perfiles y activacion a traves del Servicio.</param>
+    public PanelRigViewModel(
+        IAudioPipeline audioPipeline,
+        IServicioWaterfall servicioWaterfall,
+        ILogger<PanelRigViewModel> logger,
+        IControlRig controlRigServicio,
+        IClientePerfilesRig clientePerfiles)
+    {
+        _audioPipeline = audioPipeline ?? throw new ArgumentNullException(nameof(audioPipeline));
+        _servicioWaterfall = servicioWaterfall ?? throw new ArgumentNullException(nameof(servicioWaterfall));
+        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _controlRig = controlRigServicio ?? throw new ArgumentNullException(nameof(controlRigServicio));
+        _clientePerfiles = clientePerfiles ?? throw new ArgumentNullException(nameof(clientePerfiles));
+
+        // Solo se aprovechan los ajustes de audio de la configuracion antigua; los de hardware ya no se usan.
+        _configPersistida = ConfiguracionConexionRig.Cargar();
+        DispositivoAudioSeleccionado = _configPersistida.DispositivoAudioEntrada;
+        TasaDeMuestreoHz = _configPersistida.TasaDeMuestreoHz;
+        IntervaloPollingMs = Math.Max(_configPersistida.IntervaloPollingMs, 500);
+        TipoConexion = Textos.Formatear("Rig_Desconectado");
+
+        _clientePerfiles.RadioCambiado += AlCambiarElRadioDelServicio;
+
+        _ = RefrescarDispositivosAudioAsync();
+        TareaInicial = CargarPerfilesAsync();
+    }
+
+    /// <summary>Carga la lista de perfiles del Servicio (lo inicia si hace falta). Un fallo se muestra, no se lanza.</summary>
+    /// <returns>Tarea.</returns>
+    [RelayCommand]
+    public async Task CargarPerfilesAsync()
+    {
+        if (_clientePerfiles is null)
+        {
+            return;
+        }
+
+        CargandoPerfiles = true;
+        ErrorServicio = string.Empty;
+        EstadoConexionDetalle = Textos.Formatear("Rig_Cargando");
+        try
+        {
+            await _clientePerfiles.ConectarServicioAsync();
+            IReadOnlyList<PerfilRadio> perfiles = await _clientePerfiles.ListarPerfilesAsync();
+            Guid? anterior = PerfilSeleccionado?.Id;
+
+            PerfilesDisponibles.Clear();
+            foreach (PerfilRadio perfil in perfiles)
+            {
+                PerfilesDisponibles.Add(PerfilRigVm.Desde(perfil, Textos));
+            }
+
+            PerfilSeleccionado = PerfilesDisponibles.FirstOrDefault(p => p.Id == anterior)
+                                 ?? PerfilesDisponibles.FirstOrDefault(p => p.EsActivable)
+                                 ?? PerfilesDisponibles.FirstOrDefault();
+
+            EstadoConexionDetalle = string.Empty;
+            OnPropertyChanged(nameof(MostrarEstadoVacio));
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _logger.LogWarning(ex, "No se pudieron cargar los perfiles de radio del Servicio.");
+            ErrorServicio = Textos.Formatear("Rig_Error_Carga", ex.Message);
+            EstadoConexionDetalle = ErrorServicio;
+        }
+        finally
+        {
+            CargandoPerfiles = false;
+        }
+    }
+
+    private void AlCambiarElRadioDelServicio(bool conectado, string detalle)
+    {
+        // Otro cliente (la pantalla del Servicio, la web...) desconecto el radio.
+        if (!conectado && Conectado)
+        {
+            DetenerPolling();
+            Conectado = false;
+            ModoRespaldo = false;
+            TipoConexion = Textos.Formatear("Rig_Desconectado");
+            EstadoConexionDetalle = detalle;
+            OnPropertyChanged(nameof(TextoBotonConexion));
+        }
+    }
+
+    /// <summary>Conecta o desconecta el radio activando el perfil elegido en el Servicio.</summary>
+    private async Task AlternarConexionServicioAsync()
+    {
+        if (_clientePerfiles is null || _controlRig is null)
+        {
+            return;
+        }
+
+        try
+        {
+            if (!Conectado)
+            {
+                if (PerfilSeleccionado is null)
+                {
+                    EstadoConexionDetalle = Textos.Formatear("Rig_SinPerfil");
+                    return;
+                }
+
+                Conectando = true;
+                ErrorServicio = string.Empty;
+                EstadoConexionDetalle = Textos.Formatear("Rig_Conectando");
+                GuardarConfiguracion();
+
+                await _clientePerfiles.ConectarServicioAsync();
+                bool confirmado = _confirmacionPendienteDePerfil == PerfilSeleccionado.Id;
+                ResultadoActivacionServicioDto resultado = await _clientePerfiles.ActivarPerfilAsync(PerfilSeleccionado.Id, confirmado);
+
+                if (resultado.Resultado == "RequiereConfirmacion")
+                {
+                    _confirmacionPendienteDePerfil = PerfilSeleccionado.Id;
+                    EstadoConexionDetalle = Textos.Formatear("Rig_ConfirmarTransmitiendo");
+                    return;
+                }
+
+                _confirmacionPendienteDePerfil = null;
+                if (resultado.Resultado == "Pendiente")
+                {
+                    EstadoConexionDetalle = Textos.Formatear("Rig_Pendiente");
+                    return;
+                }
+
+                if (!resultado.Exito)
+                {
+                    EstadoConexionDetalle = resultado.Mensaje;
+                    return;
+                }
+
+                Conectado = true;
+                ModoRespaldo = resultado.ModoRespaldo;
+                TipoConexion = Textos.Formatear("Rig_Conectado", PerfilSeleccionado.Texto);
+                EstadoConexionDetalle = resultado.Mensaje;
+                OnPropertyChanged(nameof(TextoBotonConexion));
+                ConfiguracionVisible = false;
+                IniciarPolling();
+                await IniciarCapturaAudioAsync();
+            }
+            else
+            {
+                EstadoConexionDetalle = Textos.Formatear("Rig_Desconectando");
+                DetenerPolling();
+                await DetenerCapturaAudioAsync();
+                await _controlRig.DesconectarAsync();
+                Conectado = false;
+                ModoRespaldo = false;
+                TipoConexion = Textos.Formatear("Rig_Desconectado");
+                EstadoConexionDetalle = Textos.Formatear("Rig_Desconectado");
+                OnPropertyChanged(nameof(TextoBotonConexion));
+            }
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _logger.LogWarning(ex, "Error al conectar o desconectar el radio a traves del Servicio.");
+            ErrorServicio = Textos.Formatear("Rig_Error_Servicio", ex.Message);
+            EstadoConexionDetalle = ErrorServicio;
+            if (!Conectado)
+            {
+                TipoConexion = Textos.Formatear("Rig_Desconectado");
+            }
+
+            OnPropertyChanged(nameof(TextoBotonConexion));
+        }
+        finally
+        {
+            Conectando = false;
+        }
+    }
+
+    /// <summary>
+    /// Crea el ViewModel cargando la configuracion persistida (camino ANTIGUO: abre el hardware desde Escritorio).
+    /// </summary>
+    /// <remarks>
+    /// Desde la Fase 6 del PRP control-rig-hamlib la inyeccion de dependencias usa el constructor de cliente del Servicio y este camino
+    /// no tiene entrada desde la aplicacion. Se conserva (Art. 5) hasta que se apruebe borrarlo (ver PENDIENTES.md).
+    /// </remarks>
     public PanelRigViewModel(IAudioPipeline audioPipeline, IServicioWaterfall servicioWaterfall, ILogger<PanelRigViewModel> logger)
     {
         _audioPipeline = audioPipeline ?? throw new ArgumentNullException(nameof(audioPipeline));
@@ -355,6 +595,12 @@ public partial class PanelRigViewModel : ViewModelBase, IDisposable
     {
         if (Conectando)
         {
+            return;
+        }
+
+        if (ModoServicio)
+        {
+            await AlternarConexionServicioAsync();
             return;
         }
 
@@ -433,7 +679,8 @@ public partial class PanelRigViewModel : ViewModelBase, IDisposable
     [RelayCommand]
     private async Task TestConexionAsync()
     {
-        if (Conectando || Conectado)
+        // En modo servicio la prueba de CAT se hace en la pantalla de radio del Servicio (Escritorio no abre hardware).
+        if (ModoServicio || Conectando || Conectado)
         {
             return;
         }
@@ -553,7 +800,14 @@ public partial class PanelRigViewModel : ViewModelBase, IDisposable
         ConfiguracionVisible = !ConfiguracionVisible;
         if (ConfiguracionVisible)
         {
-            RefrescarPuertosDisponibles();
+            if (ModoServicio)
+            {
+                _ = CargarPerfilesAsync();
+            }
+            else
+            {
+                RefrescarPuertosDisponibles();
+            }
         }
     }
 
@@ -719,6 +973,11 @@ public partial class PanelRigViewModel : ViewModelBase, IDisposable
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error al cambiar PTT.");
+            if (ModoServicio)
+            {
+                // El Servicio arbitra el PTT: si lo tiene otro cliente, el motivo explicado se muestra al usuario.
+                EstadoConexionDetalle = ex.Message;
+            }
         }
     }
 
@@ -928,7 +1187,7 @@ public partial class PanelRigViewModel : ViewModelBase, IDisposable
     {
         DetenerPolling();
         _ctsPolling = new CancellationTokenSource();
-        int intervalo = Math.Max(IntervaloPollingMs, 100);
+        int intervalo = Math.Max(IntervaloPollingMs, ModoServicio ? 500 : 100);
         _timerPolling = new PeriodicTimer(TimeSpan.FromMilliseconds(intervalo));
         CancellationToken token = _ctsPolling.Token;
 
@@ -1022,6 +1281,11 @@ public partial class PanelRigViewModel : ViewModelBase, IDisposable
     {
         if (_disposed) { return; }
         DetenerPolling();
+        if (_clientePerfiles is not null)
+        {
+            _clientePerfiles.RadioCambiado -= AlCambiarElRadioDelServicio;
+        }
+
         _disposed = true;
         GC.SuppressFinalize(this);
     }

@@ -1,0 +1,40 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Servicio.Resources.RecursoHerramientasExtra> LX
+@{
+    ViewData["Title"] = LX["HX_Titulo_Imprimir"].Value;
+    ViewData["Seccion"] = "Memorias";
+}
+
+<div class="pagina-panel hx-imprimir">
+    <div class="pagina-panel-header">
+        <h2>@LX["HX_Titulo_Imprimir"]</h2>
+        <button type="button" class="btn btn-sm btn-primary hx-no-imprimir" id="hx-btn-imprimir">@LX["HX_Mem_Impresion_Imprimir"]</button>
+    </div>
+    <div class="pagina-panel-body panel-hx" id="hx-raiz">
+        <partial name="~/Views/Paneles/_HxTextos.cshtml" />
+        <p id="hx-cargando" class="ra-estado ra-estado--info" role="status">@LX["HX_Cargando"]</p>
+        <p id="hx-vacio" class="hx-nota" hidden>@LX["HX_Mem_Impresion_Vacio"]</p>
+        <table class="hx-tabla hx-tabla-imprimir" id="hx-tabla" hidden>
+            <caption>@LX["HX_Titulo_Imprimir"]</caption>
+            <thead>
+                <tr>
+                    <th scope="col">@LX["HX_Mem_Col_Nombre"]</th>
+                    <th scope="col">@LX["HX_Mem_Col_Frecuencia"]</th>
+                    <th scope="col">@LX["HX_Mem_Col_Duplex"]</th>
+                    <th scope="col">@LX["HX_Mem_Col_Modo"]</th>
+                    <th scope="col">@LX["HX_Mem_Col_Tono"]</th>
+                    <th scope="col">@LX["HX_Mem_Col_Notas"]</th>
+                </tr>
+            </thead>
+            <tbody id="hx-filas"></tbody>
+        </table>
+    </div>
+</div>
+
+@section Estilos {
+    <link rel="stylesheet" href="~/css/herramientasExtra.css" />
+}
+
+@section Scripts {
+    <script src="~/js/hxComun.js"></script>
+    <script src="~/js/memoriasImprimir.js"></script>
+}

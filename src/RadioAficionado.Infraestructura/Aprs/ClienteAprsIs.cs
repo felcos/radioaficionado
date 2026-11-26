@@ -3,6 +3,7 @@ using System.Text;
 using RadioAficionado.Dominio.Aprs;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Dominio.ObjetosDeValor;
+using RadioAficionado.Dominio.Packet;
 using Microsoft.Extensions.Logging;
 
 namespace RadioAficionado.Infraestructura.Aprs;
@@ -11,7 +12,7 @@ namespace RadioAficionado.Infraestructura.Aprs;
 /// Cliente para la conexión al servidor APRS-IS (Internet Service).
 /// Gestiona la conexión TCP, autenticación, envío y recepción de paquetes APRS.
 /// </summary>
-public class ClienteAprsIs : IServicioAprs, IDisposable
+public class ClienteAprsIs : IPasarelaAprsIs, IDisposable
 {
     /// <summary>
     /// Versión del software enviada en el login APRS-IS.
@@ -31,10 +32,14 @@ public class ClienteAprsIs : IServicioAprs, IDisposable
     private Task? _tareaRecepcion;
     private ConfiguracionAprs? _configuracionActual;
     private int _contadorMensajes;
+    private readonly SemaphoreSlim _cerrojoEscrituraCruda = new(1, 1);
     private bool _disposed;
 
     /// <inheritdoc />
     public event Action<PaqueteAprs>? PaqueteRecibido;
+
+    /// <inheritdoc />
+    public bool? LoginVerificado { get; private set; }
 
     /// <inheritdoc />
     public bool EstaConectado => _clienteTcp?.Connected ?? false;
@@ -63,6 +68,7 @@ public class ClienteAprsIs : IServicioAprs, IDisposable
 
         _configuracionActual = configuracion;
         _contadorMensajes = 0;
+        LoginVerificado = null;
 
         _logger.LogInformation(
             "Conectando a APRS-IS: {Servidor}:{Puerto} como {Indicativo}",
@@ -89,6 +95,7 @@ public class ClienteAprsIs : IServicioAprs, IDisposable
         // Leer respuesta de login
         string? respuestaLogin = await _lector.ReadLineAsync(tokenCancelacion).ConfigureAwait(false);
         _logger.LogInformation("APRS-IS respuesta login: {Respuesta}", respuestaLogin);
+        LoginVerificado = InterpretarRespuestaLogin(respuestaLogin);
 
         // Iniciar recepción continua de paquetes
         _tokenCancelacionRecepcion = new CancellationTokenSource();
@@ -175,6 +182,57 @@ public class ClienteAprsIs : IServicioAprs, IDisposable
 
         await _escritor.WriteLineAsync(paquete.AsMemory(), tokenCancelacion).ConfigureAwait(false);
         _logger.LogInformation("Mensaje APRS enviado a {Destinatario}: {Texto}", destinatario.Valor, texto);
+    }
+
+    /// <inheritdoc />
+    public async Task<bool> EnviarLineaCrudaAsync(string linea, CancellationToken ct = default)
+    {
+        if (string.IsNullOrWhiteSpace(linea) || linea.Length > 512 || linea.Any(c => c is '\r' or '\n' or '\0') || !linea.Contains('>') || !linea.Contains(':'))
+        {
+            return false;
+        }
+
+        StreamWriter? escritor = _escritor;
+        if (escritor is null || !EstaConectado)
+        {
+            return false;
+        }
+
+        await _cerrojoEscrituraCruda.WaitAsync(ct).ConfigureAwait(false);
+        try
+        {
+            await escritor.WriteLineAsync(linea.AsMemory(), ct).ConfigureAwait(false);
+            return true;
+        }
+        catch (Exception excepcion) when (excepcion is IOException or ObjectDisposedException)
+        {
+            _logger.LogWarning("No se pudo enviar la linea a APRS-IS: {Tipo}", excepcion.GetType().Name);
+            return false;
+        }
+        finally
+        {
+            _cerrojoEscrituraCruda.Release();
+        }
+    }
+
+    /// <summary>
+    /// Interpreta la respuesta de login de APRS-IS (<c># logresp EA4ABC verified, server X</c>).
+    /// </summary>
+    /// <param name="respuesta">Linea de respuesta.</param>
+    /// <returns>True si el servidor dice "verified"; false si dice "unverified"; null si no se reconoce.</returns>
+    public static bool? InterpretarRespuestaLogin(string? respuesta)
+    {
+        if (string.IsNullOrWhiteSpace(respuesta) || !respuesta.Contains("logresp", StringComparison.OrdinalIgnoreCase))
+        {
+            return null;
+        }
+
+        if (respuesta.Contains("unverified", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        return respuesta.Contains("verified", StringComparison.OrdinalIgnoreCase) ? true : null;
     }
 
     /// <summary>
@@ -265,7 +323,8 @@ public class ClienteAprsIs : IServicioAprs, IDisposable
         double longitudMinutos = (longitudAbsoluta - longitudGrados) * 60.0;
         char hemisferioEw = coordenadas.Longitud >= 0 ? 'E' : 'W';
 
-        return $"{latitudGrados:D2}{latitudMinutos:00.00}{hemisferioNs}/{longitudGrados:D3}{longitudMinutos:00.00}{hemisferioEw}";
+        // Cultura invariante: con un Windows en espanol el separador decimal seria la coma y el paquete saldria mal formado.
+        return FormattableString.Invariant($"{latitudGrados:D2}{latitudMinutos:00.00}{hemisferioNs}/{longitudGrados:D3}{longitudMinutos:00.00}{hemisferioEw}");
     }
 
     /// <summary>

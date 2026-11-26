@@ -66,6 +66,7 @@ public partial class PanelDxClusterViewModel : ViewModelBase, IDisposable
 
     private readonly IDxCluster _dxCluster;
     private readonly ILogger<PanelDxClusterViewModel> _logger;
+    private readonly IControlRig? _controlRig;
     private bool _disposed;
 
     /// <summary>
@@ -162,10 +163,12 @@ public partial class PanelDxClusterViewModel : ViewModelBase, IDisposable
     /// </summary>
     /// <param name="dxCluster">Cliente de DX Cluster para la conexión Telnet.</param>
     /// <param name="logger">Logger para registro de eventos.</param>
-    public PanelDxClusterViewModel(IDxCluster dxCluster, ILogger<PanelDxClusterViewModel> logger)
+    /// <param name="controlRig">Control del radio (a traves del Servicio) para sintonizar los spots; null deja la sintonia solo informativa.</param>
+    public PanelDxClusterViewModel(IDxCluster dxCluster, ILogger<PanelDxClusterViewModel> logger, IControlRig? controlRig = null)
     {
         _dxCluster = dxCluster ?? throw new ArgumentNullException(nameof(dxCluster));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _controlRig = controlRig;
 
         CargarServidores();
         SuscribirEventos();
@@ -255,11 +258,11 @@ public partial class PanelDxClusterViewModel : ViewModelBase, IDisposable
 
     /// <summary>
     /// Sintoniza la radio en la frecuencia del spot seleccionado.
-    /// Preparado para integración futura con IControlRig.
+    /// Si hay un radio conectado (a través del Servicio), le ordena cambiar de frecuencia; si no, solo informa.
     /// </summary>
     /// <param name="spot">Spot DX cuya frecuencia se quiere sintonizar.</param>
     [RelayCommand]
-    private void SintonizarSpot(SpotDxVm? spot)
+    private async Task SintonizarSpotAsync(SpotDxVm? spot)
     {
         if (spot is null)
         {
@@ -269,9 +272,25 @@ public partial class PanelDxClusterViewModel : ViewModelBase, IDisposable
         _logger.LogInformation("Sintonizar solicitado: {Dx} en {Frecuencia}",
             spot.IndicativoDx, spot.FrecuenciaDisplay);
 
-        // TODO: Integrar con IControlRig cuando esté disponible
-        // await _controlRig.EstablecerFrecuenciaAsync(spot.FrecuenciaOriginal);
-        TextoEstado = $"Sintonizar: {spot.IndicativoDx} — {spot.FrecuenciaDisplay}";
+        if (_controlRig is null || !_controlRig.EstaConectado)
+        {
+            TextoEstado = RadioAficionado.Escritorio.Rig.TextosRig.Instancia.Formatear(
+                "Rig_Sintonizar_SinRadio", spot.IndicativoDx, spot.FrecuenciaDisplay);
+            return;
+        }
+
+        try
+        {
+            await _controlRig.CambiarFrecuenciaAsync(spot.FrecuenciaOriginal);
+            TextoEstado = RadioAficionado.Escritorio.Rig.TextosRig.Instancia.Formatear(
+                "Rig_Sintonizar_Hecho", spot.IndicativoDx, spot.FrecuenciaDisplay);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "No se pudo sintonizar {Dx}.", spot.IndicativoDx);
+            TextoEstado = RadioAficionado.Escritorio.Rig.TextosRig.Instancia.Formatear(
+                "Rig_Sintonizar_Error", spot.IndicativoDx, ex.Message);
+        }
     }
 
     /// <summary>

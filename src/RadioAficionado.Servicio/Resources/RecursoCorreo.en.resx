@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- ==================== Sidebar ==================== -->
+  <data name="Cor_Titulo" xml:space="preserve"><value>Radio email (Winlink)</value></data>
+  <data name="Cor_Nav" xml:space="preserve"><value>Radio email</value></data>
+  <data name="Cor_Ayuda_Titulo" xml:space="preserve"><value>Help: how radio email works</value></data>
+  <data name="Cor_Ayuda_Texto" xml:space="preserve"><value>Write messages and leave them in the queue even when offline; they are sent when you start a session. The session uses an external gateway (Pat) that you install and choose. The mailbox is yours, lives on this computer and does not exist on the public website.</value></data>
+  <data name="Cor_Ayuda_SinCifrarAire" xml:space="preserve"><value>Important: mailbox encryption only protects what is stored on this computer and your password. What is transmitted by radio is NOT encrypted: amateur radio does not allow hiding the meaning of messages. Do not include commercial traffic or data that must not be public.</value></data>
+  <data name="Cor_Demo_Aviso" xml:space="preserve"><value>Demo mode is on: sessions use a local simulated server. Nothing goes to the Internet or the radio.</value></data>
+  <data name="Cor_SinPasarela_Aviso" xml:space="preserve"><value>The gateway is not installed or the path is wrong. You can still write and queue messages; to send them install Pat and set its path in Settings.</value></data>
+  <data name="Cor_Modulo_NoDisponible" xml:space="preserve"><value>The radio email mailbox is not available. The rest of the application keeps working; check the service log.</value></data>
+  <data name="Cor_Cargando" xml:space="preserve"><value>Loading...</value></data>
+  <data name="Cor_Reintentar" xml:space="preserve"><value>Retry</value></data>
+  <data name="Cor_Pestanas" xml:space="preserve"><value>Email sections</value></data>
+  <data name="Cor_Carpetas" xml:space="preserve"><value>Folders</value></data>
+  <data name="Cor_Lista" xml:space="preserve"><value>Messages</value></data>
+  <data name="Cor_Tab_Bandeja" xml:space="preserve"><value>Mailbox</value></data>
+  <data name="Cor_Tab_Redactar" xml:space="preserve"><value>Compose</value></data>
+  <data name="Cor_Tab_Plantillas" xml:space="preserve"><value>Templates</value></data>
+  <data name="Cor_Tab_Libreta" xml:space="preserve"><value>Address book</value></data>
+  <data name="Cor_Tab_Sesiones" xml:space="preserve"><value>Sessions</value></data>
+  <data name="Cor_Tab_Ajustes" xml:space="preserve"><value>Settings</value></data>
+  <data name="Cor_Carpeta_Entrada" xml:space="preserve"><value>Inbox</value></data>
+  <data name="Cor_Carpeta_Salida" xml:space="preserve"><value>Outbox</value></data>
+  <data name="Cor_Carpeta_Enviados" xml:space="preserve"><value>Sent</value></data>
+  <data name="Cor_Carpeta_Borradores" xml:space="preserve"><value>Drafts</value></data>
+  <data name="Cor_Carpeta_Archivo" xml:space="preserve"><value>Archive</value></data>
+  <data name="Cor_Carpeta_Papelera" xml:space="preserve"><value>Trash</value></data>
+  <data name="Cor_Vacio_Entrada" xml:space="preserve"><value>No received messages. Start a session to download pending mail.</value></data>
+  <data name="Cor_Vacio_Salida" xml:space="preserve"><value>The outbox is empty. Messages you queue appear here until they are sent.</value></data>
+  <data name="Cor_Vacio_Enviados" xml:space="preserve"><value>No message has been delivered yet.</value></data>
+  <data name="Cor_Vacio_Borradores" xml:space="preserve"><value>No drafts. What you write is saved here automatically.</value></data>
+  <data name="Cor_Vacio_Archivo" xml:space="preserve"><value>The archive is empty. Archive messages here to keep them out of the inbox.</value></data>
+  <data name="Cor_Vacio_Papelera" xml:space="preserve"><value>The trash is empty. Deleted messages can be recovered until you empty it.</value></data>
+  <data name="Cor_Vacio_Busqueda" xml:space="preserve"><value>No message matches the search.</value></data>
+  <data name="Cor_Vacio_Plantillas" xml:space="preserve"><value>No templates. Create one below.</value></data>
+  <data name="Cor_Vacio_Libreta" xml:space="preserve"><value>The address book is empty. Save the stations you write to here.</value></data>
+  <data name="Cor_Vacio_Sesiones" xml:space="preserve"><value>No sessions yet. Press Start session in the mailbox.</value></data>
+  <data name="Cor_Lector_Vacio" xml:space="preserve"><value>Choose a message from the list to read it.</value></data>
+  <data name="Cor_SinAsunto" xml:space="preserve"><value>(no subject)</value></data>
+  <data name="Cor_Estado_Borrador" xml:space="preserve"><value>Draft</value></data>
+  <data name="Cor_Estado_EnCola" xml:space="preserve"><value>Queued</value></data>
+  <data name="Cor_Estado_Enviando" xml:space="preserve"><value>Sending</value></data>
+  <data name="Cor_Estado_Enviado" xml:space="preserve"><value>Sent</value></data>
+  <data name="Cor_Estado_Recibido" xml:space="preserve"><value>Received</value></data>
+  <data name="Cor_Estado_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Cor_Resultado_Correcta" xml:space="preserve"><value>Successful</value></data>
+  <data name="Cor_Resultado_Parcial" xml:space="preserve"><value>Partial</value></data>
+  <data name="Cor_Resultado_Fallida" xml:space="preserve"><value>Failed</value></data>
+  <data name="Cor_Transporte_Internet" xml:space="preserve"><value>Internet</value></data>
+  <data name="Cor_Transporte_Packet" xml:space="preserve"><value>Packet (radio)</value></data>
+  <data name="Cor_Transporte_Ardop" xml:space="preserve"><value>ARDOP (radio)</value></data>
+  <data name="Cor_Pasarela_NoExiste" xml:space="preserve"><value>not installed</value></data>
+  <data name="Cor_Pasarela_NoEsperado" xml:space="preserve"><value>wrong path</value></data>
+  <data name="Cor_Pasarela_PrimerUso" xml:space="preserve"><value>needs confirmation</value></data>
+  <data name="Cor_Pasarela_Cambiado" xml:space="preserve"><value>changed: confirm</value></data>
+  <data name="Cor_Pasarela_Confirmado" xml:space="preserve"><value>confirmed</value></data>
+  <data name="Cor_Pasarela_Demostracion" xml:space="preserve"><value>simulated</value></data>
+  <data name="Cor_Res_Cuenta" xml:space="preserve"><value>Account: {0}</value></data>
+  <data name="Cor_Res_SinCuenta" xml:space="preserve"><value>No account configured</value></data>
+  <data name="Cor_Res_Transporte" xml:space="preserve"><value>Transport: {0}</value></data>
+  <data name="Cor_Res_Pasarela" xml:space="preserve"><value>Gateway: {0}</value></data>
+  <data name="Cor_Res_SesionEnCurso" xml:space="preserve"><value>Session in progress</value></data>
+  <data name="Cor_Btn_IniciarSesion" xml:space="preserve"><value>Start session</value></data>
+  <data name="Cor_Btn_CancelarSesion" xml:space="preserve"><value>Cancel session</value></data>
+  <data name="Cor_Buscar_Etiqueta" xml:space="preserve"><value>Search the mailbox</value></data>
+  <data name="Cor_Buscar_Placeholder" xml:space="preserve"><value>Search sender, recipient or subject</value></data>
+  <data name="Cor_Buscar_Cuerpo" xml:space="preserve"><value>Also search the body</value></data>
+  <data name="Cor_Buscar_CuerpoNoDisponible" xml:space="preserve"><value>Body search is only available with mailbox encryption turned off; sender, recipient and subject were searched.</value></data>
+  <data name="Cor_Btn_Importar" xml:space="preserve"><value>Import message</value></data>
+  <data name="Cor_Btn_VaciarPapelera" xml:space="preserve"><value>Empty the trash</value></data>
+  <data name="Cor_Btn_Descargar" xml:space="preserve"><value>Download</value></data>
+  <data name="Cor_Btn_Editar" xml:space="preserve"><value>Edit</value></data>
+  <data name="Cor_Btn_Responder" xml:space="preserve"><value>Reply</value></data>
+  <data name="Cor_Btn_ResponderTodos" xml:space="preserve"><value>Reply all</value></data>
+  <data name="Cor_Btn_Reenviar" xml:space="preserve"><value>Forward</value></data>
+  <data name="Cor_Btn_Archivar" xml:space="preserve"><value>Archive</value></data>
+  <data name="Cor_Btn_NoLeido" xml:space="preserve"><value>Mark unread</value></data>
+  <data name="Cor_Btn_GuardarContacto" xml:space="preserve"><value>Save sender</value></data>
+  <data name="Cor_Btn_Recuperar" xml:space="preserve"><value>Restore</value></data>
+  <data name="Cor_Btn_Borrar" xml:space="preserve"><value>Delete</value></data>
+  <data name="Cor_Btn_ExportarB2f" xml:space="preserve"><value>Export (Winlink)</value></data>
+  <data name="Cor_Btn_ExportarTxt" xml:space="preserve"><value>Export (text)</value></data>
+  <data name="Cor_L_De" xml:space="preserve"><value>From: {0}</value></data>
+  <data name="Cor_L_Para" xml:space="preserve"><value>To: {0}</value></data>
+  <data name="Cor_L_Copia" xml:space="preserve"><value>Cc: {0}</value></data>
+  <data name="Cor_L_Fecha" xml:space="preserve"><value>Date: {0}</value></data>
+  <data name="Cor_L_Estado" xml:space="preserve"><value>Status: {0}</value></data>
+  <data name="Cor_L_Motivo" xml:space="preserve"><value>Reason: {0}</value></data>
+  <data name="Cor_L_Modulo" xml:space="preserve"><value>Source: {0}</value></data>
+  <data name="Cor_L_Adjuntos" xml:space="preserve"><value>Attachments</value></data>
+  <data name="Cor_Msg_archivar" xml:space="preserve"><value>Message archived.</value></data>
+  <data name="Cor_Msg_borrar" xml:space="preserve"><value>Message moved to the trash.</value></data>
+  <data name="Cor_Msg_recuperar" xml:space="preserve"><value>Message restored.</value></data>
+  <data name="Cor_Msg_PapeleraVaciada" xml:space="preserve"><value>Trash emptied ({0} messages deleted).</value></data>
+  <data name="Cor_Msg_Importado" xml:space="preserve"><value>Message imported.</value></data>
+  <data name="Cor_Msg_ImportadoDuplicado" xml:space="preserve"><value>That message was already in the mailbox: it was not duplicated.</value></data>
+  <data name="Cor_Msg_ContactoGuardado" xml:space="preserve"><value>Contact saved.</value></data>
+  <data name="Cor_R_Plantilla" xml:space="preserve"><value>Template</value></data>
+  <data name="Cor_R_SinPlantilla" xml:space="preserve"><value>(no template)</value></data>
+  <data name="Cor_R_Para" xml:space="preserve"><value>To (separate with ; or ,)</value></data>
+  <data name="Cor_R_Copia" xml:space="preserve"><value>Cc</value></data>
+  <data name="Cor_R_Asunto" xml:space="preserve"><value>Subject</value></data>
+  <data name="Cor_R_Cuerpo" xml:space="preserve"><value>Message</value></data>
+  <data name="Cor_R_Adjuntos" xml:space="preserve"><value>Attachments</value></data>
+  <data name="Cor_R_SinGuardar" xml:space="preserve"><value>Unsaved changes (they save automatically).</value></data>
+  <data name="Cor_R_Guardado" xml:space="preserve"><value>Draft saved at {0}.</value></data>
+  <data name="Cor_Btn_Encolar" xml:space="preserve"><value>Queue for sending</value></data>
+  <data name="Cor_Btn_GuardarBorrador" xml:space="preserve"><value>Save draft</value></data>
+  <data name="Cor_Btn_Nuevo" xml:space="preserve"><value>New message</value></data>
+  <data name="Cor_Btn_Quitar" xml:space="preserve"><value>Remove</value></data>
+  <data name="Cor_Btn_EncolarIgual" xml:space="preserve"><value>Queue anyway</value></data>
+  <data name="Cor_Btn_Revisar" xml:space="preserve"><value>Review the message</value></data>
+  <data name="Cor_Estim_Tamano" xml:space="preserve"><value>Size: {0} (maximum {1}). Estimated sending time:</value></data>
+  <data name="Cor_Estim_Aviso" xml:space="preserve"><value>Warning: the message is large for radio links.</value></data>
+  <data name="Cor_Confirmar_Tamano" xml:space="preserve"><value>The message is {0} and exceeds the warning threshold. Estimated time per mode:</value></data>
+  <data name="Cor_Detalle_Tamano" xml:space="preserve"><value>(maximum {0}, received {1}).</value></data>
+  <data name="Cor_Dur_Segundos" xml:space="preserve"><value>{0} s</value></data>
+  <data name="Cor_Dur_Minutos" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Cor_Dur_Horas" xml:space="preserve"><value>{0} h</value></data>
+  <data name="Cor_Msg_BorradorGuardado" xml:space="preserve"><value>Draft saved.</value></data>
+  <data name="Cor_Msg_Encolado" xml:space="preserve"><value>Message in the outbox: it will be sent in the next session.</value></data>
+  <data name="Cor_Msg_BorradorRecuperado" xml:space="preserve"><value>The last draft was recovered. Review it in Compose.</value></data>
+  <data name="Cor_Pl_Nueva" xml:space="preserve"><value>New template</value></data>
+  <data name="Cor_Pl_Nombre" xml:space="preserve"><value>Name</value></data>
+  <data name="Cor_Pl_Categoria" xml:space="preserve"><value>Category</value></data>
+  <data name="Cor_Pl_AyudaCampos" xml:space="preserve"><value>Use {{field}} in the subject or text to leave data to fill in when you use it.</value></data>
+  <data name="Cor_Pl_DeFabrica" xml:space="preserve"><value>built-in</value></data>
+  <data name="Cor_Btn_Usar" xml:space="preserve"><value>Use</value></data>
+  <data name="Cor_Btn_Ocultar" xml:space="preserve"><value>Hide</value></data>
+  <data name="Cor_Btn_Guardar" xml:space="preserve"><value>Save</value></data>
+  <data name="Cor_Msg_PlantillaOculta" xml:space="preserve"><value>Built-in template hidden (it is not deleted).</value></data>
+  <data name="Cor_Msg_PlantillaBorrada" xml:space="preserve"><value>Template deleted.</value></data>
+  <data name="Cor_Msg_PlantillaGuardada" xml:space="preserve"><value>Template saved.</value></data>
+  <data name="Cor_Li_Nuevo" xml:space="preserve"><value>New contact</value></data>
+  <data name="Cor_Li_Direccion" xml:space="preserve"><value>Callsign or email</value></data>
+  <data name="Cor_Btn_Escribir" xml:space="preserve"><value>Write</value></data>
+  <data name="Cor_Sesion_Iniciando" xml:space="preserve"><value>Starting session...</value></data>
+  <data name="Cor_Sesion_Cola" xml:space="preserve"><value>Messages in the queue: {0}.</value></data>
+  <data name="Cor_Sesion_Fin" xml:space="preserve"><value>Session finished: {2}. Sent {0}, received {1}.</value></data>
+  <data name="Cor_Se_Detalle" xml:space="preserve"><value>Sent {0}, received {1}, {2} sent and {3} received.</value></data>
+  <data name="Cor_Btn_Diagnostico" xml:space="preserve"><value>Export diagnostic report</value></data>
+  <data name="Cor_Btn_Refrescar" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Cor_Msg_DiagnosticoExportado" xml:space="preserve"><value>Report exported: it contains no passwords or message bodies.</value></data>
+  <data name="Cor_Notif_Nuevos" xml:space="preserve"><value>New messages: {0}</value></data>
+  <data name="Cor_A_Indicativo" xml:space="preserve"><value>Winlink account callsign</value></data>
+  <data name="Cor_A_Transporte" xml:space="preserve"><value>Transport</value></data>
+  <data name="Cor_A_Ruta" xml:space="preserve"><value>Gateway path (Pat)</value></data>
+  <data name="Cor_A_Destino" xml:space="preserve"><value>Destination station or server (optional)</value></data>
+  <data name="Cor_A_Demo" xml:space="preserve"><value>Demo mode (simulated server, nothing goes to the Internet or the radio)</value></data>
+  <data name="Cor_A_GuardarPass" xml:space="preserve"><value>Store the password encrypted on this computer</value></data>
+  <data name="Cor_A_Pass" xml:space="preserve"><value>Winlink password</value></data>
+  <data name="Cor_A_PassAyuda" xml:space="preserve"><value>Write-only: it is never shown. If you do not store it, type it here before each session (it is not persisted).</value></data>
+  <data name="Cor_A_Cifrar" xml:space="preserve"><value>Encrypt mailbox bodies and attachments at rest</value></data>
+  <data name="Cor_A_Umbral" xml:space="preserve"><value>Size warning threshold (bytes)</value></data>
+  <data name="Cor_A_Maximo" xml:space="preserve"><value>Maximum size per message (bytes)</value></data>
+  <data name="Cor_A_Tiempo" xml:space="preserve"><value>Maximum session time (minutes)</value></data>
+  <data name="Cor_A_Programadas" xml:space="preserve"><value>Scheduled sessions over the Internet</value></data>
+  <data name="Cor_A_Intervalo" xml:space="preserve"><value>Scheduled session interval (minutes, minimum 15)</value></data>
+  <data name="Cor_A_Notif" xml:space="preserve"><value>Notify about new messages</value></data>
+  <data name="Cor_A_Sonido" xml:space="preserve"><value>With sound</value></data>
+  <data name="Cor_A_Autoguardado" xml:space="preserve"><value>Draft autosave (seconds)</value></data>
+  <data name="Cor_A_Backup" xml:space="preserve"><value>Include the mailbox in the backup (the password is never included)</value></data>
+  <data name="Cor_A_PuertoArdop" xml:space="preserve"><value>ARDOP modem port on this computer</value></data>
+  <data name="Cor_Btn_Probar" xml:space="preserve"><value>Test</value></data>
+  <data name="Cor_Btn_BorrarPass" xml:space="preserve"><value>Delete stored password</value></data>
+  <data name="Cor_Btn_ConfirmarEjecutable" xml:space="preserve"><value>Confirm this executable</value></data>
+  <data name="Cor_Msg_AjustesGuardados" xml:space="preserve"><value>Settings saved.</value></data>
+  <data name="Cor_Aviso_IntervaloMinimo" xml:space="preserve"><value>The interval was below the minimum and was set to {0} minutes.</value></data>
+  <data name="Cor_Aviso_CifradoActivo" xml:space="preserve"><value>Encryption on: save a copy of the key (below) outside this computer.</value></data>
+  <data name="Cor_Aviso_CifradoInactivo" xml:space="preserve"><value>Encryption off: new messages are stored in clear; earlier ones stay encrypted.</value></data>
+  <data name="Cor_Confirmar_SinCifrado" xml:space="preserve"><value>You are about to turn off mailbox encryption: new messages will be stored in clear on disk. Continue?</value></data>
+  <data name="Cor_Transp_NoDisponible" xml:space="preserve"><value>Not available: {0}</value></data>
+  <data name="Cor_Prueba_Pasarela_Ok" xml:space="preserve"><value>Gateway OK ({0}).</value></data>
+  <data name="Cor_Prueba_Transporte_Ok" xml:space="preserve"><value>Transport available.</value></data>
+  <data name="Cor_Prueba_Pass_Guardada" xml:space="preserve"><value>The password comes from the encrypted store.</value></data>
+  <data name="Cor_Prueba_Pass_Sesion" xml:space="preserve"><value>The password is asked for each session.</value></data>
+  <data name="Cor_Huella_Primera" xml:space="preserve"><value>First use of this executable: check that it is the program you installed.</value></data>
+  <data name="Cor_Huella_Cambiada" xml:space="preserve"><value>The executable has changed since last time (new version or replacement).</value></data>
+  <data name="Cor_Huella_Datos" xml:space="preserve"><value>Version: {0}. SHA-256 fingerprint: {1}.</value></data>
+  <data name="Cor_Huella_SinVersion" xml:space="preserve"><value>unknown</value></data>
+  <data name="Cor_Msg_EjecutableConfirmado" xml:space="preserve"><value>Executable confirmed.</value></data>
+  <data name="Cor_Msg_PassBorrada" xml:space="preserve"><value>Password deleted.</value></data>
+  <data name="Cor_Legal_Titulo" xml:space="preserve"><value>Radio legal notice</value></data>
+  <data name="Cor_Legal_Texto" xml:space="preserve"><value>Before transmitting by radio: follow your country's rules on third-party traffic and content (no commercial traffic). What is transmitted is not encrypted. This application does not replace the operator, who is responsible for what is sent.</value></data>
+  <data name="Cor_Legal_Aceptado" xml:space="preserve"><value>Legal notice accepted.</value></data>
+  <data name="Cor_Legal_Pendiente" xml:space="preserve"><value>Legal notice pending: it must be accepted before the first radio session.</value></data>
+  <data name="Cor_Btn_AceptarAviso" xml:space="preserve"><value>I have read and accept the notice</value></data>
+  <data name="Cor_Msg_AvisoAceptado" xml:space="preserve"><value>Legal notice accepted.</value></data>
+  <data name="Cor_Clave_Titulo" xml:space="preserve"><value>Mailbox encryption key</value></data>
+  <data name="Cor_Clave_Texto" xml:space="preserve"><value>If you lose this computer's key, encrypted content cannot be read. Export a copy protected with a passphrase (minimum 8 characters) and keep it off this computer.</value></data>
+  <data name="Cor_Clave_Frase" xml:space="preserve"><value>Passphrase</value></data>
+  <data name="Cor_Clave_Fichero" xml:space="preserve"><value>Key copy (to import)</value></data>
+  <data name="Cor_Btn_ExportarClave" xml:space="preserve"><value>Export key copy</value></data>
+  <data name="Cor_Btn_ImportarClave" xml:space="preserve"><value>Import key copy</value></data>
+  <data name="Cor_Msg_ClaveExportada" xml:space="preserve"><value>Key copy exported: keep it off this computer.</value></data>
+  <data name="Cor_Msg_ClaveImportada" xml:space="preserve"><value>Key imported.</value></data>
+  <data name="Cor_Msg_FaltaFichero" xml:space="preserve"><value>Choose the key copy file first.</value></data>
+  <data name="Cor_Causa_tnc_sin_respuesta" xml:space="preserve"><value>the TNC is not connected (set it up in Packet).</value></data>
+  <data name="Cor_Causa_modem_no_disponible" xml:space="preserve"><value>the external ARDOP modem does not answer on the given port.</value></data>
+  <data name="Cor_Causa_transmision_desactivada" xml:space="preserve"><value>transmission is off or its legal notice has not been accepted (in Packet).</value></data>
+  <data name="Cor_Err_pasarela_ausente" xml:space="preserve"><value>The gateway was not found.</value></data>
+  <data name="Cor_Accion_pasarela_ausente" xml:space="preserve"><value>Install Pat and enter its path in Settings; meanwhile you can still write and queue.</value></data>
+  <data name="Cor_Err_pasarela_no_esperada" xml:space="preserve"><value>The path is not the expected gateway executable.</value></data>
+  <data name="Cor_Accion_pasarela_no_esperada" xml:space="preserve"><value>Fix the path in Settings (it must point to Pat).</value></data>
+  <data name="Cor_Err_huella_cambiada" xml:space="preserve"><value>The gateway executable must be confirmed before use.</value></data>
+  <data name="Cor_Accion_huella_cambiada" xml:space="preserve"><value>Press Test in Settings and confirm the version and fingerprint.</value></data>
+  <data name="Cor_Err_credenciales_rechazadas" xml:space="preserve"><value>Winlink rejected the credentials.</value></data>
+  <data name="Cor_Accion_credenciales_rechazadas" xml:space="preserve"><value>Check the callsign and password; messages stay in the queue.</value></data>
+  <data name="Cor_Err_sin_conexion" xml:space="preserve"><value>There is no connection to the server.</value></data>
+  <data name="Cor_Accion_sin_conexion" xml:space="preserve"><value>Check your Internet connection and retry; messages stay in the queue.</value></data>
+  <data name="Cor_Err_tnc_sin_respuesta" xml:space="preserve"><value>The TNC does not answer.</value></data>
+  <data name="Cor_Accion_tnc_sin_respuesta" xml:space="preserve"><value>Check the TNC link in Packet; messages stay in the queue.</value></data>
+  <data name="Cor_Err_modem_no_disponible" xml:space="preserve"><value>The external ARDOP modem is not available.</value></data>
+  <data name="Cor_Accion_modem_no_disponible" xml:space="preserve"><value>Start the modem on this computer and check the port in Settings.</value></data>
+  <data name="Cor_Err_tiempo_agotado" xml:space="preserve"><value>The maximum session time was exceeded.</value></data>
+  <data name="Cor_Accion_tiempo_agotado" xml:space="preserve"><value>Retry later or raise the maximum time in Settings; what was delivered is not repeated.</value></data>
+  <data name="Cor_Err_cancelada" xml:space="preserve"><value>The session was cancelled.</value></data>
+  <data name="Cor_Accion_cancelada" xml:space="preserve"><value>Start it again whenever you want; pending messages stay in the queue.</value></data>
+  <data name="Cor_Err_pasarela_error" xml:space="preserve"><value>The gateway finished with an error.</value></data>
+  <data name="Cor_Accion_pasarela_error" xml:space="preserve"><value>Export the diagnostic report and check Pat; messages stay in the queue.</value></data>
+  <data name="Cor_Err_falta_contrasena" xml:space="preserve"><value>The Winlink password is missing.</value></data>
+  <data name="Cor_Accion_falta_contrasena" xml:space="preserve"><value>Enter it in Settings (store it encrypted or type it before each session).</value></data>
+  <data name="Cor_Err_transporte_no_disponible" xml:space="preserve"><value>The chosen transport is not available.</value></data>
+  <data name="Cor_Accion_transporte_no_disponible" xml:space="preserve"><value>Choose another transport or finish setting it up.</value></data>
+  <data name="Cor_Err_transmision_desactivada" xml:space="preserve"><value>Radio transmission is off.</value></data>
+  <data name="Cor_Accion_transmision_desactivada" xml:space="preserve"><value>Turn it on and accept its legal notice in Packet.</value></data>
+  <data name="Cor_Err_aviso_legal_pendiente" xml:space="preserve"><value>The radio legal notice has not been accepted.</value></data>
+  <data name="Cor_Accion_aviso_legal_pendiente" xml:space="preserve"><value>Read and accept it in Settings before transmitting.</value></data>
+  <data name="Cor_Err_sesion_en_curso" xml:space="preserve"><value>A session is already in progress.</value></data>
+  <data name="Cor_Accion_sesion_en_curso" xml:space="preserve"><value>Wait for it to finish or cancel it.</value></data>
+  <data name="Cor_Err_radio_ocupada" xml:space="preserve"><value>Transmission is reserved by another function.</value></data>
+  <data name="Cor_Accion_radio_ocupada" xml:space="preserve"><value>Wait for that function to finish and retry.</value></data>
+  <data name="Cor_Err_sin_indicativo" xml:space="preserve"><value>The account callsign is missing.</value></data>
+  <data name="Cor_Accion_sin_indicativo" xml:space="preserve"><value>Enter it in Settings.</value></data>
+  <data name="Cor_Err_campo_invalido" xml:space="preserve"><value>A value is not valid.</value></data>
+  <data name="Cor_Accion_campo_invalido" xml:space="preserve"><value>Check recipients, subject and attachments.</value></data>
+  <data name="Cor_Err_no_encontrado" xml:space="preserve"><value>Not found.</value></data>
+  <data name="Cor_Accion_no_encontrado" xml:space="preserve"><value>Refresh the list.</value></data>
+  <data name="Cor_Err_mensaje_demasiado_grande" xml:space="preserve"><value>The message or attachment exceeds the maximum size.</value></data>
+  <data name="Cor_Accion_mensaje_demasiado_grande" xml:space="preserve"><value>Remove attachments or raise the maximum in Settings.</value></data>
+  <data name="Cor_Err_fichero_invalido" xml:space="preserve"><value>The file is not a valid Winlink message.</value></data>
+  <data name="Cor_Accion_fichero_invalido" xml:space="preserve"><value>Choose a .b2f file; the mailbox was not changed.</value></data>
+  <data name="Cor_Err_clave_no_disponible" xml:space="preserve"><value>The content is encrypted and this computer's key is not available.</value></data>
+  <data name="Cor_Accion_clave_no_disponible" xml:space="preserve"><value>Import the key copy in Settings.</value></data>
+  <data name="Cor_Err_modulo_no_disponible" xml:space="preserve"><value>The radio email mailbox is not available.</value></data>
+  <data name="Cor_Accion_modulo_no_disponible" xml:space="preserve"><value>Check the service log and restart.</value></data>
+  <data name="Cor_Err_mensaje_enviando" xml:space="preserve"><value>The message is being sent now.</value></data>
+  <data name="Cor_Accion_mensaje_enviando" xml:space="preserve"><value>Wait for the session to finish.</value></data>
+  <data name="Cor_Err_solo_local" xml:space="preserve"><value>Radio email is only offered on this computer.</value></data>
+  <data name="Cor_Accion_solo_local" xml:space="preserve"><value>Open it from this computer.</value></data>
+  <data name="Cor_Err_no_autorizado" xml:space="preserve"><value>Not authorized.</value></data>
+  <data name="Cor_Accion_no_autorizado" xml:space="preserve"><value>Open the page from the application.</value></data>
+  <data name="Cor_Err_error_interno" xml:space="preserve"><value>Internal error.</value></data>
+  <data name="Cor_Accion_error_interno" xml:space="preserve"><value>Retry; if it persists, export the diagnostic report.</value></data>
+  <data name="Cor_Err_sin_conexion_local" xml:space="preserve"><value>Could not reach the local service.</value></data>
+  <data name="Cor_Accion_sin_conexion_local" xml:space="preserve"><value>Check that the service is running and retry.</value></data>
+</root>

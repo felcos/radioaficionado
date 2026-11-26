@@ -31,7 +31,7 @@ public sealed class EstadisticaContinenteVm
     /// <summary>
     /// Color asociado al continente para la UI.
     /// </summary>
-    public string Color { get; init; } = "#888888";
+    public string Color { get; init; } = "texto-tenue";
 }
 
 /// <summary>
@@ -84,6 +84,9 @@ public partial class PanelMapaMobileViewModel : ViewModelBase
     /// </summary>
     [ObservableProperty]
     private bool _estaCargando;
+
+    /// <summary>Textos traducidos (es/en). Los asigna la ventana principal para que todos los paneles compartan idioma.</summary>
+    public RadioAficionado.Mobile.Remoto.TextosMovil Textos { get; set; } = new();
 
     /// <summary>
     /// Crea el ViewModel del mapa móvil con sus dependencias.
@@ -151,7 +154,7 @@ public partial class PanelMapaMobileViewModel : ViewModelBase
             TotalModos = modosUnicos.Count;
 
             EstadisticasPorContinente.Clear();
-            string[] colores = ["#e94560", "#00c853", "#00e5ff", "#ffd700", "#ff8c00", "#533483"];
+            string[] colores = ["serie-1", "serie-2", "serie-3", "serie-4", "serie-5", "serie-6"];
             int indiceColor = 0;
 
             foreach (KeyValuePair<string, (int Qsos, HashSet<string> Prefijos)> entrada in porContinente

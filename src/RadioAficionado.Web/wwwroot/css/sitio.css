@@ -1,20 +1,22 @@
 /* ============================================================
-   RadioAficionado — Tema oscuro personalizado
+   RadioAficionado — Estilos del sitio (colores del catalogo de temas)
    ============================================================ */
 
+/* Los valores de color viven en el catalogo de temas (--tema-*, hoja generada en /temas/temas.css).
+   Los nombres --ra-* se conservan como ALIAS de compatibilidad (Art. 5): apuntan al token nuevo. */
 :root {
-    --ra-fondo: #0d1117;
-    --ra-fondo-secundario: #161b22;
-    --ra-tarjeta: #1c2128;
-    --ra-borde: #30363d;
-    --ra-acento: #58a6ff;
-    --ra-acento-hover: #79c0ff;
-    --ra-texto: #c9d1d9;
-    --ra-texto-suave: #8b949e;
-    --ra-input: #21262d;
-    --ra-modo-bg: #1f6feb;
-    --ra-exito: #3fb950;
-    --ra-advertencia: #d29922;
+    --ra-fondo: var(--tema-fondo);
+    --ra-fondo-secundario: var(--tema-fondo-elevado);
+    --ra-tarjeta: var(--tema-fondo-elevado);
+    --ra-borde: var(--tema-borde-suave);
+    --ra-acento: var(--tema-acento);
+    --ra-acento-hover: var(--tema-acento-hover);
+    --ra-texto: var(--tema-texto);
+    --ra-texto-suave: var(--tema-texto-tenue);
+    --ra-input: var(--tema-fondo-hundido);
+    --ra-modo-bg: var(--tema-acento);
+    --ra-exito: var(--tema-correcto);
+    --ra-advertencia: var(--tema-aviso);
 }
 
 /* --- Base --- */
@@ -92,7 +94,7 @@ main {
 .tabla-ra {
     --bs-table-bg: var(--ra-tarjeta);
     --bs-table-striped-bg: var(--ra-fondo-secundario);
-    --bs-table-hover-bg: rgba(88, 166, 255, 0.08);
+    --bs-table-hover-bg: color-mix(in srgb, var(--tema-acento) 8%, transparent);
     border-color: var(--ra-borde);
 }
 
@@ -121,7 +123,7 @@ main {
 .btn-ra-acento {
     background-color: var(--ra-acento);
     border-color: var(--ra-acento);
-    color: #0d1117;
+    color: var(--tema-sobre-acento);
     font-weight: 600;
 }
 
@@ -129,7 +131,7 @@ main {
 .btn-ra-acento:focus {
     background-color: var(--ra-acento-hover);
     border-color: var(--ra-acento-hover);
-    color: #0d1117;
+    color: var(--tema-sobre-acento);
 }
 
 .btn-outline-ra-acento {
@@ -141,7 +143,7 @@ main {
 .btn-outline-ra-acento:focus {
     background-color: var(--ra-acento);
     border-color: var(--ra-acento);
-    color: #0d1117;
+    color: var(--tema-sobre-acento);
 }
 
 /* --- Formularios --- */
@@ -153,7 +155,7 @@ main {
 .form-select.bg-ra-input:focus {
     background-color: var(--ra-input);
     border-color: var(--ra-acento);
-    box-shadow: 0 0 0 0.2rem rgba(88, 166, 255, 0.25);
+    box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--tema-acento) 25%, transparent);
     color: var(--ra-texto);
 }
 
@@ -171,7 +173,7 @@ main {
 }
 
 .page-link:hover {
-    background-color: rgba(88, 166, 255, 0.15) !important;
+    background-color: color-mix(in srgb, var(--tema-acento) 15%, transparent) !important;
     color: var(--ra-acento) !important;
 }
 
@@ -230,14 +232,14 @@ code {
    ============================================================ */
 
 .text-ra-verde {
-    color: #00ff41 !important;
+    color: var(--tema-acento) !important;
 }
 
 /* --- Hero --- */
 .landing-hero {
     padding-top: 4rem !important;
     padding-bottom: 4rem !important;
-    background: linear-gradient(180deg, #0d1117 0%, #161b22 100%);
+    background: linear-gradient(180deg, var(--tema-fondo-hundido) 0%, var(--tema-fondo-elevado) 100%);
 }
 
 .landing-hero .display-3 {
@@ -246,24 +248,24 @@ code {
 
 /* --- Botones landing --- */
 .btn-landing-verde {
-    background-color: #00ff41;
-    border-color: #00ff41;
-    color: #0d1117;
+    background-color: var(--tema-acento);
+    border-color: var(--tema-acento);
+    color: var(--tema-sobre-acento);
     font-weight: 700;
     transition: all 0.2s ease;
 }
 
 .btn-landing-verde:hover,
 .btn-landing-verde:focus {
-    background-color: #33ff6b;
-    border-color: #33ff6b;
-    color: #0d1117;
-    box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+    background-color: var(--tema-acento-hover);
+    border-color: var(--tema-acento-hover);
+    color: var(--tema-sobre-acento);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--tema-acento) 30%, transparent);
 }
 
 .btn-outline-landing-verde {
-    border-color: #00ff41;
-    color: #00ff41;
+    border-color: var(--tema-acento);
+    color: var(--tema-acento);
     font-weight: 600;
     background-color: transparent;
     transition: all 0.2s ease;
@@ -271,23 +273,23 @@ code {
 
 .btn-outline-landing-verde:hover,
 .btn-outline-landing-verde:focus {
-    background-color: #00ff41;
-    border-color: #00ff41;
-    color: #0d1117;
-    box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+    background-color: var(--tema-acento);
+    border-color: var(--tema-acento);
+    color: var(--tema-sobre-acento);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--tema-acento) 30%, transparent);
 }
 
 /* --- Feature cards --- */
 .landing-feature-card {
-    background-color: #161b22 !important;
-    border: 1px solid #30363d !important;
+    background-color: var(--tema-fondo-elevado) !important;
+    border: 1px solid var(--tema-borde-suave) !important;
     border-radius: 12px !important;
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .landing-feature-card:hover {
     transform: translateY(-4px);
-    border-color: #00ff41 !important;
+    border-color: var(--tema-acento) !important;
 }
 
 .landing-feature-icon {
@@ -297,9 +299,9 @@ code {
 
 /* --- Seccion descarga --- */
 .landing-descarga-section {
-    background-color: #161b22;
-    border-top: 1px solid #30363d;
-    border-bottom: 1px solid #30363d;
+    background-color: var(--tema-fondo-elevado);
+    border-top: 1px solid var(--tema-borde-suave);
+    border-bottom: 1px solid var(--tema-borde-suave);
 }
 
 /* --- Landing responsive --- */

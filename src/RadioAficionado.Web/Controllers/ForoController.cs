@@ -1,3 +1,4 @@
+using RadioAficionado.Web.Servicios.Idiomas;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -13,9 +14,13 @@ namespace RadioAficionado.Web.Controllers;
 /// Gestiona hilos, respuestas y paginacion.
 /// Requiere autenticacion para acceder.
 /// </summary>
-public class ForoController(ContextoIdentidadRadioAficionado contexto, ILogger<ForoController> logger) : Controller
+public class ForoController(
+    ContextoIdentidadRadioAficionado contexto,
+    ILogger<ForoController> logger,
+    IUnidadDeTrabajoIdentidad? unidadDeTrabajo = null) : Controller
 {
     private readonly ContextoIdentidadRadioAficionado _contexto = contexto;
+    private readonly IUnidadDeTrabajoIdentidad _unidad = unidadDeTrabajo ?? new UnidadDeTrabajoIdentidad(contexto);
     private readonly ILogger<ForoController> _logger = logger;
 
     private const int TamanoPaginaHilos = 20;
@@ -201,7 +206,7 @@ public class ForoController(ContextoIdentidadRadioAficionado contexto, ILogger<F
         };
 
         _contexto.HilosForo.Add(hilo);
-        await _contexto.SaveChangesAsync(ct);
+        await _unidad.GuardarCambiosAsync(ct);
 
         _logger.LogInformation("Hilo creado: {HiloId} por usuario {UsuarioId}", hilo.Id, usuarioId);
 
@@ -241,7 +246,7 @@ public class ForoController(ContextoIdentidadRadioAficionado contexto, ILogger<F
         if (hilo.Cerrado)
         {
             _logger.LogWarning("Intento de responder a hilo cerrado: {HiloId} por usuario {UsuarioId}", hilo.Id, usuarioId);
-            TempData["Error"] = "Este hilo está cerrado y no acepta nuevas respuestas.";
+            TempData["Error"] = this.Texto("Este hilo está cerrado y no acepta nuevas respuestas.");
             return RedirectToAction(nameof(Detalle), new { id = modelo.HiloId });
         }
 
@@ -258,8 +263,9 @@ public class ForoController(ContextoIdentidadRadioAficionado contexto, ILogger<F
 
         hilo.FechaUltimaRespuesta = ahora;
 
+        // Respuesta nueva y fecha de ultima respuesta del hilo: dos entidades, se confirman las dos o ninguna.
         _contexto.RespuestasForo.Add(respuesta);
-        await _contexto.SaveChangesAsync(ct);
+        await _unidad.EjecutarEnTransaccionAsync(async c => await _unidad.GuardarCambiosAsync(c), ct);
 
         _logger.LogInformation("Respuesta creada en hilo {HiloId} por usuario {UsuarioId}", modelo.HiloId, usuarioId);
 

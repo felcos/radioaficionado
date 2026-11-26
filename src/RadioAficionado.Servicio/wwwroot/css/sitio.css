@@ -1,24 +1,26 @@
-/* RadioAficionado.Servicio - Tema oscuro base */
+/* RadioAficionado.Servicio - Estilos base (los colores vienen del catalogo de temas) */
 
+/* Los valores de color viven en el catalogo de temas (--tema-*, hoja generada en /temas/temas.css).
+   Los nombres --color-* se conservan como ALIAS de compatibilidad (Art. 5): apuntan al token nuevo. */
 :root {
-    --color-fondo: #1a1a2e;
-    --color-fondo-panel: #16213e;
-    --color-fondo-input: #0f3460;
-    --color-borde: #333;
-    --color-texto: #e0e0e0;
-    --color-texto-tenue: #888;
-    --color-acento: #00ff41;
-    --color-peligro: #ff4444;
-    --color-advertencia: #ffd700;
-    --color-info: #00bcd4;
-    --color-tx: #ff4444;
-    --color-rx: #00ff41;
-    --color-cq: #ff4444;
-    --color-nuevo-dxcc: #00ff41;
-    --color-sin-confirmar: #ffd700;
-    --color-dirigido: #ffffff;
-    --color-nueva-banda: #ff8c00;
-    --color-trabajado: #666666;
+    --color-fondo: var(--tema-fondo);
+    --color-fondo-panel: var(--tema-fondo-elevado);
+    --color-fondo-input: var(--tema-fondo-hundido);
+    --color-borde: var(--tema-borde-suave);
+    --color-texto: var(--tema-texto);
+    --color-texto-tenue: var(--tema-texto-tenue);
+    --color-acento: var(--tema-acento);
+    --color-peligro: var(--tema-error);
+    --color-advertencia: var(--tema-aviso);
+    --color-info: var(--tema-info);
+    --color-tx: var(--tema-error);
+    --color-rx: var(--tema-correcto);
+    --color-cq: var(--tema-error);
+    --color-nuevo-dxcc: var(--tema-correcto);
+    --color-sin-confirmar: var(--tema-aviso);
+    --color-dirigido: var(--tema-texto);
+    --color-nueva-banda: var(--tema-aviso);
+    --color-trabajado: var(--tema-texto-tenue);
 }
 
 * {
@@ -35,7 +37,7 @@ body {
     overflow: hidden;
 }
 
-/* Scrollbar oscuro */
+/* Scrollbar (sigue el tema) */
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -44,7 +46,7 @@ body {
     background: var(--color-fondo);
 }
 ::-webkit-scrollbar-thumb {
-    background: #444;
+    background: var(--tema-fondo-hover);
     border-radius: 4px;
 }
 

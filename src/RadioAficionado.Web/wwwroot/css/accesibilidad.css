@@ -1,0 +1,25 @@
+/* Accesibilidad de la Web publica (PRP de plataforma y accesibilidad): enlace de salto al contenido. Colores solo desde tokens de tema. */
+.ra-salto-contenido {
+    position: absolute;
+    left: 0.5rem;
+    top: -4rem;
+    z-index: 2000;
+    padding: 0.6rem 1rem;
+    background: var(--tema-fondo-elevado);
+    color: var(--tema-texto);
+    border: 2px solid var(--tema-foco);
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.ra-salto-contenido:focus,
+.ra-salto-contenido:focus-visible {
+    top: 0.5rem;
+    outline: 2px solid var(--tema-foco);
+    outline-offset: 2px;
+}
+
+main[tabindex="-1"]:focus {
+    outline: none;
+}

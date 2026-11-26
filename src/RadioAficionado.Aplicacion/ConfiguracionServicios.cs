@@ -1,6 +1,9 @@
 using System.Reflection;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using RadioAficionado.Aplicacion.Interoperabilidad;
+using RadioAficionado.Dominio.Interoperabilidad;
 
 namespace RadioAficionado.Aplicacion;
 
@@ -22,6 +25,18 @@ public static class ConfiguracionServicios
         });
 
         servicios.AddValidatorsFromAssembly(ensamblado);
+
+        // Interoperabilidad del log (PRP interoperabilidad-log): resolucion de entidades, indice del logbook,
+        // evaluador de necesidades, roster en vivo y aviso de contactos guardados.
+        servicios.TryAddSingleton(TimeProvider.System);
+        servicios.AddSingleton<ProveedorResolutorEntidades>();
+        servicios.AddSingleton<IResolutorEntidades>(proveedor => proveedor.GetRequiredService<ProveedorResolutorEntidades>());
+        servicios.AddSingleton<IIndiceLogbook, IndiceLogbook>();
+        servicios.AddSingleton<IEvaluadorNecesidades, EvaluadorNecesidades>();
+        servicios.AddSingleton<RosterEnVivo>();
+        servicios.AddSingleton<LimitadorAvisos>();
+        servicios.AddSingleton<IPublicadorQsoGuardado, PublicadorQsoGuardado>();
+        servicios.AddScoped<IDetectorDuplicados, DetectorDuplicados>();
 
         return servicios;
     }

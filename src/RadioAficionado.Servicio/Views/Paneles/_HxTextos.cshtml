@@ -1,0 +1,7 @@
+@using System.Text.Json
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Servicio.Resources.RecursoHerramientasExtra> LX
+@{
+    // Textos de las herramientas extra para el JavaScript (i18n es/en): salen del mismo recurso que las vistas.
+    Dictionary<string, string> textosHx = ClavesHerramientasExtra.Todas.ToDictionary(clave => clave, clave => LX[clave].Value);
+}
+<script type="application/json" id="hx-textos">@Html.Raw(JsonSerializer.Serialize(textosHx))</script>

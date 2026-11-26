@@ -1,0 +1,158 @@
+/* Biblioteca de componentes comunes (PRP sistema-temas-ux, Fase 5). Solo tokens del tema (--tema-*), sin colores fijos.
+   Se sirve dentro de /temas/temas.css para la app de casa y la Web publica. */
+
+/* ---- Estados de pantalla: vacio, carga y error (Art. 12) ---- */
+.ra-estado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 9rem;            /* altura minima fija: el estado de carga no provoca saltos de diseno */
+    padding: 1.25rem 1rem;
+    text-align: center;
+    color: var(--tema-texto);
+    background: var(--tema-fondo-elevado);
+    border: 1px dashed var(--tema-borde);
+    border-radius: 0.5rem;
+}
+.ra-estado-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    font-weight: 700;
+    line-height: 1;
+}
+.ra-estado-titulo { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.ra-estado-mensaje { margin: 0; max-width: 40rem; color: var(--tema-texto-tenue); }
+.ra-estado-vacio .ra-estado-icono { color: var(--tema-info-texto); background: var(--tema-info-fondo); }
+.ra-estado-carga .ra-estado-icono { color: var(--tema-acento); border-color: var(--tema-borde-suave); border-top-color: var(--tema-acento); background: transparent; animation: ra-giro 0.9s linear infinite; }
+.ra-estado-error { border-style: solid; border-color: var(--tema-error); background: var(--tema-error-fondo); color: var(--tema-error-texto); }
+.ra-estado-error .ra-estado-mensaje { color: var(--tema-error-texto); }
+.ra-estado-error .ra-estado-icono { color: var(--tema-error-texto); background: var(--tema-error-fondo); }
+.ra-estado-accion {
+    margin-top: 0.25rem;
+    padding: 0.4rem 0.9rem;
+    min-height: 2rem;
+    color: var(--tema-sobre-acento);
+    background: var(--tema-acento);
+    border: 1px solid var(--tema-acento);
+    border-radius: 0.375rem;
+    font: inherit;
+    cursor: pointer;
+}
+.ra-estado-accion:hover { background: var(--tema-acento-hover); border-color: var(--tema-acento-hover); }
+.ra-estado-accion:focus-visible { outline: 3px solid var(--tema-foco); outline-offset: 2px; }
+.ra-esqueleto {
+    width: min(28rem, 90%);
+    height: 0.7rem;
+    border-radius: 0.35rem;
+    background: var(--tema-borde-suave);
+    animation: ra-pulso 1.4s ease-in-out infinite;
+}
+@keyframes ra-giro { to { transform: rotate(360deg); } }
+@keyframes ra-pulso { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+/* Con movimiento reducido (preferencia del sistema o del usuario) no hay animaciones: el estado se entiende por texto e icono. */
+@media (prefers-reduced-motion: reduce) {
+    .ra-estado-carga .ra-estado-icono, .ra-esqueleto { animation: none; }
+}
+:root[data-movimiento="reducir"] .ra-estado-carga .ra-estado-icono,
+:root[data-movimiento="reducir"] .ra-esqueleto,
+:root[data-consumo="bajo"] .ra-estado-carga .ra-estado-icono,
+:root[data-consumo="bajo"] .ra-esqueleto { animation: none; }
+
+/* ---- Tarjeta, aviso y etiqueta de estado ---- */
+.ra-tarjeta {
+    padding: 1rem;
+    color: var(--tema-texto);
+    background: var(--tema-fondo-elevado);
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 0.5rem;
+}
+.ra-tarjeta > :first-child { margin-top: 0; }
+.ra-tarjeta > :last-child { margin-bottom: 0; }
+.ra-aviso {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--ra-aviso-borde, var(--tema-info));
+    border-left-width: 4px;
+    border-radius: 0.375rem;
+    color: var(--ra-aviso-texto, var(--tema-info-texto));
+    background: var(--ra-aviso-fondo, var(--tema-info-fondo));
+}
+.ra-aviso-icono { font-weight: 700; flex: none; min-width: 1.2em; text-align: center; }
+.ra-aviso-correcto { --ra-aviso-borde: var(--tema-correcto); --ra-aviso-texto: var(--tema-correcto-texto); --ra-aviso-fondo: var(--tema-correcto-fondo); }
+.ra-aviso-aviso { --ra-aviso-borde: var(--tema-aviso); --ra-aviso-texto: var(--tema-aviso-texto); --ra-aviso-fondo: var(--tema-aviso-fondo); }
+.ra-aviso-error { --ra-aviso-borde: var(--tema-error); --ra-aviso-texto: var(--tema-error-texto); --ra-aviso-fondo: var(--tema-error-fondo); }
+.ra-tabla { width: 100%; border-collapse: collapse; color: var(--tema-texto); }
+.ra-tabla th, .ra-tabla td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--tema-borde-suave); text-align: left; }
+.ra-tabla thead th { background: var(--tema-fondo-hundido); border-bottom-color: var(--tema-borde); }
+.ra-tabla tbody tr:hover { background: var(--tema-fondo-hover); }
+
+/* ---- Simulador de daltonismo: filtros SVG generados por SimuladorDaltonismo (ids ra-sim-*) ---- */
+:root[data-simulador="protanopia"] { filter: url(#ra-sim-protanopia); }
+:root[data-simulador="deuteranopia"] { filter: url(#ra-sim-deuteranopia); }
+:root[data-simulador="tritanopia"] { filter: url(#ra-sim-tritanopia); }
+
+/* ---- Vista previa de tema: franja con confirmar y deshacer ---- */
+.ra-vista-previa {
+    position: fixed;
+    inset: auto 1rem 1rem auto;
+    z-index: 2000;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    max-width: min(32rem, calc(100vw - 2rem));
+    padding: 0.7rem 0.9rem;
+    color: var(--tema-texto);
+    background: var(--tema-fondo-elevado);
+    border: 2px solid var(--tema-acento);
+    border-radius: 0.5rem;
+}
+.ra-vista-previa button {
+    padding: 0.35rem 0.8rem;
+    min-height: 2rem;
+    font: inherit;
+    color: var(--tema-texto);
+    background: var(--tema-fondo-hundido);
+    border: 1px solid var(--tema-borde);
+    border-radius: 0.375rem;
+    cursor: pointer;
+}
+.ra-vista-previa button.ra-primario { color: var(--tema-sobre-acento); background: var(--tema-acento); border-color: var(--tema-acento); }
+.ra-vista-previa button:focus-visible { outline: 3px solid var(--tema-foco); outline-offset: 2px; }
+
+/* ---- Recorrido inicial (dialogo nativo) ---- */
+dialog.ra-recorrido {
+    max-width: min(34rem, calc(100vw - 2rem));
+    padding: 1.1rem 1.25rem;
+    color: var(--tema-texto);
+    background: var(--tema-fondo-elevado);
+    border: 2px solid var(--tema-borde);
+    border-radius: 0.6rem;
+}
+dialog.ra-recorrido::backdrop { background: color-mix(in srgb, var(--tema-fondo-hundido) 75%, transparent); }
+.ra-recorrido h2 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+.ra-recorrido p { margin: 0 0 0.75rem; color: var(--tema-texto); }
+.ra-recorrido-pie { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; }
+.ra-recorrido-pie button {
+    padding: 0.4rem 0.9rem;
+    min-height: 2rem;
+    font: inherit;
+    color: var(--tema-texto);
+    background: var(--tema-fondo-hundido);
+    border: 1px solid var(--tema-borde);
+    border-radius: 0.375rem;
+    cursor: pointer;
+}
+.ra-recorrido-pie button.ra-primario { color: var(--tema-sobre-acento); background: var(--tema-acento); border-color: var(--tema-acento); }
+.ra-recorrido-pie button:focus-visible { outline: 3px solid var(--tema-foco); outline-offset: 2px; }
+.ra-recorrido-progreso { color: var(--tema-texto-tenue); font-size: 0.9rem; }

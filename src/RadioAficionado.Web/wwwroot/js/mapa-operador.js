@@ -20,7 +20,8 @@ function inicializarMapaOperador(indicativo) {
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-        maxZoom: 18
+        maxZoom: 18,
+        className: 'ra-teselas-tema'
     }).addTo(mapa);
 
     const urlDatos = '/Operadores/MapaDatosOperador?indicativo=' + encodeURIComponent(indicativo);
@@ -34,7 +35,7 @@ function inicializarMapaOperador(indicativo) {
         })
         .then(function (marcadores) {
             if (!marcadores || marcadores.length === 0) {
-                contenedorMapa.innerHTML = '<div class="text-center text-ra-suave py-5">No hay contactos con localizador para mostrar en el mapa.</div>';
+                contenedorMapa.innerHTML = '<div class="text-center text-ra-suave py-5">' + RA.i18n.t('js.mapa.sinContactos') + '</div>';
                 return;
             }
 
@@ -57,7 +58,7 @@ function inicializarMapaOperador(indicativo) {
         })
         .catch(function (error) {
             console.error('Error cargando mapa de contactos:', error);
-            contenedorMapa.innerHTML = '<div class="text-center text-danger py-5">Error al cargar el mapa de contactos.</div>';
+            contenedorMapa.innerHTML = '<div class="text-center text-danger py-5">' + RA.i18n.t('js.mapa.errorMapa') + '</div>';
         });
 }
 
@@ -85,18 +86,18 @@ function construirPopupContacto(contacto) {
 
     if (contacto.banda) {
         const banda = document.createElement('span');
-        banda.textContent = 'Banda: ' + contacto.banda;
+        banda.textContent = RA.i18n.t('js.mapa.banda', { valor: contacto.banda });
         div.appendChild(banda);
         div.appendChild(document.createElement('br'));
     }
 
     const modo = document.createElement('span');
-    modo.textContent = 'Modo: ' + (contacto.modo || '');
+    modo.textContent = RA.i18n.t('js.mapa.modo', { valor: (contacto.modo || '') });
     div.appendChild(modo);
     div.appendChild(document.createElement('br'));
 
     const loc = document.createElement('span');
-    loc.textContent = 'Loc: ' + (contacto.localizador || '');
+    loc.textContent = RA.i18n.t('js.mapa.loc', { valor: (contacto.localizador || '') });
     div.appendChild(loc);
 
     return div;

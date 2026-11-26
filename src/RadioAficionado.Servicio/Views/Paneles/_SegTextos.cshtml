@@ -1,0 +1,6 @@
+@using System.Text.Json
+@{
+    // Textos de la pantalla de seguimiento para el JavaScript (i18n es/en): salen de los mismos recursos que las vistas.
+    Dictionary<string, string> textosSeg = ClavesSeguimiento.Todas.ToDictionary(clave => clave, clave => L[clave].Value);
+}
+<script type="application/json" id="seg-textos">@Html.Raw(JsonSerializer.Serialize(textosSeg))</script>

@@ -19,8 +19,9 @@ public sealed class ServicioWaterfallSdr : IServicioWaterfallSdr
     private readonly object _bloqueo = new();
 
     private IReceptorSdr? _receptor;
-    private ProcesadorEspectro? _procesador;
-    private short[]? _bufferAcumulado;
+    private ProcesadorEspectroIq? _procesador;
+    private double[]? _bufferI;
+    private double[]? _bufferQ;
     private int _posicionBuffer;
     private bool _descartado;
 
@@ -67,8 +68,9 @@ public sealed class ServicioWaterfallSdr : IServicioWaterfallSdr
         TamanoFft = tamanoFft;
         // Usar la tasa de muestreo del SDR (convertir de double a int)
         TasaDeMuestreoHz = (int)receptor.TasaDeMuestreoHz;
-        _procesador = new ProcesadorEspectro(TasaDeMuestreoHz, tamanoFft);
-        _bufferAcumulado = new short[tamanoFft];
+        _procesador = new ProcesadorEspectroIq(TasaDeMuestreoHz, tamanoFft);
+        _bufferI = new double[tamanoFft];
+        _bufferQ = new double[tamanoFft];
         _posicionBuffer = 0;
 
         _receptor = receptor;
@@ -106,31 +108,30 @@ public sealed class ServicioWaterfallSdr : IServicioWaterfallSdr
     /// </summary>
     private void AlRecibirMuestrasIq(object? sender, MuestrasSdrEventArgs e)
     {
-        if (!EstaActivo || _procesador is null || _bufferAcumulado is null)
+        if (!EstaActivo || _procesador is null || _bufferI is null || _bufferQ is null)
         {
             return;
         }
 
         try
         {
-            // Convertir IQ a audio mono (magnitud normalizada)
-            double[] audioMono = _convertidor.Convertir(e.MuestrasI, e.MuestrasQ);
-
-            // Convertir double[-1,1] a short (PCM 16 bits) para el ProcesadorEspectro
+            // La FFT se calcula sobre la senal IQ COMPLEJA (no sobre la magnitud): asi se distinguen las frecuencias
+            // positivas de las negativas y no aparecen imagenes falsas. La ganancia digital escala la amplitud IQ.
+            double ganancia = _convertidor.GananciaDigital;
+            int total = Math.Min(e.MuestrasI.Length, e.MuestrasQ.Length);
             int posicionDatos = 0;
 
-            while (posicionDatos < audioMono.Length)
+            while (posicionDatos < total)
             {
                 int espacioDisponible = TamanoFft - _posicionBuffer;
-                int muestrasACopiar = Math.Min(espacioDisponible, audioMono.Length - posicionDatos);
+                int muestrasACopiar = Math.Min(espacioDisponible, total - posicionDatos);
 
                 lock (_bloqueo)
                 {
                     for (int i = 0; i < muestrasACopiar; i++)
                     {
-                        // Convertir de double normalizado [-1,1] a short PCM 16 bits
-                        double valorLimitado = Math.Clamp(audioMono[posicionDatos + i], -1.0, 1.0);
-                        _bufferAcumulado[_posicionBuffer + i] = (short)(valorLimitado * 32767.0);
+                        _bufferI[_posicionBuffer + i] = e.MuestrasI[posicionDatos + i] * ganancia;
+                        _bufferQ[_posicionBuffer + i] = e.MuestrasQ[posicionDatos + i] * ganancia;
                     }
 
                     _posicionBuffer += muestrasACopiar;
@@ -158,7 +159,7 @@ public sealed class ServicioWaterfallSdr : IServicioWaterfallSdr
     /// <param name="frecuenciaCentralHz">Frecuencia central del SDR en Hz.</param>
     private void GenerarLineaEspectro(double frecuenciaCentralHz)
     {
-        if (_procesador is null || _bufferAcumulado is null)
+        if (_procesador is null || _bufferI is null || _bufferQ is null)
         {
             return;
         }
@@ -167,18 +168,19 @@ public sealed class ServicioWaterfallSdr : IServicioWaterfallSdr
 
         lock (_bloqueo)
         {
-            linea = _procesador.Procesar(_bufferAcumulado.AsSpan(0, TamanoFft));
+            linea = _procesador.Procesar(_bufferI.AsSpan(0, TamanoFft), _bufferQ.AsSpan(0, TamanoFft));
 
             // Mantener 50% de solapamiento: copiar segunda mitad al inicio
             int mitad = TamanoFft / 2;
-            Array.Copy(_bufferAcumulado, mitad, _bufferAcumulado, 0, mitad);
+            Array.Copy(_bufferI, mitad, _bufferI, 0, mitad);
+            Array.Copy(_bufferQ, mitad, _bufferQ, 0, mitad);
             _posicionBuffer = mitad;
         }
 
         // Calcular frecuencias basadas en la frecuencia central del SDR
-        double anchoBandaTotal = TasaDeMuestreoHz;
-        double frecuenciaMinHz = frecuenciaCentralHz - anchoBandaTotal / 2.0;
-        double frecuenciaMaxHz = frecuenciaCentralHz + anchoBandaTotal / 2.0;
+        // Las frecuencias de la linea son relativas a la portadora (-fs/2 .. +fs/2): se desplazan a la frecuencia central.
+        double frecuenciaMinHz = frecuenciaCentralHz + linea.FrecuenciaMinHz;
+        double frecuenciaMaxHz = frecuenciaCentralHz + linea.FrecuenciaMaxHz;
 
         LineaEspectroEventArgs args = new()
         {
@@ -210,7 +212,8 @@ public sealed class ServicioWaterfallSdr : IServicioWaterfallSdr
 
         _procesador?.Dispose();
         _procesador = null;
-        _bufferAcumulado = null;
+        _bufferI = null;
+        _bufferQ = null;
         _posicionBuffer = 0;
         EstaActivo = false;
         FuenteDeDatos = FuenteDeDatosWaterfall.Ninguna;

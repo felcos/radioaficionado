@@ -192,6 +192,40 @@ public class Qso
     }
 
     /// <summary>
+    /// Anade una nota al final de las notas existentes (por ejemplo, la marca de que otro programa borro o edito el contacto)
+    /// y deja el contacto pendiente de sincronizacion. No borra ni sobrescribe las notas anteriores.
+    /// </summary>
+    /// <param name="texto">Texto a anadir (se ignora si esta vacio).</param>
+    public void AnadirNota(string texto)
+    {
+        if (string.IsNullOrWhiteSpace(texto))
+        {
+            return;
+        }
+
+        string limpio = texto.Trim();
+        Notas = string.IsNullOrWhiteSpace(Notas) ? limpio : $"{Notas} | {limpio}";
+        MarcarComoPendienteDeSincronizacion();
+    }
+
+    /// <summary>
+    /// Completa el localizador del corresponsal SOLO si estaba vacio (enriquecimiento con servicios en linea: nunca pisa lo escrito por el usuario).
+    /// </summary>
+    /// <param name="localizador">Localizador consultado.</param>
+    /// <returns>true si se completo; false si ya habia uno.</returns>
+    public bool CompletarLocalizadorSiVacio(Localizador localizador)
+    {
+        if (LocalizadorContacto is not null)
+        {
+            return false;
+        }
+
+        LocalizadorContacto = localizador;
+        MarcarComoPendienteDeSincronizacion();
+        return true;
+    }
+
+    /// <summary>
     /// Marca el QSO como sincronizado con el servidor remoto.
     /// </summary>
     public void MarcarComoSincronizado()

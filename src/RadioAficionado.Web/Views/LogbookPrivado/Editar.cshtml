@@ -1,20 +1,20 @@
 @model EditarQsoViewModel
 @{
-    ViewData["Title"] = "Editar QSO";
+    ViewData["Title"] = L["LogbookPrivado_Editar_EditarQso"].Value;
 }
 
 <nav aria-label="breadcrumb" class="mb-4">
     <ol class="breadcrumb">
         <li class="breadcrumb-item">
-            <a asp-controller="LogbookPrivado" asp-action="Index" class="text-ra-acento">Mi Logbook</a>
+            <a asp-controller="LogbookPrivado" asp-action="Index" class="text-ra-acento">@L["LogbookPrivado_Crear_MiLogbook"]</a>
         </li>
         <li class="breadcrumb-item active text-ra-suave" aria-current="page">
-            Editar QSO
+            @L["LogbookPrivado_Editar_EditarQso"]
         </li>
     </ol>
 </nav>
 
-<h1 class="h3 text-ra-acento mb-4">Editar QSO</h1>
+<h1 class="h3 text-ra-acento mb-4">@L["LogbookPrivado_Editar_EditarQso"]</h1>
 
 <div class="card bg-ra-tarjeta border-ra-borde">
     <div class="card-body">
@@ -30,7 +30,7 @@
                     <label asp-for="IndicativoContacto" class="form-label text-ra-suave"></label>
                     <input asp-for="IndicativoContacto"
                            class="form-control bg-ra-input border-ra-borde text-light"
-                           placeholder="Ej: W1AW" />
+                           placeholder="@L["LogbookPrivado_Crear_EjW1aw"]" />
                     <span asp-validation-for="IndicativoContacto" class="text-danger small"></span>
                 </div>
 
@@ -40,7 +40,7 @@
                     <input asp-for="FrecuenciaMHz"
                            class="form-control bg-ra-input border-ra-borde text-light"
                            type="number" step="0.001"
-                           placeholder="Ej: 14.074" />
+                           placeholder="@L["LogbookPrivado_Crear_Ej14074"]" />
                     <span asp-validation-for="FrecuenciaMHz" class="text-danger small"></span>
                 </div>
 
@@ -79,7 +79,7 @@
                     <label asp-for="SenalEnviada" class="form-label text-ra-suave"></label>
                     <input asp-for="SenalEnviada"
                            class="form-control bg-ra-input border-ra-borde text-light"
-                           placeholder="Ej: 59" />
+                           placeholder="@L["LogbookPrivado_Crear_Ej59"]" />
                     <span asp-validation-for="SenalEnviada" class="text-danger small"></span>
                 </div>
 
@@ -88,7 +88,7 @@
                     <label asp-for="SenalRecibida" class="form-label text-ra-suave"></label>
                     <input asp-for="SenalRecibida"
                            class="form-control bg-ra-input border-ra-borde text-light"
-                           placeholder="Ej: 59" />
+                           placeholder="@L["LogbookPrivado_Crear_Ej59"]" />
                     <span asp-validation-for="SenalRecibida" class="text-danger small"></span>
                 </div>
 
@@ -98,7 +98,7 @@
                     <input asp-for="Potencia"
                            class="form-control bg-ra-input border-ra-borde text-light"
                            type="number" step="0.1"
-                           placeholder="Ej: 100" />
+                           placeholder="@L["LogbookPrivado_Crear_Ej100"]" />
                     <span asp-validation-for="Potencia" class="text-danger small"></span>
                 </div>
 
@@ -107,7 +107,7 @@
                     <label asp-for="LocalizadorContacto" class="form-label text-ra-suave"></label>
                     <input asp-for="LocalizadorContacto"
                            class="form-control bg-ra-input border-ra-borde text-light"
-                           placeholder="Ej: IO91WM" />
+                           placeholder="@L["LogbookPrivado_Crear_EjIo91wm"]" />
                     <span asp-validation-for="LocalizadorContacto" class="text-danger small"></span>
                 </div>
 
@@ -117,14 +117,14 @@
                     <textarea asp-for="Notas"
                               class="form-control bg-ra-input border-ra-borde text-light"
                               rows="3"
-                              placeholder="Notas adicionales sobre el contacto..."></textarea>
+                              placeholder="@L["LogbookPrivado_Crear_NotasAdicionalesSobreElContacto"]"></textarea>
                     <span asp-validation-for="Notas" class="text-danger small"></span>
                 </div>
             </div>
 
             <div class="mt-4 d-flex gap-2">
-                <button type="submit" class="btn btn-ra-acento">Guardar cambios</button>
-                <a asp-controller="LogbookPrivado" asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-ra-acento">@L["Cuenta_EditarPerfil_GuardarCambios"]</button>
+                <a asp-controller="LogbookPrivado" asp-action="Index" class="btn btn-outline-secondary">@L["Cuenta_EditarPerfil_Cancelar"]</a>
             </div>
         </form>
     </div>

@@ -4,6 +4,10 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- User Secrets: la cadena de conexion de desarrollo vive aqui y no en un fichero versionado (docs/guias/secretos-desarrollo.md) -->
+    <UserSecretsId>radioaficionado-web-4f1c2a7e</UserSecretsId>
+    <!-- Pruebas de integracion de la Web (WebApplicationFactory<Program>) -->
+    <InternalsVisibleTo>RadioAficionado.Web.Tests</InternalsVisibleTo>
   </PropertyGroup>
 
   <ItemGroup>
@@ -22,7 +26,6 @@
     <ProjectReference Include="..\RadioAficionado.Infraestructura\RadioAficionado.Infraestructura.csproj" />
     <ProjectReference Include="..\RadioAficionado.Infraestructura.Postgres\RadioAficionado.Infraestructura.Postgres.csproj" />
     <ProjectReference Include="..\RadioAficionado.Compartido\RadioAficionado.Compartido.csproj" />
-    <ProjectReference Include="..\RadioAficionado.Nativo.ModosDigitales\RadioAficionado.Nativo.ModosDigitales.csproj" />
     <ProjectReference Include="..\RadioAficionado.IA\RadioAficionado.IA.csproj" />
   </ItemGroup>
 

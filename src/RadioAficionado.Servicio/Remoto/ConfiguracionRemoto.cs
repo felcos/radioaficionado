@@ -14,4 +14,10 @@ public sealed class ConfiguracionRemoto
 
     /// <summary>Indica si la conexion remota esta habilitada.</summary>
     public bool Habilitado { get; set; }
+
+    /// <summary>
+    /// Identificador del usuario propietario de esta estacion (opcional). Si se indica, los comandos remotos de cualquier otro usuario
+    /// se rechazan y la web no puede cambiarlo; si no, lo comunica la web al conectarse la clave de API.
+    /// </summary>
+    public string UsuarioPropietarioId { get; set; } = string.Empty;
 }

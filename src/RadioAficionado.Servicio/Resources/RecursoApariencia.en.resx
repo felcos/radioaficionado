@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Apa_Acerca_Ayuda" xml:space="preserve"><value>Third-party resources used as a base, with their license notices.</value></data>
+  <data name="Apa_Acerca_Enlace" xml:space="preserve"><value>View the license notices</value></data>
+  <data name="Apa_Acerca_Titulo" xml:space="preserve"><value>About and third-party licenses</value></data>
+  <data name="Apa_Ajustes_Ayuda" xml:space="preserve"><value>These settings are changed on the Accessibility screen (a single source for both systems).</value></data>
+  <data name="Apa_Ajustes_Enlace" xml:space="preserve"><value>Text size, density and motion</value></data>
+  <data name="Apa_Comp_Cargando" xml:space="preserve"><value>Loading...</value></data>
+  <data name="Apa_Comp_ErrorMensaje" xml:space="preserve"><value>An unexpected error occurred.</value></data>
+  <data name="Apa_Comp_ErrorTitulo" xml:space="preserve"><value>Could not load</value></data>
+  <data name="Apa_Comp_Reintentar" xml:space="preserve"><value>Retry</value></data>
+  <data name="Apa_Comp_VacioMensaje" xml:space="preserve"><value>When there is data, it will appear in this area.</value></data>
+  <data name="Apa_Comp_VacioTitulo" xml:space="preserve"><value>Nothing here yet</value></data>
+  <data name="Apa_Comp_VistaPreviaConfirmar" xml:space="preserve"><value>Confirm</value></data>
+  <data name="Apa_Comp_VistaPreviaDeshacer" xml:space="preserve"><value>Undo</value></data>
+  <data name="Apa_Comp_VistaPreviaEtiqueta" xml:space="preserve"><value>Theme preview</value></data>
+  <data name="Apa_Comp_VistaPreviaMensaje" xml:space="preserve"><value>You are viewing a theme preview.</value></data>
+  <data name="Apa_Informe_Ayuda" xml:space="preserve"><value>Measured contrast of each color pair of every theme (AA 4.5:1 and AAA 7:1 in high contrast).</value></data>
+  <data name="Apa_Informe_Enlace" xml:space="preserve"><value>View the contrast report per theme</value></data>
+  <data name="Apa_Informe_Titulo" xml:space="preserve"><value>Contrast report</value></data>
+  <data name="Apa_Intro" xml:space="preserve"><value>Themes, preview, scheduling by time or sunset, color-blindness simulator, custom themes and license notices. Changes apply instantly.</value></data>
+  <data name="Apa_Js_ErrorRed" xml:space="preserve"><value>The server could not be reached.</value></data>
+  <data name="Apa_Muestrario_AvisoAviso" xml:space="preserve"><value>Warning: power is close to your license limit.</value></data>
+  <data name="Apa_Muestrario_AvisoCorrecto" xml:space="preserve"><value>Success: the radio connection is active.</value></data>
+  <data name="Apa_Muestrario_AvisoError" xml:space="preserve"><value>Error: the server could not be reached.</value></data>
+  <data name="Apa_Muestrario_AvisoInfo" xml:space="preserve"><value>Information: settings were saved on this computer.</value></data>
+  <data name="Apa_Muestrario_Avisos" xml:space="preserve"><value>Notices (state is also shown with icon and text)</value></data>
+  <data name="Apa_Muestrario_Botones" xml:space="preserve"><value>Buttons and forms</value></data>
+  <data name="Apa_Muestrario_Campo" xml:space="preserve"><value>Text field</value></data>
+  <data name="Apa_Muestrario_ColBanda" xml:space="preserve"><value>Band</value></data>
+  <data name="Apa_Muestrario_ColIndicativo" xml:space="preserve"><value>Call sign</value></data>
+  <data name="Apa_Muestrario_ColModo" xml:space="preserve"><value>Mode</value></data>
+  <data name="Apa_Muestrario_Enlace" xml:space="preserve"><value>View the component showcase</value></data>
+  <data name="Apa_Muestrario_Estados" xml:space="preserve"><value>Screen states</value></data>
+  <data name="Apa_Muestrario_Intro" xml:space="preserve"><value>All common components in the active theme. Switch themes and check none loses legibility.</value></data>
+  <data name="Apa_Muestrario_Lista" xml:space="preserve"><value>Dropdown list</value></data>
+  <data name="Apa_Muestrario_Marca" xml:space="preserve"><value>Checkbox</value></data>
+  <data name="Apa_Muestrario_Primario" xml:space="preserve"><value>Primary action</value></data>
+  <data name="Apa_Muestrario_Secundario" xml:space="preserve"><value>Secondary action</value></data>
+  <data name="Apa_Muestrario_Tabla" xml:space="preserve"><value>Table</value></data>
+  <data name="Apa_Muestrario_Tarjeta" xml:space="preserve"><value>Card</value></data>
+  <data name="Apa_Muestrario_TarjetaTexto" xml:space="preserve"><value>Sample content inside a card with muted text.</value></data>
+  <data name="Apa_Muestrario_Titulo" xml:space="preserve"><value>Component showcase</value></data>
+  <data name="Apa_Nav" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Apa_Prog_Ahora" xml:space="preserve"><value>Right now: {0}</value></data>
+  <data name="Apa_Prog_Ayuda" xml:space="preserve"><value>Switches by itself between a day theme and a night theme, without reloading the page.</value></data>
+  <data name="Apa_Prog_Desactivada" xml:space="preserve"><value>Off</value></data>
+  <data name="Apa_Prog_Desplazamiento" xml:space="preserve"><value>Offset in minutes (sun mode)</value></data>
+  <data name="Apa_Prog_Dia" xml:space="preserve"><value>Day theme</value></data>
+  <data name="Apa_Prog_Error" xml:space="preserve"><value>The schedule was not saved: {0}</value></data>
+  <data name="Apa_Prog_Fin" xml:space="preserve"><value>Night ends at</value></data>
+  <data name="Apa_Prog_Guardado" xml:space="preserve"><value>Schedule saved.</value></data>
+  <data name="Apa_Prog_Guardar" xml:space="preserve"><value>Save schedule</value></data>
+  <data name="Apa_Prog_Hora" xml:space="preserve"><value>By local time</value></data>
+  <data name="Apa_Prog_Inicio" xml:space="preserve"><value>Night starts at</value></data>
+  <data name="Apa_Prog_Modo" xml:space="preserve"><value>Mode</value></data>
+  <data name="Apa_Prog_Noche" xml:space="preserve"><value>Night theme</value></data>
+  <data name="Apa_Prog_Sol" xml:space="preserve"><value>By sunrise and sunset at the station</value></data>
+  <data name="Apa_Prog_SolAyuda" xml:space="preserve"><value>Sun mode uses the station coordinates or locator (Settings). If missing, the time range is used.</value></data>
+  <data name="Apa_Prog_Titulo" xml:space="preserve"><value>Automatic theme by time or sunset</value></data>
+  <data name="Apa_Propios_Ayuda" xml:space="preserve"><value>A theme is exported as a data-only file (colors and a checksum). On import the format, colors and contrast are checked; a tampered or invalid file is not applied and the reason is explained.</value></data>
+  <data name="Apa_Propios_Exportar" xml:space="preserve"><value>Export the active theme</value></data>
+  <data name="Apa_Propios_Fichero" xml:space="preserve"><value>Theme file to import</value></data>
+  <data name="Apa_Propios_Grande" xml:space="preserve"><value>The file exceeds 64 KB.</value></data>
+  <data name="Apa_Propios_Importado" xml:space="preserve"><value>Theme imported: {0}.</value></data>
+  <data name="Apa_Propios_Importar" xml:space="preserve"><value>Import theme</value></data>
+  <data name="Apa_Propios_Lista" xml:space="preserve"><value>Imported custom themes</value></data>
+  <data name="Apa_Propios_Previsualizar" xml:space="preserve"><value>Preview</value></data>
+  <data name="Apa_Propios_Quitado" xml:space="preserve"><value>Theme removed.</value></data>
+  <data name="Apa_Propios_Quitar" xml:space="preserve"><value>Remove</value></data>
+  <data name="Apa_Propios_Rechazado" xml:space="preserve"><value>The theme was not applied: {0}</value></data>
+  <data name="Apa_Propios_Titulo" xml:space="preserve"><value>Custom themes</value></data>
+  <data name="Apa_Propios_VacioMensaje" xml:space="preserve"><value>Export the active theme, edit its colors and import it again, or import one someone gave you.</value></data>
+  <data name="Apa_Propios_VacioTitulo" xml:space="preserve"><value>You have not imported any theme yet</value></data>
+  <data name="Apa_Recorrido_Ayuda" xml:space="preserve"><value>Review the essentials of the app: navigation, shortcuts, appearance and help.</value></data>
+  <data name="Apa_Recorrido_Relanzar" xml:space="preserve"><value>Repeat the initial tour</value></data>
+  <data name="Apa_Recorrido_Titulo" xml:space="preserve"><value>Initial tour</value></data>
+  <data name="Apa_Sim_Activa" xml:space="preserve"><value>Simulation active: {0}</value></data>
+  <data name="Apa_Sim_Ayuda" xml:space="preserve"><value>Shows this screen as people with the chosen deficiency would see it, to check nothing depends on color alone. It is removed when the tab closes.</value></data>
+  <data name="Apa_Sim_Deuteranopia" xml:space="preserve"><value>Deuteranopia (no green)</value></data>
+  <data name="Apa_Sim_Etiqueta" xml:space="preserve"><value>Simulation</value></data>
+  <data name="Apa_Sim_Inactiva" xml:space="preserve"><value>Simulation off.</value></data>
+  <data name="Apa_Sim_Ninguno" xml:space="preserve"><value>No simulation</value></data>
+  <data name="Apa_Sim_Protanopia" xml:space="preserve"><value>Protanopia (no red)</value></data>
+  <data name="Apa_Sim_Titulo" xml:space="preserve"><value>Color-blindness simulator</value></data>
+  <data name="Apa_Sim_Tritanopia" xml:space="preserve"><value>Tritanopia (no blue)</value></data>
+  <data name="Apa_Tema_Ayuda" xml:space="preserve"><value>The preview saves nothing: you can confirm the theme or undo it and go back to the previous one.</value></data>
+  <data name="Apa_Tema_Etiqueta" xml:space="preserve"><value>Theme to preview</value></data>
+  <data name="Apa_Tema_Previsualizar" xml:space="preserve"><value>Show preview</value></data>
+  <data name="Apa_Tema_Titulo" xml:space="preserve"><value>Theme and preview</value></data>
+  <data name="Apa_Titulo" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Rec_Anterior" xml:space="preserve"><value>Back</value></data>
+  <data name="Rec_Etiqueta" xml:space="preserve"><value>Initial tour</value></data>
+  <data name="Rec_Progreso" xml:space="preserve"><value>Step {0} of {1}</value></data>
+  <data name="Rec_Saltar" xml:space="preserve"><value>Skip the tour</value></data>
+  <data name="Rec_Siguiente" xml:space="preserve"><value>Next</value></data>
+  <data name="Rec_Terminar" xml:space="preserve"><value>Finish</value></data>
+  <data name="Rec_Texto_1" xml:space="preserve"><value>This app brings together operating, the contact log, the DX Cluster, satellites and much more. In a few steps you will see the essentials; you can skip it and repeat it any time from Appearance.</value></data>
+  <data name="Rec_Texto_2" xml:space="preserve"><value>The side menu leads to each panel. With the keyboard, press g and a letter to jump to a panel, ? to see all shortcuts and Ctrl+K to open the command palette and search any panel or action.</value></data>
+  <data name="Rec_Texto_3" xml:space="preserve"><value>Choose among several themes (light, dark, eye-friendly, high contrast, color blindness, night room and projector) and adjust text size and density in Accessibility. Everything applies instantly.</value></data>
+  <data name="Rec_Texto_4" xml:space="preserve"><value>Every screen explains what it shows when it is empty, loading or failed. You can repeat this tour from Appearance and review shortcuts with the ? key.</value></data>
+  <data name="Rec_Titulo_1" xml:space="preserve"><value>Welcome to RadioAficionado</value></data>
+  <data name="Rec_Titulo_2" xml:space="preserve"><value>Navigate with mouse and keyboard</value></data>
+  <data name="Rec_Titulo_3" xml:space="preserve"><value>Appearance your way</value></data>
+  <data name="Rec_Titulo_4" xml:space="preserve"><value>Help always at hand</value></data>
+</root>

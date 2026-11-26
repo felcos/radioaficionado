@@ -1,0 +1,245 @@
+/* RadioAficionado - Servicios en linea (indicativos, concursos, spots, premios, alertas y paquete sin conexion).
+   Todos los colores salen de los tokens del tema (--tema-*). El estado nunca depende solo del color:
+   cada estado lleva texto, simbolo y borde. Se respetan prefers-reduced-motion y forced-colors. */
+
+.panel-sl {
+    color: var(--tema-texto);
+}
+
+.sl-ayuda {
+    margin-bottom: 8px;
+    color: var(--tema-texto-tenue);
+}
+
+.sl-ayuda summary {
+    cursor: pointer;
+    color: var(--tema-texto);
+}
+
+.sl-mensaje {
+    display: block;
+    margin: 6px 0;
+    padding: 6px 10px;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 4px;
+    background: var(--tema-fondo-elevado);
+}
+
+.sl-mensaje.ra-estado--error {
+    border-color: var(--tema-error);
+    border-left-width: 4px;
+}
+
+.sl-mensaje.ra-estado--ok {
+    border-color: var(--tema-correcto);
+    border-left-width: 4px;
+}
+
+.sl-mensaje.ra-estado--aviso {
+    border-color: var(--tema-aviso);
+    border-left-width: 4px;
+}
+
+.sl-pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 8px 0;
+    border-bottom: 1px solid var(--tema-borde);
+}
+
+.sl-pestana {
+    padding: 6px 12px;
+    border: 1px solid var(--tema-borde-suave);
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    background: var(--tema-fondo-elevado);
+    color: var(--tema-texto);
+    cursor: pointer;
+}
+
+.sl-pestana[aria-selected="true"] {
+    background: var(--tema-fondo);
+    border-color: var(--tema-acento);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.sl-pestana:focus-visible,
+.sl-panel button:focus-visible,
+.sl-panel input:focus-visible,
+.sl-panel select:focus-visible {
+    outline: 2px solid var(--tema-acento);
+    outline-offset: 2px;
+}
+
+.sl-panel[hidden] {
+    display: none;
+}
+
+.sl-servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 10px;
+}
+
+.sl-fuente,
+.sl-premio {
+    padding: 10px;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 6px;
+    background: var(--tema-fondo-elevado);
+}
+
+.sl-fuente-cab {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.sl-insignias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 4px 0;
+}
+
+.sl-insignia {
+    display: inline-block;
+    padding: 1px 8px;
+    border: 1px solid var(--tema-borde);
+    border-radius: 10px;
+    font-size: 0.85em;
+}
+
+.sl-insignia--ok {
+    border-color: var(--tema-correcto);
+}
+
+.sl-insignia--ok::before {
+    content: "\2714 ";
+}
+
+.sl-insignia--aviso {
+    border-color: var(--tema-aviso);
+}
+
+.sl-datos {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 2px 10px;
+    margin: 6px 0;
+    color: var(--tema-texto-tenue);
+}
+
+.sl-datos dt {
+    font-weight: 600;
+    color: var(--tema-texto);
+}
+
+.sl-datos dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.sl-formulario {
+    display: grid;
+    grid-template-columns: max-content minmax(120px, 360px);
+    gap: 6px 10px;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.sl-casilla {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    grid-column: 1 / -1;
+}
+
+.sl-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    grid-column: 1 / -1;
+    margin: 6px 0;
+}
+
+.sl-canales {
+    grid-column: 1 / -1;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 4px;
+    padding: 6px 10px;
+}
+
+.sl-nota {
+    color: var(--tema-texto-tenue);
+}
+
+.sl-tabla-contenedor {
+    overflow-x: auto;
+}
+
+.sl-tabla {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sl-tabla th,
+.sl-tabla td {
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--tema-borde-suave);
+    text-align: left;
+}
+
+.sl-tabla thead th {
+    background: var(--tema-fondo-hundido);
+    color: var(--tema-texto);
+}
+
+.sl-tabla tbody tr:hover {
+    background: var(--tema-fondo-hover);
+}
+
+.sl-nuevo {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.sl-lista {
+    padding-left: 18px;
+}
+
+.sl-fichero {
+    cursor: pointer;
+}
+
+.sl-premio progress {
+    width: 100%;
+    height: 12px;
+    accent-color: var(--tema-acento);
+}
+
+@media (max-width: 640px) {
+    .sl-formulario {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sl-panel * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media (forced-colors: active) {
+    .sl-pestana[aria-selected="true"],
+    .sl-insignia,
+    .sl-fuente,
+    .sl-premio {
+        border: 2px solid CanvasText;
+    }
+}

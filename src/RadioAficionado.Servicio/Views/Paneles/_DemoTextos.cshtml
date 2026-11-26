@@ -1,0 +1,8 @@
+@using System.Text.Json
+@using RadioAficionado.Servicio.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RecursoDemo> LD
+@{
+    // Textos del modo demo para el JavaScript (i18n es/en): salen del mismo recurso que las vistas.
+    Dictionary<string, string> textosDemo = ClavesDemo.Todas.ToDictionary(clave => clave, clave => LD[clave].Value);
+}
+<script type="application/json" id="demo-textos">@Html.Raw(JsonSerializer.Serialize(textosDemo))</script>

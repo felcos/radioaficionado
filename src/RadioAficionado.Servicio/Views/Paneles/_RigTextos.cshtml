@@ -1,0 +1,6 @@
+@using System.Text.Json
+@{
+    // Textos de la pantalla de radio para el JavaScript (i18n es/en): salen de los mismos recursos que las vistas.
+    Dictionary<string, string> textosRig = ClavesRig.Todas.ToDictionary(clave => clave, clave => L[clave].Value);
+}
+<script type="application/json" id="rig-textos">@Html.Raw(JsonSerializer.Serialize(textosRig).Replace("<", "\\u003c"))</script>

@@ -1,0 +1,117 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RadioAficionado.Mobile.ViewModels"
+             x:Class="RadioAficionado.Mobile.Vistas.AjustesMobile"
+             x:DataType="vm:AjustesMobileViewModel">
+
+    <StackPanel Spacing="12">
+
+        <!-- Sesion -->
+        <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+            <StackPanel Spacing="8">
+                <TextBlock Text="{Binding Textos[ajustes.sesion]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                <TextBlock IsVisible="{Binding !SesionActiva}" Text="{Binding Textos[ajustes.sinSesion]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                <TextBlock Text="{Binding ServidorTexto}" IsVisible="{Binding SesionActiva}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding CuentaTexto}" IsVisible="{Binding SesionActiva}" Foreground="{DynamicResource TemaTextoTenue}" />
+                <Button Content="{Binding Textos[ajustes.cerrarSesion]}" Command="{Binding CerrarSesionCommand}" IsVisible="{Binding SesionActiva}"
+                        MinHeight="48" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Textos[ajustes.cerrarSesion]}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Dispositivos -->
+        <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+            <StackPanel Spacing="8">
+                <TextBlock Text="{Binding Textos[ajustes.dispositivos]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                <Button Content="{Binding Textos[ajustes.dispositivos.actualizar]}" Command="{Binding ActualizarDispositivosCommand}" MinHeight="48" HorizontalAlignment="Stretch"
+                        AutomationProperties.Name="{Binding Textos[ajustes.dispositivos.actualizar]}" />
+                <TextBlock IsVisible="{Binding DispositivosMensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding DispositivosMensaje}"
+                           Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                <ItemsControl ItemsSource="{Binding Dispositivos}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:DispositivoItem">
+                            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,6">
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Nombre}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Text="{Binding Plataforma}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" />
+                                        <TextBlock Text="{Binding EtiquetaEste}" IsVisible="{Binding EsEste}" FontSize="12" Foreground="{DynamicResource TemaCorrectoTexto}" />
+                                        <TextBlock Text="{Binding EtiquetaNuevo}" IsVisible="{Binding Nuevo}" FontSize="12" Foreground="{DynamicResource TemaAvisoTexto}" />
+                                        <TextBlock Text="{Binding EtiquetaRevocado}" IsVisible="{Binding Revocado}" FontSize="12" Foreground="{DynamicResource TemaErrorTexto}" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="&#x2715;" Click="AlRevocar" IsVisible="{Binding PuedeRevocar}" MinHeight="44" MinWidth="44"
+                                        AutomationProperties.Name="{Binding AccionRevocar}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button Content="{Binding Textos[ajustes.revocarTodos]}" Command="{Binding RevocarTodosCommand}" MinHeight="48" HorizontalAlignment="Stretch"
+                        IsVisible="{Binding SesionActiva}" AutomationProperties.Name="{Binding Textos[ajustes.revocarTodos]}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Consumo de datos -->
+        <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+            <StackPanel Spacing="6">
+                <TextBlock Text="{Binding Textos[ajustes.consumo]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                <TextBlock Text="{Binding ConsumoSesionTexto}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding ConsumoDiaTexto}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                <ToggleButton IsChecked="{Binding BajoConsumo}" Content="{Binding Textos[espectro.bajoConsumo]}" MinHeight="48" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                              AutomationProperties.Name="{Binding Textos[espectro.bajoConsumo]}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Apariencia -->
+        <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+            <StackPanel Spacing="8">
+                <TextBlock Text="{Binding Textos[ajustes.apariencia]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                <TextBlock Text="{Binding Textos[ajustes.idioma]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                <ComboBox ItemsSource="{Binding Idiomas}" SelectedItem="{Binding Idioma}" HorizontalAlignment="Stretch" MinHeight="48"
+                          AutomationProperties.Name="{Binding Textos[ajustes.idioma]}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Operacion -->
+        <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+            <StackPanel Spacing="8">
+                <TextBlock Text="{Binding Textos[ajustes.operacion]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                <TextBlock Text="{Binding Textos[ajustes.umbralSwr]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                <Slider Minimum="1.5" Maximum="5" Value="{Binding UmbralSwr}" MinHeight="44" AutomationProperties.Name="{Binding Textos[ajustes.umbralSwr]}" />
+                <TextBlock Text="{Binding UmbralSwr, StringFormat='{}{0:0.0}'}" Foreground="{DynamicResource TemaTexto}" />
+                <ToggleButton IsChecked="{Binding Vibracion}" Content="{Binding Textos[ajustes.vibracion]}" MinHeight="48" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+                <ToggleButton IsChecked="{Binding BiometriaParaArmar}" Content="{Binding Textos[ajustes.biometria]}" MinHeight="48" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+                <TextBlock Text="{Binding Textos[ajustes.unaMano]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                <ComboBox ItemsSource="{Binding OpcionesUnaMano}" SelectedItem="{Binding UnaMano}" HorizontalAlignment="Stretch" MinHeight="48"
+                          AutomationProperties.Name="{Binding Textos[ajustes.unaMano]}" />
+                <ToggleButton IsChecked="{Binding ModoPortatil}" Content="{Binding Textos[ajustes.portatil]}" MinHeight="48" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+                <ToggleButton IsChecked="{Binding PantallaEncendida}" Content="{Binding Textos[ajustes.pantalla]}" MinHeight="48" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+            </StackPanel>
+        </Border>
+
+        <!-- Notificaciones -->
+        <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+            <StackPanel Spacing="8">
+                <TextBlock Text="{Binding Textos[ajustes.notificaciones]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                <Button Content="{Binding Textos[ajustes.push]}" Command="{Binding AlternarPushCommand}" MinHeight="48" HorizontalAlignment="Stretch"
+                        AutomationProperties.Name="{Binding Textos[ajustes.push]}" />
+                <TextBlock IsVisible="{Binding PushMensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding PushMensaje}"
+                           Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <!-- Registro de transmisiones -->
+        <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+            <StackPanel Spacing="8">
+                <TextBlock Text="{Binding Textos[ajustes.registro]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                <TextBlock Text="{Binding RegistroTexto}" FontFamily="monospace" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                <Button Content="{Binding Textos[ajustes.registro.exportar]}" Command="{Binding ExportarRegistroCommand}" MinHeight="48" HorizontalAlignment="Stretch"
+                        AutomationProperties.Name="{Binding Textos[ajustes.registro.exportar]}" />
+                <TextBlock IsVisible="{Binding RegistroMensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding RegistroMensaje}"
+                           Foreground="{DynamicResource TemaInfoTexto}" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <TextBlock Text="{Binding VersionTexto}" Foreground="{DynamicResource TemaTextoTenue}" />
+        <TextBlock Text="{Binding Textos[ajustes.ayuda]}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" />
+    </StackPanel>
+</UserControl>

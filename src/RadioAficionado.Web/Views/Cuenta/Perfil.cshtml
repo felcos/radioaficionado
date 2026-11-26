@@ -1,13 +1,13 @@
 @model RadioAficionado.Web.ViewModels.PerfilViewModel
 @{
-    ViewData["Title"] = $"Perfil — {Model.Indicativo}";
+    ViewData["Title"] = L["Cuenta_Perfil_Titulo", Model.Indicativo].Value;
 }
 
 @if (TempData["MensajeExito"] is string mensaje)
 {
     <div class="alert alert-success alert-dismissible fade show" role="alert">
         @mensaje
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Cuenta_Perfil_Cerrar"]"></button>
     </div>
 }
 
@@ -22,16 +22,16 @@
                         </h2>
                         <p class="text-ra-suave mb-0">@Model.Nombre</p>
                     </div>
-                    <a asp-action="EditarPerfil" class="btn btn-outline-ra-acento btn-sm">Editar perfil</a>
+                    <a asp-action="EditarPerfil" class="btn btn-outline-ra-acento btn-sm">@L["Cuenta_EditarPerfil_EditarPerfil"]</a>
                 </div>
 
                 <hr class="border-secondary" />
 
                 <dl class="row mb-0">
-                    <dt class="col-sm-4 text-ra-suave">Correo electrónico</dt>
+                    <dt class="col-sm-4 text-ra-suave">@L["Cuenta_Perfil_CorreoElectronico"]</dt>
                     <dd class="col-sm-8">@Model.Email</dd>
 
-                    <dt class="col-sm-4 text-ra-suave">Localizador</dt>
+                    <dt class="col-sm-4 text-ra-suave">@L["Cuenta_Perfil_Localizador"]</dt>
                     <dd class="col-sm-8">
                         @if (!string.IsNullOrWhiteSpace(Model.Localizador))
                         {
@@ -39,32 +39,32 @@
                         }
                         else
                         {
-                            <span class="text-ra-suave fst-italic">No especificado</span>
+                            <span class="text-ra-suave fst-italic">@L["Cuenta_Perfil_NoEspecificado"]</span>
                         }
                     </dd>
 
-                    <dt class="col-sm-4 text-ra-suave">Región ITU</dt>
+                    <dt class="col-sm-4 text-ra-suave">@L["Cuenta_Perfil_RegionItu"]</dt>
                     <dd class="col-sm-8">
                         @if (Model.RegionItu.HasValue)
                         {
-                            <span>Región @Model.RegionItu</span>
+                            <span>@L["Cuenta_Perfil_RegionNumero", Model.RegionItu!]</span>
                             <span class="text-ra-suave ms-1">
                                 @(Model.RegionItu switch
                                 {
-                                    1 => "— Europa, África, Oriente Medio",
-                                    2 => "— América",
-                                    3 => "— Asia, Oceanía",
+                                    1 => L["Perfil_RegionItu_Detalle1"].Value,
+                                    2 => L["Perfil_RegionItu_Detalle2"].Value,
+                                    3 => L["Perfil_RegionItu_Detalle3"].Value,
                                     _ => ""
                                 })
                             </span>
                         }
                         else
                         {
-                            <span class="text-ra-suave fst-italic">No especificada</span>
+                            <span class="text-ra-suave fst-italic">@L["Cuenta_Perfil_NoEspecificada"]</span>
                         }
                     </dd>
 
-                    <dt class="col-sm-4 text-ra-suave">Biografía</dt>
+                    <dt class="col-sm-4 text-ra-suave">@L["Cuenta_Perfil_Biografia"]</dt>
                     <dd class="col-sm-8">
                         @if (!string.IsNullOrWhiteSpace(Model.Biografia))
                         {
@@ -72,12 +72,12 @@
                         }
                         else
                         {
-                            <span class="text-ra-suave fst-italic">Sin biografía</span>
+                            <span class="text-ra-suave fst-italic">@L["Cuenta_Perfil_SinBiografia"]</span>
                         }
                     </dd>
 
-                    <dt class="col-sm-4 text-ra-suave">Miembro desde</dt>
-                    <dd class="col-sm-8">@Model.FechaRegistro.ToString("d 'de' MMMM 'de' yyyy", new System.Globalization.CultureInfo("es-ES"))</dd>
+                    <dt class="col-sm-4 text-ra-suave">@L["Cuenta_Perfil_MiembroDesde"]</dt>
+                    <dd class="col-sm-8">@Model.FechaRegistro.ToString("D", System.Globalization.CultureInfo.CurrentCulture)</dd>
                 </dl>
             </div>
         </div>

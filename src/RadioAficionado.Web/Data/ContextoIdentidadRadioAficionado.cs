@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using RadioAficionado.Dominio.Entidades;
+using RadioAficionado.Dominio.Estaciones;
 
 namespace RadioAficionado.Web.Data;
 
@@ -34,6 +35,29 @@ public class ContextoIdentidadRadioAficionado : IdentityDbContext<UsuarioRadio>
     /// Claves de API para autenticacion del servicio local.
     /// </summary>
     public DbSet<ClaveApi> ClavesApi { get; set; } = null!;
+
+    /// <summary>
+    /// Telefonos autorizados a operar la radio del usuario (PRP movil-control-remoto).
+    /// </summary>
+    public DbSet<DispositivoMovil> DispositivosMovil { get; set; } = null!;
+
+    /// <summary>Estaciones compartidas (PRP estacion-compartida-roles): una por propietario.</summary>
+    public DbSet<EstacionCompartida> EstacionesCompartidas { get; set; } = null!;
+
+    /// <summary>Miembros de las estaciones compartidas.</summary>
+    public DbSet<MiembroEstacion> MiembrosEstacion { get; set; } = null!;
+
+    /// <summary>Plantillas de rol propias de cada estacion.</summary>
+    public DbSet<PlantillaRol> PlantillasRol { get; set; } = null!;
+
+    /// <summary>Tabla UNICA de invitaciones (la usan tambien las invitaciones de solo escucha del SDR).</summary>
+    public DbSet<InvitacionEstacion> InvitacionesEstacion { get; set; } = null!;
+
+    /// <summary>Reservas de franjas de operacion.</summary>
+    public DbSet<ReservaEstacion> ReservasEstacion { get; set; } = null!;
+
+    /// <summary>Registro de actividad encadenado por hash.</summary>
+    public DbSet<EntradaRegistroEstacion> RegistroActividadEstacion { get; set; } = null!;
 
     /// <summary>
     /// Configura el modelo de identidad con convenciones específicas del proyecto.
@@ -210,5 +234,44 @@ public class ContextoIdentidadRadioAficionado : IdentityDbContext<UsuarioRadio>
             entidad.HasIndex(c => c.Prefijo)
                 .HasDatabaseName("ix_claves_api_prefijo");
         });
+
+        // Configuracion de DispositivoMovil (PRP movil-control-remoto)
+        modelBuilder.Entity<DispositivoMovil>(entidad =>
+        {
+            entidad.ToTable("dispositivos_movil", t =>
+            {
+                t.HasCheckConstraint("ck_dispositivos_movil_plataforma", "plataforma IN ('android', 'ios')");
+                t.HasCheckConstraint("ck_dispositivos_movil_nombre", "char_length(nombre) BETWEEN 1 AND 60");
+            });
+            entidad.HasKey(d => d.Id);
+            entidad.Property(d => d.Id).HasColumnName("id").HasDefaultValueSql("gen_random_uuid()");
+            entidad.Property(d => d.UsuarioId).HasColumnName("usuario_id").IsRequired();
+            entidad.Property(d => d.Nombre).HasColumnName("nombre").HasColumnType("text").IsRequired();
+            entidad.Property(d => d.Plataforma).HasColumnName("plataforma").HasColumnType("text").IsRequired();
+            entidad.Property(d => d.HashRenovacion).HasColumnName("hash_renovacion").HasColumnType("text").IsRequired();
+            entidad.Property(d => d.HashRenovacionAnterior).HasColumnName("hash_renovacion_anterior").HasColumnType("text");
+            entidad.Property(d => d.RotadoEn).HasColumnName("rotado_en").HasColumnType("timestamptz");
+            entidad.Property(d => d.CreadoEn).HasColumnName("creado_en").HasColumnType("timestamptz").HasDefaultValueSql("NOW()");
+            entidad.Property(d => d.UltimoUso).HasColumnName("ultimo_uso").HasColumnType("timestamptz");
+            entidad.Property(d => d.CaducaEn).HasColumnName("caduca_en").HasColumnType("timestamptz").IsRequired();
+            entidad.Property(d => d.RevocadoEn).HasColumnName("revocado_en").HasColumnType("timestamptz");
+            entidad.Property(d => d.VersionApp).HasColumnName("version_app").HasColumnType("text");
+            entidad.Property(d => d.TokenPushCifrado).HasColumnName("token_push_cifrado").HasColumnType("text");
+            entidad.Property(d => d.PrimerUsoAvisado).HasColumnName("primer_uso_avisado").HasDefaultValue(false);
+            entidad.Property(d => d.SelloSeguridad).HasColumnName("sello_seguridad").HasColumnType("text");
+
+            entidad.HasOne(d => d.Usuario)
+                .WithMany()
+                .HasForeignKey(d => d.UsuarioId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entidad.HasIndex(d => d.UsuarioId).HasDatabaseName("ix_dispositivos_movil_usuario_id");
+            entidad.HasIndex(d => d.HashRenovacion).IsUnique().HasDatabaseName("ux_dispositivos_movil_hash_renovacion");
+            entidad.HasIndex(d => d.HashRenovacionAnterior).IsUnique()
+                .HasFilter("hash_renovacion_anterior IS NOT NULL").HasDatabaseName("ux_dispositivos_movil_hash_renovacion_anterior");
+        });
+
+        // Estacion compartida con roles, cuotas y turnos (PRP estacion-compartida-roles)
+        ConfiguracionEstacionCompartidaEf.Aplicar(modelBuilder);
     }
 }

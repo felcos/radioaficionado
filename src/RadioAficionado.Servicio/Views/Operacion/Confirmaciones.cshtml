@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = L["Titulo_Confirmaciones"].Value;
+}
+
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@L["Titulo_Confirmaciones"]</h2>
+    </div>
+    <div class="pagina-panel-body">
+        <partial name="~/Views/Paneles/_Confirmaciones.cshtml" />
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/confirmacionesComun.js"></script>
+    <script src="~/js/confirmaciones.js"></script>
+}

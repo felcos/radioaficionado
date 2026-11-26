@@ -1,0 +1,7 @@
+@inject IStringLocalizer<RecursoCorreo> LC
+@using System.Text.Json
+@{
+    // Textos de la pantalla del correo de radio para el JavaScript (i18n es/en): salen de los mismos recursos que las vistas.
+    Dictionary<string, string> textosCor = ClavesCorreo.Todas.ToDictionary(clave => clave, clave => LC[clave].Value);
+}
+<script type="application/json" id="cor-textos">@Html.Raw(JsonSerializer.Serialize(textosCor))</script>

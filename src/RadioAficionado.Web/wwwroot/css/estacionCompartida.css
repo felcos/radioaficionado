@@ -1,0 +1,242 @@
+/*
+ * Estacion compartida (PRP estacion-compartida-roles).
+ * Solo tokens semanticos del tema (--tema-*), nunca colores sueltos. Excepcion documentada: el QR necesita modulos oscuros sobre
+ * fondo claro para que lo lean las camaras, por eso tiene sus propios tokens (--qr-fondo y --qr-modulo) con el mismo valor en todos los temas.
+ */
+:root {
+    /* Excepcion a "sin colores fijos": un QR solo lo leen las camaras con modulos oscuros sobre fondo claro, en cualquier tema. */
+    --qr-fondo: white;
+    --qr-modulo: black;
+}
+
+.est-panel {
+    max-width: 1100px;
+}
+
+.est-barra-corte {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 1rem;
+    background-color: var(--tema-fondo-elevado);
+    border: 1px solid var(--tema-borde);
+    border-radius: 8px;
+}
+
+.est-boton-corte {
+    font-weight: 700;
+    min-width: 12rem;
+}
+
+.est-barra-estado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.est-pastilla {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--tema-borde);
+    background-color: var(--tema-fondo-hundido);
+    color: var(--tema-texto);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* El estado nunca se indica solo con el color: cada pastilla lleva su texto y, ademas, un simbolo delante. */
+.est-estado-ok {
+    border-color: var(--tema-correcto);
+    color: var(--tema-correcto);
+}
+
+.est-estado-ok::before {
+    content: "\2713\00a0";
+}
+
+.est-estado-aviso {
+    border-color: var(--tema-aviso);
+    color: var(--tema-aviso);
+}
+
+.est-estado-aviso::before {
+    content: "\26A0\00a0";
+}
+
+.est-estado-error {
+    border-color: var(--tema-error);
+    color: var(--tema-error);
+}
+
+.est-estado-error::before {
+    content: "\2716\00a0";
+}
+
+.est-avisos .alert {
+    margin-bottom: 0.4rem;
+}
+
+.est-codigo {
+    background-color: var(--tema-fondo-hundido);
+    color: var(--tema-aviso);
+    word-break: break-all;
+    border-radius: 6px;
+}
+
+.est-qr {
+    max-width: 220px;
+    padding: 0.5rem;
+    background-color: var(--qr-fondo);
+    border: 1px solid var(--tema-borde);
+    border-radius: 6px;
+}
+
+.est-qr .qr-fondo {
+    fill: var(--qr-fondo);
+}
+
+.est-qr .qr-modulo {
+    fill: var(--qr-modulo);
+}
+
+.est-qr svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.est-limites {
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.est-legend {
+    font-size: 0.85rem;
+    color: var(--tema-texto-tenue);
+    width: auto;
+    padding: 0 0.4rem;
+    float: none;
+}
+
+.est-popover {
+    padding: 0.75rem;
+    margin-top: 0.25rem;
+    background-color: var(--tema-fondo-elevado);
+    border: 1px solid var(--tema-borde);
+    border-radius: 6px;
+    min-width: 18rem;
+}
+
+.est-permisos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0.4rem 0;
+}
+
+.est-permiso {
+    font-size: 0.85rem;
+    color: var(--tema-texto-tenue);
+}
+
+.est-plantilla {
+    border-bottom: 1px solid var(--tema-borde-suave);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.est-vacio {
+    padding: 1rem;
+    border: 1px dashed var(--tema-borde);
+    border-radius: 8px;
+    color: var(--tema-texto-tenue);
+}
+
+.est-texto-libre {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.est-frecuencia {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 2.2rem;
+    color: var(--tema-acento);
+    background-color: var(--tema-fondo-hundido);
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    text-align: center;
+}
+
+.est-espectro {
+    width: 100%;
+    height: 120px;
+    background-color: var(--tema-fondo-hundido);
+    border-radius: 6px;
+}
+
+.est-decod {
+    max-height: 220px;
+    overflow-y: auto;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.8rem;
+}
+
+.est-decod-fila {
+    padding: 0.1rem 0;
+    border-bottom: 1px solid var(--tema-borde-suave);
+}
+
+.est-ptt {
+    min-height: 3.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    touch-action: none;
+    user-select: none;
+}
+
+.est-ptt[aria-pressed="true"] {
+    outline: 3px solid var(--tema-aviso);
+}
+
+.est-dato {
+    padding: 0.75rem;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 8px;
+    background-color: var(--tema-fondo-hundido);
+    text-align: center;
+}
+
+.est-dato-valor {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--tema-acento);
+}
+
+.est-dato-etiqueta {
+    font-size: 0.8rem;
+    color: var(--tema-texto-tenue);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .est-pastilla {
+        transition: border-color 0.2s ease, color 0.2s ease;
+    }
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+    .est-pastilla,
+    .est-barra-corte,
+    .est-dato {
+        border-width: 2px;
+    }
+}

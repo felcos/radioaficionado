@@ -1,4 +1,5 @@
 using Microsoft.ML;
+using Microsoft.ML.Trainers.FastTree;
 using Microsoft.ML.Data;
 using RadioAficionado.Dominio.IA;
 using RadioAficionado.Dominio.Interfaces;
@@ -56,6 +57,7 @@ internal sealed class PrediccionPropagacionSalida
 public sealed class AnalizadorPropagacionMlNet : IAnalizadorPropagacion
 {
     private readonly MLContext _contextoMl;
+    private readonly TimeProvider _proveedorDeTiempo;
     private readonly PredictionEngine<DatoEntrenamientoPropagacion, PrediccionPropagacionSalida> _motorPrediccion;
     private readonly object _bloqueo = new();
 
@@ -80,7 +82,18 @@ public sealed class AnalizadorPropagacionMlNet : IAnalizadorPropagacion
     /// Inicializa el analizador entrenando el modelo de regresion con datos sinteticos.
     /// </summary>
     public AnalizadorPropagacionMlNet()
+        : this(TimeProvider.System)
     {
+    }
+
+    /// <summary>
+    /// Inicializa el analizador con un reloj inyectable: la hora y el mes son caracteristicas del modelo, asi que un reloj fijo
+    /// hace las predicciones reproducibles (pruebas deterministas, PRP saneamiento-tecnico).
+    /// </summary>
+    /// <param name="proveedorDeTiempo">Fuente de la hora actual (UTC) usada como caracteristica.</param>
+    public AnalizadorPropagacionMlNet(TimeProvider proveedorDeTiempo)
+    {
+        _proveedorDeTiempo = proveedorDeTiempo ?? throw new ArgumentNullException(nameof(proveedorDeTiempo));
         _contextoMl = new MLContext(seed: 42);
 
         List<DatoEntrenamientoPropagacion> datosEntrenamiento = GenerarDatosSinteticos();
@@ -97,13 +110,18 @@ public sealed class AnalizadorPropagacionMlNet : IAnalizadorPropagacion
             .Append(_contextoMl.Transforms.Concatenate("Features",
                 "Sfi", "IndiceK", "IndiceA", "ManchasSolares", "HoraUtc", "MesDelAnio", "NumeroBanda"))
             .Append(_contextoMl.Transforms.CopyColumns("Label", "ProbabilidadApertura"))
-            .Append(_contextoMl.Regression.Trainers.FastTree(
-                labelColumnName: "Label",
-                featureColumnName: "Features",
-                numberOfLeaves: 20,
-                numberOfTrees: 100,
-                minimumExampleCountPerLeaf: 10,
-                learningRate: 0.2));
+            .Append(_contextoMl.Regression.Trainers.FastTree(new FastTreeRegressionTrainer.Options
+            {
+                LabelColumnName = "Label",
+                FeatureColumnName = "Features",
+                NumberOfLeaves = 20,
+                NumberOfTrees = 100,
+                MinimumExampleCountPerLeaf = 10,
+                LearningRate = 0.2,
+                // Un solo hilo: el entrenamiento multihilo de FastTree no es reproducible y hacia fluctuar la prediccion.
+                NumberOfThreads = 1,
+                Seed = 42
+            }));
 
         ITransformer modeloEntrenado = pipeline.Fit(vistaEntrenamiento);
 
@@ -148,7 +166,7 @@ public sealed class AnalizadorPropagacionMlNet : IAnalizadorPropagacion
     private PrediccionPropagacionIa RealizarPrediccion(IndicesSolares indices, BandaRadio banda)
     {
         float numeroBanda = ObtenerNumeroBanda(banda);
-        DateTime ahora = DateTime.UtcNow;
+        DateTime ahora = _proveedorDeTiempo.GetUtcNow().UtcDateTime;
 
         DatoEntrenamientoPropagacion entrada = new()
         {

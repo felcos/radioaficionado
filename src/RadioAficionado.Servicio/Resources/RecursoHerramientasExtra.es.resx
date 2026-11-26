@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- ==================== Sidebar ==================== -->
+    <data name="HX_Titulo_Calculadoras" xml:space="preserve"><value>Calculadoras de antena y línea de transmisión</value></data>
+  <data name="HX_Titulo_Memorias" xml:space="preserve"><value>Libreta de memorias de radio</value></data>
+  <data name="HX_Titulo_Externas" xml:space="preserve"><value>Herramientas externas opcionales</value></data>
+  <data name="HX_Titulo_Imprimir" xml:space="preserve"><value>Hoja de memorias</value></data>
+  <data name="HX_Cargando" xml:space="preserve"><value>Cargando...</value></data>
+  <data name="HX_Reintentar" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="HX_ErrorCarga" xml:space="preserve"><value>No se pudieron cargar los datos. Comprueba que el servicio local está en marcha.</value></data>
+  <data name="HX_Si" xml:space="preserve"><value>Sí</value></data>
+  <data name="HX_No" xml:space="preserve"><value>No</value></data>
+  <data name="HX_Guardar" xml:space="preserve"><value>Guardar</value></data>
+  <data name="HX_Cancelar" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="HX_Borrar" xml:space="preserve"><value>Borrar</value></data>
+  <data name="HX_Editar" xml:space="preserve"><value>Editar</value></data>
+  <data name="HX_Cerrar" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="HX_Acciones" xml:space="preserve"><value>Acciones</value></data>
+  <data name="HX_error_interno" xml:space="preserve"><value>Error interno. El detalle está en el registro del servicio.</value></data>
+  <data name="HX_no_autorizado" xml:space="preserve"><value>No autorizado.</value></data>
+  <data name="HX_no_encontrado" xml:space="preserve"><value>No encontrado.</value></data>
+  <data name="HX_Calc_Ayuda_Titulo" xml:space="preserve"><value>Ayuda de las calculadoras</value></data>
+  <data name="HX_Calc_Ayuda_Texto" xml:space="preserve"><value>Elige una calculadora, usa el ejemplo precargado o escribe tus valores y pulsa Calcular. Cada resultado muestra la fórmula, las unidades y las hipótesis usadas (factor de velocidad, impedancia). Son cálculos orientativos: ajusta la antena con un analizador. Todo se calcula en este equipo, sin conexión.</value></data>
+  <data name="HX_Calc_Calculadora" xml:space="preserve"><value>Calculadora</value></data>
+  <data name="HX_Calc_Ejemplo" xml:space="preserve"><value>Cargar ejemplo</value></data>
+  <data name="HX_Calc_Calcular" xml:space="preserve"><value>Calcular</value></data>
+  <data name="HX_Calc_Resultados" xml:space="preserve"><value>Resultados</value></data>
+  <data name="HX_Calc_Formulas" xml:space="preserve"><value>Fórmulas</value></data>
+  <data name="HX_Calc_Hipotesis" xml:space="preserve"><value>Hipótesis usadas</value></data>
+  <data name="HX_Calc_Avisos" xml:space="preserve"><value>Avisos</value></data>
+  <data name="HX_Calc_Vacio" xml:space="preserve"><value>Elige una calculadora y pulsa Calcular, o carga el ejemplo para ver cómo funciona.</value></data>
+  <data name="HX_Calc_Calculando" xml:space="preserve"><value>Calculando...</value></data>
+  <data name="HX_Calc_Estimacion" xml:space="preserve"><value>Resultado estimado (tabla orientativa o extrapolación).</value></data>
+  <data name="HX_Calc_Nombre" xml:space="preserve"><value>Nombre del cálculo</value></data>
+  <data name="HX_Calc_Notas" xml:space="preserve"><value>Notas</value></data>
+  <data name="HX_Calc_GuardarCalculo" xml:space="preserve"><value>Guardar cálculo</value></data>
+  <data name="HX_Calc_Guardado" xml:space="preserve"><value>Cálculo guardado.</value></data>
+  <data name="HX_Calc_Guardados" xml:space="preserve"><value>Cálculos guardados</value></data>
+  <data name="HX_Calc_GuardadosVacio" xml:space="preserve"><value>Todavía no has guardado ningún cálculo.</value></data>
+  <data name="HX_Calc_Abrir" xml:space="preserve"><value>Abrir</value></data>
+  <data name="HX_Calc_ExportarTexto" xml:space="preserve"><value>Exportar como texto</value></data>
+  <data name="HX_Calc_Esquema" xml:space="preserve"><value>Esquema</value></data>
+  <data name="HX_Calc_CablesFichero" xml:space="preserve"><value>Puedes añadir tus propios cables editando este fichero: {0}</value></data>
+  <data name="HX_Calc_CablesErrores" xml:space="preserve"><value>Se descartaron cables del fichero del usuario por formato inválido.</value></data>
+  <data name="HX_Calc_Curva" xml:space="preserve"><value>Curva de ROE</value></data>
+  <data name="HX_Calc_Elemento" xml:space="preserve"><value>Elemento</value></data>
+  <data name="HX_Calc_Longitud" xml:space="preserve"><value>Longitud (m)</value></data>
+  <data name="HX_Calc_Posicion" xml:space="preserve"><value>Posición (m)</value></data>
+  <data name="HX_Calc_LineasRechazadas" xml:space="preserve"><value>Líneas no leídas: {0}</value></data>
+  <data name="HX_Calc_PuntosEjemplo" xml:space="preserve"><value>Una línea por punto: frecuencia en MHz y ROE.</value></data>
+  <data name="HX_Calc_Roe" xml:space="preserve"><value>ROE</value></data>
+  <data name="HX_Calc_Frecuencia" xml:space="preserve"><value>Frecuencia (MHz)</value></data>
+  <data name="HX_T_dipolo" xml:space="preserve"><value>Dipolo de media onda</value></data>
+  <data name="HX_T_vertical" xml:space="preserve"><value>Vertical de cuarto de onda</value></data>
+  <data name="HX_T_yagi" xml:space="preserve"><value>Yagi de 2 a 6 elementos</value></data>
+  <data name="HX_T_balun-relacion" xml:space="preserve"><value>Balun: relación de transformación</value></data>
+  <data name="HX_T_balun-cable" xml:space="preserve"><value>Balun de cable coaxial</value></data>
+  <data name="HX_T_perdida-linea" xml:space="preserve"><value>Pérdidas de línea y potencia en antena</value></data>
+  <data name="HX_T_roe" xml:space="preserve"><value>ROE, reflexión y pérdida de retorno</value></data>
+  <data name="HX_T_roe-potencias" xml:space="preserve"><value>ROE desde potencia directa y reflejada</value></data>
+  <data name="HX_T_comparar-cables" xml:space="preserve"><value>Comparador de dos cables</value></data>
+  <data name="HX_T_acoplador-l" xml:space="preserve"><value>Acoplador en L</value></data>
+  <data name="HX_T_bobina-carga" xml:space="preserve"><value>Bobina de carga / resonancia L-C</value></data>
+  <data name="HX_T_radiales" xml:space="preserve"><value>Radiales de una vertical</value></data>
+  <data name="HX_T_horizonte" xml:space="preserve"><value>Horizonte radioeléctrico</value></data>
+  <data name="HX_T_trazador-roe" xml:space="preserve"><value>Trazador de ROE frente a frecuencia</value></data>
+  <data name="HX_D_dipolo" xml:space="preserve"><value>Longitud total y de cada brazo para una frecuencia, con factor de acortamiento ajustable.</value></data>
+  <data name="HX_D_vertical" xml:space="preserve"><value>Longitud del radiador y de los radiales de una vertical de cuarto de onda.</value></data>
+  <data name="HX_D_yagi" xml:space="preserve"><value>Longitud y posición de cada elemento según una tabla de diseño orientativa, con ganancia aproximada. No es una simulación.</value></data>
+  <data name="HX_D_balun-relacion" xml:space="preserve"><value>Relación necesaria entre dos impedancias y el balun normalizado más cercano.</value></data>
+  <data name="HX_D_balun-cable" xml:space="preserve"><value>Longitudes de baluns de cable (choke de cuarto de onda y U de media onda) con el factor de velocidad del cable.</value></data>
+  <data name="HX_D_perdida-linea" xml:space="preserve"><value>Pérdida de un cable por tipo, longitud y frecuencia; pérdida extra por ROE; potencia que llega a la antena.</value></data>
+  <data name="HX_D_roe" xml:space="preserve"><value>Convierte entre ROE, coeficiente de reflexión y pérdida de retorno.</value></data>
+  <data name="HX_D_roe-potencias" xml:space="preserve"><value>Calcula la ROE a partir de las potencias directa y reflejada de tu medidor.</value></data>
+  <data name="HX_D_comparar-cables" xml:space="preserve"><value>Diferencia de pérdida en dB entre dos cables con la misma longitud y frecuencia.</value></data>
+  <data name="HX_D_acoplador-l" xml:space="preserve"><value>Valores de L y C de un acoplador en L entre dos resistencias (paso bajo y paso alto).</value></data>
+  <data name="HX_D_bobina-carga" xml:space="preserve"><value>Inductancia que compensa una reactancia capacitiva (antena corta) y condensador equivalente.</value></data>
+  <data name="HX_D_radiales" xml:space="preserve"><value>Número y longitud recomendados de radiales para una vertical, elevados o sobre el suelo.</value></data>
+  <data name="HX_D_horizonte" xml:space="preserve"><value>Alcance en línea de vista entre dos antenas según su altura (geométrico y con refracción estándar).</value></data>
+  <data name="HX_D_trazador-roe" xml:space="preserve"><value>Pega los puntos medidos con el analizador y verás la curva, la frecuencia de mejor adaptación y el ancho de banda.</value></data>
+  <data name="HX_F_frecuenciaMhz" xml:space="preserve"><value>Frecuencia (MHz)</value></data>
+  <data name="HX_F_factor" xml:space="preserve"><value>Factor de acortamiento (0,5 a 1)</value></data>
+  <data name="HX_F_elementos" xml:space="preserve"><value>Número de elementos</value></data>
+  <data name="HX_F_impedanciaOrigenOhm" xml:space="preserve"><value>Impedancia de origen (ohm)</value></data>
+  <data name="HX_F_impedanciaCargaOhm" xml:space="preserve"><value>Impedancia de carga (ohm)</value></data>
+  <data name="HX_F_factorVelocidadCable" xml:space="preserve"><value>Factor de velocidad del cable (0,5 a 1)</value></data>
+  <data name="HX_F_cable" xml:space="preserve"><value>Tipo de cable</value></data>
+  <data name="HX_F_longitudMetros" xml:space="preserve"><value>Longitud del cable (m)</value></data>
+  <data name="HX_F_roe" xml:space="preserve"><value>ROE en la carga (opcional)</value></data>
+  <data name="HX_F_potenciaEntradaVatios" xml:space="preserve"><value>Potencia de entrada (W, opcional)</value></data>
+  <data name="HX_F_potenciaDirecta" xml:space="preserve"><value>Potencia directa (W)</value></data>
+  <data name="HX_F_potenciaReflejada" xml:space="preserve"><value>Potencia reflejada (W)</value></data>
+  <data name="HX_F_cableA" xml:space="preserve"><value>Cable A</value></data>
+  <data name="HX_F_cableB" xml:space="preserve"><value>Cable B</value></data>
+  <data name="HX_F_resistenciaOrigenOhm" xml:space="preserve"><value>Resistencia de origen (ohm)</value></data>
+  <data name="HX_F_resistenciaCargaOhm" xml:space="preserve"><value>Resistencia de carga (ohm)</value></data>
+  <data name="HX_F_reactanciaCapacitivaOhm" xml:space="preserve"><value>Reactancia capacitiva a compensar (ohm)</value></data>
+  <data name="HX_F_elevados" xml:space="preserve"><value>Radiales elevados (no sobre el suelo)</value></data>
+  <data name="HX_F_alturaAMetros" xml:space="preserve"><value>Altura de la antena A (m)</value></data>
+  <data name="HX_F_alturaBMetros" xml:space="preserve"><value>Altura de la antena B (m)</value></data>
+  <data name="HX_F_limiteRoe" xml:space="preserve"><value>ROE límite para el ancho de banda</value></data>
+  <data name="HX_F_puntos" xml:space="preserve"><value>Puntos medidos (MHz y ROE)</value></data>
+  <data name="HX_V_LongitudTotal" xml:space="preserve"><value>Longitud total</value></data>
+  <data name="HX_V_LongitudBrazo" xml:space="preserve"><value>Longitud de cada brazo</value></data>
+  <data name="HX_V_LongitudTotalPies" xml:space="preserve"><value>Longitud total (pies)</value></data>
+  <data name="HX_V_LongitudRadiador" xml:space="preserve"><value>Longitud del radiador</value></data>
+  <data name="HX_V_LongitudRadial" xml:space="preserve"><value>Longitud de cada radial</value></data>
+  <data name="HX_V_LongitudRadiadorPies" xml:space="preserve"><value>Longitud del radiador (pies)</value></data>
+  <data name="HX_V_GananciaOrientativa" xml:space="preserve"><value>Ganancia orientativa</value></data>
+  <data name="HX_V_LongitudBoom" xml:space="preserve"><value>Longitud del boom</value></data>
+  <data name="HX_V_Elementos" xml:space="preserve"><value>Elementos</value></data>
+  <data name="HX_V_RelacionExacta" xml:space="preserve"><value>Relación exacta</value></data>
+  <data name="HX_V_RelacionNormalizada" xml:space="preserve"><value>Relación normalizada más cercana</value></data>
+  <data name="HX_V_RoeResidual" xml:space="preserve"><value>ROE residual con esa relación</value></data>
+  <data name="HX_V_LongitudCuartoOnda" xml:space="preserve"><value>Cable de cuarto de onda</value></data>
+  <data name="HX_V_LongitudMediaOnda" xml:space="preserve"><value>Cable de media onda</value></data>
+  <data name="HX_V_CoeficienteReflexion" xml:space="preserve"><value>Coeficiente de reflexión</value></data>
+  <data name="HX_V_PerdidaRetorno" xml:space="preserve"><value>Pérdida de retorno</value></data>
+  <data name="HX_V_PotenciaReflejadaPorcentaje" xml:space="preserve"><value>Potencia reflejada</value></data>
+  <data name="HX_V_Roe" xml:space="preserve"><value>ROE</value></data>
+  <data name="HX_V_PerdidaAdaptada" xml:space="preserve"><value>Pérdida con carga adaptada</value></data>
+  <data name="HX_V_PerdidaExtraRoe" xml:space="preserve"><value>Pérdida extra por ROE</value></data>
+  <data name="HX_V_PerdidaTotal" xml:space="preserve"><value>Pérdida total</value></data>
+  <data name="HX_V_PotenciaEnAntena" xml:space="preserve"><value>Potencia en la antena</value></data>
+  <data name="HX_V_PotenciaPerdida" xml:space="preserve"><value>Potencia perdida en el cable</value></data>
+  <data name="HX_V_PerdidaCableA" xml:space="preserve"><value>Pérdida del cable A</value></data>
+  <data name="HX_V_PerdidaCableB" xml:space="preserve"><value>Pérdida del cable B</value></data>
+  <data name="HX_V_Diferencia" xml:space="preserve"><value>Diferencia (A menos B)</value></data>
+  <data name="HX_V_PotenciaRelativaB" xml:space="preserve"><value>Potencia que llega con B respecto a A</value></data>
+  <data name="HX_V_FactorQ" xml:space="preserve"><value>Factor Q</value></data>
+  <data name="HX_V_ReactanciaSerie" xml:space="preserve"><value>Reactancia serie</value></data>
+  <data name="HX_V_ReactanciaParalelo" xml:space="preserve"><value>Reactancia paralelo</value></data>
+  <data name="HX_V_PasoBajoInductanciaSerie" xml:space="preserve"><value>Paso bajo: inductancia en serie</value></data>
+  <data name="HX_V_PasoBajoCondensadorParalelo" xml:space="preserve"><value>Paso bajo: condensador en paralelo</value></data>
+  <data name="HX_V_PasoAltoCondensadorSerie" xml:space="preserve"><value>Paso alto: condensador en serie</value></data>
+  <data name="HX_V_PasoAltoInductanciaParalelo" xml:space="preserve"><value>Paso alto: inductancia en paralelo</value></data>
+  <data name="HX_V_Inductancia" xml:space="preserve"><value>Inductancia</value></data>
+  <data name="HX_V_CondensadorEquivalente" xml:space="preserve"><value>Condensador equivalente</value></data>
+  <data name="HX_V_RadialesMinimo" xml:space="preserve"><value>Radiales mínimos</value></data>
+  <data name="HX_V_RadialesRecomendado" xml:space="preserve"><value>Radiales recomendados</value></data>
+  <data name="HX_V_RadialesOptimo" xml:space="preserve"><value>Radiales óptimos</value></data>
+  <data name="HX_V_HiloTotalRecomendado" xml:space="preserve"><value>Hilo total con los recomendados</value></data>
+  <data name="HX_V_AlcanceGeometrico" xml:space="preserve"><value>Alcance geométrico</value></data>
+  <data name="HX_V_AlcanceRadioelectrico" xml:space="preserve"><value>Alcance radioeléctrico (k = 4/3)</value></data>
+  <data name="HX_V_FrecuenciaMejorAdaptacion" xml:space="preserve"><value>Frecuencia de mejor adaptación</value></data>
+  <data name="HX_V_RoeMinima" xml:space="preserve"><value>ROE mínima</value></data>
+  <data name="HX_V_AnchoDeBanda" xml:space="preserve"><value>Ancho de banda con ROE dentro del límite</value></data>
+  <data name="HX_V_FrecuenciaInicioBanda" xml:space="preserve"><value>Inicio de la banda útil</value></data>
+  <data name="HX_V_FrecuenciaFinBanda" xml:space="preserve"><value>Fin de la banda útil</value></data>
+  <data name="HX_E_Reflector" xml:space="preserve"><value>Reflector</value></data>
+  <data name="HX_E_Excitado" xml:space="preserve"><value>Elemento excitado</value></data>
+  <data name="HX_E_Director1" xml:space="preserve"><value>Director 1</value></data>
+  <data name="HX_E_Director2" xml:space="preserve"><value>Director 2</value></data>
+  <data name="HX_E_Director3" xml:space="preserve"><value>Director 3</value></data>
+  <data name="HX_E_Director4" xml:space="preserve"><value>Director 4</value></data>
+  <data name="HX_Calc_Err_FrecuenciaInvalida" xml:space="preserve"><value>La frecuencia debe ser un número mayor que 0.</value></data>
+  <data name="HX_Calc_Err_FactorInvalido" xml:space="preserve"><value>El factor debe estar entre 0,5 y 1.</value></data>
+  <data name="HX_Calc_Err_LongitudIrreal" xml:space="preserve"><value>El resultado es menor de 1 cm: la frecuencia es demasiado alta para esta calculadora.</value></data>
+  <data name="HX_Calc_Err_ImpedanciaInvalida" xml:space="preserve"><value>La impedancia debe ser un número mayor que 0.</value></data>
+  <data name="HX_Calc_Err_RoeInvalida" xml:space="preserve"><value>La ROE debe ser un número mayor o igual que 1.</value></data>
+  <data name="HX_Calc_Err_PotenciaInvalida" xml:space="preserve"><value>La potencia debe ser un número mayor que 0.</value></data>
+  <data name="HX_Calc_Err_ReflejadaInvalida" xml:space="preserve"><value>La potencia reflejada debe ser menor que la directa y no negativa.</value></data>
+  <data name="HX_Calc_Err_LongitudInvalida" xml:space="preserve"><value>La longitud debe ser un número mayor que 0.</value></data>
+  <data name="HX_Calc_Err_ReactanciaInvalida" xml:space="preserve"><value>La reactancia debe ser un número mayor que 0.</value></data>
+  <data name="HX_Calc_Err_AlturaInvalida" xml:space="preserve"><value>La altura no puede ser negativa.</value></data>
+  <data name="HX_Calc_Err_PocosPuntos" xml:space="preserve"><value>Hacen falta al menos 2 puntos válidos.</value></data>
+  <data name="HX_Calc_Err_Falta" xml:space="preserve"><value>Falta este valor.</value></data>
+  <data name="HX_Calc_Err_NoNumerico" xml:space="preserve"><value>Este valor no es un número.</value></data>
+  <data name="HX_Calc_Err_TipoDesconocido" xml:space="preserve"><value>Calculadora desconocida.</value></data>
+  <data name="HX_Calc_Err_CableDesconocido" xml:space="preserve"><value>Cable desconocido.</value></data>
+  <data name="HX_Calc_Err_NombreInvalido" xml:space="preserve"><value>El nombre es obligatorio y admite hasta 80 caracteres.</value></data>
+  <data name="HX_Calc_Err_NotasLargas" xml:space="preserve"><value>Las notas admiten hasta 2000 caracteres.</value></data>
+  <data name="HX_Calc_Err_NoHaceFaltaAcoplador" xml:space="preserve"><value>Las dos resistencias son iguales: no hace falta acoplador.</value></data>
+  <data name="HX_Calc_Err_CablesFormato" xml:space="preserve"><value>El fichero de cables del usuario no tiene un formato válido y se ha ignorado.</value></data>
+  <data name="HX_Calc_Err_CableInvalido" xml:space="preserve"><value>Un cable del fichero del usuario no es válido y se descartó.</value></data>
+  <data name="HX_Calc_Aviso_Orientativo" xml:space="preserve"><value>Cálculo orientativo: ajusta la antena con un analizador.</value></data>
+  <data name="HX_Calc_Aviso_YagiTabla" xml:space="preserve"><value>Diseño por tabla orientativa de la literatura de aficionados; margen esperado: longitud ±5 %, ganancia ±1,5 dB.</value></data>
+  <data name="HX_Calc_Aviso_YagiElementosAjustado" xml:space="preserve"><value>El número de elementos pedido está fuera de 2 a 6: se ha usado el más cercano.</value></data>
+  <data name="HX_Calc_Aviso_BalunSinRelacionNormal" xml:space="preserve"><value>No hay balun normalizado con esta relación: la ROE residual es alta.</value></data>
+  <data name="HX_Calc_Aviso_LongitudMuyCorta" xml:space="preserve"><value>La longitud es muy corta: en la práctica pesan más los efectos de montaje.</value></data>
+  <data name="HX_Calc_Aviso_Extrapolacion" xml:space="preserve"><value>La frecuencia sale del rango de la tabla del cable: pérdida extrapolada (estimación).</value></data>
+  <data name="HX_Calc_Aviso_RoeUno" xml:space="preserve"><value>Con ROE 1 no hay reflexión: la pérdida de retorno es infinita (se muestra 999 dB).</value></data>
+  <data name="HX_Calc_Aviso_AcopladorIdeal" xml:space="preserve"><value>Se supone un acoplador ideal sin pérdidas ni componentes parásitos.</value></data>
+  <data name="HX_Calc_Aviso_BobinaPerdidas" xml:space="preserve"><value>Una bobina real tiene pérdidas que bajan la eficiencia de la antena.</value></data>
+  <data name="HX_Calc_Aviso_HorizonteSinObstaculos" xml:space="preserve"><value>Se supone terreno llano sin obstáculos.</value></data>
+  <data name="HX_Calc_Aviso_RoeSinBanda" xml:space="preserve"><value>Ningún punto cumple el límite de ROE: no hay banda útil.</value></data>
+  <data name="HX_Calc_Aviso_LineasRechazadas" xml:space="preserve"><value>Algunas líneas no se pudieron leer y se ignoraron.</value></data>
+  <data name="HX_Mem_Ayuda_Titulo" xml:space="preserve"><value>Ayuda de la libreta de memorias</value></data>
+  <data name="HX_Mem_Ayuda_Texto" xml:space="preserve"><value>Guarda canales, repetidores y frecuencias favoritas, agrúpalos y ordénalos. Importa y exporta ficheros CSV compatibles con CHIRP y un formato propio completo (ida y vuelta sin pérdida). Esta libreta no programa tu radio: usa CHIRP u otro programa con el fichero exportado. Si tu radio está conectada puedes poner una memoria en ella con "Aplicar a la radio".</value></data>
+  <data name="HX_Mem_Buscar" xml:space="preserve"><value>Buscar por nombre, grupo, notas o frecuencia</value></data>
+  <data name="HX_Mem_Grupo" xml:space="preserve"><value>Grupo</value></data>
+  <data name="HX_Mem_TodosGrupos" xml:space="preserve"><value>Todos los grupos</value></data>
+  <data name="HX_Mem_Nueva" xml:space="preserve"><value>Nueva memoria</value></data>
+  <data name="HX_Mem_EditarTitulo" xml:space="preserve"><value>Editar memoria</value></data>
+  <data name="HX_Mem_Nombre" xml:space="preserve"><value>Nombre</value></data>
+  <data name="HX_Mem_Frecuencia" xml:space="preserve"><value>Frecuencia (MHz)</value></data>
+  <data name="HX_Mem_Duplex" xml:space="preserve"><value>Duplex</value></data>
+  <data name="HX_Mem_Separacion" xml:space="preserve"><value>Separación (MHz) o frecuencia de TX en split</value></data>
+  <data name="HX_Mem_Modo" xml:space="preserve"><value>Modo</value></data>
+  <data name="HX_Mem_Tono" xml:space="preserve"><value>Tipo de tono</value></data>
+  <data name="HX_Mem_TonoRx" xml:space="preserve"><value>Tono RX (Hz)</value></data>
+  <data name="HX_Mem_TonoTx" xml:space="preserve"><value>Tono TX (Hz)</value></data>
+  <data name="HX_Mem_Dtcs" xml:space="preserve"><value>Código DTCS</value></data>
+  <data name="HX_Mem_Potencia" xml:space="preserve"><value>Potencia (W)</value></data>
+  <data name="HX_Mem_Notas" xml:space="preserve"><value>Notas</value></data>
+  <data name="HX_Mem_Duplex_Ninguno" xml:space="preserve"><value>Simplex</value></data>
+  <data name="HX_Mem_Duplex_Mas" xml:space="preserve"><value>Más (+)</value></data>
+  <data name="HX_Mem_Duplex_Menos" xml:space="preserve"><value>Menos (-)</value></data>
+  <data name="HX_Mem_Duplex_Split" xml:space="preserve"><value>Split</value></data>
+  <data name="HX_Mem_Tono_Ninguno" xml:space="preserve"><value>Sin tono</value></data>
+  <data name="HX_Mem_Tono_Tono" xml:space="preserve"><value>Tono (TX)</value></data>
+  <data name="HX_Mem_Tono_TSQL" xml:space="preserve"><value>Tono TX y RX (TSQL)</value></data>
+  <data name="HX_Mem_Tono_DTCS" xml:space="preserve"><value>DTCS</value></data>
+  <data name="HX_Mem_Tono_Cruzado" xml:space="preserve"><value>Tonos cruzados</value></data>
+  <data name="HX_Mem_Aplicar" xml:space="preserve"><value>Aplicar a la radio</value></data>
+  <data name="HX_Mem_AplicarSinRadio" xml:space="preserve"><value>No hay radio conectada: conéctala en la pantalla Radio para poder aplicar una memoria.</value></data>
+  <data name="HX_Mem_Aplicada" xml:space="preserve"><value>La radio ha cambiado a la frecuencia y el modo de la memoria.</value></data>
+  <data name="HX_Mem_ConfirmarFueraLicencia" xml:space="preserve"><value>Esta frecuencia queda fuera de los límites de tu licencia ({0}). ¿Aplicarla de todos modos a la radio?</value></data>
+  <data name="HX_Mem_FueraDeBandas" xml:space="preserve"><value>Fuera de las bandas de radioaficionado</value></data>
+  <data name="HX_Mem_Vacio" xml:space="preserve"><value>La libreta está vacía. Crea una memoria a mano o importa un fichero.</value></data>
+  <data name="HX_Mem_SinResultados" xml:space="preserve"><value>Ninguna memoria coincide con la búsqueda.</value></data>
+  <data name="HX_Mem_ConfirmarBorrar" xml:space="preserve"><value>¿Borrar la memoria "{0}"? Podrás deshacerlo durante esta sesión.</value></data>
+  <data name="HX_Mem_Borrada" xml:space="preserve"><value>Memoria borrada.</value></data>
+  <data name="HX_Mem_Deshacer" xml:space="preserve"><value>Deshacer borrado</value></data>
+  <data name="HX_Mem_Restaurada" xml:space="preserve"><value>Memoria restaurada.</value></data>
+  <data name="HX_Mem_Guardada" xml:space="preserve"><value>Memoria guardada.</value></data>
+  <data name="HX_Mem_OrdenarNombre" xml:space="preserve"><value>Ordenar por nombre</value></data>
+  <data name="HX_Mem_OrdenarFrecuencia" xml:space="preserve"><value>Ordenar por frecuencia</value></data>
+  <data name="HX_Mem_Subir" xml:space="preserve"><value>Subir</value></data>
+  <data name="HX_Mem_Bajar" xml:space="preserve"><value>Bajar</value></data>
+  <data name="HX_Mem_Imprimir" xml:space="preserve"><value>Hoja imprimible</value></data>
+  <data name="HX_Mem_Sec_Importar" xml:space="preserve"><value>Importar memorias</value></data>
+  <data name="HX_Mem_Sec_Exportar" xml:space="preserve"><value>Exportar memorias</value></data>
+  <data name="HX_Mem_Fichero" xml:space="preserve"><value>Fichero CSV (máximo 5 MB)</value></data>
+  <data name="HX_Mem_Formato" xml:space="preserve"><value>Formato</value></data>
+  <data name="HX_Mem_Formato_Auto" xml:space="preserve"><value>Detectar automáticamente</value></data>
+  <data name="HX_Mem_Formato_Chirp" xml:space="preserve"><value>CHIRP (CSV genérico)</value></data>
+  <data name="HX_Mem_Formato_Propio" xml:space="preserve"><value>Formato propio completo</value></data>
+  <data name="HX_Mem_Politica" xml:space="preserve"><value>Si hay duplicados</value></data>
+  <data name="HX_Mem_Politica_Omitir" xml:space="preserve"><value>Omitirlos</value></data>
+  <data name="HX_Mem_Politica_Fusionar" xml:space="preserve"><value>Fusionarlos con la existente</value></data>
+  <data name="HX_Mem_Politica_Todo" xml:space="preserve"><value>Importarlos de todos modos</value></data>
+  <data name="HX_Mem_GrupoDestino" xml:space="preserve"><value>Grupo de destino (opcional)</value></data>
+  <data name="HX_Mem_Previsualizar" xml:space="preserve"><value>Previsualizar</value></data>
+  <data name="HX_Mem_Importar" xml:space="preserve"><value>Importar</value></data>
+  <data name="HX_Mem_ResumenPrevia" xml:space="preserve"><value>Se leerán {0} memorias válidas; {1} filas rechazadas; {2} duplicadas; {3} fuera de las bandas de radioaficionado.</value></data>
+  <data name="HX_Mem_ResumenImportacion" xml:space="preserve"><value>Importadas: {0}. Fusionadas: {1}. Omitidas: {2}. Rechazadas: {3}. Fuera de bandas (con aviso): {4}.</value></data>
+  <data name="HX_Mem_Rechazadas" xml:space="preserve"><value>Filas rechazadas</value></data>
+  <data name="HX_Mem_Linea" xml:space="preserve"><value>Línea</value></data>
+  <data name="HX_Mem_Motivo" xml:space="preserve"><value>Motivo</value></data>
+  <data name="HX_Mem_ColumnasIgnoradas" xml:space="preserve"><value>Columnas ignoradas por no tener equivalente: {0}</value></data>
+  <data name="HX_Mem_ExportarChirp" xml:space="preserve"><value>Exportar para CHIRP</value></data>
+  <data name="HX_Mem_ExportarPropio" xml:space="preserve"><value>Exportar formato propio</value></data>
+  <data name="HX_Mem_AvisoPerdida" xml:space="preserve"><value>Este formato no puede guardar:</value></data>
+  <data name="HX_Mem_Perdida_Grupo" xml:space="preserve"><value>el grupo ({0} memorias)</value></data>
+  <data name="HX_Mem_Perdida_Id" xml:space="preserve"><value>el identificador ({0} memorias)</value></data>
+  <data name="HX_Mem_Perdida_FechaCreacion" xml:space="preserve"><value>la fecha de creación ({0} memorias)</value></data>
+  <data name="HX_Mem_Perdida_Modo" xml:space="preserve"><value>modos que CHIRP no conoce ({0} memorias)</value></data>
+  <data name="HX_Mem_Perdida_CodigoDtcs" xml:space="preserve"><value>el código DTCS ({0} memorias)</value></data>
+  <data name="HX_Mem_ExportadoSinPerdida" xml:space="preserve"><value>Este formato conserva todos los campos.</value></data>
+  <data name="HX_Mem_Col_Nombre" xml:space="preserve"><value>Nombre</value></data>
+  <data name="HX_Mem_Col_Frecuencia" xml:space="preserve"><value>Frecuencia</value></data>
+  <data name="HX_Mem_Col_Duplex" xml:space="preserve"><value>Duplex</value></data>
+  <data name="HX_Mem_Col_Modo" xml:space="preserve"><value>Modo</value></data>
+  <data name="HX_Mem_Col_Tono" xml:space="preserve"><value>Tono</value></data>
+  <data name="HX_Mem_Col_Potencia" xml:space="preserve"><value>Potencia</value></data>
+  <data name="HX_Mem_Col_Notas" xml:space="preserve"><value>Notas</value></data>
+  <data name="HX_Mem_Impresion_Imprimir" xml:space="preserve"><value>Imprimir</value></data>
+  <data name="HX_Mem_Impresion_Vacio" xml:space="preserve"><value>No hay memorias que imprimir.</value></data>
+  <data name="HX_Mem_Err_Frecuencia" xml:space="preserve"><value>La frecuencia debe ser un número mayor que 0.</value></data>
+  <data name="HX_Mem_Err_NombreLargo" xml:space="preserve"><value>El nombre admite hasta 32 caracteres.</value></data>
+  <data name="HX_Mem_Err_GrupoLargo" xml:space="preserve"><value>El grupo admite hasta 64 caracteres.</value></data>
+  <data name="HX_Mem_Err_Modo" xml:space="preserve"><value>El modo no es válido (letras y cifras, hasta 12 caracteres).</value></data>
+  <data name="HX_Mem_Err_NotasLargas" xml:space="preserve"><value>Las notas admiten hasta 500 caracteres.</value></data>
+  <data name="HX_Mem_Err_SplitSinFrecuencia" xml:space="preserve"><value>En split hay que indicar la frecuencia de transmisión.</value></data>
+  <data name="HX_Mem_Err_Separacion" xml:space="preserve"><value>La separación no es válida.</value></data>
+  <data name="HX_Mem_Err_Tono" xml:space="preserve"><value>El tono debe estar entre 50 y 300 Hz.</value></data>
+  <data name="HX_Mem_Err_Dtcs" xml:space="preserve"><value>El código DTCS debe ser un número octal de hasta 3 cifras.</value></data>
+  <data name="HX_Mem_Err_Potencia" xml:space="preserve"><value>La potencia debe ser mayor que 0 y no superar 1500 W.</value></data>
+  <data name="HX_Mem_Err_FicheroVacio" xml:space="preserve"><value>El fichero está vacío.</value></data>
+  <data name="HX_Mem_Err_CabeceraDesconocida" xml:space="preserve"><value>No se reconoce el formato del fichero (cabecera desconocida).</value></data>
+  <data name="HX_Mem_Err_Duplex" xml:space="preserve"><value>El valor de duplex no es válido.</value></data>
+  <data name="HX_Mem_Err_TipoTono" xml:space="preserve"><value>El tipo de tono no es válido.</value></data>
+  <data name="HX_Mem_Err_NumeroInvalido" xml:space="preserve"><value>Hay un número con formato inválido.</value></data>
+  <data name="HX_Mem_Err_FicheroGrande" xml:space="preserve"><value>El fichero supera los 5 MB.</value></data>
+  <data name="HX_Mem_Err_ImportacionEnCurso" xml:space="preserve"><value>Ya hay una importación en curso.</value></data>
+  <data name="HX_Mem_Err_NadaQueDeshacer" xml:space="preserve"><value>No hay nada que deshacer.</value></data>
+  <data name="HX_Mem_Err_Criterio" xml:space="preserve"><value>Criterio de orden desconocido.</value></data>
+  <data name="HX_Mem_Err_SinRadio" xml:space="preserve"><value>No hay radio conectada.</value></data>
+  <data name="HX_Mem_Err_FueraDeLicencia" xml:space="preserve"><value>La frecuencia queda fuera de los límites de tu licencia.</value></data>
+  <data name="HX_Mem_Err_RadioNoResponde" xml:space="preserve"><value>La radio no respondió. Comprueba la conexión.</value></data>
+  <data name="HX_Ext_Ayuda_Titulo" xml:space="preserve"><value>Ayuda de las herramientas externas</value></data>
+  <data name="HX_Ext_Ayuda_Texto" xml:space="preserve"><value>SatDump y los simuladores de antena son programas aparte que instalas tú. RadioAficionado no los incluye ni los enlaza: solo los lanza como procesos con tiempo máximo, sin shell y desde la ruta que indiques. Sin ellos todo lo demás funciona igual. Al activarlos se muestra su licencia y debes aceptarla. Tras 3 fallos seguidos una herramienta se desactiva hasta que la reactives.</value></data>
+  <data name="HX_Ext_Sec_SatDump" xml:space="preserve"><value>Recepción de satélites con SatDump</value></data>
+  <data name="HX_Ext_Sec_Nec" xml:space="preserve"><value>Simulador de antenas NEC (opcional)</value></data>
+  <data name="HX_Ext_Sec_EchoLink" xml:space="preserve"><value>Por qué no hay EchoLink</value></data>
+  <data name="HX_Ext_Estado_NoConfigurado" xml:space="preserve"><value>No configurado. Instala la herramienta, indica su ruta completa y acepta su licencia para activarla.</value></data>
+  <data name="HX_Ext_Estado_NoEncontrado" xml:space="preserve"><value>La ruta indicada no existe. Revisa la ruta del ejecutable.</value></data>
+  <data name="HX_Ext_Estado_SinLicencia" xml:space="preserve"><value>Falta aceptar la licencia para activar la herramienta.</value></data>
+  <data name="HX_Ext_Estado_Circuito" xml:space="preserve"><value>Desactivada por 3 fallos seguidos. Revisa la salida y reactívala.</value></data>
+  <data name="HX_Ext_Estado_Listo" xml:space="preserve"><value>Lista para usar.</value></data>
+  <data name="HX_Ext_Ruta" xml:space="preserve"><value>Ruta completa del ejecutable</value></data>
+  <data name="HX_Ext_Licencia" xml:space="preserve"><value>Licencia</value></data>
+  <data name="HX_Ext_AceptoLicencia" xml:space="preserve"><value>He leído y acepto la licencia de la herramienta</value></data>
+  <data name="HX_Ext_Guardado" xml:space="preserve"><value>Configuración guardada.</value></data>
+  <data name="HX_Ext_Reactivar" xml:space="preserve"><value>Reactivar</value></data>
+  <data name="HX_Ext_Reactivada" xml:space="preserve"><value>Herramienta reactivada.</value></data>
+  <data name="HX_Ext_Sat_Satelite" xml:space="preserve"><value>Satélite</value></data>
+  <data name="HX_Ext_Sat_Perfil" xml:space="preserve"><value>Perfil de recepción</value></data>
+  <data name="HX_Ext_Sat_PerfilAuto" xml:space="preserve"><value>El del satélite</value></data>
+  <data name="HX_Ext_Sat_Preparar" xml:space="preserve"><value>Preparar recepción</value></data>
+  <data name="HX_Ext_Sat_Lanzar" xml:space="preserve"><value>Lanzar recepción</value></data>
+  <data name="HX_Ext_Sat_Plan" xml:space="preserve"><value>Parámetros preparados</value></data>
+  <data name="HX_Ext_Sat_Frecuencia" xml:space="preserve"><value>Frecuencia</value></data>
+  <data name="HX_Ext_Sat_Duracion" xml:space="preserve"><value>Duración (s)</value></data>
+  <data name="HX_Ext_Sat_Pipeline" xml:space="preserve"><value>Cadena de proceso</value></data>
+  <data name="HX_Ext_Sat_Argumentos" xml:space="preserve"><value>Argumentos que se pasarán</value></data>
+  <data name="HX_Ext_Sat_Sesiones" xml:space="preserve"><value>Recepciones</value></data>
+  <data name="HX_Ext_Sat_SesionesVacio" xml:space="preserve"><value>Todavía no hay recepciones en esta sesión.</value></data>
+  <data name="HX_Ext_Sat_Galeria" xml:space="preserve"><value>Imágenes generadas</value></data>
+  <data name="HX_Ext_Sat_SinImagenes" xml:space="preserve"><value>Todavía no hay imágenes.</value></data>
+  <data name="HX_Ext_Sat_Cancelar" xml:space="preserve"><value>Cancelar recepción</value></data>
+  <data name="HX_Ext_Sat_Salida" xml:space="preserve"><value>Salida de la herramienta</value></data>
+  <data name="HX_Ext_Sat_Limpiar" xml:space="preserve"><value>Limpiar salidas antiguas</value></data>
+  <data name="HX_Ext_Sat_Limpiadas" xml:space="preserve"><value>Carpetas de recepciones antiguas borradas: {0}.</value></data>
+  <data name="HX_Ext_Sat_Instalar" xml:space="preserve"><value>Cómo instalarlo: descarga SatDump desde su página oficial, descomprímelo y escribe aquí la ruta completa de su ejecutable (por ejemplo la de satdump-ui o satdump). Necesitas un receptor SDR compatible.</value></data>
+  <data name="HX_Ext_Sat_Estado_EnCurso" xml:space="preserve"><value>En curso</value></data>
+  <data name="HX_Ext_Sat_Estado_Terminada" xml:space="preserve"><value>Terminada</value></data>
+  <data name="HX_Ext_Sat_Estado_Error" xml:space="preserve"><value>Con error</value></data>
+  <data name="HX_Ext_Sat_Estado_Cancelada" xml:space="preserve"><value>Cancelada</value></data>
+  <data name="HX_Ext_Nec_Tipo" xml:space="preserve"><value>Antena</value></data>
+  <data name="HX_Ext_Nec_Altura" xml:space="preserve"><value>Altura sobre el suelo (m)</value></data>
+  <data name="HX_Ext_Nec_Radio" xml:space="preserve"><value>Radio del hilo (mm)</value></data>
+  <data name="HX_Ext_Nec_Simular" xml:space="preserve"><value>Simular</value></data>
+  <data name="HX_Ext_Nec_Resistencia" xml:space="preserve"><value>Resistencia de entrada</value></data>
+  <data name="HX_Ext_Nec_Reactancia" xml:space="preserve"><value>Reactancia de entrada</value></data>
+  <data name="HX_Ext_Nec_Ganancia" xml:space="preserve"><value>Ganancia máxima</value></data>
+  <data name="HX_Ext_Nec_Roe50" xml:space="preserve"><value>ROE respecto a 50 ohm</value></data>
+  <data name="HX_Ext_Nec_Simulando" xml:space="preserve"><value>Simulando... (se cancela solo si tarda demasiado)</value></data>
+  <data name="HX_Ext_Nec_Instalar" xml:space="preserve"><value>Cómo instalarlo: instala un simulador compatible con NEC-2 (por ejemplo nec2c) y escribe aquí la ruta completa de su ejecutable.</value></data>
+  <data name="HX_Ext_Echo_Texto" xml:space="preserve"><value>EchoLink no está incluido porque se apoya en un protocolo propietario con validación de indicativo contra servidores cerrados, y no se puede implementar de forma abierta y fiable. Alternativas abiertas: AllStarLink, IRLP o las reflectores de voz digital como DMR, D-STAR y M17 (con la pasarela que ofrezca tu radio o hotspot).</value></data>
+  <data name="HX_Sat_Err_RutaInvalida" xml:space="preserve"><value>La ruta debe ser absoluta y no contener caracteres inválidos.</value></data>
+  <data name="HX_Sat_Err_SateliteDesconocido" xml:space="preserve"><value>Satélite desconocido: elige uno de la lista.</value></data>
+  <data name="HX_Sat_Err_PerfilDesconocido" xml:space="preserve"><value>Perfil de recepción desconocido.</value></data>
+  <data name="HX_Sat_Err_NoConfigurada" xml:space="preserve"><value>SatDump no está configurado. Indica su ruta y acepta su licencia.</value></data>
+  <data name="HX_Sat_Err_LicenciaPendiente" xml:space="preserve"><value>Falta aceptar la licencia de SatDump.</value></data>
+  <data name="HX_Sat_Err_NoEncontrada" xml:space="preserve"><value>No se encuentra SatDump en la ruta indicada.</value></data>
+  <data name="HX_Sat_Err_CircuitoAbierto" xml:space="preserve"><value>SatDump está desactivado por fallos seguidos. Reactívalo tras revisar la salida.</value></data>
+  <data name="HX_Sat_Err_EnCurso" xml:space="preserve"><value>Ya hay una recepción en curso.</value></data>
+  <data name="HX_Nec_Err_Parametros" xml:space="preserve"><value>Parámetros del diseño inválidos (frecuencia, altura de al menos 0,5 m y radio del hilo).</value></data>
+  <data name="HX_Nec_Err_Tipo" xml:space="preserve"><value>Tipo de antena no admitido por el simulador.</value></data>
+  <data name="HX_Nec_Err_RutaInvalida" xml:space="preserve"><value>La ruta debe ser absoluta y no contener caracteres inválidos.</value></data>
+  <data name="HX_Nec_Err_LicenciaPendiente" xml:space="preserve"><value>Falta aceptar la licencia del simulador.</value></data>
+  <data name="HX_Nec_Err_NoConfigurado" xml:space="preserve"><value>El simulador no está configurado. Indica su ruta y acepta su licencia.</value></data>
+  <data name="HX_Nec_Err_NoEncontrado" xml:space="preserve"><value>No se encuentra el simulador en la ruta indicada.</value></data>
+  <data name="HX_Nec_Err_CircuitoAbierto" xml:space="preserve"><value>El simulador está desactivado por fallos seguidos. Reactívalo tras revisar la salida.</value></data>
+  <data name="HX_Nec_Err_Tiempo" xml:space="preserve"><value>La herramienta no respondió a tiempo.</value></data>
+  <data name="HX_Nec_Err_Ejecucion" xml:space="preserve"><value>El simulador terminó con error. Mira su salida.</value></data>
+  <data name="HX_Nec_Err_SalidaIlegible" xml:space="preserve"><value>No se pudo leer la salida del simulador.</value></data>
+</root>

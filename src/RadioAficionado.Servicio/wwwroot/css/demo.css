@@ -1,0 +1,193 @@
+/* Modo demo y sesiones. Todos los colores salen de los tokens del tema (--tema-*), sin colores sueltos.
+   El estado nunca depende solo del color: el aviso de simulacion lleva icono y texto; los contornos del tutorial, una etiqueta. */
+
+.panel-demo {
+    color: var(--tema-texto);
+}
+
+.demo-ayuda {
+    margin-bottom: 0.75rem;
+    color: var(--tema-texto-tenue);
+}
+
+.demo-ayuda summary {
+    cursor: pointer;
+    color: var(--tema-texto);
+}
+
+.demo-mensaje {
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 6px;
+    background: var(--tema-fondo-elevado);
+}
+
+.demo-mensaje.ra-estado--error {
+    border-color: var(--tema-error);
+}
+
+.demo-mensaje.ra-estado--ok {
+    border-color: var(--tema-correcto);
+}
+
+.demo-seccion {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 8px;
+    background: var(--tema-fondo-elevado);
+}
+
+.demo-seccion h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+}
+
+.demo-seccion h4 {
+    font-size: 0.95rem;
+    margin: 0.75rem 0 0.35rem;
+}
+
+.demo-nota {
+    color: var(--tema-texto-tenue);
+    font-size: 0.9rem;
+}
+
+.demo-formulario {
+    display: grid;
+    grid-template-columns: minmax(10rem, 16rem) 1fr;
+    gap: 0.4rem 0.75rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 640px) {
+    .demo-formulario {
+        grid-template-columns: 1fr;
+    }
+}
+
+.demo-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.5rem 0;
+}
+
+.demo-casilla {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    margin: 0.35rem 0;
+}
+
+.demo-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.demo-tabla th,
+.demo-tabla td {
+    padding: 0.25rem 0.5rem;
+    border-bottom: 1px solid var(--tema-borde-suave);
+    text-align: left;
+}
+
+.demo-actividad td {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.demo-aviso-audio {
+    border-left: 3px solid var(--tema-aviso);
+    padding-left: 0.5rem;
+}
+
+.demo-subtitulos {
+    list-style: none;
+    padding: 0;
+    max-height: 12rem;
+    overflow-y: auto;
+    font-size: 0.9rem;
+}
+
+.demo-subtitulos li {
+    padding: 0.15rem 0;
+    border-bottom: 1px solid var(--tema-borde-suave);
+}
+
+/* Tutorial */
+.demo-tut-caja {
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.5rem;
+    border: 2px solid var(--tema-acento);
+    border-radius: 6px;
+    background: var(--tema-fondo-hundido);
+}
+
+.demo-tut-paso {
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+}
+
+.demo-resaltado {
+    outline: 3px dashed var(--tema-acento);
+    outline-offset: 3px;
+    position: relative;
+}
+
+.demo-resaltado::before {
+    content: "\2192";
+    position: absolute;
+    left: -1.4rem;
+    top: 0;
+    color: var(--tema-acento);
+    font-weight: 700;
+}
+
+/* Pausa del kiosco */
+.demo-kiosco-pausa {
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--tema-aviso);
+    border-radius: 8px;
+    background: var(--tema-fondo-hundido);
+}
+
+/* Aviso permanente de simulacion (cabecera de todas las pantallas) */
+.aviso-simulacion {
+    position: sticky;
+    top: 0;
+    z-index: 1040;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    border-bottom: 3px double var(--tema-aviso-texto);
+    background: var(--tema-aviso);
+    color: var(--tema-aviso-texto);
+    font-size: 0.9rem;
+}
+
+.aviso-simulacion[hidden] {
+    display: none;
+}
+
+.aviso-simulacion-icono {
+    font-size: 1.1rem;
+}
+
+.aviso-simulacion-etiqueta {
+    letter-spacing: 0.08em;
+    padding: 0 0.4rem;
+    border: 1px solid var(--tema-aviso-texto);
+    border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .aviso-simulacion {
+        transition: opacity 0.2s ease;
+    }
+}

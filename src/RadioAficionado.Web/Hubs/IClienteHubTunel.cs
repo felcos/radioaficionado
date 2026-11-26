@@ -15,6 +15,13 @@ public interface IClienteHubTunel
     Task EjecutarComandoRig(ComandoRemotoRig comando);
 
     /// <summary>
+    /// Comunica al servicio local quien es su propietario (el usuario de la clave de API con la que se conecto): el servicio rechaza
+    /// los comandos de cualquier otro usuario.
+    /// </summary>
+    /// <param name="usuarioId">Identificador del usuario propietario.</param>
+    Task RecibirPropietario(string usuarioId);
+
+    /// <summary>
     /// Envia un ping al servicio local para verificar que sigue activo.
     /// </summary>
     Task Ping();
@@ -24,4 +31,21 @@ public interface IClienteHubTunel
     /// </summary>
     /// <param name="senalizacion">Mensaje de señalizacion.</param>
     Task RecibirSenalizacion(SenalizacionWebRtc senalizacion);
+
+    /// <summary>Un invitado de SDR quiere unirse (el Servicio valida su token).</summary>
+    /// <param name="union">Datos de la union.</param>
+    Task UnirseSdr(UnirseSdrDto union);
+
+    /// <summary>Un comando de un invitado de SDR.</summary>
+    /// <param name="comando">Comando.</param>
+    Task ComandoSdr(ComandoSdrDto comando);
+
+    /// <summary>Un invitado de SDR se fue.</summary>
+    /// <param name="idConexion">Conexion del invitado.</param>
+    Task SalirSdr(string idConexion);
+
+    /// <summary>Senalizacion WebRTC de una persona de la estacion compartida hacia el gestor de pares de casa (el actor lo fija la web).</summary>
+    /// <param name="senalizacion">Senalizacion con actor y conexion.</param>
+    /// <returns>Tarea.</returns>
+    Task RecibirSenalizacionEstacion(SenalizacionEstacionDto senalizacion);
 }

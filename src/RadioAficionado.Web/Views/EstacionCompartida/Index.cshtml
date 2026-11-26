@@ -1,0 +1,480 @@
+@model PanelEstacionVm
+@using RadioAficionado.Dominio.Estaciones
+@using RadioAficionado.Aplicacion.Estaciones
+@{
+    ViewData["Title"] = L["Est_Index_Titulo"].Value;
+    string? error = TempData["Error"]?.ToString();
+    string? exito = TempData["Exito"]?.ToString();
+    EstacionCompartida e = Model.Estacion;
+    string Nombre(string? usuario) => usuario is null ? L["Est_Registro_Anonimo"].Value : Model.Indicativos.TryGetValue(usuario, out string? ind) && !string.IsNullOrWhiteSpace(ind) ? ind : usuario;
+    string ClaseEstado(EstadoMiembro s) => s switch { EstadoMiembro.Activo => "est-estado-ok", EstadoMiembro.Pendiente => "est-estado-aviso", _ => "est-estado-error" };
+}
+<link rel="stylesheet" href="~/css/estacionCompartida.css" asp-append-version="true" />
+
+<div class="container est-panel" id="est-panel" data-propietario="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <div class="est-barra-corte" role="region" aria-label="@L["Est_Corte_Region"]">
+        <div class="est-barra-estado">
+            <span class="est-pastilla @(e.Habilitada ? "est-estado-ok" : "est-estado-error")">@(e.Habilitada ? L["Est_Estado_Compartida"] : L["Est_Estado_NoCompartida"])</span>
+            <span class="est-pastilla @(e.ModoEstricto ? "est-estado-ok" : "est-estado-aviso")">@(e.ModoEstricto ? L["Est_Estado_Estricto"] : L["Est_Estado_NoEstricto"])</span>
+            @if (e.CorteActivo)
+            {
+                <span class="est-pastilla est-estado-error">@L["Est_Estado_CorteActivo"]</span>
+            }
+            <span id="est-conexion" class="est-pastilla" data-estado="desconocido">@L["Est_Estado_Comprobando"]</span>
+        </div>
+        <form asp-action="Corte" method="post" class="d-inline">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="activo" value="@(e.CorteActivo ? "false" : "true")" />
+            <button type="submit" class="btn @(e.CorteActivo ? "btn-outline-warning" : "btn-danger") est-boton-corte">@(e.CorteActivo ? L["Est_Corte_Levantar"] : L["Est_Corte_Cortar"])</button>
+        </form>
+    </div>
+
+    <h1 class="h3 text-ra-acento mb-2">@L["Est_Index_Titulo"]</h1>
+    <p class="text-ra-suave">@L["Est_Index_Intro"]</p>
+    <a class="btn btn-outline-secondary btn-sm mb-3" asp-action="Mis">@L["Est_Mis_Titulo"]</a>
+
+    @if (!string.IsNullOrWhiteSpace(error)) { <div class="alert alert-danger" role="alert">@error</div> }
+    @if (!string.IsNullOrWhiteSpace(exito)) { <div class="alert alert-success" role="alert">@exito</div> }
+    <div id="est-avisos" class="est-avisos" role="status" aria-live="polite"></div>
+
+    @if (!Model.Integridad.Integra)
+    {
+        <div class="alert alert-danger" role="alert">@L["Est_Registro_IntegridadFallo", Model.Integridad.Motivo]</div>
+    }
+
+    <p class="small text-ra-suave">@L["Est_Aviso_NoVerifica"]</p>
+
+    @* ---------------- Activacion ---------------- *@
+    <section class="card bg-ra-tarjeta border-ra-borde mb-4">
+        <div class="card-body">
+            <h2 class="h5 text-light">@L["Est_Activar_Titulo"]</h2>
+            @if (!e.Habilitada)
+            {
+                <p class="text-ra-suave">@L["Est_Activar_Ayuda"]</p>
+                <div class="alert alert-warning small" role="note">
+                    <strong>@L["Est_Legal_Titulo"]</strong> (@Model.VersionAvisoLegal)<br />
+                    @L["Est_Legal_Texto"]
+                </div>
+                <form asp-action="Habilitar" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="versionAviso" value="@Model.VersionAvisoLegal" />
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="acepta-legal" name="aceptaAvisoLegal" value="true" />
+                        <label class="form-check-label text-ra-suave" for="acepta-legal">@L["Est_Legal_Acepto"]</label>
+                    </div>
+                    <button type="submit" class="btn btn-ra-acento">@L["Est_Activar_Boton"]</button>
+                </form>
+            }
+            else
+            {
+                <form asp-action="Deshabilitar" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-outline-secondary">@L["Est_Activar_Desactivar"]</button>
+                </form>
+                <form asp-action="ModoEstricto" method="post" class="d-inline ms-2">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="estricto" value="@(e.ModoEstricto ? "false" : "true")" />
+                    @if (e.ModoEstricto)
+                    {
+                        <div class="form-check d-inline-block ms-2">
+                            <input class="form-check-input" type="checkbox" id="confirma-estricto" name="confirmado" value="true" />
+                            <label class="form-check-label text-ra-suave small" for="confirma-estricto">@L["Est_Estricto_Confirmo"]</label>
+                        </div>
+                        <button type="submit" class="btn btn-outline-warning btn-sm">@L["Est_Estricto_Desactivar"]</button>
+                    }
+                    else
+                    {
+                        <button type="submit" class="btn btn-outline-success btn-sm">@L["Est_Estricto_Activar"]</button>
+                    }
+                </form>
+                <p class="small text-ra-suave mt-2 mb-0">@L["Est_Estricto_Ayuda"]</p>
+            }
+        </div>
+    </section>
+
+    @if (e.Habilitada)
+    {
+        @* ---------------- Invitacion nueva ---------------- *@
+        <section class="card bg-ra-tarjeta border-ra-borde mb-4">
+            <div class="card-body">
+                <h2 class="h5 text-light">@L["Est_Inv_Titulo"]</h2>
+                @if (!string.IsNullOrWhiteSpace(Model.EnlaceNuevo))
+                {
+                    <div class="est-nueva" role="alert">
+                        <p class="mb-1 text-warning">@L["Est_Inv_Nueva"]</p>
+                        <code id="est-enlace" class="d-block p-2 est-codigo">@Model.EnlaceNuevo</code>
+                        <button type="button" class="btn btn-outline-warning btn-sm mt-2" data-copiar="#est-enlace">@L["Est_Inv_Copiar"]</button>
+                        @if (!string.IsNullOrWhiteSpace(Model.QrSvgNuevo))
+                        {
+                            <div class="est-qr mt-3" aria-label="@L["Est_Inv_Qr"]">@Html.Raw(Model.QrSvgNuevo)</div>
+                        }
+                    </div>
+                }
+                <form asp-action="CrearInvitacion" method="post" class="mt-3">
+                    @Html.AntiForgeryToken()
+                    <div class="row g-2">
+                        <div class="col-md-3">
+                            <label class="form-label text-ra-suave small" for="inv-rol">@L["Est_Inv_Rol"]</label>
+                            <select id="inv-rol" name="rol" class="form-select form-select-sm bg-ra-input border-ra-borde text-light">
+                                <option value="SoloEscucha">@L["Est_Rol_SoloEscucha"]</option>
+                                <option value="Invitado" selected>@L["Est_Rol_Invitado"]</option>
+                                <option value="Operador">@L["Est_Rol_Operador"]</option>
+                                @if (Model.Plantillas.Count > 0)
+                                {
+                                    <option value="Personalizado">@L["Est_Rol_Personalizado"]</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label text-ra-suave small" for="inv-plantilla">@L["Est_Inv_Plantilla"]</label>
+                            <select id="inv-plantilla" name="plantillaId" class="form-select form-select-sm bg-ra-input border-ra-borde text-light">
+                                <option value="">@L["Est_Inv_SinPlantilla"]</option>
+                                @foreach (PlantillaRol p in Model.Plantillas)
+                                {
+                                    <option value="@p.Id">@p.Nombre</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <label class="form-label text-ra-suave small" for="inv-horas">@L["Est_Inv_Horas"]</label>
+                            <input id="inv-horas" type="number" name="caducidadHoras" min="1" max="720" value="48" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <label class="form-label text-ra-suave small" for="inv-usos">@L["Est_Inv_Usos"]</label>
+                            <input id="inv-usos" type="number" name="usos" min="1" max="100" value="1" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label text-ra-suave small" for="inv-etiqueta">@L["Est_Inv_Etiqueta"]</label>
+                            <input id="inv-etiqueta" type="text" name="etiqueta" maxlength="60" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-ra-suave small" for="inv-mensaje">@L["Est_Inv_Mensaje"]</label>
+                            <textarea id="inv-mensaje" name="mensaje" rows="2" maxlength="2000" class="form-control form-control-sm bg-ra-input border-ra-borde text-light"></textarea>
+                        </div>
+                    </div>
+                    <details class="mt-2">
+                        <summary class="text-ra-suave small">@L["Est_Inv_LimitesAvanzados"]</summary>
+                        <partial name="_Limites" model="@LimitesOperador.PorDefectoInvitado" view-data="@(new ViewDataDictionary(ViewData) { ["Prefijo"] = "inv" })" />
+                    </details>
+                    <div class="form-check mt-2">
+                        <input class="form-check-input" type="checkbox" id="inv-emergencia" name="emergencia" value="true" />
+                        <label class="form-check-label text-ra-suave small" for="inv-emergencia">@L["Est_Inv_Emergencia"]</label>
+                    </div>
+                    <button type="submit" class="btn btn-ra-acento mt-2">@L["Est_Inv_Crear"]</button>
+                </form>
+
+                <h3 class="h6 text-light mt-4">@L["Est_Inv_Existentes"]</h3>
+                @if (Model.Invitaciones.Count == 0)
+                {
+                    <p class="text-ra-suave">@L["Est_Inv_Vacio"]</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm table-dark align-middle">
+                            <thead>
+                                <tr>
+                                    <th>@L["Est_Inv_ColEtiqueta"]</th>
+                                    <th>@L["Est_Inv_ColRol"]</th>
+                                    <th>@L["Est_Inv_ColUsos"]</th>
+                                    <th>@L["Est_Inv_ColCaduca"]</th>
+                                    <th>@L["Est_Inv_ColEstado"]</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (InvitacionEstacion i in Model.Invitaciones)
+                                {
+                                    EstadoInvitacion estado = i.Estado(DateTimeOffset.UtcNow);
+                                    <tr>
+                                        <td>@i.Etiqueta @if (i.Emergencia) { <span class="est-pastilla est-estado-aviso">@L["Est_Inv_EmergenciaPastilla"]</span> }</td>
+                                        <td>@TextosEstacion.Rol(L, i.Rol)</td>
+                                        <td>@i.UsosRealizados / @i.UsosMaximos</td>
+                                        <td>@i.CaducaEn.UtcDateTime.ToString("yyyy-MM-dd HH:mm")</td>
+                                        <td><span class="est-pastilla @(estado == EstadoInvitacion.Vigente ? "est-estado-ok" : "est-estado-error")">@TextosEstacion.EstadoInvitacion(L, estado)</span></td>
+                                        <td>
+                                            @if (estado == EstadoInvitacion.Vigente)
+                                            {
+                                                <form asp-action="RevocarInvitacion" method="post" class="d-inline">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="id" value="@i.Id" />
+                                                    <button type="submit" class="btn btn-outline-danger btn-sm">@L["Est_Inv_Revocar"]</button>
+                                                </form>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </section>
+
+        @* ---------------- Miembros ---------------- *@
+        <section class="card bg-ra-tarjeta border-ra-borde mb-4">
+            <div class="card-body">
+                <h2 class="h5 text-light">@L["Est_Miembros_Titulo"]</h2>
+                @if (Model.Miembros.Count == 0)
+                {
+                    <p class="text-ra-suave">@L["Est_Miembros_Vacio"]</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm table-dark align-middle">
+                            <thead>
+                                <tr>
+                                    <th>@L["Est_Miembros_ColIndicativo"]</th>
+                                    <th>@L["Est_Miembros_ColRol"]</th>
+                                    <th>@L["Est_Miembros_ColEstado"]</th>
+                                    <th>@L["Est_Miembros_ColLicencia"]</th>
+                                    <th>@L["Est_Miembros_ColAcciones"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (FilaMiembroVm f in Model.Miembros)
+                                {
+                                    MiembroEstacion m = f.Miembro;
+                                    <tr>
+                                        <td>@m.Indicativo</td>
+                                        <td>@TextosEstacion.Rol(L, m.Rol)</td>
+                                        <td>
+                                            <span class="est-pastilla @ClaseEstado(m.Estado)">@TextosEstacion.Estado(L, m.Estado)</span>
+                                            @if (m.Estado == EstadoMiembro.Pendiente)
+                                            {
+                                                <div class="small text-ra-suave">@(e.ModoEstricto ? L["Est_Miembros_AprobarEnCasa"] : L["Est_Miembros_AprobarAqui"])</div>
+                                            }
+                                        </td>
+                                        <td class="small">
+                                            @(m.NivelLicenciaDeclarado?.ToString() ?? L["Est_Miembros_SinLicencia"].Value) @m.PaisDeclarado
+                                            @if (m.LicenciaCaducaEn is not null) { <span>(@m.LicenciaCaducaEn?.ToString("yyyy-MM-dd"))</span> }
+                                            @if (m.LicenciaComprobadaEn is null)
+                                            {
+                                                <form asp-action="ConfirmarLicencia" method="post" class="d-inline">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="id" value="@m.Id" />
+                                                    <button type="submit" class="btn btn-outline-info btn-sm">@L["Est_Miembros_ConfirmarLicencia"]</button>
+                                                </form>
+                                            }
+                                            else
+                                            {
+                                                <span class="est-pastilla est-estado-ok">@L["Est_Miembros_LicenciaComprobada"]</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (m.Estado == EstadoMiembro.Pendiente && !e.ModoEstricto)
+                                            {
+                                                <form asp-action="Aprobar" method="post" class="d-inline">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="id" value="@m.Id" />
+                                                    <button type="submit" class="btn btn-outline-success btn-sm">@L["Est_Miembros_Aprobar"]</button>
+                                                </form>
+                                            }
+                                            @if (m.Estado == EstadoMiembro.Activo || m.Estado == EstadoMiembro.Pendiente)
+                                            {
+                                                <form asp-action="Suspender" method="post" class="d-inline">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="id" value="@m.Id" />
+                                                    <button type="submit" class="btn btn-outline-warning btn-sm">@L["Est_Miembros_Suspender"]</button>
+                                                </form>
+                                            }
+                                            @if (m.Estado == EstadoMiembro.Suspendido)
+                                            {
+                                                <form asp-action="Reanudar" method="post" class="d-inline">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="id" value="@m.Id" />
+                                                    <button type="submit" class="btn btn-outline-success btn-sm">@L["Est_Miembros_Reanudar"]</button>
+                                                </form>
+                                            }
+                                            @if (m.Estado != EstadoMiembro.Revocado)
+                                            {
+                                                <form asp-action="Revocar" method="post" class="d-inline">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="id" value="@m.Id" />
+                                                    <button type="submit" class="btn btn-outline-danger btn-sm">@L["Est_Miembros_Revocar"]</button>
+                                                </form>
+                                            }
+                                            <a class="btn btn-outline-secondary btn-sm" asp-action="Estadisticas" asp-route-id="@m.Id">@L["Est_Miembros_Estadisticas"]</a>
+                                            <a class="btn btn-outline-secondary btn-sm" asp-action="Registro" asp-route-usuarioId="@m.UsuarioId">@L["Est_Miembros_Actividad"]</a>
+                                            <details class="d-inline-block">
+                                                <summary class="btn btn-outline-secondary btn-sm">@L["Est_Miembros_CambiarRol"]</summary>
+                                                <form asp-action="CambiarRol" method="post" class="est-popover">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="id" value="@m.Id" />
+                                                    <select name="rol" class="form-select form-select-sm bg-ra-input border-ra-borde text-light mb-1" aria-label="@L["Est_Inv_Rol"]">
+                                                        <option value="SoloEscucha" selected="@(m.Rol == RolEstacion.SoloEscucha)">@L["Est_Rol_SoloEscucha"]</option>
+                                                        <option value="Invitado" selected="@(m.Rol == RolEstacion.Invitado)">@L["Est_Rol_Invitado"]</option>
+                                                        <option value="Operador" selected="@(m.Rol == RolEstacion.Operador)">@L["Est_Rol_Operador"]</option>
+                                                        @foreach (PlantillaRol p in Model.Plantillas)
+                                                        {
+                                                            <option value="Personalizado" data-plantilla="@p.Id">@p.Nombre</option>
+                                                        }
+                                                    </select>
+                                                    <partial name="_Limites" model="@f.Limites" view-data="@(new ViewDataDictionary(ViewData) { ["Prefijo"] = "m" + m.Id.ToString("N") })" />
+                                                    <button type="submit" class="btn btn-ra-acento btn-sm mt-1">@L["Est_Guardar"]</button>
+                                                </form>
+                                            </details>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </section>
+
+        @* ---------------- Plantillas ---------------- *@
+        <section class="card bg-ra-tarjeta border-ra-borde mb-4">
+            <div class="card-body">
+                <h2 class="h5 text-light">@L["Est_Plantillas_Titulo"]</h2>
+                <p class="text-ra-suave small">@L["Est_Plantillas_Ayuda"]</p>
+                @foreach (PlantillaRol p in Model.Plantillas)
+                {
+                    IReadOnlySet<PermisoEstacion> permisos = p.ObtenerPermisos();
+                    <form asp-action="EditarPlantilla" method="post" class="est-plantilla">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@p.Id" />
+                        <strong>@p.Nombre</strong>
+                        <div class="est-permisos">
+                            @foreach (PermisoEstacion permiso in Model.TodosLosPermisos)
+                            {
+                                <label class="est-permiso"><input type="checkbox" name="permisos" value="@permiso" checked="@permisos.Contains(permiso)" /> @TextosEstacion.Permiso(L, permiso)</label>
+                            }
+                        </div>
+                        <details>
+                            <summary class="text-ra-suave small">@L["Est_Inv_LimitesAvanzados"]</summary>
+                            <partial name="_Limites" model="@SerializadorLimites.Deserializar(p.LimitesJson)" view-data="@(new ViewDataDictionary(ViewData) { ["Prefijo"] = "p" + p.Id.ToString("N") })" />
+                        </details>
+                        <button type="submit" class="btn btn-outline-secondary btn-sm mt-1">@L["Est_Guardar"]</button>
+                    </form>
+                }
+                <form asp-action="CrearPlantilla" method="post" class="mt-3">
+                    @Html.AntiForgeryToken()
+                    <label class="form-label text-ra-suave small" for="pl-nombre">@L["Est_Plantillas_Nombre"]</label>
+                    <input id="pl-nombre" type="text" name="nombre" maxlength="60" required class="form-control form-control-sm bg-ra-input border-ra-borde text-light mb-2" />
+                    <div class="est-permisos">
+                        @foreach (PermisoEstacion permiso in Model.TodosLosPermisos)
+                        {
+                            <label class="est-permiso"><input type="checkbox" name="permisos" value="@permiso" /> @TextosEstacion.Permiso(L, permiso)</label>
+                        }
+                    </div>
+                    <details>
+                        <summary class="text-ra-suave small">@L["Est_Inv_LimitesAvanzados"]</summary>
+                        <partial name="_Limites" model="@LimitesOperador.SinRestricciones" view-data="@(new ViewDataDictionary(ViewData) { ["Prefijo"] = "plnuevo" })" />
+                    </details>
+                    <button type="submit" class="btn btn-ra-acento btn-sm mt-2">@L["Est_Plantillas_Crear"]</button>
+                </form>
+            </div>
+        </section>
+
+        @* ---------------- Ajustes ---------------- *@
+        <section class="card bg-ra-tarjeta border-ra-borde mb-4">
+            <div class="card-body">
+                <h2 class="h5 text-light">@L["Est_Ajustes_Titulo"]</h2>
+                <form asp-action="Ajustes" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="row g-2">
+                        <div class="col-6 col-md-3">
+                            <label class="form-label text-ra-suave small" for="aj-oyentes">@L["Est_Ajustes_Oyentes"]</label>
+                            <input id="aj-oyentes" type="number" min="0" max="20" name="maxOyentes" value="@e.MaxOyentesAudio" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label class="form-label text-ra-suave small" for="aj-zona">@L["Est_Ajustes_Zona"]</label>
+                            <input id="aj-zona" type="text" name="zonaHoraria" value="@e.ZonaHoraria" maxlength="64" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label class="form-label text-ra-suave small" for="aj-turno">@L["Est_Ajustes_Turno"]</label>
+                            <input id="aj-turno" type="number" min="30" max="3600" name="turnoMaximoSegundos" value="@e.TurnoMaximoSegundos" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label class="form-label text-ra-suave small" for="aj-inact">@L["Est_Ajustes_Inactividad"]</label>
+                            <input id="aj-inact" type="number" min="10" max="600" name="inactividadSegundos" value="@e.InactividadMaximaSegundos" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label class="form-label text-ra-suave small" for="aj-swr">@L["Est_Ajustes_Swr"]</label>
+                            <input id="aj-swr" type="number" min="1.5" max="10" step="0.1" name="umbralSwr" value="@e.UmbralSwr.ToString(System.Globalization.CultureInfo.InvariantCulture)" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label class="form-label text-ra-suave small" for="aj-ret">@L["Est_Ajustes_Retencion"]</label>
+                            <input id="aj-ret" type="number" min="30" max="3650" name="retencionDias" value="@e.RetencionDias" class="form-control form-control-sm bg-ra-input border-ra-borde text-light" />
+                        </div>
+                        <div class="col-12 col-md-6 d-flex align-items-end">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="aj-sin" name="permiteSinLicenciaComprobada" value="true" checked="@e.PermiteSinLicenciaComprobada" />
+                                <label class="form-check-label text-ra-suave small" for="aj-sin">@L["Est_Ajustes_SinComprobar"]</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-ra-suave small" for="aj-reglas">@L["Est_Ajustes_Reglas"]</label>
+                            <textarea id="aj-reglas" name="reglas" rows="3" maxlength="4000" class="form-control form-control-sm bg-ra-input border-ra-borde text-light">@e.ReglasDeLaCasa</textarea>
+                        </div>
+                    </div>
+                    <p class="small text-ra-suave mt-2 mb-1">@L["Est_Ajustes_AyudaValores"]</p>
+                    <button type="submit" class="btn btn-ra-acento btn-sm">@L["Est_Guardar"]</button>
+                </form>
+            </div>
+        </section>
+
+        @* ---------------- Reservas ---------------- *@
+        <section class="card bg-ra-tarjeta border-ra-borde mb-4">
+            <div class="card-body">
+                <h2 class="h5 text-light">@L["Est_Reservas_Titulo"]</h2>
+                @if (Model.Reservas.Count == 0)
+                {
+                    <p class="text-ra-suave">@L["Est_Reservas_Vacio"]</p>
+                }
+                else
+                {
+                    <ul class="list-unstyled">
+                        @foreach (ReservaEstacion r in Model.Reservas)
+                        {
+                            <li class="d-flex align-items-center gap-2">
+                                <span>@Nombre(r.UsuarioId)</span>
+                                <span class="text-ra-suave small">@r.Inicio.UtcDateTime.ToString("yyyy-MM-dd HH:mm") - @r.Fin.UtcDateTime.ToString("HH:mm")</span>
+                                <form asp-action="CancelarReserva" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="propietarioId" value="@e.PropietarioId" />
+                                    <input type="hidden" name="id" value="@r.Id" />
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">@L["Est_Reservas_Cancelar"]</button>
+                                </form>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </section>
+
+        @* ---------------- Registro ---------------- *@
+        <section class="card bg-ra-tarjeta border-ra-borde mb-4">
+            <div class="card-body">
+                <h2 class="h5 text-light">@L["Est_Registro_Titulo"]</h2>
+                <p class="small text-ra-suave">@L["Est_Registro_Integridad", Model.Integridad.EntradasComprobadas]</p>
+                <a class="btn btn-outline-secondary btn-sm" asp-action="Registro">@L["Est_Registro_VerTodo"]</a>
+                <a class="btn btn-outline-secondary btn-sm" asp-action="ExportarRegistro">@L["Est_Registro_ExportarCsv"]</a>
+                <a class="btn btn-outline-secondary btn-sm" asp-action="ExportarLibro" asp-route-formato="csv">@L["Est_Libro_Csv"]</a>
+                <a class="btn btn-outline-secondary btn-sm" asp-action="ExportarLibro" asp-route-formato="adif">@L["Est_Libro_Adif"]</a>
+                <div class="table-responsive mt-2">
+                    <table class="table table-sm table-dark est-tabla-registro">
+                        <tbody>
+                            @foreach (EntradaRegistroEstacion r in Model.Registro.Take(15))
+                            {
+                                <tr>
+                                    <th scope="row" class="text-nowrap fw-normal">@r.Fecha.UtcDateTime.ToString("yyyy-MM-dd HH:mm:ss")</th>
+                                    <td>@Nombre(r.UsuarioId)</td>
+                                    <td>@TextosEstacion.Evento(L, r.Tipo)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/lib/signalr/dist/browser/signalr.min.js"></script>
+    <script src="~/js/estacionPropietario.js" asp-append-version="true"></script>
+}

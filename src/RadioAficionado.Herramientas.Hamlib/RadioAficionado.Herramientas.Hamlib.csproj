@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Herramienta de linea de comandos del empaquetado de Hamlib (Fase 8 del PRP control-rig-hamlib):
+    verifica version y SHA-256 de los binarios OFICIALES contra empaquetado/hamlib/hamlib-manifiesto.json y los copia al publish.
+    No descarga nada y no guarda binarios en el repositorio.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RadioAficionado.Nativo.Rig\RadioAficionado.Nativo.Rig.csproj" />
+  </ItemGroup>
+
+</Project>

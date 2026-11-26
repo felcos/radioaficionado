@@ -1,6 +1,6 @@
 <div class="panel-contest-contenido">
     <div class="contest-toolbar">
-        <select class="form-select form-select-sm" id="contest-seleccionar" style="width: auto; display: inline-block;">
+        <select class="form-select form-select-sm" id="contest-seleccionar" aria-label="@L["Contest_Seleccionar"]" style="width: auto; display: inline-block;">
             <option value="">@L["Contest_Seleccionar"]</option>
             <option value="cqww-ssb">CQ WW SSB</option>
             <option value="cqww-cw">CQ WW CW</option>
@@ -8,13 +8,13 @@
             <option value="cqwpx-cw">CQ WPX CW</option>
             <option value="arrl-dx-ssb">ARRL DX SSB</option>
             <option value="arrl-dx-cw">ARRL DX CW</option>
-            <option value="iaru-hf">IARU HF Championship</option>
+            <option value="iaru-hf">@L["Paneles_Contest_IaruHfChampionship"]</option>
         </select>
         <button class="btn btn-sm btn-outline-light" id="btn-contest-iniciar">@L["Contest_Iniciar"]</button>
     </div>
     <div class="contest-resumen">
         <div class="contest-stat">
-            <span class="contest-label">QSOs</span>
+            <span class="contest-label">@L["Paneles_Activaciones_Qsos"]</span>
             <span class="contest-valor" id="contest-qsos">0</span>
         </div>
         <div class="contest-stat">
@@ -26,12 +26,12 @@
             <span class="contest-valor" id="contest-multiplicadores">0</span>
         </div>
         <div class="contest-stat">
-            <span class="contest-label">Score</span>
+            <span class="contest-label">@L["Paneles_Contest_Score"]</span>
             <span class="contest-valor contest-score" id="contest-score">0</span>
         </div>
     </div>
     <div class="contest-rate">
-        <span>Rate:</span>
+        <span>@L["Paneles_Contest_Rate"]</span>
         <strong id="contest-rate">0</strong>
         <span>QSO/h</span>
         <div class="contest-rate-barra">

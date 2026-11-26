@@ -3,6 +3,7 @@ using System.Globalization;
 using Microsoft.AspNetCore.SignalR.Client;
 using Microsoft.Extensions.Options;
 using RadioAficionado.Compartido.Contratos;
+using RadioAficionado.Dominio.ControlRig;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Dominio.ObjetosDeValor;
 
@@ -16,10 +17,23 @@ namespace RadioAficionado.Servicio.Remoto;
 public sealed class ClienteRelaySignalR : IHostedService, IAsyncDisposable
 {
     private readonly IControlRig _controlRig;
+    private readonly RadioAficionado.Dominio.Demo.IServicioModoDemo? _demo;
     private readonly IServicioWaterfall? _servicioWaterfall;
     private readonly IRegistroDecodificadores? _registroDecodificadores;
     private readonly AdaptadorWebRtcAudio _adaptadorWebRtc;
+    private readonly ServicioComandosRemotosRig? _comandos;
+    private readonly RadioAficionado.Dominio.Satelites.IServicioSeguimientoSatelite? _seguimiento;
+    private RadioAficionado.Dominio.Satelites.EstadoSeguimiento _ultimoEstadoSeguimiento = RadioAficionado.Dominio.Satelites.EstadoSeguimiento.Inactivo;
+    private long _ultimoEnvioSeguimiento;
     private readonly ConfiguracionRemoto _configuracion;
+    private readonly ResolutorClaveRelay _resolutorClave;
+    private string _claveApi = string.Empty;
+
+    /// <summary>True si el tunel hacia la Web esta establecido (para las comprobaciones de salud).</summary>
+    public bool EstaConectado => _conexion?.State == HubConnectionState.Connected;
+
+    /// <summary>True si la conexion remota esta habilitada en la configuracion.</summary>
+    public bool EstaHabilitado => _configuracion.Habilitado;
     private readonly ILogger<ClienteRelaySignalR> _logger;
     private HubConnection? _conexion;
     private bool _desechado;
@@ -48,8 +62,20 @@ public sealed class ClienteRelaySignalR : IHostedService, IAsyncDisposable
         IOptions<ConfiguracionRemoto> opciones,
         ILogger<ClienteRelaySignalR> logger,
         IServicioWaterfall? servicioWaterfall = null,
-        IRegistroDecodificadores? registroDecodificadores = null)
+        IRegistroDecodificadores? registroDecodificadores = null,
+        ServicioComandosRemotosRig? comandos = null,
+        IAlmacenCredenciales? almacenCredenciales = null,
+        RadioAficionado.Dominio.Satelites.IServicioSeguimientoSatelite? seguimiento = null,
+        RadioAficionado.Dominio.Demo.IServicioModoDemo? demo = null)
     {
+        _demo = demo;
+        _seguimiento = seguimiento;
+        if (_seguimiento is not null)
+        {
+            _seguimiento.Cambiado += AlCambiarElSeguimiento;
+        }
+
+        _resolutorClave = new ResolutorClaveRelay(almacenCredenciales);
         ArgumentNullException.ThrowIfNull(controlRig);
         ArgumentNullException.ThrowIfNull(opciones);
         ArgumentNullException.ThrowIfNull(logger);
@@ -58,6 +84,7 @@ public sealed class ClienteRelaySignalR : IHostedService, IAsyncDisposable
         _servicioWaterfall = servicioWaterfall;
         _registroDecodificadores = registroDecodificadores;
         _adaptadorWebRtc = new AdaptadorWebRtcAudio(logger);
+        _comandos = comandos;
         _configuracion = opciones.Value;
         _logger = logger;
     }
@@ -80,7 +107,9 @@ public sealed class ClienteRelaySignalR : IHostedService, IAsyncDisposable
             return;
         }
 
-        if (string.IsNullOrWhiteSpace(_configuracion.ClaveApi))
+        // La clave se lee del almacen cifrado (o de la configuracion, copiandola al almacen).
+        _claveApi = await _resolutorClave.ResolverAsync(_configuracion.ClaveApi, cancellationToken).ConfigureAwait(false);
+        if (string.IsNullOrWhiteSpace(_claveApi))
         {
             _logger.LogWarning("Clave API no configurada. No se conectara al servidor remoto");
             return;
@@ -162,7 +191,7 @@ public sealed class ClienteRelaySignalR : IHostedService, IAsyncDisposable
         _conexion = new HubConnectionBuilder()
             .WithUrl(urlHub, opciones =>
             {
-                opciones.Headers.Add("X-Api-Key", _configuracion.ClaveApi);
+                opciones.Headers.Add("X-Api-Key", _claveApi);
             })
             .WithAutomaticReconnect(_intervalosReconexion)
             .Build();
@@ -191,7 +220,56 @@ public sealed class ClienteRelaySignalR : IHostedService, IAsyncDisposable
         {
             await ProcesarSenalizacionAsync(senalizacion);
         });
+
+        // La web comunica al conectarse quien es el propietario de esta estacion (los comandos de otro usuario se rechazan).
+        _conexion.On<string>("RecibirPropietario", (string usuarioId) =>
+        {
+            if (_comandos is not null && _comandos.Propietario.Establecer(usuarioId))
+            {
+                _logger.LogInformation("Propietario de la estacion establecido por la web.");
+            }
+        });
+
+        // Manejadores de otras funciones (SDR compartido) que se vuelven a registrar en cada conexion nueva.
+        List<Action<HubConnection>> extra;
+        lock (_registradoresExtra)
+        {
+            extra = _registradoresExtra.ToList();
+        }
+
+        foreach (Action<HubConnection> registrador in extra)
+        {
+            registrador(_conexion);
+        }
     }
+
+    private readonly List<Action<HubConnection>> _registradoresExtra = new();
+
+    /// <summary>
+    /// Anade manejadores de metodos del hub de tunel de otra funcion (por ejemplo el SDR compartido). Se aplican a la conexion actual y a
+    /// las que se creen despues.
+    /// </summary>
+    /// <param name="registrador">Accion que registra los manejadores en la conexion.</param>
+    public void AgregarRegistrador(Action<HubConnection> registrador)
+    {
+        ArgumentNullException.ThrowIfNull(registrador);
+        lock (_registradoresExtra)
+        {
+            _registradoresExtra.Add(registrador);
+        }
+
+        if (_conexion is not null)
+        {
+            registrador(_conexion);
+        }
+    }
+
+    /// <summary>Invoca un metodo del hub de tunel sin bloquear (se ignora si no hay conexion).</summary>
+    /// <typeparam name="T">Tipo del dato.</typeparam>
+    /// <param name="metodo">Nombre del metodo.</param>
+    /// <param name="datos">Dato a enviar.</param>
+    /// <returns>Tarea completada al enviar.</returns>
+    public Task InvocarAsync<T>(string metodo, T datos) => EnviarSinBloquearAsync(metodo, datos);
 
     /// <summary>
     /// Suscribe al evento EstadoCambiado del IControlRig para enviar
@@ -222,6 +300,18 @@ public sealed class ClienteRelaySignalR : IHostedService, IAsyncDisposable
                 _ = EnviarSinBloquearAsync("ReportarLineaEspectro", dto);
             };
             _logger.LogInformation("Suscrito al waterfall para retransmision remota");
+        }
+
+        // Cuando el PTT se libera por el limite, por un titular que se fue o por falta de latido, la web se entera enseguida.
+        if (_comandos is not null)
+        {
+            _comandos.Coordinador.PttLiberado += (object? remitente, LiberacionPtt liberacion) =>
+            {
+                if (liberacion.Motivo != MotivoLiberacionPtt.Solicitada)
+                {
+                    _ = EnviarEstadoActualDesdeLecturaAsync();
+                }
+            };
         }
 
         // Suscribir decodificadores
@@ -304,10 +394,67 @@ public sealed class ClienteRelaySignalR : IHostedService, IAsyncDisposable
     }
 
     /// <summary>
+    /// Comunica a la web el estado del seguimiento de satelites (solo lectura: azimut, elevacion y estado, nunca la ubicacion de la
+    /// estacion). Como mucho una vez por segundo salvo cambios de estado.
+    /// </summary>
+    /// <param name="remitente">Servicio de seguimiento.</param>
+    /// <param name="foto">Foto del estado.</param>
+    private void AlCambiarElSeguimiento(object? remitente, RadioAficionado.Dominio.Satelites.InstantaneaSeguimiento foto)
+    {
+        long ahora = Environment.TickCount64;
+        if (foto.Estado == _ultimoEstadoSeguimiento && ahora - _ultimoEnvioSeguimiento < 1000)
+        {
+            return;
+        }
+
+        _ultimoEstadoSeguimiento = foto.Estado;
+        _ultimoEnvioSeguimiento = ahora;
+        EstadoSeguimientoRemotoDto dto = new(
+            foto.Estado.ToString().ToLowerInvariant(),
+            foto.Satelite,
+            Math.Round(foto.Azimut, 1),
+            Math.Round(foto.Elevacion, 1),
+            Math.Round(foto.SegundosRestantes, 0),
+            Math.Round(foto.SegundosParaInicio, 0),
+            foto.SoloMostrar,
+            foto.Simulacion);
+        _ = EnviarSinBloquearAsync("ReportarEstadoSeguimiento", dto);
+    }
+
+    /// <summary>
+    /// True si hay que dejar de enviar al exterior: con el modo demo o la reproduccion activos nada sale hacia la Web salvo que el usuario
+    /// haya activado la demostracion a distancia (y entonces el estado va marcado como simulado).
+    /// </summary>
+    private bool BloqueadoPorDemo() => _demo is { EsSimulado: true, DemostracionRemotaActiva: false };
+
+    /// <summary>Envia la respuesta de rechazo en demo (unico mensaje que sale cuando la demostracion a distancia esta activa).</summary>
+    private async Task EnviarRespuestaDemoAsync(RespuestaRemotoRig respuesta)
+    {
+        if (_conexion?.State != HubConnectionState.Connected || _demo?.DemostracionRemotaActiva != true)
+        {
+            return;
+        }
+
+        try
+        {
+            await _conexion.InvokeAsync("ReportarRespuesta", respuesta);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogDebug(ex, "No se pudo enviar el rechazo de demo.");
+        }
+    }
+
+    /// <summary>
     /// Envia datos al servidor sin bloquear el hilo actual.
     /// </summary>
     private async Task EnviarSinBloquearAsync<T>(string metodo, T datos)
     {
+        if (BloqueadoPorDemo())
+        {
+            return;
+        }
+
         try
         {
             if (_conexion?.State == HubConnectionState.Connected)
@@ -342,6 +489,14 @@ public sealed class ClienteRelaySignalR : IHostedService, IAsyncDisposable
     /// <param name="comando">Comando remoto a ejecutar.</param>
     private async Task ProcesarComandoAsync(ComandoRemotoRig comando)
     {
+        if (_demo?.EsSimulado == true)
+        {
+            // Modo demo o reproduccion: ninguna orden remota llega a la radio (ni a la simulada) y la web ve la estacion como no disponible.
+            _logger.LogInformation("Comando remoto {TipoComando} ignorado: la estacion esta en modo simulado.", comando.Tipo);
+            await EnviarRespuestaDemoAsync(RespuestaRemotoRig.ErrorConCodigo(comando.Id, 409, "Estacion en modo demo: no disponible.", "estacion_en_demo"));
+            return;
+        }
+
         _logger.LogInformation(
             "Comando remoto recibido: {TipoComando} (Id: {ComandoId}, Usuario: {UsuarioId})",
             comando.Tipo,
@@ -350,28 +505,42 @@ public sealed class ClienteRelaySignalR : IHostedService, IAsyncDisposable
 
         RespuestaRemotoRig respuesta;
 
-        try
+        if (_comandos is not null)
         {
-            await EjecutarComandoEnRigAsync(comando);
-            respuesta = RespuestaRemotoRig.Exito(comando.Id);
-
-            _logger.LogInformation(
-                "Comando {ComandoId} ejecutado correctamente",
-                comando.Id);
+            // Camino normal: propietario, limite de ritmo, auditoria, validacion y arbitro de PTT.
+            respuesta = await _comandos.EjecutarAsync(comando);
         }
-        catch (Exception ex)
+        else
         {
-            respuesta = RespuestaRemotoRig.Error(comando.Id, ex.Message);
+            // Camino heredado (sin servicio de comandos): ejecucion directa sobre el control del radio.
+            try
+            {
+                await EjecutarComandoEnRigAsync(comando);
+                respuesta = RespuestaRemotoRig.Exito(comando.Id);
 
-            _logger.LogError(
-                ex,
-                "Error al ejecutar comando {ComandoId} de tipo {TipoComando}",
-                comando.Id,
-                comando.Tipo);
+                _logger.LogInformation(
+                    "Comando {ComandoId} ejecutado correctamente",
+                    comando.Id);
+            }
+            catch (Exception ex)
+            {
+                respuesta = RespuestaRemotoRig.Error(comando.Id, ex.Message);
+
+                _logger.LogError(
+                    ex,
+                    "Error al ejecutar comando {ComandoId} de tipo {TipoComando}",
+                    comando.Id,
+                    comando.Tipo);
+            }
         }
 
         await EnviarRespuestaAsync(respuesta);
-        await EnviarEstadoActualDesdeLecturaAsync();
+
+        // El latido del PTT es muy frecuente: no se lee el estado del radio por cada uno.
+        if (comando.Tipo != TipoComandoRig.LatidoPtt)
+        {
+            await EnviarEstadoActualDesdeLecturaAsync();
+        }
     }
 
     /// <summary>
@@ -447,7 +616,7 @@ public sealed class ClienteRelaySignalR : IHostedService, IAsyncDisposable
     /// <param name="respuesta">Respuesta a enviar.</param>
     private async Task EnviarRespuestaAsync(RespuestaRemotoRig respuesta)
     {
-        if (_conexion?.State != HubConnectionState.Connected)
+        if (_conexion?.State != HubConnectionState.Connected || BloqueadoPorDemo())
         {
             _logger.LogWarning("No se puede enviar respuesta: conexion no establecida");
             return;
@@ -502,9 +671,15 @@ public sealed class ClienteRelaySignalR : IHostedService, IAsyncDisposable
     /// <param name="estadoRemoto">Estado remoto a enviar.</param>
     private async Task EnviarEstadoRemotoAsync(EstadoRigRemotoDto estadoRemoto)
     {
-        if (_conexion?.State != HubConnectionState.Connected)
+        if (_conexion?.State != HubConnectionState.Connected || BloqueadoPorDemo())
         {
             return;
+        }
+
+        if (_demo?.EsSimulado == true)
+        {
+            // Demostracion a distancia activada por el usuario: el estado sale siempre marcado como simulado.
+            estadoRemoto = estadoRemoto with { Simulado = true };
         }
 
         try
@@ -553,6 +728,8 @@ public sealed class ClienteRelaySignalR : IHostedService, IAsyncDisposable
     /// </summary>
     private Task OnConexionCerrada(Exception? excepcion)
     {
+        _ = LiberarPttRemotoSinFallarAsync();
+
         if (excepcion is not null)
         {
             _logger.LogError(excepcion, "Conexion remota cerrada por error");
@@ -566,10 +743,32 @@ public sealed class ClienteRelaySignalR : IHostedService, IAsyncDisposable
     }
 
     /// <summary>
+    /// Si se cae el tunel con la web, ningun cliente remoto puede seguir transmitiendo: se libera su PTT.
+    /// </summary>
+    private async Task LiberarPttRemotoSinFallarAsync()
+    {
+        if (_comandos is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await _comandos.AlPerderElTunelAsync();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "No se pudo liberar el PTT remoto al perderse el tunel con la web");
+        }
+    }
+
+    /// <summary>
     /// Callback cuando se inicia un intento de reconexion.
     /// </summary>
     private Task OnReconectando(Exception? excepcion)
     {
+        _ = LiberarPttRemotoSinFallarAsync();
+
         _logger.LogWarning(
             excepcion,
             "Intentando reconectar al servidor remoto {UrlServidor}",

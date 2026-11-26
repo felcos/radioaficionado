@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Emg_Accion_activar_canal" xml:space="preserve"><value>Turn it on in Settings.</value></data>
+  <data name="Emg_Accion_activar_transmision_packet" xml:space="preserve"><value>Turn on transmission and accept the legal notice in Packet and APRS.</value></data>
+  <data name="Emg_Accion_conectar_tnc" xml:space="preserve"><value>Connect the TNC in Packet and APRS.</value></data>
+  <data name="Emg_Accion_configurar_destino_aprs" xml:space="preserve"><value>Enter the recipient in Settings.</value></data>
+  <data name="Emg_Accion_configurar_destinos_winlink" xml:space="preserve"><value>Enter recipients in Settings.</value></data>
+  <data name="Emg_Accion_esperar_o_reintentar" xml:space="preserve"><value>Wait or retry in a few seconds.</value></data>
+  <data name="Emg_Accion_reanudar_canal" xml:space="preserve"><value>Press "Resume channel" when ready.</value></data>
+  <data name="Emg_Accion_reintentar_mas_tarde" xml:space="preserve"><value>Try again later.</value></data>
+  <data name="Emg_Accion_revisar_modulo_packet" xml:space="preserve"><value>Check the Packet and APRS module.</value></data>
+  <data name="Emg_Accion_revisar_modulo_winlink" xml:space="preserve"><value>Check the Winlink module.</value></data>
+  <data name="Emg_Ajustes_Autoguardado" xml:space="preserve"><value>Seconds between draft autosaves</value></data>
+  <data name="Emg_Ajustes_Backup" xml:space="preserve"><value>Include emergency data in the backup (the encryption key is stored separately)</value></data>
+  <data name="Emg_Ajustes_Caducidad" xml:space="preserve"><value>Hours each PIN stays valid</value></data>
+  <data name="Emg_Ajustes_Canales" xml:space="preserve"><value>Automatic channels</value></data>
+  <data name="Emg_Ajustes_CanalesAyuda" xml:space="preserve"><value>Off by default. Winlink only places the message in the mailbox queue (you start the Winlink session); APRS sends a 67-character summary and requires packet transmission to be turned on.</value></data>
+  <data name="Emg_Ajustes_Cifrar" xml:space="preserve"><value>Encrypt messages and logs at rest (local storage only; what goes out by radio is not encrypted)</value></data>
+  <data name="Emg_Ajustes_Datos" xml:space="preserve"><value>Data and protection</value></data>
+  <data name="Emg_Ajustes_DestinoAprs" xml:space="preserve"><value>APRS recipient (call sign with SSID)</value></data>
+  <data name="Emg_Ajustes_DestinosWinlink" xml:space="preserve"><value>Winlink recipients (separated by semicolons)</value></data>
+  <data name="Emg_Ajustes_Guardado" xml:space="preserve"><value>Settings saved.</value></data>
+  <data name="Emg_Ajustes_Guardar" xml:space="preserve"><value>Save settings</value></data>
+  <data name="Emg_Ajustes_Incidente" xml:space="preserve"><value>Default incident when there is no session</value></data>
+  <data name="Emg_Ajustes_Logbook" xml:space="preserve"><value>Propose check-ins as logbook contacts (to confirm or dismiss)</value></data>
+  <data name="Emg_Ajustes_ModoEmergencia" xml:space="preserve"><value>Emergency mode</value></data>
+  <data name="Emg_Ajustes_Pantalla" xml:space="preserve"><value>Keep the screen on if the browser allows it</value></data>
+  <data name="Emg_Ajustes_Red" xml:space="preserve"><value>Access from other devices on the local network</value></data>
+  <data name="Emg_Ajustes_RedActivar" xml:space="preserve"><value>Allow PIN access from the local network</value></data>
+  <data name="Emg_Ajustes_RedAyuda" xml:space="preserve"><value>Off by default. A tablet with a PIN only sees the emergency screens (never radio control, PTT, settings or the Winlink mailbox). The connection is HTTP on the local network unless you configure HTTPS: do not use this access on networks you do not control.</value></data>
+  <data name="Emg_Ajustes_Retencion" xml:space="preserve"><value>Days until the retention notice (it only warns, it never deletes by itself)</value></data>
+  <data name="Emg_Ajustes_SoloLocal" xml:space="preserve"><value>Settings, devices and purging can only be managed from the station’s own computer.</value></data>
+  <data name="Emg_Ajustes_Suspender" xml:space="preserve"><value>Suspend secondary tasks (DX cluster, web sync and online confirmations)</value></data>
+  <data name="Emg_Ajustes_Tema" xml:space="preserve"><value>Emergency mode theme</value></data>
+  <data name="Emg_AvisoOficial_Texto" xml:space="preserve"><value>This tool does not replace official procedures or civil protection warnings. Use it as a support, not as your only means.</value></data>
+  <data name="Emg_AvisoOficial_Titulo" xml:space="preserve"><value>Notice:</value></data>
+  <data name="Emg_Aviso_Aceptar" xml:space="preserve"><value>I have read the notice and accept it</value></data>
+  <data name="Emg_Aviso_Cancelar" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Emg_Aviso_Datos" xml:space="preserve"><value>Emergency data may be personal (health, location of people): it is handled according to your country’s regulations. This application informs and allows retention and purging, but the responsibility is yours. Third-party traffic over radio also has its own rules.</value></data>
+  <data name="Emg_Aviso_SinCifrarAire" xml:space="preserve"><value>What is transmitted over radio is not encrypted: amateur radio does not allow hiding the meaning of messages. Encryption only protects what is stored on this computer.</value></data>
+  <data name="Emg_Aviso_Titulo" xml:space="preserve"><value>Before using emergency mode</value></data>
+  <data name="Emg_Btn_Cancelar" xml:space="preserve"><value>Cancel message</value></data>
+  <data name="Emg_Btn_Descartar" xml:space="preserve"><value>Discard</value></data>
+  <data name="Emg_Btn_GuardarBorrador" xml:space="preserve"><value>Save draft</value></data>
+  <data name="Emg_Btn_Listo" xml:space="preserve"><value>Mark ready to send</value></data>
+  <data name="Emg_Btn_Reabrir" xml:space="preserve"><value>Back to draft</value></data>
+  <data name="Emg_Btn_Reintentar" xml:space="preserve"><value>Retry sending</value></data>
+  <data name="Emg_Campo_Elegir" xml:space="preserve"><value>— choose —</value></data>
+  <data name="Emg_Campo_campo_desconocido" xml:space="preserve"><value>unknown field</value></data>
+  <data name="Emg_Campo_demasiado_largo" xml:space="preserve"><value>too long</value></data>
+  <data name="Emg_Campo_formato_casilla" xml:space="preserve"><value>invalid value</value></data>
+  <data name="Emg_Campo_formato_fecha" xml:space="preserve"><value>invalid date (YYYY-MM-DD)</value></data>
+  <data name="Emg_Campo_formato_fechahora" xml:space="preserve"><value>invalid date and time</value></data>
+  <data name="Emg_Campo_formato_hora" xml:space="preserve"><value>invalid time (HH:MM)</value></data>
+  <data name="Emg_Campo_formato_indicativo" xml:space="preserve"><value>invalid call sign</value></data>
+  <data name="Emg_Campo_formato_numero" xml:space="preserve"><value>not a number</value></data>
+  <data name="Emg_Campo_formato_telefono" xml:space="preserve"><value>invalid phone number</value></data>
+  <data name="Emg_Campo_fuera_de_rango" xml:space="preserve"><value>out of range</value></data>
+  <data name="Emg_Campo_obligatorio" xml:space="preserve"><value>required</value></data>
+  <data name="Emg_Campo_opcion_invalida" xml:space="preserve"><value>invalid option</value></data>
+  <data name="Emg_Canal_Desactivado" xml:space="preserve"><value>turned off</value></data>
+  <data name="Emg_Canal_Disponible" xml:space="preserve"><value>available</value></data>
+  <data name="Emg_Canal_NoDisponible" xml:space="preserve"><value>not available</value></data>
+  <data name="Emg_Canal_Pausado" xml:space="preserve"><value>paused after failures</value></data>
+  <data name="Emg_Canal_Reanudar" xml:space="preserve"><value>Resume channel</value></data>
+  <data name="Emg_Canal_TipoAutomatico" xml:space="preserve"><value>automatic: the queue uses it by itself</value></data>
+  <data name="Emg_Canal_TipoManual" xml:space="preserve"><value>manual: only offered</value></data>
+  <data name="Emg_Canal_aprs" xml:space="preserve"><value>APRS over radio</value></data>
+  <data name="Emg_Canal_fichero" xml:space="preserve"><value>File or USB drive</value></data>
+  <data name="Emg_Canal_impresion" xml:space="preserve"><value>Print</value></data>
+  <data name="Emg_Canal_voz" xml:space="preserve"><value>Voice reading</value></data>
+  <data name="Emg_Canal_winlink" xml:space="preserve"><value>Winlink</value></data>
+  <data name="Emg_Canales_Ayuda" xml:space="preserve"><value>Winlink and APRS are off by default. A failing channel does not block the others and no message is ever lost.</value></data>
+  <data name="Emg_Canales_Titulo" xml:space="preserve"><value>Channel status</value></data>
+  <data name="Emg_Cargando" xml:space="preserve"><value>Loading…</value></data>
+  <data name="Emg_Causa_canal_con_error" xml:space="preserve"><value>The channel returned an error when queried.</value></data>
+  <data name="Emg_Causa_canal_desactivado" xml:space="preserve"><value>The channel is turned off in the settings.</value></data>
+  <data name="Emg_Causa_canal_pausado" xml:space="preserve"><value>The queue paused it after several failures in a row.</value></data>
+  <data name="Emg_Causa_limite_de_tasa" xml:space="preserve"><value>The per-minute transmission limit was reached.</value></data>
+  <data name="Emg_Causa_packet_no_disponible" xml:space="preserve"><value>The packet module is not available.</value></data>
+  <data name="Emg_Causa_radio_ocupada" xml:space="preserve"><value>The radio is busy with another function.</value></data>
+  <data name="Emg_Causa_sin_destino_aprs" xml:space="preserve"><value>No APRS recipient is configured.</value></data>
+  <data name="Emg_Causa_sin_destinos" xml:space="preserve"><value>No Winlink recipients are configured.</value></data>
+  <data name="Emg_Causa_tnc_sin_enlace" xml:space="preserve"><value>There is no link with the TNC.</value></data>
+  <data name="Emg_Causa_transmision_desactivada" xml:space="preserve"><value>Radio transmission is turned off.</value></data>
+  <data name="Emg_Causa_winlink_no_disponible" xml:space="preserve"><value>The Winlink module is not available.</value></data>
+  <data name="Emg_CheckIn_Actualizado" xml:space="preserve"><value>{0} was already in the session: its record was updated and the time history is kept.</value></data>
+  <data name="Emg_CheckIn_Btn" xml:space="preserve"><value>Register check-in</value></data>
+  <data name="Emg_CheckIn_Estado" xml:space="preserve"><value>Status</value></data>
+  <data name="Emg_CheckIn_Indicativo" xml:space="preserve"><value>Call sign</value></data>
+  <data name="Emg_CheckIn_Lugar" xml:space="preserve"><value>Location</value></data>
+  <data name="Emg_CheckIn_Nombre" xml:space="preserve"><value>Name</value></data>
+  <data name="Emg_CheckIn_Notas" xml:space="preserve"><value>Notes</value></data>
+  <data name="Emg_CheckIn_Registrado" xml:space="preserve"><value>Check-in registered: {0}</value></data>
+  <data name="Emg_CheckIn_Titulo" xml:space="preserve"><value>Check-ins</value></data>
+  <data name="Emg_CheckIn_TraeTrafico" xml:space="preserve"><value>Has traffic</value></data>
+  <data name="Emg_CheckIn_Vacio" xml:space="preserve"><value>There are no check-ins in this session yet.</value></data>
+  <data name="Emg_CheckIn_Veces" xml:space="preserve"><value>records: {0}</value></data>
+  <data name="Emg_Clave_Ayuda" xml:space="preserve"><value>Without the key, encrypted data in backups cannot be read. Keep a copy outside this computer; it is the same key the Winlink mailbox uses.</value></data>
+  <data name="Emg_Clave_Exportada" xml:space="preserve"><value>Key exported: keep it outside this computer.</value></data>
+  <data name="Emg_Clave_Exportar" xml:space="preserve"><value>Export key</value></data>
+  <data name="Emg_Clave_Fichero" xml:space="preserve"><value>Key copy (import only)</value></data>
+  <data name="Emg_Clave_Frase" xml:space="preserve"><value>Passphrase (8 characters minimum)</value></data>
+  <data name="Emg_Clave_Importada" xml:space="preserve"><value>Key imported.</value></data>
+  <data name="Emg_Clave_Importar" xml:space="preserve"><value>Import key</value></data>
+  <data name="Emg_Clave_SinFichero" xml:space="preserve"><value>Pick the key copy first.</value></data>
+  <data name="Emg_Clave_Titulo" xml:space="preserve"><value>Local encryption key</value></data>
+  <data name="Emg_Cola_Titulo" xml:space="preserve"><value>Messages and queue</value></data>
+  <data name="Emg_ConfirmadoOperador" xml:space="preserve"><value>(delivery confirmed by the operator)</value></data>
+  <data name="Emg_Dispositivos_Caduca" xml:space="preserve"><value>expires {0}</value></data>
+  <data name="Emg_Dispositivos_Caducado" xml:space="preserve"><value>expired</value></data>
+  <data name="Emg_Dispositivos_Crear" xml:space="preserve"><value>Create device and PIN</value></data>
+  <data name="Emg_Dispositivos_Nombre" xml:space="preserve"><value>Device name</value></data>
+  <data name="Emg_Dispositivos_PinUnaVez" xml:space="preserve"><value>Write this PIN down now: it is shown only once and cannot be recovered (only a fingerprint is stored).</value></data>
+  <data name="Emg_Dispositivos_Revocado" xml:space="preserve"><value>revoked</value></data>
+  <data name="Emg_Dispositivos_Revocar" xml:space="preserve"><value>Revoke</value></data>
+  <data name="Emg_Dispositivos_Titulo" xml:space="preserve"><value>Authorised devices</value></data>
+  <data name="Emg_Dispositivos_Vacio" xml:space="preserve"><value>There are no authorised devices.</value></data>
+  <data name="Emg_Dispositivos_Vigente" xml:space="preserve"><value>valid</value></data>
+  <data name="Emg_Editor_Titulo" xml:space="preserve"><value>Message</value></data>
+  <data name="Emg_Editor_Vacio" xml:space="preserve"><value>Pick a form or open a message from the list.</value></data>
+  <data name="Emg_Ejercicio_Activar" xml:space="preserve"><value>Turn on exercise mode</value></data>
+  <data name="Emg_Ejercicio_Banner" xml:space="preserve"><value>EXERCISE: everything you create is marked as an exercise and never goes out through a real channel without your explicit confirmation.</value></data>
+  <data name="Emg_Ejercicio_ConfirmarReal" xml:space="preserve"><value>This message is an EXERCISE. Do you confirm it may go out through {0}, a real channel?</value></data>
+  <data name="Emg_Ejercicio_Desactivar" xml:space="preserve"><value>Turn off exercise mode</value></data>
+  <data name="Emg_Ejercicio_Marca" xml:space="preserve"><value>[EXERCISE]</value></data>
+  <data name="Emg_Ejercicio_PermitirReal" xml:space="preserve"><value>Allow the real sending of this exercise through {0}</value></data>
+  <data name="Emg_Ejercicio_RealConfirmado" xml:space="preserve"><value>Confirmed: the queue may send this exercise through that real channel.</value></data>
+  <data name="Emg_Entrega_Aceptada" xml:space="preserve"><value>accepted by the channel</value></data>
+  <data name="Emg_Entrega_Confirmada" xml:space="preserve"><value>delivery confirmed</value></data>
+  <data name="Emg_Entrega_EjercicioConfirmado" xml:space="preserve"><value>real exercise sending confirmed</value></data>
+  <data name="Emg_Entrega_Fallo" xml:space="preserve"><value>failure</value></data>
+  <data name="Emg_Entrega_Preparada" xml:space="preserve"><value>manual output prepared</value></data>
+  <data name="Emg_Entrega_Reinicio" xml:space="preserve"><value>retries reset</value></data>
+  <data name="Emg_Entregas_Titulo" xml:space="preserve"><value>Delivery history</value></data>
+  <data name="Emg_Err_acceso_red_desactivado" xml:space="preserve"><value>Network access is turned off.</value></data>
+  <data name="Emg_Err_aviso_no_aceptado" xml:space="preserve"><value>Accept the usage notice first.</value></data>
+  <data name="Emg_Err_campos_invalidos" xml:space="preserve"><value>There are invalid fields:</value></data>
+  <data name="Emg_Err_campos_obligatorios" xml:space="preserve"><value>Required fields are missing:</value></data>
+  <data name="Emg_Err_canal_desconocido" xml:space="preserve"><value>Unknown channel.</value></data>
+  <data name="Emg_Err_canal_fallo" xml:space="preserve"><value>The channel could not complete the operation.</value></data>
+  <data name="Emg_Err_canal_no_manual" xml:space="preserve"><value>Only manual channels allow that action.</value></data>
+  <data name="Emg_Err_confirmacion_innecesaria" xml:space="preserve"><value>That message does not need confirmation.</value></data>
+  <data name="Emg_Err_contenido_ilegible" xml:space="preserve"><value>The content cannot be read: the encryption key is missing. Import its copy in Settings.</value></data>
+  <data name="Emg_Err_copia_invalida" xml:space="preserve"><value>The key copy is not valid.</value></data>
+  <data name="Emg_Err_datos_invalidos" xml:space="preserve"><value>The contact data are not valid.</value></data>
+  <data name="Emg_Err_definicion_invalida" xml:space="preserve"><value>The form definition is not valid.</value></data>
+  <data name="Emg_Err_demasiados_dispositivos" xml:space="preserve"><value>There are too many authorised devices: revoke some.</value></data>
+  <data name="Emg_Err_demasiados_intentos" xml:space="preserve"><value>Too many attempts: wait before trying again.</value></data>
+  <data name="Emg_Err_descripcion_obligatoria" xml:space="preserve"><value>The description is required.</value></data>
+  <data name="Emg_Err_estado_invalido" xml:space="preserve"><value>The message is not in a state that allows that action.</value></data>
+  <data name="Emg_Err_formulario_de_fabrica" xml:space="preserve"><value>A built-in form cannot be replaced: adapt it as your own copy.</value></data>
+  <data name="Emg_Err_formulario_no_encontrado" xml:space="preserve"><value>Form not found.</value></data>
+  <data name="Emg_Err_frase_incorrecta" xml:space="preserve"><value>The passphrase is wrong or the copy is damaged.</value></data>
+  <data name="Emg_Err_frase_invalida" xml:space="preserve"><value>The passphrase needs at least 8 characters.</value></data>
+  <data name="Emg_Err_frecuencia_invalida" xml:space="preserve"><value>The session frequency is not understood: write it as 145.500 MHz.</value></data>
+  <data name="Emg_Err_generico" xml:space="preserve"><value>The operation could not be completed.</value></data>
+  <data name="Emg_Err_identificador_invalido" xml:space="preserve"><value>The message identifier is not valid.</value></data>
+  <data name="Emg_Err_indicativo_invalido" xml:space="preserve"><value>The call sign is not valid.</value></data>
+  <data name="Emg_Err_logbook_no_disponible" xml:space="preserve"><value>The logbook is not available.</value></data>
+  <data name="Emg_Err_modo_invalido" xml:space="preserve"><value>The session mode is not a mode known to the logbook.</value></data>
+  <data name="Emg_Err_modulo_no_disponible" xml:space="preserve"><value>The emergency module is not available.</value></data>
+  <data name="Emg_Err_no_autorizado" xml:space="preserve"><value>Not authorised.</value></data>
+  <data name="Emg_Err_no_encontrado" xml:space="preserve"><value>Not found.</value></data>
+  <data name="Emg_Err_nombre_invalido" xml:space="preserve"><value>The name is required.</value></data>
+  <data name="Emg_Err_opcion_desactivada" xml:space="preserve"><value>Turn the option on in Settings first.</value></data>
+  <data name="Emg_Err_origen_no_permitido" xml:space="preserve"><value>Origin not allowed.</value></data>
+  <data name="Emg_Err_paquete_danado" xml:space="preserve"><value>The package is damaged or was modified: nothing was imported.</value></data>
+  <data name="Emg_Err_paquete_demasiado_grande" xml:space="preserve"><value>The package exceeds the maximum size (5 MB).</value></data>
+  <data name="Emg_Err_paquete_invalido" xml:space="preserve"><value>The file is not a valid package of this system.</value></data>
+  <data name="Emg_Err_pin_invalido" xml:space="preserve"><value>PIN not valid or expired.</value></data>
+  <data name="Emg_Err_recuento_distinto" xml:space="preserve"><value>The count changed since you saw it: recalculate and confirm again.</value></data>
+  <data name="Emg_Err_ruta_no_permitida" xml:space="preserve"><value>Route not allowed.</value></data>
+  <data name="Emg_Err_sesion_abierta" xml:space="preserve"><value>A net session is already open: close it before opening another.</value></data>
+  <data name="Emg_Err_sesion_cerrada" xml:space="preserve"><value>The session is closed.</value></data>
+  <data name="Emg_Err_sesion_no_encontrada" xml:space="preserve"><value>Session not found.</value></data>
+  <data name="Emg_Err_sin_indicativo_propio" xml:space="preserve"><value>Set your call sign first.</value></data>
+  <data name="Emg_Err_solo_local" xml:space="preserve"><value>This can only be done from the station’s own computer.</value></data>
+  <data name="Emg_Estado_Borrador" xml:space="preserve"><value>Draft</value></data>
+  <data name="Emg_Estado_Cancelado" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Emg_Estado_EnEspera" xml:space="preserve"><value>Standing by</value></data>
+  <data name="Emg_Estado_Entregado" xml:space="preserve"><value>Delivered</value></data>
+  <data name="Emg_Estado_Enviando" xml:space="preserve"><value>Sending</value></data>
+  <data name="Emg_Estado_Fallido" xml:space="preserve"><value>Failed</value></data>
+  <data name="Emg_Estado_Ok" xml:space="preserve"><value>All well</value></data>
+  <data name="Emg_Estado_Otro" xml:space="preserve"><value>Other</value></data>
+  <data name="Emg_Estado_Pendiente" xml:space="preserve"><value>Pending</value></data>
+  <data name="Emg_Estado_Prioridad" xml:space="preserve"><value>Priority</value></data>
+  <data name="Emg_Estado_Recibido" xml:space="preserve"><value>Received</value></data>
+  <data name="Emg_Exportar_AvisoPersonales" xml:space="preserve"><value>Warning: what you export may contain personal data (names, places, health condition). The file is NOT encrypted: handle it according to your country’s regulations.</value></data>
+  <data name="Emg_Exportar_Ayuda" xml:space="preserve"><value>Open formats: JSON (re-importable), CSV of messages and of the net, and a printable HTML sheet.</value></data>
+  <data name="Emg_Exportar_Confirmar" xml:space="preserve"><value>The exported file may contain personal data and is not encrypted. Continue?</value></data>
+  <data name="Emg_Exportar_Csv" xml:space="preserve"><value>Messages CSV</value></data>
+  <data name="Emg_Exportar_CsvRed" xml:space="preserve"><value>Net log CSV</value></data>
+  <data name="Emg_Exportar_Html" xml:space="preserve"><value>Printable sheet</value></data>
+  <data name="Emg_Exportar_Json" xml:space="preserve"><value>JSON package</value></data>
+  <data name="Emg_Exportar_Sesion" xml:space="preserve"><value>Session</value></data>
+  <data name="Emg_Exportar_SinSesiones" xml:space="preserve"><value>There are no net sessions to export. Open one in the Net tab.</value></data>
+  <data name="Emg_Exportar_Titulo" xml:space="preserve"><value>Export a session</value></data>
+  <data name="Emg_Filtro_Estado" xml:space="preserve"><value>Status</value></data>
+  <data name="Emg_Filtro_Sentido" xml:space="preserve"><value>Direction</value></data>
+  <data name="Emg_Filtro_Todos" xml:space="preserve"><value>All</value></data>
+  <data name="Emg_Formulario_Fuente" xml:space="preserve"><value>Source: {0}</value></data>
+  <data name="Emg_Formulario_Propio" xml:space="preserve"><value>custom</value></data>
+  <data name="Emg_Formularios_Ayuda" xml:space="preserve"><value>Pick a form to start a message. It saves by itself while you type and gets a number when first saved.</value></data>
+  <data name="Emg_Formularios_Titulo" xml:space="preserve"><value>Forms</value></data>
+  <data name="Emg_Formularios_Vacio" xml:space="preserve"><value>There are no forms. Restart the application to load the built-in ones again.</value></data>
+  <data name="Emg_Guardado_A" xml:space="preserve"><value>Saved at {0}</value></data>
+  <data name="Emg_Guardado_Error" xml:space="preserve"><value>The draft could not be saved</value></data>
+  <data name="Emg_Guardado_Pendiente" xml:space="preserve"><value>Unsaved changes (they save by themselves)</value></data>
+  <data name="Emg_Guardando" xml:space="preserve"><value>Saving…</value></data>
+  <data name="Emg_Ics309_Btn" xml:space="preserve"><value>Build communications log (ICS-309)</value></data>
+  <data name="Emg_Ics309_Titulo" xml:space="preserve"><value>Communications log (ICS-309)</value></data>
+  <data name="Emg_Ics309_checkin" xml:space="preserve"><value>check-in</value></data>
+  <data name="Emg_Ics309_mensaje" xml:space="preserve"><value>message</value></data>
+  <data name="Emg_Ics309_trafico" xml:space="preserve"><value>traffic</value></data>
+  <data name="Emg_Importar_Ayuda" xml:space="preserve"><value>Only JSON packages exported by this system (5 MB maximum). Nothing is duplicated and, if the package is damaged, no data is changed.</value></data>
+  <data name="Emg_Importar_Btn" xml:space="preserve"><value>Import</value></data>
+  <data name="Emg_Importar_Fichero" xml:space="preserve"><value>Package file</value></data>
+  <data name="Emg_Importar_Resultado" xml:space="preserve"><value>Imported: {0} new messages, {1} already existed and {2} new check-ins.</value></data>
+  <data name="Emg_Importar_SinFichero" xml:space="preserve"><value>Pick a file first.</value></data>
+  <data name="Emg_Importar_Titulo" xml:space="preserve"><value>Import a package</value></data>
+  <data name="Emg_Logbook_Confirmar" xml:space="preserve"><value>Log it in the logbook</value></data>
+  <data name="Emg_Logbook_Descartar" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="Emg_Logbook_Propuesta" xml:space="preserve"><value>Log the contact with {0} in the logbook ({1}, {2})?</value></data>
+  <data name="Emg_Logbook_Registrado" xml:space="preserve"><value>Contact logged in the logbook.</value></data>
+  <data name="Emg_Manual_Ayuda" xml:space="preserve"><value>File, print and voice reading send nothing by themselves: the message only becomes delivered when you confirm it.</value></data>
+  <data name="Emg_Manual_CanalEntrega" xml:space="preserve"><value>Channel it was delivered through</value></data>
+  <data name="Emg_Manual_Confirmado" xml:space="preserve"><value>Delivery confirmed by the operator.</value></data>
+  <data name="Emg_Manual_Confirmar" xml:space="preserve"><value>Confirm I delivered it</value></data>
+  <data name="Emg_Manual_FicheroListo" xml:space="preserve"><value>Package downloaded: copy it to the media you will use.</value></data>
+  <data name="Emg_Manual_ImpresionAbierta" xml:space="preserve"><value>The sheet opened in another tab: print it from there.</value></data>
+  <data name="Emg_Manual_Preparar_fichero" xml:space="preserve"><value>Prepare file package</value></data>
+  <data name="Emg_Manual_Preparar_impresion" xml:space="preserve"><value>Prepare printable sheet</value></data>
+  <data name="Emg_Manual_Preparar_voz" xml:space="preserve"><value>Prepare voice reading</value></data>
+  <data name="Emg_Manual_Titulo" xml:space="preserve"><value>Manual output</value></data>
+  <data name="Emg_Mensaje_EnCola" xml:space="preserve"><value>Message {0} ready: it stays in the queue until a channel is available.</value></data>
+  <data name="Emg_Mensajes_Vacio" xml:space="preserve"><value>There are no messages yet. Pick a form to create the first one.</value></data>
+  <data name="Emg_Modo_Activado" xml:space="preserve"><value>Emergency mode turned on.</value></data>
+  <data name="Emg_Modo_Activar" xml:space="preserve"><value>Turn on emergency mode</value></data>
+  <data name="Emg_Modo_BannerActivo" xml:space="preserve"><value>EMERGENCY MODE ACTIVE: simplified screen, high contrast and secondary tasks suspended. The message queue, autosave and channels keep working.</value></data>
+  <data name="Emg_Modo_Desactivado" xml:space="preserve"><value>Emergency mode turned off: the previous settings were restored.</value></data>
+  <data name="Emg_Modo_Desactivar" xml:space="preserve"><value>Turn off emergency mode</value></data>
+  <data name="Emg_Modo_PantallaNoDisponible" xml:space="preserve"><value>The browser does not allow keeping the screen on here (HTTPS or localhost is required). The mode works anyway.</value></data>
+  <data name="Emg_Modulo_NoDisponible" xml:space="preserve"><value>The emergency module is not available (its database could not be opened). The rest of the application works normally; check the log.</value></data>
+  <data name="Emg_Motivo_destinatario_invalido" xml:space="preserve"><value>invalid recipient</value></data>
+  <data name="Emg_Motivo_entrega_fallida" xml:space="preserve"><value>the channel reported a failure</value></data>
+  <data name="Emg_Motivo_excepcion_canal" xml:space="preserve"><value>unexpected channel error</value></data>
+  <data name="Emg_Motivo_fallo_canal" xml:space="preserve"><value>channel failure</value></data>
+  <data name="Emg_Motivo_no_encolado" xml:space="preserve"><value>could not be placed in the Winlink queue</value></data>
+  <data name="Emg_Motivo_no_transmitido" xml:space="preserve"><value>could not be transmitted (check packet transmission)</value></data>
+  <data name="Emg_Motivo_operador" xml:space="preserve"><value>confirmed by the operator</value></data>
+  <data name="Emg_Motivo_packet_no_disponible" xml:space="preserve"><value>packet not available</value></data>
+  <data name="Emg_Motivo_referencia_desconocida" xml:space="preserve"><value>the channel does not recognise the message</value></data>
+  <data name="Emg_Motivo_referencia_perdida" xml:space="preserve"><value>the channel reference was lost</value></data>
+  <data name="Emg_Motivo_sin_destino_aprs" xml:space="preserve"><value>no APRS recipient</value></data>
+  <data name="Emg_Motivo_sin_destinos" xml:space="preserve"><value>no recipients</value></data>
+  <data name="Emg_Motivo_texto_vacio" xml:space="preserve"><value>empty text</value></data>
+  <data name="Emg_Motivo_winlink_no_disponible" xml:space="preserve"><value>Winlink not available</value></data>
+  <data name="Emg_Nav" xml:space="preserve"><value>Emergency</value></data>
+  <data name="Emg_NoLeido" xml:space="preserve"><value>(unread)</value></data>
+  <data name="Emg_Pestanas" xml:space="preserve"><value>Emergency sections</value></data>
+  <data name="Emg_Pin_Ayuda" xml:space="preserve"><value>This device is connecting through the local network. Ask the station administrator for the PIN; it only gives access to the emergency screens and it expires.</value></data>
+  <data name="Emg_Pin_Entrar" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Emg_Pin_Etiqueta" xml:space="preserve"><value>PIN</value></data>
+  <data name="Emg_Pin_Titulo" xml:space="preserve"><value>Sign in with PIN</value></data>
+  <data name="Emg_Red_Abierta" xml:space="preserve"><value>Open session: {0}</value></data>
+  <data name="Emg_Red_AbiertaEtiqueta" xml:space="preserve"><value>open</value></data>
+  <data name="Emg_Red_Abierta_Ok" xml:space="preserve"><value>Net session opened.</value></data>
+  <data name="Emg_Red_Abrir" xml:space="preserve"><value>Open a net session</value></data>
+  <data name="Emg_Red_AbrirAyuda" xml:space="preserve"><value>A session groups the check-ins, traffic and messages of a net. Messages share numbering within the incident.</value></data>
+  <data name="Emg_Red_BtnAbrir" xml:space="preserve"><value>Open session</value></data>
+  <data name="Emg_Red_BtnCerrar" xml:space="preserve"><value>Close session</value></data>
+  <data name="Emg_Red_Canal" xml:space="preserve"><value>Frequency or channel</value></data>
+  <data name="Emg_Red_Cerrada" xml:space="preserve"><value>Session closed: {0} stations and {1} messages.</value></data>
+  <data name="Emg_Red_ConfirmarCerrar" xml:space="preserve"><value>Close the net session? The end time will be recorded.</value></data>
+  <data name="Emg_Red_Control" xml:space="preserve"><value>Net control station</value></data>
+  <data name="Emg_Red_Incidente" xml:space="preserve"><value>Incident (empty: the net name)</value></data>
+  <data name="Emg_Red_Modo" xml:space="preserve"><value>Mode</value></data>
+  <data name="Emg_Red_Nombre" xml:space="preserve"><value>Net name</value></data>
+  <data name="Emg_Red_SinSesion" xml:space="preserve"><value>No net session open</value></data>
+  <data name="Emg_Responder_Ayuda" xml:space="preserve"><value>To reply, create a new message with the appropriate form.</value></data>
+  <data name="Emg_Retencion_Alcance" xml:space="preserve"><value>What to purge</value></data>
+  <data name="Emg_Retencion_Antes" xml:space="preserve"><value>Only what is older than (optional)</value></data>
+  <data name="Emg_Retencion_Aviso" xml:space="preserve"><value>Retention: {0} closed incident(s) exceed the configured period ({1}). Export and purge if appropriate; nothing is deleted by itself.</value></data>
+  <data name="Emg_Retencion_Ayuda" xml:space="preserve"><value>Export before purging. The count is shown and must be confirmed; pending messages and open sessions are never deleted.</value></data>
+  <data name="Emg_Retencion_Confirmar" xml:space="preserve"><value>{0} items will be permanently deleted. Have you exported what you need? Confirm the purge?</value></data>
+  <data name="Emg_Retencion_Contar" xml:space="preserve"><value>Calculate count</value></data>
+  <data name="Emg_Retencion_Purgado" xml:space="preserve"><value>Purge done: {0} items deleted.</value></data>
+  <data name="Emg_Retencion_Purgar" xml:space="preserve"><value>Purge (with confirmation)</value></data>
+  <data name="Emg_Retencion_Recuento" xml:space="preserve"><value>Would be deleted: {0} messages, {1} sessions, {2} check-ins and {3} notes.</value></data>
+  <data name="Emg_Retencion_SoloEjercicio" xml:space="preserve"><value>Exercise data only</value></data>
+  <data name="Emg_Retencion_SoloReal" xml:space="preserve"><value>Real data only</value></data>
+  <data name="Emg_Retencion_Titulo" xml:space="preserve"><value>Retention and purge</value></data>
+  <data name="Emg_Retencion_Todo" xml:space="preserve"><value>Everything closed (real and exercise)</value></data>
+  <data name="Emg_Sentido_Entrante" xml:space="preserve"><value>Incoming</value></data>
+  <data name="Emg_Sentido_Saliente" xml:space="preserve"><value>Outgoing</value></data>
+  <data name="Emg_Stats_Anotaciones" xml:space="preserve"><value>Notes: {0}</value></data>
+  <data name="Emg_Stats_ConTrafico" xml:space="preserve"><value>With traffic: {0}</value></data>
+  <data name="Emg_Stats_Duracion" xml:space="preserve"><value>Duration: {0} min</value></data>
+  <data name="Emg_Stats_Entrantes" xml:space="preserve"><value>Incoming messages: {0}</value></data>
+  <data name="Emg_Stats_Entregados" xml:space="preserve"><value>Delivered: {0}</value></data>
+  <data name="Emg_Stats_Estaciones" xml:space="preserve"><value>Stations: {0}</value></data>
+  <data name="Emg_Stats_Salientes" xml:space="preserve"><value>Outgoing messages: {0}</value></data>
+  <data name="Emg_Tab_Ajustes" xml:space="preserve"><value>Settings</value></data>
+  <data name="Emg_Tab_Canales" xml:space="preserve"><value>Channels</value></data>
+  <data name="Emg_Tab_Intercambio" xml:space="preserve"><value>Export and import</value></data>
+  <data name="Emg_Tab_Mensajes" xml:space="preserve"><value>Messages</value></data>
+  <data name="Emg_Tab_Red" xml:space="preserve"><value>Net</value></data>
+  <data name="Emg_Tema_ContrasteClaro" xml:space="preserve"><value>Light contrast</value></data>
+  <data name="Emg_Tema_ContrasteOscuro" xml:space="preserve"><value>Dark contrast</value></data>
+  <data name="Emg_Titulo" xml:space="preserve"><value>Emergency communications (EmComm)</value></data>
+  <data name="Emg_Trafico_Btn" xml:space="preserve"><value>Add traffic note</value></data>
+  <data name="Emg_Trafico_Descripcion" xml:space="preserve"><value>Traffic note</value></data>
+  <data name="Emg_Trafico_Titulo" xml:space="preserve"><value>Traffic</value></data>
+  <data name="Emg_Trafico_Vacio" xml:space="preserve"><value>There are no traffic notes yet.</value></data>
+  <data name="Emg_Voz_Titulo" xml:space="preserve"><value>Text to read out by voice</value></data>
+</root>

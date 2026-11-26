@@ -1,0 +1,179 @@
+@model RadioAficionado.Servicio.Controllers.ModeloApariencia
+@inject IStringLocalizer<RecursoApariencia> LAp
+@using RadioAficionado.Compartido.Temas
+@{
+    ViewData["Title"] = LAp["Apa_Titulo"].Value;
+    ViewData["Seccion"] = "Apariencia";
+    string temaActivo = Model.TemaActivo;
+    System.Collections.Generic.IReadOnlyList<DefinicionTema> catalogo = CatalogoTemas.Todos;
+    string cultura = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    string NombreTema(OpcionTema opcion) => opcion.Id == CatalogoTemas.IdAutomatico || opcion.Id.StartsWith(RegistroTemasPropios.Prefijo, StringComparison.Ordinal)
+        ? opcion.Nombre
+        : (L[CatalogoTemas.ObtenerPorId(opcion.Id)!.ClaveNombre].ResourceNotFound ? opcion.Nombre : L[CatalogoTemas.ObtenerPorId(opcion.Id)!.ClaveNombre].Value);
+}
+@section Estilos {
+    <link rel="stylesheet" href="~/css/apariencia.css" />
+}
+@section Scripts {
+    <script src="~/js/aparienciaPagina.js"></script>
+}
+<div class="pagina-panel acc-pagina" id="apa-raiz">
+    <div class="pagina-panel-header">
+        <h2>@LAp["Apa_Titulo"]</h2>
+    </div>
+    <div class="pagina-panel-body">
+        <p class="acc-ayuda">@LAp["Apa_Intro"]</p>
+        <p id="apa-mensaje" class="acc-estado" role="status" aria-live="polite"></p>
+
+        <!-- Tema y vista previa con deshacer -->
+        <section class="acc-seccion" aria-labelledby="apa-h-tema">
+            <h3 id="apa-h-tema">@LAp["Apa_Tema_Titulo"]</h3>
+            <p class="acc-ayuda">@LAp["Apa_Tema_Ayuda"]</p>
+            <div class="acc-fila">
+                <label for="apa-tema">@LAp["Apa_Tema_Etiqueta"]</label>
+                <select id="apa-tema" class="form-select form-select-sm" style="width:auto">
+                    @foreach (OpcionTema opcion in Model.Temas)
+                    {
+                        <option value="@opcion.Id">@NombreTema(opcion)</option>
+                    }
+                </select>
+                <button type="button" class="btn btn-sm btn-outline-light" id="apa-previsualizar">@LAp["Apa_Tema_Previsualizar"]</button>
+            </div>
+            <p class="acc-ayuda mt-2">@LAp["Apa_Ajustes_Ayuda"] <a href="@Url.RouteUrl("localizada", new { cultura = cultura, controller = "Accesibilidad", action = "Index" })">@LAp["Apa_Ajustes_Enlace"]</a></p>
+            <p class="acc-ayuda"><a href="@Url.RouteUrl("localizada", new { cultura = cultura, controller = "Apariencia", action = "Muestrario" })">@LAp["Apa_Muestrario_Enlace"]</a></p>
+        </section>
+
+        <!-- Programacion por hora o puesta de sol -->
+        <section class="acc-seccion" aria-labelledby="apa-h-prog">
+            <h3 id="apa-h-prog">@LAp["Apa_Prog_Titulo"]</h3>
+            <p class="acc-ayuda">@LAp["Apa_Prog_Ayuda"]</p>
+            <div class="acc-fila">
+                <label for="apa-prog-modo">@LAp["Apa_Prog_Modo"]</label>
+                <select id="apa-prog-modo" class="form-select form-select-sm" style="width:auto">
+                    <option value="desactivada" selected="@(Model.Programacion.Modo == ProgramacionTema.ModoDesactivada)">@LAp["Apa_Prog_Desactivada"]</option>
+                    <option value="hora" selected="@(Model.Programacion.Modo == ProgramacionTema.ModoHora)">@LAp["Apa_Prog_Hora"]</option>
+                    <option value="sol" selected="@(Model.Programacion.Modo == ProgramacionTema.ModoSol)">@LAp["Apa_Prog_Sol"]</option>
+                </select>
+            </div>
+            <div class="acc-fila">
+                <label for="apa-prog-dia">@LAp["Apa_Prog_Dia"]</label>
+                <select id="apa-prog-dia" class="form-select form-select-sm" style="width:auto">
+                    @foreach (OpcionTema opcion in Model.Temas.Where(o => o.Id != CatalogoTemas.IdAutomatico))
+                    {
+                        <option value="@opcion.Id" selected="@(opcion.Id == Model.Programacion.TemaDia)">@NombreTema(opcion)</option>
+                    }
+                </select>
+                <label for="apa-prog-noche">@LAp["Apa_Prog_Noche"]</label>
+                <select id="apa-prog-noche" class="form-select form-select-sm" style="width:auto">
+                    @foreach (OpcionTema opcion in Model.Temas.Where(o => o.Id != CatalogoTemas.IdAutomatico))
+                    {
+                        <option value="@opcion.Id" selected="@(opcion.Id == Model.Programacion.TemaNoche)">@NombreTema(opcion)</option>
+                    }
+                </select>
+            </div>
+            <div class="acc-fila">
+                <label for="apa-prog-inicio">@LAp["Apa_Prog_Inicio"]</label>
+                <input type="time" id="apa-prog-inicio" class="form-control form-control-sm" style="width:auto" value="@Model.Programacion.InicioNoche" />
+                <label for="apa-prog-fin">@LAp["Apa_Prog_Fin"]</label>
+                <input type="time" id="apa-prog-fin" class="form-control form-control-sm" style="width:auto" value="@Model.Programacion.FinNoche" />
+            </div>
+            <div class="acc-fila">
+                <label for="apa-prog-desplazamiento">@LAp["Apa_Prog_Desplazamiento"]</label>
+                <input type="number" id="apa-prog-desplazamiento" class="form-control form-control-sm" style="width:6rem" min="-180" max="180" step="5" value="@Model.Programacion.DesplazamientoMinutos" />
+            </div>
+            <p class="acc-ayuda">@LAp["Apa_Prog_SolAyuda"]</p>
+            <div class="acc-fila">
+                <button type="button" class="btn btn-sm btn-outline-light" id="apa-prog-guardar">@LAp["Apa_Prog_Guardar"]</button>
+                <span id="apa-prog-ahora" class="acc-ayuda">@(Model.TemaProgramadoAhora is null ? string.Empty : string.Format(LAp["Apa_Prog_Ahora"].Value, Model.TemaProgramadoAhora))</span>
+            </div>
+        </section>
+
+        <!-- Simulador de daltonismo -->
+        <section class="acc-seccion" aria-labelledby="apa-h-sim">
+            <h3 id="apa-h-sim">@LAp["Apa_Sim_Titulo"]</h3>
+            <p class="acc-ayuda">@LAp["Apa_Sim_Ayuda"]</p>
+            <div class="acc-fila">
+                <label for="apa-sim">@LAp["Apa_Sim_Etiqueta"]</label>
+                <select id="apa-sim" class="form-select form-select-sm" style="width:auto">
+                    <option value="">@LAp["Apa_Sim_Ninguno"]</option>
+                    <option value="protanopia">@LAp["Apa_Sim_Protanopia"]</option>
+                    <option value="deuteranopia">@LAp["Apa_Sim_Deuteranopia"]</option>
+                    <option value="tritanopia">@LAp["Apa_Sim_Tritanopia"]</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Temas propios -->
+        <section class="acc-seccion" aria-labelledby="apa-h-propios">
+            <h3 id="apa-h-propios">@LAp["Apa_Propios_Titulo"]</h3>
+            <p class="acc-ayuda">@LAp["Apa_Propios_Ayuda"]</p>
+            <div class="acc-fila">
+                <button type="button" class="btn btn-sm btn-outline-light" id="apa-exportar">@LAp["Apa_Propios_Exportar"]</button>
+                <label for="apa-fichero">@LAp["Apa_Propios_Fichero"]</label>
+                <input type="file" id="apa-fichero" accept=".json,application/json" class="form-control form-control-sm" style="width:auto" />
+                <button type="button" class="btn btn-sm btn-outline-light" id="apa-importar">@LAp["Apa_Propios_Importar"]</button>
+            </div>
+            <ul id="apa-errores-importar" class="acc-conflictos" aria-label="@LAp["Apa_Propios_Importar"]" hidden></ul>
+            <h4 class="fs-6 mt-3" id="apa-h-lista">@LAp["Apa_Propios_Lista"]</h4>
+            <div id="apa-propios-vacio"></div>
+            <table class="table table-sm" aria-labelledby="apa-h-lista" id="apa-propios-tabla" hidden="@(Model.Propios.Count == 0 ? "hidden" : null)">
+                <thead>
+                    <tr>
+                        <th scope="col">@LAp["Apa_Propios_Lista"]</th>
+                        <th scope="col"><span class="visually-hidden">@LAp["Apa_Propios_Previsualizar"] / @LAp["Apa_Propios_Quitar"]</span></th>
+                    </tr>
+                </thead>
+                <tbody id="apa-propios-filas">
+                    @foreach (DefinicionTema propio in Model.Propios)
+                    {
+                        <tr data-id="@propio.Id">
+                            <th scope="row">@propio.Nombre</th>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-outline-light" data-accion="previsualizar" data-id="@propio.Id">@LAp["Apa_Propios_Previsualizar"]</button>
+                                <button type="button" class="btn btn-sm btn-outline-light" data-accion="quitar" data-id="@propio.Id">@LAp["Apa_Propios_Quitar"]</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Recorrido inicial -->
+        <section class="acc-seccion" aria-labelledby="apa-h-recorrido">
+            <h3 id="apa-h-recorrido">@LAp["Apa_Recorrido_Titulo"]</h3>
+            <p class="acc-ayuda">@LAp["Apa_Recorrido_Ayuda"]</p>
+            <button type="button" class="btn btn-sm btn-outline-light" id="apa-recorrido">@LAp["Apa_Recorrido_Relanzar"]</button>
+        </section>
+
+        <!-- Informe de contraste y licencias -->
+        <section class="acc-seccion" aria-labelledby="apa-h-informe">
+            <h3 id="apa-h-informe">@LAp["Apa_Informe_Titulo"]</h3>
+            <p class="acc-ayuda">@LAp["Apa_Informe_Ayuda"]</p>
+            <p><a href="/api/apariencia/temas/informe-contraste" target="_blank" rel="noopener">@LAp["Apa_Informe_Enlace"]</a></p>
+        </section>
+        <section class="acc-seccion" aria-labelledby="apa-h-acerca">
+            <h3 id="apa-h-acerca">@LAp["Apa_Acerca_Titulo"]</h3>
+            <p class="acc-ayuda">@LAp["Apa_Acerca_Ayuda"]</p>
+            <p><a href="/temas/avisos-licencias" target="_blank" rel="noopener">@LAp["Apa_Acerca_Enlace"]</a></p>
+        </section>
+    </div>
+</div>
+
+<!-- Textos del script de la pantalla -->
+<script id="apa-textos" type="application/json">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, string>
+{
+    ["guardado"] = LAp["Apa_Prog_Guardado"].Value,
+    ["errorProg"] = LAp["Apa_Prog_Error"].Value,
+    ["ahora"] = LAp["Apa_Prog_Ahora"].Value,
+    ["simActiva"] = LAp["Apa_Sim_Activa"].Value,
+    ["simInactiva"] = LAp["Apa_Sim_Inactiva"].Value,
+    ["importado"] = LAp["Apa_Propios_Importado"].Value,
+    ["rechazado"] = LAp["Apa_Propios_Rechazado"].Value,
+    ["quitado"] = LAp["Apa_Propios_Quitado"].Value,
+    ["grande"] = LAp["Apa_Propios_Grande"].Value,
+    ["errorRed"] = LAp["Apa_Js_ErrorRed"].Value,
+    ["vacioTitulo"] = LAp["Apa_Propios_VacioTitulo"].Value,
+    ["vacioMensaje"] = LAp["Apa_Propios_VacioMensaje"].Value,
+    ["quitar"] = LAp["Apa_Propios_Quitar"].Value,
+    ["previsualizar"] = LAp["Apa_Propios_Previsualizar"].Value
+}))</script>

@@ -1,0 +1,206 @@
+@using System.Text.Json
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Servicio.Resources.RecursoServiciosLinea> LS
+@{
+    ViewData["Title"] = LS["SL_Titulo"].Value;
+    ViewData["Seccion"] = "ServiciosLinea";
+    // Textos para el JavaScript (i18n es/en): salen del mismo recurso que la vista.
+    Dictionary<string, string> textosSl = ClavesServiciosLinea.Todas.ToDictionary(clave => clave, clave => LS[clave].Value);
+}
+
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@LS["SL_Titulo"]</h2>
+    </div>
+    <div class="pagina-panel-body panel-sl" id="sl-raiz">
+        <script type="application/json" id="sl-textos">@Html.Raw(JsonSerializer.Serialize(textosSl))</script>
+
+        <details class="sl-ayuda">
+            <summary>@LS["SL_Ayuda_Titulo"]</summary>
+            <p>@LS["SL_Ayuda_Texto"]</p>
+        </details>
+
+        <div id="sl-mensaje" class="ra-estado ra-estado--info sl-mensaje" role="status" aria-live="polite" hidden></div>
+        <p id="sl-cargando" class="ra-estado ra-estado--info" role="status">@LS["SL_Cargando"]</p>
+
+        <div class="sl-pestanas" role="tablist" aria-label="@LS["SL_Titulo"]">
+            <button type="button" role="tab" class="sl-pestana" id="sl-tab-servicios" data-panel="sl-p-servicios" aria-selected="true">@LS["SL_Tab_Servicios"]</button>
+            <button type="button" role="tab" class="sl-pestana" id="sl-tab-indicativos" data-panel="sl-p-indicativos" aria-selected="false">@LS["SL_Tab_Indicativos"]</button>
+            <button type="button" role="tab" class="sl-pestana" id="sl-tab-concursos" data-panel="sl-p-concursos" aria-selected="false">@LS["SL_Tab_Concursos"]</button>
+            <button type="button" role="tab" class="sl-pestana" id="sl-tab-spots" data-panel="sl-p-spots" aria-selected="false">@LS["SL_Tab_Spots"]</button>
+            <button type="button" role="tab" class="sl-pestana" id="sl-tab-premios" data-panel="sl-p-premios" aria-selected="false">@LS["SL_Tab_Premios"]</button>
+            <button type="button" role="tab" class="sl-pestana" id="sl-tab-alertas" data-panel="sl-p-alertas" aria-selected="false">@LS["SL_Tab_Alertas"]</button>
+            <button type="button" role="tab" class="sl-pestana" id="sl-tab-paquete" data-panel="sl-p-paquete" aria-selected="false">@LS["SL_Tab_Paquete"]</button>
+        </div>
+
+        <section class="sl-panel" id="sl-p-servicios" role="tabpanel" aria-labelledby="sl-tab-servicios">
+            <h3>@LS["SL_Srv_Titulo"]</h3>
+            <div id="sl-servicios" class="sl-servicios"></div>
+            <p class="sl-nota">@LS["SL_Srv_Atribucion"]</p>
+            <h3>@LS["SL_Cfg_Titulo"]</h3>
+            <form id="sl-form-cfg" class="sl-formulario" autocomplete="off">
+                <label class="sl-casilla"><input type="checkbox" id="sl-cfg-sinconexion" /> <span>@LS["SL_Cfg_ModoSinConexion"]</span></label>
+                <label class="sl-casilla"><input type="checkbox" id="sl-cfg-estricto" /> <span>@LS["SL_Cfg_Estricto"]</span></label>
+                <label class="sl-casilla"><input type="checkbox" id="sl-cfg-medida" /> <span>@LS["SL_Cfg_Medida"]</span></label>
+                <label class="sl-casilla"><input type="checkbox" id="sl-cfg-direccion" /> <span>@LS["SL_Cfg_GuardarDireccion"]</span></label>
+                <label class="sl-casilla"><input type="checkbox" id="sl-cfg-minimo" /> <span>@LS["SL_Cfg_ContenidoMinimo"]</span></label>
+                <label class="sl-casilla"><input type="checkbox" id="sl-cfg-silencio" /> <span>@LS["SL_Cfg_Silencio"]</span></label>
+                <label for="sl-cfg-silencio-de">@LS["SL_Cfg_SilencioDe"]</label>
+                <input type="time" id="sl-cfg-silencio-de" class="form-control form-control-sm" />
+                <label for="sl-cfg-silencio-a">@LS["SL_Cfg_SilencioA"]</label>
+                <input type="time" id="sl-cfg-silencio-a" class="form-control form-control-sm" />
+                <label for="sl-cfg-limite">@LS["SL_Cfg_LimiteHora"]</label>
+                <input type="number" min="1" max="1000" id="sl-cfg-limite" class="form-control form-control-sm" />
+                <label for="sl-cfg-intervalo">@LS["SL_Cfg_IntervaloSpots"]</label>
+                <input type="number" min="30" max="3600" id="sl-cfg-intervalo" class="form-control form-control-sm" />
+                <label for="sl-cfg-caducidad">@LS["SL_Cfg_CaducidadDatos"]</label>
+                <input type="number" min="1" max="365" id="sl-cfg-caducidad" class="form-control form-control-sm" />
+                <label for="sl-cfg-urlcal">@LS["SL_Cfg_UrlCalendario"]</label>
+                <input type="url" id="sl-cfg-urlcal" class="form-control form-control-sm" />
+                <div class="sl-botones">
+                    <button type="submit" class="btn btn-sm btn-primary">@LS["SL_Cfg_Guardar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="sl-vaciar-cache">@LS["SL_Cfg_VaciarCache"]</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="sl-panel" id="sl-p-indicativos" role="tabpanel" aria-labelledby="sl-tab-indicativos" hidden>
+            <form id="sl-form-ind" class="sl-formulario" autocomplete="off">
+                <label for="sl-ind-texto">@LS["SL_Ind_Etiqueta"]</label>
+                <input type="text" id="sl-ind-texto" class="form-control form-control-sm" maxlength="20" autocapitalize="characters" />
+                <div class="sl-botones">
+                    <button type="submit" class="btn btn-sm btn-primary">@LS["SL_Ind_Consultar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="sl-ind-borrar" hidden>@LS["SL_Ind_BorrarDatos"]</button>
+                </div>
+            </form>
+            <p id="sl-ind-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite">@LS["SL_Ind_Vacio"]</p>
+            <div id="sl-ind-resultado"></div>
+            <h3>@LS["SL_Enr_Titulo"]</h3>
+            <p class="sl-nota">@LS["SL_Enr_Aviso"]</p>
+            <label class="sl-casilla"><input type="checkbox" id="sl-enr-acepto" /> <span>@LS["SL_Enr_Aceptar"]</span></label>
+            <div class="sl-botones">
+                <button type="button" class="btn btn-sm btn-primary" id="sl-enr-iniciar">@LS["SL_Enr_Iniciar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="sl-enr-pausar">@LS["SL_Enr_Pausar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="sl-enr-reanudar">@LS["SL_Enr_Reanudar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="sl-enr-cancelar">@LS["SL_Enr_Cancelar"]</button>
+            </div>
+            <p id="sl-enr-estado" class="sl-nota" role="status" aria-live="polite"></p>
+            <h3>@LS["SL_Cfg_Historial"]</h3>
+            <div id="sl-historial"></div>
+            <button type="button" class="btn btn-sm btn-outline-light" id="sl-borrar-historial">@LS["SL_Cfg_BorrarHistorial"]</button>
+        </section>
+
+        <section class="sl-panel" id="sl-p-concursos" role="tabpanel" aria-labelledby="sl-tab-concursos" hidden>
+            <div class="sl-formulario">
+                <label for="sl-cal-modo">@LS["SL_Cal_FiltroModo"]</label>
+                <input type="text" id="sl-cal-modo" class="form-control form-control-sm" maxlength="10" />
+                <label for="sl-cal-banda">@LS["SL_Cal_FiltroBanda"]</label>
+                <input type="text" id="sl-cal-banda" class="form-control form-control-sm" maxlength="10" placeholder="20m" />
+                <label class="sl-casilla"><input type="checkbox" id="sl-cal-favoritos" /> <span>@LS["SL_Cal_SoloFavoritos"]</span></label>
+            </div>
+            <div class="sl-botones">
+                <button type="button" class="btn btn-sm btn-primary" id="sl-cal-actualizar">@LS["SL_Cal_Actualizar"]</button>
+                <a class="btn btn-sm btn-outline-light" id="sl-cal-exportar" href="/api/servicios-linea/calendario/exportar" download="concursos.ics">@LS["SL_Cal_Exportar"]</a>
+            </div>
+            <p id="sl-cal-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite"></p>
+            <div id="sl-cal-lista" class="sl-tabla-contenedor"></div>
+            <p class="sl-nota">@LS["SL_Cal_Atribucion"]</p>
+        </section>
+
+        <section class="sl-panel" id="sl-p-spots" role="tabpanel" aria-labelledby="sl-tab-spots" hidden>
+            <div class="sl-formulario">
+                <label class="sl-casilla"><input type="checkbox" id="sl-spt-cluster" checked /> <span>@LS["SL_Spt_Origen_Cluster"]</span></label>
+                <label class="sl-casilla"><input type="checkbox" id="sl-spt-pota" checked /> <span>@LS["SL_Spt_Origen_Pota"]</span></label>
+                <label class="sl-casilla"><input type="checkbox" id="sl-spt-sota" checked /> <span>@LS["SL_Spt_Origen_Sota"]</span></label>
+                <label class="sl-casilla"><input type="checkbox" id="sl-spt-nuevos" /> <span>@LS["SL_Spt_SoloNuevos"]</span></label>
+                <label for="sl-spt-banda">@LS["SL_Cal_FiltroBanda"]</label>
+                <input type="text" id="sl-spt-banda" class="form-control form-control-sm" maxlength="10" placeholder="20m" />
+                <label for="sl-spt-modo">@LS["SL_Cal_FiltroModo"]</label>
+                <input type="text" id="sl-spt-modo" class="form-control form-control-sm" maxlength="10" />
+                <label for="sl-spt-dist">@LS["SL_Spt_DistanciaMax"]</label>
+                <input type="number" id="sl-spt-dist" min="0" max="20000" class="form-control form-control-sm" />
+                <label for="sl-spt-texto">@LS["SL_Spt_Texto"]</label>
+                <input type="text" id="sl-spt-texto" class="form-control form-control-sm" maxlength="20" />
+                <label for="sl-spt-grid">@LS["SL_Spt_Cuadricula"]</label>
+                <input type="text" id="sl-spt-grid" class="form-control form-control-sm" maxlength="8" />
+            </div>
+            <div class="sl-botones">
+                <button type="button" class="btn btn-sm btn-primary" id="sl-spt-actualizar">@LS["SL_Spt_Actualizar"]</button>
+                <a class="btn btn-sm btn-outline-light" id="sl-spt-exportar" href="/api/servicios-linea/spots/exportar" download="spots.csv">@LS["SL_Spt_Exportar"]</a>
+            </div>
+            <div class="sl-formulario">
+                <label for="sl-spt-filtro-nombre">@LS["SL_Spt_FiltroNombre"]</label>
+                <input type="text" id="sl-spt-filtro-nombre" class="form-control form-control-sm" maxlength="60" />
+                <button type="button" class="btn btn-sm btn-outline-light" id="sl-spt-filtro-guardar">@LS["SL_Spt_GuardarFiltro"]</button>
+                <label for="sl-spt-filtros">@LS["SL_Spt_Filtros"]</label>
+                <select id="sl-spt-filtros" class="form-select form-select-sm"></select>
+                <button type="button" class="btn btn-sm btn-outline-light" id="sl-spt-filtro-borrar">@LS["SL_Spt_BorrarFiltro"]</button>
+            </div>
+            <p id="sl-spt-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite"></p>
+            <div id="sl-spt-lista" class="sl-tabla-contenedor"></div>
+        </section>
+
+        <section class="sl-panel" id="sl-p-premios" role="tabpanel" aria-labelledby="sl-tab-premios" hidden>
+            <div class="sl-botones">
+                <a class="btn btn-sm btn-outline-light" id="sl-pre-exportar" href="/api/servicios-linea/referencias/exportar-adif" download="logbook-referencias.adi">@LS["SL_Pre_ExportarAdif"]</a>
+                <label class="btn btn-sm btn-outline-light sl-fichero" for="sl-pre-importar">@LS["SL_Pre_ImportarAdif"]</label>
+                <input type="file" id="sl-pre-importar" accept=".adi,.adif,.txt" hidden />
+            </div>
+            <p id="sl-pre-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite"></p>
+            <div id="sl-pre-lista"></div>
+        </section>
+
+        <section class="sl-panel" id="sl-p-alertas" role="tabpanel" aria-labelledby="sl-tab-alertas" hidden>
+            <h3>@LS["SL_Alt_Titulo"]</h3>
+            <p class="sl-nota">@LS["SL_Alt_AvisoMovil"]</p>
+            <form id="sl-form-alt" class="sl-formulario" autocomplete="off">
+                <label for="sl-alt-nombre">@LS["SL_Alt_Nombre"]</label>
+                <input type="text" id="sl-alt-nombre" class="form-control form-control-sm" maxlength="80" required />
+                <label for="sl-alt-tipo">@LS["SL_Alt_Tipo"]</label>
+                <select id="sl-alt-tipo" class="form-select form-select-sm"></select>
+                <label for="sl-alt-banda">@LS["SL_Alt_Banda"]</label>
+                <input type="text" id="sl-alt-banda" class="form-control form-control-sm" maxlength="10" />
+                <label for="sl-alt-modo">@LS["SL_Alt_Modo"]</label>
+                <input type="text" id="sl-alt-modo" class="form-control form-control-sm" maxlength="10" />
+                <label for="sl-alt-indicativo">@LS["SL_Alt_Indicativo"]</label>
+                <input type="text" id="sl-alt-indicativo" class="form-control form-control-sm" maxlength="20" />
+                <label for="sl-alt-ref">@LS["SL_Alt_Referencia"]</label>
+                <input type="text" id="sl-alt-ref" class="form-control form-control-sm" maxlength="20" />
+                <label for="sl-alt-prefijo">@LS["SL_Alt_Prefijo"]</label>
+                <input type="text" id="sl-alt-prefijo" class="form-control form-control-sm" maxlength="10" />
+                <fieldset class="sl-canales">
+                    <legend>@LS["SL_Alt_Canales"]</legend>
+                    <label class="sl-casilla"><input type="checkbox" data-canal="1" checked /> <span>@LS["SL_Alt_Canal_Pantalla"]</span></label>
+                    <label class="sl-casilla"><input type="checkbox" data-canal="2" checked /> <span>@LS["SL_Alt_Canal_Sonido"]</span></label>
+                    <label class="sl-casilla"><input type="checkbox" data-canal="4" /> <span>@LS["SL_Alt_Canal_Escritorio"]</span></label>
+                    <label class="sl-casilla"><input type="checkbox" data-canal="8" /> <span>@LS["SL_Alt_Canal_Movil"]</span></label>
+                    <label class="sl-casilla"><input type="checkbox" data-canal="16" /> <span>@LS["SL_Alt_Canal_Webhook"]</span></label>
+                </fieldset>
+                <div class="sl-botones">
+                    <button type="submit" class="btn btn-sm btn-primary">@LS["SL_Alt_Guardar"]</button>
+                </div>
+            </form>
+            <div id="sl-alt-reglas"></div>
+            <h3>@LS["SL_Alt_Eventos"]</h3>
+            <div id="sl-alt-eventos"></div>
+            <h3>@LS["SL_Alt_Resumen"]</h3>
+            <div id="sl-alt-resumen"></div>
+        </section>
+
+        <section class="sl-panel" id="sl-p-paquete" role="tabpanel" aria-labelledby="sl-tab-paquete" hidden>
+            <h3>@LS["SL_Paq_Titulo"]</h3>
+            <div class="sl-botones">
+                <button type="button" class="btn btn-sm btn-primary" id="sl-paq-preparar">@LS["SL_Paq_Preparar"]</button>
+            </div>
+            <p id="sl-paq-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite"></p>
+        </section>
+    </div>
+</div>
+
+@section Estilos {
+    <link rel="stylesheet" href="~/css/serviciosLinea.css" />
+}
+
+@section Scripts {
+    <script src="~/lib/signalr/signalr.min.js"></script>
+    <script src="~/js/serviciosLinea.js"></script>
+}

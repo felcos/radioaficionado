@@ -29,3 +29,12 @@ public sealed record Tle(
     double DerivadaMovimientoMedio,
     double CoeficienteArrastre,
     int NumeroRevolucion);
+
+/// <summary>
+/// Resultado de analizar un texto de elementos orbitales: los elementos validos y cuantos se descartaron por malformados
+/// o por suma de verificacion incorrecta.
+/// </summary>
+/// <param name="Elementos">Elementos validos.</param>
+/// <param name="Descartados">Numero de elementos descartados.</param>
+/// <param name="Bloques">Texto original (3 lineas) de cada elemento valido, alineado con <paramref name="Elementos"/>.</param>
+public sealed record ResultadoAnalisisTle(IReadOnlyList<Tle> Elementos, int Descartados, IReadOnlyList<string>? Bloques = null);

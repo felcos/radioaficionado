@@ -60,9 +60,9 @@ public partial class EntidadDxccVm : ViewModelBase
     {
         get
         {
-            if (Confirmada) return "#4caf50";
-            if (Trabajada) return "#ffc107";
-            return "#555555";
+            if (Confirmada) return "correcto";
+            if (Trabajada) return "aviso";
+            return "texto-tenue";
         }
     }
 
@@ -319,7 +319,7 @@ public partial class PanelDxccViewModel : ViewModelBase
                 EntidadDxccVm vm = new()
                 {
                     Numero = entidad.Numero,
-                    Nombre = entidad.Nombre,
+                    Nombre = RadioAficionado.Compartido.Idiomas.NombresRadio.Entidad(entidad.Nombre, TextosEscritorio.Instancia.Idioma),
                     Prefijo = entidad.Prefijo,
                     Continente = entidad.Continente,
                     Trabajada = esTrabajada,

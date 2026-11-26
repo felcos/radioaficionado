@@ -47,8 +47,11 @@ public interface IServicioApiKeys
 /// </summary>
 public class ServicioApiKeys(
     ContextoIdentidadRadioAficionado _contexto,
-    ILogger<ServicioApiKeys> _logger) : IServicioApiKeys
+    ILogger<ServicioApiKeys> _logger,
+    IUnidadDeTrabajoIdentidad? unidadDeTrabajo = null) : IServicioApiKeys
 {
+    private readonly IUnidadDeTrabajoIdentidad _unidad = unidadDeTrabajo ?? new UnidadDeTrabajoIdentidad(_contexto);
+
     private const int TamanoSaltBytes = 32;
     private const int TamanoClaveBytes = 48;
     private const int LongitudPrefijo = 8;
@@ -94,7 +97,7 @@ public class ServicioApiKeys(
         };
 
         _contexto.ClavesApi.Add(entidad);
-        await _contexto.SaveChangesAsync();
+        await _unidad.GuardarCambiosAsync();
 
         _logger.LogInformation(
             "Clave de API generada para usuario {UsuarioId} con prefijo {Prefijo}",
@@ -135,7 +138,7 @@ public class ServicioApiKeys(
                 Encoding.UTF8.GetBytes(candidata.HashClave)))
             {
                 candidata.FechaUltimoUso = DateTime.UtcNow;
-                await _contexto.SaveChangesAsync();
+                await _unidad.GuardarCambiosAsync();
 
                 _logger.LogDebug(
                     "Clave de API validada exitosamente para usuario {UsuarioId}, prefijo {Prefijo}",
@@ -171,7 +174,7 @@ public class ServicioApiKeys(
         }
 
         clave.Activa = false;
-        await _contexto.SaveChangesAsync();
+        await _unidad.GuardarCambiosAsync();
 
         _logger.LogInformation(
             "Clave de API {ClaveId} desactivada por usuario {UsuarioId}",

@@ -2,8 +2,8 @@
     <div class="dxcluster-toolbar">
         <div class="dxcluster-filtros">
             <input type="text" class="form-control form-control-sm" id="dxcluster-filtro-indicativo"
-                   placeholder="Indicativo..." style="width: 130px; display: inline-block;" />
-            <select class="form-select form-select-sm" id="dxcluster-filtro-banda" style="width: auto; display: inline-block;">
+                   placeholder="@L["Paneles_DxCluster_Indicativo"]" style="width: 130px; display: inline-block;" />
+            <select class="form-select form-select-sm" id="dxcluster-filtro-banda" aria-label="@L["DxCluster_TodasBandas"]" style="width: auto; display: inline-block;">
                 <option value="">@L["DxCluster_TodasBandas"]</option>
                 <option value="160m">160m</option>
                 <option value="80m">80m</option>
@@ -18,7 +18,7 @@
                 <option value="6m">6m</option>
                 <option value="2m">2m</option>
             </select>
-            <select class="form-select form-select-sm" id="dxcluster-filtro-modo" style="width: auto; display: inline-block;">
+            <select class="form-select form-select-sm" id="dxcluster-filtro-modo" aria-label="@L["DxCluster_TodosModos"]" style="width: auto; display: inline-block;">
                 <option value="">@L["DxCluster_TodosModos"]</option>
                 <option value="FT8">FT8</option>
                 <option value="CW">CW</option>
@@ -29,7 +29,7 @@
         </div>
         <div class="dxcluster-estado">
             <span class="badge bg-secondary" id="dxcluster-estado-conexion">@L["DxCluster_Desconectado"]</span>
-            <span class="dxcluster-contador" id="dxcluster-contador">0 spots</span>
+            <span class="dxcluster-contador" id="dxcluster-contador">@L["Paneles_DxCluster_0Spots"]</span>
         </div>
     </div>
     <div class="dxcluster-tabla-wrapper">
@@ -38,7 +38,7 @@
                 <tr>
                     <th>@L["Col_UTC"]</th>
                     <th>DX</th>
-                    <th>Freq</th>
+                    <th>@L["Operacion_PanelDecodificaciones_Freq"]</th>
                     <th>@L["Col_Spotter"]</th>
                     <th>@L["Col_Comentario"]</th>
                     <th>DXCC</th>

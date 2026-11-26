@@ -1,0 +1,171 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Servicio.Resources.RecursoHerramientasExtra> LX
+@{
+    ViewData["Title"] = LX["HX_Titulo_Memorias"].Value;
+    ViewData["Seccion"] = "Memorias";
+    string culturaImprimir = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+}
+
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@LX["HX_Titulo_Memorias"]</h2>
+    </div>
+    <div class="pagina-panel-body panel-hx" id="hx-raiz">
+        <partial name="~/Views/Paneles/_HxTextos.cshtml" />
+
+        <details class="hx-ayuda">
+            <summary>@LX["HX_Mem_Ayuda_Titulo"]</summary>
+            <p>@LX["HX_Mem_Ayuda_Texto"]</p>
+        </details>
+
+        <div id="hx-mensaje" class="ra-estado ra-estado--info hx-mensaje" role="status" aria-live="polite" hidden></div>
+        <p id="hx-sin-radio" class="hx-nota">@LX["HX_Mem_AplicarSinRadio"]</p>
+
+        <section class="hx-seccion" aria-labelledby="hx-h-lista">
+            <h3 id="hx-h-lista">@LX["HX_Titulo_Memorias"]</h3>
+            <div class="hx-fila">
+                <label for="hx-buscar">@LX["HX_Mem_Buscar"]</label>
+                <input type="search" id="hx-buscar" class="form-control form-control-sm" autocomplete="off" />
+                <label for="hx-filtro-grupo">@LX["HX_Mem_Grupo"]</label>
+                <select id="hx-filtro-grupo" class="form-select form-select-sm"></select>
+            </div>
+            <div class="hx-botones">
+                <button type="button" class="btn btn-sm btn-primary" id="hx-btn-nueva">@LX["HX_Mem_Nueva"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="hx-btn-ordenar-nombre">@LX["HX_Mem_OrdenarNombre"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="hx-btn-ordenar-frecuencia">@LX["HX_Mem_OrdenarFrecuencia"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="hx-btn-deshacer" hidden>@LX["HX_Mem_Deshacer"]</button>
+                <a class="btn btn-sm btn-outline-light" id="hx-enlace-imprimir" href="@Url.RouteUrl("localizada", new { cultura = culturaImprimir, controller = "Operacion", action = "MemoriasImprimir" })" target="_blank" rel="noopener">@LX["HX_Mem_Imprimir"]</a>
+            </div>
+            <p id="hx-cargando" class="ra-estado ra-estado--info" role="status">@LX["HX_Cargando"]</p>
+            <p id="hx-vacio" class="hx-nota" hidden>@LX["HX_Mem_Vacio"]</p>
+            <p id="hx-sin-resultados" class="hx-nota" hidden>@LX["HX_Mem_SinResultados"]</p>
+            <div class="hx-tabla-contenedor">
+                <table class="hx-tabla" id="hx-tabla" hidden>
+                    <caption>@LX["HX_Titulo_Memorias"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@LX["HX_Mem_Col_Nombre"]</th>
+                            <th scope="col">@LX["HX_Mem_Col_Frecuencia"]</th>
+                            <th scope="col">@LX["HX_Mem_Col_Duplex"]</th>
+                            <th scope="col">@LX["HX_Mem_Col_Modo"]</th>
+                            <th scope="col">@LX["HX_Mem_Col_Tono"]</th>
+                            <th scope="col">@LX["HX_Mem_Col_Potencia"]</th>
+                            <th scope="col">@LX["HX_Mem_Col_Notas"]</th>
+                            <th scope="col">@LX["HX_Acciones"]</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hx-filas"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="hx-seccion" id="hx-editor" aria-labelledby="hx-h-editor" hidden>
+            <h3 id="hx-h-editor">@LX["HX_Mem_EditarTitulo"]</h3>
+            <p id="hx-editor-error" class="ra-estado ra-estado--error" role="alert" hidden></p>
+            <form id="hx-formulario" class="hx-formulario" novalidate>
+                <label for="hx-m-nombre">@LX["HX_Mem_Nombre"]</label>
+                <input type="text" id="hx-m-nombre" class="form-control form-control-sm" maxlength="32" />
+                <label for="hx-m-grupo">@LX["HX_Mem_Grupo"]</label>
+                <input type="text" id="hx-m-grupo" class="form-control form-control-sm" maxlength="64" list="hx-lista-grupos" />
+                <datalist id="hx-lista-grupos"></datalist>
+                <label for="hx-m-frecuencia">@LX["HX_Mem_Frecuencia"]</label>
+                <input type="text" id="hx-m-frecuencia" class="form-control form-control-sm" inputmode="decimal" />
+                <label for="hx-m-duplex">@LX["HX_Mem_Duplex"]</label>
+                <select id="hx-m-duplex" class="form-select form-select-sm">
+                    <option value="Ninguno">@LX["HX_Mem_Duplex_Ninguno"]</option>
+                    <option value="Mas">@LX["HX_Mem_Duplex_Mas"]</option>
+                    <option value="Menos">@LX["HX_Mem_Duplex_Menos"]</option>
+                    <option value="Split">@LX["HX_Mem_Duplex_Split"]</option>
+                </select>
+                <label for="hx-m-separacion">@LX["HX_Mem_Separacion"]</label>
+                <input type="text" id="hx-m-separacion" class="form-control form-control-sm" inputmode="decimal" />
+                <label for="hx-m-modo">@LX["HX_Mem_Modo"]</label>
+                <input type="text" id="hx-m-modo" class="form-control form-control-sm" maxlength="12" list="hx-lista-modos" />
+                <datalist id="hx-lista-modos">
+                    <option value="FM"></option><option value="NFM"></option><option value="AM"></option><option value="USB"></option>
+                    <option value="LSB"></option><option value="CW"></option><option value="DIG"></option><option value="RTTY"></option>
+                </datalist>
+                <label for="hx-m-tono">@LX["HX_Mem_Tono"]</label>
+                <select id="hx-m-tono" class="form-select form-select-sm">
+                    <option value="Ninguno">@LX["HX_Mem_Tono_Ninguno"]</option>
+                    <option value="Tono">@LX["HX_Mem_Tono_Tono"]</option>
+                    <option value="TSQL">@LX["HX_Mem_Tono_TSQL"]</option>
+                    <option value="DTCS">@LX["HX_Mem_Tono_DTCS"]</option>
+                    <option value="Cruzado">@LX["HX_Mem_Tono_Cruzado"]</option>
+                </select>
+                <label for="hx-m-tonorx">@LX["HX_Mem_TonoRx"]</label>
+                <input type="text" id="hx-m-tonorx" class="form-control form-control-sm" inputmode="decimal" />
+                <label for="hx-m-tonotx">@LX["HX_Mem_TonoTx"]</label>
+                <input type="text" id="hx-m-tonotx" class="form-control form-control-sm" inputmode="decimal" />
+                <label for="hx-m-dtcs">@LX["HX_Mem_Dtcs"]</label>
+                <input type="text" id="hx-m-dtcs" class="form-control form-control-sm" inputmode="numeric" maxlength="3" />
+                <label for="hx-m-potencia">@LX["HX_Mem_Potencia"]</label>
+                <input type="text" id="hx-m-potencia" class="form-control form-control-sm" inputmode="decimal" />
+                <label for="hx-m-notas">@LX["HX_Mem_Notas"]</label>
+                <textarea id="hx-m-notas" class="form-control form-control-sm" rows="2" maxlength="500"></textarea>
+            </form>
+            <div class="hx-botones">
+                <button type="button" class="btn btn-sm btn-primary" id="hx-btn-guardar">@LX["HX_Guardar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="hx-btn-cancelar">@LX["HX_Cancelar"]</button>
+            </div>
+        </section>
+
+        <section class="hx-seccion" aria-labelledby="hx-h-importar">
+            <h3 id="hx-h-importar">@LX["HX_Mem_Sec_Importar"]</h3>
+            <div class="hx-formulario">
+                <label for="hx-i-fichero">@LX["HX_Mem_Fichero"]</label>
+                <input type="file" id="hx-i-fichero" class="form-control form-control-sm" accept=".csv,text/csv,text/plain" />
+                <label for="hx-i-formato">@LX["HX_Mem_Formato"]</label>
+                <select id="hx-i-formato" class="form-select form-select-sm">
+                    <option value="auto">@LX["HX_Mem_Formato_Auto"]</option>
+                    <option value="chirp">@LX["HX_Mem_Formato_Chirp"]</option>
+                    <option value="propio">@LX["HX_Mem_Formato_Propio"]</option>
+                </select>
+                <label for="hx-i-politica">@LX["HX_Mem_Politica"]</label>
+                <select id="hx-i-politica" class="form-select form-select-sm">
+                    <option value="omitir">@LX["HX_Mem_Politica_Omitir"]</option>
+                    <option value="fusionar">@LX["HX_Mem_Politica_Fusionar"]</option>
+                    <option value="todo">@LX["HX_Mem_Politica_Todo"]</option>
+                </select>
+                <label for="hx-i-grupo">@LX["HX_Mem_GrupoDestino"]</label>
+                <input type="text" id="hx-i-grupo" class="form-control form-control-sm" maxlength="64" />
+            </div>
+            <div class="hx-botones">
+                <button type="button" class="btn btn-sm btn-outline-light" id="hx-btn-previsualizar">@LX["HX_Mem_Previsualizar"]</button>
+                <button type="button" class="btn btn-sm btn-primary" id="hx-btn-importar">@LX["HX_Mem_Importar"]</button>
+            </div>
+            <p id="hx-i-resumen" class="hx-nota" role="status" aria-live="polite"></p>
+            <p id="hx-i-columnas" class="hx-nota"></p>
+            <div class="hx-tabla-contenedor">
+                <table class="hx-tabla" id="hx-i-rechazadas" hidden>
+                    <caption>@LX["HX_Mem_Rechazadas"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@LX["HX_Mem_Linea"]</th>
+                            <th scope="col">@LX["HX_Mem_Motivo"]</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hx-i-rechazadas-filas"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="hx-seccion" aria-labelledby="hx-h-exportar">
+            <h3 id="hx-h-exportar">@LX["HX_Mem_Sec_Exportar"]</h3>
+            <div class="hx-botones">
+                <button type="button" class="btn btn-sm btn-outline-light" id="hx-btn-exp-chirp">@LX["HX_Mem_ExportarChirp"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="hx-btn-exp-propio">@LX["HX_Mem_ExportarPropio"]</button>
+            </div>
+            <p id="hx-e-aviso" class="ra-estado ra-estado--aviso" role="status" aria-live="polite" hidden></p>
+            <ul id="hx-e-perdidas" class="hx-lista"></ul>
+        </section>
+    </div>
+</div>
+
+@section Estilos {
+    <link rel="stylesheet" href="~/css/herramientasExtra.css" />
+}
+
+@section Scripts {
+    <script src="~/js/hxComun.js"></script>
+    <script src="~/js/memorias.js"></script>
+}

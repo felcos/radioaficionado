@@ -1,45 +1,46 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:txt="using:RadioAficionado.Escritorio.ViewModels"
              xmlns:vm="using:RadioAficionado.Escritorio.ViewModels"
              x:Class="RadioAficionado.Escritorio.Vistas.PanelDxcc"
              x:DataType="vm:PanelDxccViewModel">
 
-    <Border Background="#16213e" CornerRadius="4" Padding="10">
+    <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="4" Padding="10">
         <DockPanel>
             <!-- Barra superior: Título y estadísticas generales -->
-            <Border DockPanel.Dock="Top" Background="#0f3460" CornerRadius="6" Padding="12,8" Margin="0,0,0,8">
+            <Border DockPanel.Dock="Top" Background="{DynamicResource TemaFondoHundido}" CornerRadius="6" Padding="12,8" Margin="0,0,0,8">
                 <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto,Auto,Auto">
-                    <TextBlock Grid.Column="0" Text="DXCC Tracking" Foreground="White" FontWeight="Bold" FontSize="18" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="0" Text="{Binding [Esc_DXCCTracking], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" FontSize="18" VerticalAlignment="Center" />
 
                     <!-- Estadísticas principales -->
                     <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="15,0">
-                        <Border Background="#4caf50" CornerRadius="4" Padding="10,4">
+                        <Border Background="{DynamicResource TemaCorrecto}" CornerRadius="4" Padding="10,4">
                             <StackPanel Orientation="Horizontal" Spacing="4">
-                                <TextBlock Text="{Binding TotalTrabajadas}" Foreground="White" FontWeight="Bold" FontSize="16" />
-                                <TextBlock Text="{Binding TotalEntidades, StringFormat=/{0}}" Foreground="#ffffffcc" FontSize="12" VerticalAlignment="Bottom" Margin="0,0,0,1" />
+                                <TextBlock Text="{Binding TotalTrabajadas}" Foreground="{DynamicResource TemaSobreCorrecto}" FontWeight="Bold" FontSize="16" />
+                                <TextBlock Text="{Binding TotalEntidades, StringFormat=/{0}}" Foreground="{DynamicResource TemaSobreCorrecto}" FontSize="12" VerticalAlignment="Bottom" Margin="0,0,0,1" />
                             </StackPanel>
                         </Border>
-                        <TextBlock Text="Trabajadas" Foreground="#aaaaaa" VerticalAlignment="Center" FontSize="12" />
-                        <TextBlock Text="{Binding PorcentajeTrabajadas, StringFormat=({0})}" Foreground="#4caf50" VerticalAlignment="Center" FontSize="12" FontWeight="Bold" />
+                        <TextBlock Text="{Binding [Esc_Trabajadas], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" FontSize="12" />
+                        <TextBlock Text="{Binding PorcentajeTrabajadas, StringFormat=({0})}" Foreground="{DynamicResource TemaCorrecto}" VerticalAlignment="Center" FontSize="12" FontWeight="Bold" />
                     </StackPanel>
 
                     <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="15,0">
-                        <Border Background="#e94560" CornerRadius="4" Padding="10,4">
+                        <Border Background="{DynamicResource TemaAcento}" CornerRadius="4" Padding="10,4">
                             <StackPanel Orientation="Horizontal" Spacing="4">
-                                <TextBlock Text="{Binding TotalConfirmadas}" Foreground="White" FontWeight="Bold" FontSize="16" />
-                                <TextBlock Text="{Binding TotalEntidades, StringFormat=/{0}}" Foreground="#ffffffcc" FontSize="12" VerticalAlignment="Bottom" Margin="0,0,0,1" />
+                                <TextBlock Text="{Binding TotalConfirmadas}" Foreground="{DynamicResource TemaSobreAcento}" FontWeight="Bold" FontSize="16" />
+                                <TextBlock Text="{Binding TotalEntidades, StringFormat=/{0}}" Foreground="{DynamicResource TemaSobreAcento}" FontSize="12" VerticalAlignment="Bottom" Margin="0,0,0,1" />
                             </StackPanel>
                         </Border>
-                        <TextBlock Text="Confirmadas" Foreground="#aaaaaa" VerticalAlignment="Center" FontSize="12" />
-                        <TextBlock Text="{Binding PorcentajeConfirmadas, StringFormat=({0})}" Foreground="#e94560" VerticalAlignment="Center" FontSize="12" FontWeight="Bold" />
+                        <TextBlock Text="{Binding [Esc_Confirmadas], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" FontSize="12" />
+                        <TextBlock Text="{Binding PorcentajeConfirmadas, StringFormat=({0})}" Foreground="{DynamicResource TemaAcento}" VerticalAlignment="Center" FontSize="12" FontWeight="Bold" />
                     </StackPanel>
 
                     <!-- Botón recargar -->
                     <Button Grid.Column="6"
-                            Content="Recargar"
+                            Content="{Binding [Esc_Recargar], Source={x:Static txt:TextosEscritorio.Instancia}}"
                             Command="{Binding CargarDatosCommand}"
-                            Background="#533483"
-                            Foreground="White"
+                            Background="{DynamicResource TemaAcentoHover}"
+                            Foreground="{DynamicResource TemaSobreAcento}"
                             Padding="12,4"
                             Margin="15,0,0,0"
                             FontWeight="Bold"
@@ -48,17 +49,17 @@
             </Border>
 
             <!-- Barra de filtros -->
-            <Border DockPanel.Dock="Top" Background="#0f3460" CornerRadius="4" Padding="8" Margin="0,0,0,6">
+            <Border DockPanel.Dock="Top" Background="{DynamicResource TemaFondoHundido}" CornerRadius="4" Padding="8" Margin="0,0,0,6">
                 <Grid ColumnDefinitions="Auto,120,Auto,140,*,Auto">
-                    <TextBlock Grid.Column="0" Text="Continente:" Foreground="#aaaaaa" VerticalAlignment="Center" Margin="0,0,5,0" />
-                    <ComboBox Grid.Column="1"
+                    <TextBlock Grid.Column="0" Text="{Binding [Esc_Continente], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" Margin="0,0,5,0" />
+                    <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_Continente], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Column="1"
                               ItemsSource="{Binding OpcionesContinente}"
                               SelectedItem="{Binding FiltroContinente}"
                               Height="28"
                               FontSize="12" />
 
-                    <TextBlock Grid.Column="2" Text="  Estado:" Foreground="#aaaaaa" VerticalAlignment="Center" Margin="5,0,5,0" />
-                    <ComboBox Grid.Column="3"
+                    <TextBlock Grid.Column="2" Text="{Binding [Esc_Estado_2], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" Margin="5,0,5,0" />
+                    <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_Estado], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Column="3"
                               ItemsSource="{Binding OpcionesEstado}"
                               SelectedItem="{Binding FiltroEstado}"
                               Height="28"
@@ -66,7 +67,7 @@
 
                     <TextBlock Grid.Column="5"
                                Text="{Binding MensajeEstado}"
-                               Foreground="#e94560"
+                               Foreground="{DynamicResource TemaAcento}"
                                FontSize="11"
                                VerticalAlignment="Center"
                                IsVisible="{Binding MensajeEstado, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
@@ -74,24 +75,24 @@
             </Border>
 
             <!-- Panel lateral derecho: Resúmenes por continente y banda -->
-            <Border DockPanel.Dock="Right" Background="#0f3460" CornerRadius="4" Padding="8" Width="220" Margin="6,0,0,0">
+            <Border DockPanel.Dock="Right" Background="{DynamicResource TemaFondoHundido}" CornerRadius="4" Padding="8" Width="220" Margin="6,0,0,0">
                 <DockPanel>
                     <!-- Resumen por continente -->
-                    <TextBlock DockPanel.Dock="Top" Text="Por continente" Foreground="White" FontWeight="Bold" FontSize="13" Margin="0,0,0,6" />
+                    <TextBlock DockPanel.Dock="Top" Text="{Binding [Esc_PorContinente], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" FontSize="13" Margin="0,0,0,6" />
                     <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding ResumenesPorContinente}" Margin="0,0,0,12">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:ResumenContinenteVm">
                                 <Grid ColumnDefinitions="40,*,Auto" Margin="0,2">
-                                    <TextBlock Grid.Column="0" Text="{Binding Continente}" Foreground="#e94560" FontWeight="Bold" FontSize="12" />
+                                    <TextBlock Grid.Column="0" Text="{Binding Continente}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="12" />
                                     <ProgressBar Grid.Column="1"
                                                  Value="{Binding Trabajadas}"
                                                  Maximum="{Binding TotalEntidades}"
                                                  Height="12"
-                                                 Foreground="#4caf50"
-                                                 Background="#1a1a2e"
+                                                 Foreground="{DynamicResource TemaCorrecto}"
+                                                 Background="{DynamicResource TemaFondo}"
                                                  Margin="4,0" />
                                     <TextBlock Grid.Column="2"
-                                               Foreground="#aaaaaa"
+                                               Foreground="{DynamicResource TemaTextoTenue}"
                                                FontSize="11"
                                                VerticalAlignment="Center">
                                         <TextBlock.Text>
@@ -107,22 +108,22 @@
                     </ItemsControl>
 
                     <!-- Resumen por banda -->
-                    <TextBlock DockPanel.Dock="Top" Text="Por banda" Foreground="White" FontWeight="Bold" FontSize="13" Margin="0,0,0,6" />
+                    <TextBlock DockPanel.Dock="Top" Text="{Binding [Esc_PorBanda], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" FontSize="13" Margin="0,0,0,6" />
                     <ItemsControl ItemsSource="{Binding ResumenesPorBanda}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:ResumenBandaVm">
                                 <Grid ColumnDefinitions="90,*,Auto" Margin="0,2">
-                                    <TextBlock Grid.Column="0" Text="{Binding NombreBanda}" Foreground="#aaaaaa" FontSize="11" />
+                                    <TextBlock Grid.Column="0" Text="{Binding NombreBanda}" Foreground="{DynamicResource TemaTextoTenue}" FontSize="11" />
                                     <ProgressBar Grid.Column="1"
                                                  Value="{Binding EntidadesTrabajadas}"
                                                  Maximum="340"
                                                  Height="10"
-                                                 Foreground="#e94560"
-                                                 Background="#1a1a2e"
+                                                 Foreground="{DynamicResource TemaAcento}"
+                                                 Background="{DynamicResource TemaFondo}"
                                                  Margin="4,0" />
                                     <TextBlock Grid.Column="2"
                                                Text="{Binding EntidadesTrabajadas}"
-                                               Foreground="#aaaaaa"
+                                               Foreground="{DynamicResource TemaTextoTenue}"
                                                FontSize="11"
                                                VerticalAlignment="Center"
                                                Width="25"
@@ -141,20 +142,20 @@
                       CanUserResizeColumns="True"
                       CanUserSortColumns="True"
                       GridLinesVisibility="Horizontal"
-                      Background="#1a1a2e"
-                      Foreground="White"
+                      Background="{DynamicResource TemaFondo}"
+                      Foreground="{DynamicResource TemaTexto}"
                       FontSize="12"
                       FontFamily="Consolas"
-                      RowBackground="#1a1a2e"
+                      RowBackground="{DynamicResource TemaFondo}"
                       HeadersVisibility="Column"
                       BorderThickness="0">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="#" Binding="{Binding Numero}" Width="50" />
-                    <DataGridTextColumn Header="Prefijo" Binding="{Binding Prefijo}" Width="70" />
-                    <DataGridTextColumn Header="Entidad" Binding="{Binding Nombre}" Width="*" />
-                    <DataGridTextColumn Header="Cont." Binding="{Binding Continente}" Width="55" />
-                    <DataGridTextColumn Header="Estado" Binding="{Binding TextoEstado}" Width="100" />
-                    <DataGridTextColumn Header="Bandas trabajadas" Binding="{Binding BandasTrabajadas}" Width="200" />
+                    <DataGridTextColumn Header="{Binding [Esc_Prefijo], Source={x:Static txt:TextosEscritorio.Instancia}}" Binding="{Binding Prefijo}" Width="70" />
+                    <DataGridTextColumn Header="{Binding [Esc_Entidad], Source={x:Static txt:TextosEscritorio.Instancia}}" Binding="{Binding Nombre}" Width="*" />
+                    <DataGridTextColumn Header="{Binding [Esc_Cont], Source={x:Static txt:TextosEscritorio.Instancia}}" Binding="{Binding Continente}" Width="55" />
+                    <DataGridTextColumn Header="{Binding [Esc_Estado], Source={x:Static txt:TextosEscritorio.Instancia}}" Binding="{Binding TextoEstado}" Width="100" />
+                    <DataGridTextColumn Header="{Binding [Esc_BandasTrabajadas], Source={x:Static txt:TextosEscritorio.Instancia}}" Binding="{Binding BandasTrabajadas}" Width="200" />
                 </DataGrid.Columns>
             </DataGrid>
         </DockPanel>

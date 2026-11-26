@@ -1,4 +1,6 @@
+using RadioAficionado.Compartido.Idiomas;
 using Microsoft.AspNetCore.Mvc;
+using RadioAficionado.Dominio.Confirmaciones;
 using RadioAficionado.Dominio.Dxcc;
 using RadioAficionado.Dominio.Interfaces;
 
@@ -13,13 +15,20 @@ namespace RadioAficionado.Servicio.Controllers;
 public sealed class DxccApiController : ControllerBase
 {
     private readonly IRepositorioQso _repositorioQso;
+    private readonly IRepositorioConfirmaciones? _repositorioConfirmaciones;
 
     /// <summary>
     /// Crea el controlador API de DXCC.
     /// </summary>
-    public DxccApiController(IRepositorioQso repositorioQso)
+    /// <param name="repositorioQso">Repositorio de contactos.</param>
+    /// <param name="repositorioConfirmaciones">
+    /// Repositorio de confirmaciones. Con él, "confirmado" significa tener una confirmación real (LoTW, eQSL o QSL de papel);
+    /// sin él se conserva el comportamiento heredado (flag de sincronización), que no es una confirmación.
+    /// </param>
+    public DxccApiController(IRepositorioQso repositorioQso, IRepositorioConfirmaciones? repositorioConfirmaciones = null)
     {
         _repositorioQso = repositorioQso ?? throw new ArgumentNullException(nameof(repositorioQso));
+        _repositorioConfirmaciones = repositorioConfirmaciones;
     }
 
     /// <summary>
@@ -35,6 +44,16 @@ public sealed class DxccApiController : ControllerBase
         IReadOnlyList<RadioAficionado.Dominio.Entidades.Qso> todosLosQsos = await _repositorioQso
             .ObtenerTodosAsync(ct)
             .ConfigureAwait(false);
+
+        // Contactos con confirmación real (solo estado Confirmado; un contacto solo Enviado NO cuenta).
+        HashSet<Guid>? idsConfirmados = null;
+        if (_repositorioConfirmaciones is not null)
+        {
+            IReadOnlyList<RegistroConfirmacion> registros = await _repositorioConfirmaciones
+                .ObtenerTodosAsync(ct)
+                .ConfigureAwait(false);
+            idsConfirmados = ConfirmacionesParaPremios.Desde(registros).Select(c => c.QsoId).ToHashSet();
+        }
 
         // Agrupar QSOs por prefijo DXCC y banda
         Dictionary<string, HashSet<string>> trabajadosPorEntidad = new(StringComparer.OrdinalIgnoreCase);
@@ -65,7 +84,9 @@ public sealed class DxccApiController : ControllerBase
             }
             trabajadosPorEntidad[clave].Add(bandaCorta);
 
-            if (qso.Sincronizado)
+            // Sin servicio de confirmaciones no hay confirmaciones: "Sincronizado" es el flag de sincronizacion con la web, nunca una confirmacion.
+            bool confirmado = idsConfirmados is not null && idsConfirmados.Contains(qso.Id);
+            if (confirmado)
             {
                 if (!confirmadosPorEntidad.ContainsKey(clave))
                 {
@@ -135,7 +156,7 @@ public sealed class DxccApiController : ControllerBase
             entidadesDto.Add(new
             {
                 numero = entidad.Numero,
-                nombre = entidad.Nombre,
+                nombre = NombresRadio.Entidad(entidad.Nombre, System.Globalization.CultureInfo.CurrentUICulture.Name),
                 prefijo = entidad.Prefijo,
                 continente = entidad.Continente,
                 bandas = estadoPorBanda

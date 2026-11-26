@@ -10,17 +10,17 @@
                 <span>
                     @if (!string.IsNullOrWhiteSpace(Model.Localizador))
                     {
-                        @:Loc: @Model.Localizador
+                        @L["Comun_LocalizadorCorto", Model.Localizador!]
                     }
                     else
                     {
-                        @:Loc: —
+                        @L["Comun_LocalizadorCorto", "—"]
                     }
                 </span>
                 <span>@Model.TotalQsos QSOs</span>
             </div>
             <div class="text-ra-suave small mt-1">
-                Miembro desde @Model.FechaRegistro.ToString("MMM yyyy", new System.Globalization.CultureInfo("es-ES"))
+                @L["Operadores_Index_MiembroDesde", Model.FechaRegistro.ToString("MMM yyyy", System.Globalization.CultureInfo.CurrentCulture)]
             </div>
         </div>
     </div>

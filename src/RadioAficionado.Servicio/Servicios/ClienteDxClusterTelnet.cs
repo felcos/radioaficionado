@@ -33,6 +33,16 @@ public sealed class ClienteDxClusterTelnet : BackgroundService
     private readonly IConfiguration _configuracion;
     private readonly ILogger<ClienteDxClusterTelnet> _logger;
 
+    private volatile bool _estaConectado;
+    private readonly RadioAficionado.Dominio.Demo.IServicioModoDemo? _demo;
+
+    /// <summary>True mientras hay una sesion abierta y con login hecho en el DX Cluster (para las comprobaciones de salud).</summary>
+    public bool EstaConectado => _estaConectado;
+
+    /// <summary>True si hay indicativo configurado (si no, el cliente no arranca y no cuenta como fallo).</summary>
+    public bool EstaConfigurado => !string.IsNullOrWhiteSpace(_indicativoPropio);
+
+    private readonly RadioAficionado.Aplicacion.ServiciosLinea.ServicioSpotsUnificados? _spotsUnificados;
     private string _servidor = "dxc.ve7cc.net";
     private int _puerto = 23;
     private string _indicativoPropio = string.Empty;
@@ -48,8 +58,12 @@ public sealed class ClienteDxClusterTelnet : BackgroundService
         IHubContext<HubEstado, IClienteHubEstado> contextoHub,
         IServicioAlertas servicioAlertas,
         IConfiguration configuracion,
-        ILogger<ClienteDxClusterTelnet> logger)
+        ILogger<ClienteDxClusterTelnet> logger,
+        RadioAficionado.Dominio.Demo.IServicioModoDemo? demo = null,
+        RadioAficionado.Aplicacion.ServiciosLinea.ServicioSpotsUnificados? spotsUnificados = null)
     {
+        _demo = demo;
+        _spotsUnificados = spotsUnificados;
         _contextoHub = contextoHub ?? throw new ArgumentNullException(nameof(contextoHub));
         _servicioAlertas = servicioAlertas ?? throw new ArgumentNullException(nameof(servicioAlertas));
         _configuracion = configuracion ?? throw new ArgumentNullException(nameof(configuracion));
@@ -76,6 +90,21 @@ public sealed class ClienteDxClusterTelnet : BackgroundService
 
         while (!stoppingToken.IsCancellationRequested)
         {
+            if (_demo?.EsSimulado == true)
+            {
+                // Modo demo o reproduccion: no se abre ninguna conexion saliente con el indicativo del usuario.
+                try
+                {
+                    await Task.Delay(TimeSpan.FromSeconds(2), stoppingToken);
+                }
+                catch (OperationCanceledException)
+                {
+                    break;
+                }
+
+                continue;
+            }
+
             try
             {
                 await ConectarYProcesarAsync(stoppingToken);
@@ -142,10 +171,18 @@ public sealed class ClienteDxClusterTelnet : BackgroundService
         _logger.LogInformation("Login exitoso en DX Cluster como {Indicativo}.", _indicativoPropio);
 
         // Notificar a los clientes que estamos conectados
+        _estaConectado = true;
         await _contextoHub.Clients.All.RecibirNotificacion("dxcluster-conexion", "conectado");
 
         // Bucle principal: leer lineas y parsear spots
-        await LeerSpotsAsync(lector, ct);
+        try
+        {
+            await LeerSpotsAsync(lector, ct);
+        }
+        finally
+        {
+            _estaConectado = false;
+        }
     }
 
     /// <summary>
@@ -193,6 +230,12 @@ public sealed class ClienteDxClusterTelnet : BackgroundService
         {
             string? linea = await LeerLineaConTimeoutAsync(lector, TimeSpan.FromMinutes(5), ct);
 
+            if (_demo?.EsSimulado == true)
+            {
+                // Se entro en demo con la sesion abierta: se cierra sin procesar nada mas.
+                return;
+            }
+
             if (linea is null)
             {
                 _logger.LogWarning("El servidor DX Cluster cerro la conexion.");
@@ -207,6 +250,9 @@ public sealed class ClienteDxClusterTelnet : BackgroundService
             if (spot is not null)
             {
                 await _contextoHub.Clients.All.RecibirSpotDx(spot);
+
+                // Lista unificada de spots (PRP servicios-en-linea): no cambia el comportamiento del cluster
+                _spotsUnificados?.IngestarCluster(spot.Dx, spot.FrecuenciaHz, spot.Comentario, new DateTimeOffset(DateTime.SpecifyKind(spot.HoraUtc, DateTimeKind.Utc)));
 
                 // Evaluar alertas configuradas
                 IReadOnlyList<ResultadoAlerta> alertas = _servicioAlertas.EvaluarSpot(
@@ -248,6 +294,28 @@ public sealed class ClienteDxClusterTelnet : BackgroundService
     }
 
     /// <summary>
+    /// Sanea texto libre recibido de una red externa (auditoria C1): quita los caracteres
+    /// de marcado (&lt; &gt; &amp; comillas) y de control, y limita la longitud.
+    /// </summary>
+    /// <param name="texto">Texto recibido.</param>
+    /// <param name="longitudMaxima">Longitud maxima del resultado.</param>
+    /// <returns>El texto saneado.</returns>
+    public static string SanearTextoExterno(string texto, int longitudMaxima)
+    {
+        if (string.IsNullOrWhiteSpace(texto)) { return string.Empty; }
+
+        System.Text.StringBuilder constructor = new(texto.Length);
+        foreach (char caracter in texto)
+        {
+            if (char.IsControl(caracter) || caracter is '<' or '>' or '&' or '"' or (char)39) { continue; }
+            constructor.Append(caracter);
+        }
+
+        string resultado = constructor.ToString().Trim();
+        return resultado.Length > longitudMaxima ? resultado[..longitudMaxima] : resultado;
+    }
+
+    /// <summary>
     /// Parsea una linea de texto del DX Cluster e intenta extraer un spot DX.
     /// Formato esperado: "DX de EA1ABC:  14074.0  JA1XYZ  FT8 -12dB         1234Z"
     /// </summary>
@@ -259,10 +327,10 @@ public sealed class ClienteDxClusterTelnet : BackgroundService
 
         if (!match.Success) { return null; }
 
-        string spotteador = match.Groups[1].Value.TrimEnd(':').ToUpperInvariant();
+        string spotteador = SanearTextoExterno(match.Groups[1].Value.TrimEnd(':').ToUpperInvariant(), 32);
         string frecuenciaTexto = match.Groups[2].Value;
-        string dx = match.Groups[3].Value.ToUpperInvariant();
-        string comentario = match.Groups[4].Value.Trim();
+        string dx = SanearTextoExterno(match.Groups[3].Value.ToUpperInvariant(), 32);
+        string comentario = SanearTextoExterno(match.Groups[4].Value.Trim(), 64);
         string horaTexto = match.Groups[5].Value;
 
         // Parsear frecuencia (viene en KHz, convertir a Hz)

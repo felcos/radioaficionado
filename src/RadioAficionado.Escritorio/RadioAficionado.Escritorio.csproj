@@ -12,6 +12,8 @@
 
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="11.2.7" />
+    <!-- NU1903 GHSA-xrw6-gwf8-vvr9: version parcheada de la dependencia transitiva de Avalonia (saneamiento-tecnico Fase 1) -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.2.7" />
     <PackageReference Include="Avalonia.Desktop" Version="11.2.7" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.7" />
@@ -21,8 +23,9 @@
     <PackageReference Include="Serilog.Extensions.Logging" Version="9.0.0" />
     <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
     <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
     <PackageReference Include="MediatR" Version="12.4.1" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.15" />
   </ItemGroup>
 
   <ItemGroup>
@@ -39,4 +42,15 @@
     <ProjectReference Include="..\RadioAficionado.Nativo.Sdr\RadioAficionado.Nativo.Sdr.csproj" />
     <ProjectReference Include="..\RadioAficionado.Compartido\RadioAficionado.Compartido.csproj" />
   </ItemGroup>
+
+  <!-- Textos de las vistas (es/en): datos embebidos, sin codigo (PRP i18n-web, Fase 7) -->
+  <ItemGroup>
+    <EmbeddedResource Include="Recursos\*.json" LogicalName="RadioAficionado.Escritorio.Recursos.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- Adaptador de temas de Avalonia: fuente unica en Compartido, compilada aqui contra la version de Avalonia de este proyecto -->
+  <ItemGroup>
+    <Compile Include="..\RadioAficionado.Compartido\TemasAvalonia\*.cs" Link="Temas\%(Filename)%(Extension)" />
+  </ItemGroup>
+
 </Project>

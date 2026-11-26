@@ -85,6 +85,13 @@ const Activaciones = (function () {
             });
     }
 
+    /** Escapa texto externo antes de insertarlo como HTML (anti-XSS, auditoria C1). */
+    function escaparTexto(valor) {
+        return String(valor === null || valor === undefined ? '' : valor)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
     function renderizarTabla(activaciones) {
         const tbody = document.getElementById('activaciones-tbody');
         if (!tbody) { return; }
@@ -96,20 +103,20 @@ const Activaciones = (function () {
             const tr = document.createElement('tr');
 
             tr.innerHTML =
-                '<td><strong>' + (act.referencia || '') + '</strong></td>' +
-                '<td>' + (act.nombre || act.notas || '') + '</td>' +
-                '<td>' + (act.activador || '') + '</td>' +
-                '<td>' + (act.frecuencia || '') + '</td>' +
-                '<td>' + (act.modo || '') + '</td>' +
-                '<td>' + (act.spots || act.qsos || 0) + '</td>' +
-                '<td>' + (act.utc || act.fechaInicio || '') + '</td>';
+                '<td><strong>' + escaparTexto(act.referencia) + '</strong></td>' +
+                '<td>' + escaparTexto(act.nombre || act.notas) + '</td>' +
+                '<td>' + escaparTexto(act.activador) + '</td>' +
+                '<td>' + escaparTexto(act.frecuencia) + '</td>' +
+                '<td>' + escaparTexto(act.modo) + '</td>' +
+                '<td>' + escaparTexto(act.spots || act.qsos || 0) + '</td>' +
+                '<td>' + escaparTexto(act.utc || act.fechaInicio) + '</td>';
 
             tbody.appendChild(tr);
         }
 
         if (activaciones.length === 0) {
             const tr = document.createElement('tr');
-            tr.innerHTML = '<td colspan="7" class="text-center text-muted">No hay activaciones activas</td>';
+            tr.innerHTML = '<td colspan="7" class="text-center text-muted">' + RA.i18n.t('js.activ.sinActivas') + '</td>';
             tbody.appendChild(tr);
         }
     }

@@ -217,6 +217,9 @@ public partial class PanelLogbookMobileViewModel : ViewModelBase
         "", "SSB", "CW", "FT8", "FT4", "FM", "AM", "RTTY", "PSK", "JT65", "JT9"
     };
 
+    /// <summary>Textos traducidos (es/en). Los asigna la ventana principal para que todos los paneles compartan idioma.</summary>
+    public RadioAficionado.Mobile.Remoto.TextosMovil Textos { get; set; } = new();
+
     /// <summary>
     /// Crea el ViewModel del logbook móvil con sus dependencias.
     /// </summary>

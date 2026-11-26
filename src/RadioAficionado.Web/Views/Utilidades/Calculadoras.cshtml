@@ -1,0 +1,76 @@
+@using System.Text.Json
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoCalculadorasWeb> LX
+@{
+    ViewData["Title"] = LX["HX_Titulo_Calculadoras"].Value;
+    Dictionary<string, string> textosHx = ClavesCalculadorasWeb.Todas.ToDictionary(clave => clave, clave => LX[clave].Value);
+}
+
+<link rel="stylesheet" href="~/css/herramientasExtra.css" asp-append-version="true" />
+
+<h2 class="mb-4">@LX["HX_Titulo_Calculadoras"]</h2>
+
+<div class="panel-hx" id="hx-raiz" data-api="/api/calculadoras/">
+    <script type="application/json" id="hx-textos">@Html.Raw(JsonSerializer.Serialize(textosHx))</script>
+
+    <details class="hx-ayuda">
+        <summary>@LX["HX_Calc_Ayuda_Titulo"]</summary>
+        <p>@LX["HX_Calc_Ayuda_Texto"]</p>
+    </details>
+
+    <div id="hx-mensaje" class="ra-estado ra-estado--info hx-mensaje" role="status" aria-live="polite" hidden></div>
+
+    <section class="hx-seccion" aria-labelledby="hx-h-calc">
+        <h3 id="hx-h-calc">@LX["HX_Calc_Calculadora"]</h3>
+        <div class="hx-fila">
+            <label for="hx-tipo">@LX["HX_Calc_Calculadora"]</label>
+            <select id="hx-tipo" class="form-select form-select-sm"></select>
+        </div>
+        <p id="hx-descripcion" class="hx-nota"></p>
+        <form id="hx-formulario" class="hx-formulario" novalidate></form>
+        <div class="hx-botones">
+            <button type="button" class="btn btn-sm btn-primary" id="hx-btn-calcular">@LX["HX_Calc_Calcular"]</button>
+            <button type="button" class="btn btn-sm btn-outline-light" id="hx-btn-ejemplo">@LX["HX_Calc_Ejemplo"]</button>
+        </div>
+    </section>
+
+    <section class="hx-seccion" aria-labelledby="hx-h-res">
+        <h3 id="hx-h-res">@LX["HX_Calc_Resultados"]</h3>
+        <p id="hx-vacio" class="hx-nota">@LX["HX_Calc_Vacio"]</p>
+        <p id="hx-error" class="ra-estado ra-estado--error" role="alert" hidden></p>
+        <div id="hx-resultado" hidden>
+            <p id="hx-estimacion" class="ra-estado ra-estado--aviso" hidden>@LX["HX_Calc_Estimacion"]</p>
+            <table class="hx-tabla" id="hx-tabla-valores">
+                <caption>@LX["HX_Calc_Resultados"]</caption>
+                <tbody id="hx-valores"></tbody>
+            </table>
+            <div id="hx-yagi" hidden>
+                <table class="hx-tabla">
+                    <caption>@LX["HX_Calc_Esquema"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@LX["HX_Calc_Elemento"]</th>
+                            <th scope="col">@LX["HX_Calc_Longitud"]</th>
+                            <th scope="col">@LX["HX_Calc_Posicion"]</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hx-yagi-filas"></tbody>
+                </table>
+            </div>
+            <figure class="hx-figura" id="hx-figura" hidden>
+                <figcaption id="hx-figura-titulo"></figcaption>
+                <svg id="hx-svg" class="hx-svg" viewBox="0 0 400 160" role="img" aria-labelledby="hx-figura-titulo"></svg>
+            </figure>
+            <h4>@LX["HX_Calc_Formulas"]</h4>
+            <ul id="hx-formulas" class="hx-lista hx-codigo"></ul>
+            <h4>@LX["HX_Calc_Hipotesis"]</h4>
+            <ul id="hx-hipotesis" class="hx-lista"></ul>
+            <h4>@LX["HX_Calc_Avisos"]</h4>
+            <ul id="hx-avisos" class="hx-lista"></ul>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/js/hxComun.js" asp-append-version="true"></script>
+    <script src="~/js/calculadoras.js" asp-append-version="true"></script>
+}

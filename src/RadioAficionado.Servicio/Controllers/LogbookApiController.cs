@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
+using System.Text;
 using RadioAficionado.Dominio.Entidades;
 using RadioAficionado.Dominio.Interfaces;
+using RadioAficionado.Dominio.Interoperabilidad;
 using RadioAficionado.Dominio.ObjetosDeValor;
 using RadioAficionado.Infraestructura.Adif;
 using RadioAficionado.Servicio.Dtos;
@@ -17,6 +19,13 @@ public sealed class LogbookApiController : ControllerBase
     private readonly IRepositorioQso _repositorioQso;
     private readonly IUnidadDeTrabajo _unidadDeTrabajo;
     private readonly ILogger<LogbookApiController> _logger;
+    private readonly IServicioPanelConfirmaciones? _confirmaciones;
+    private readonly IPublicadorQsoGuardado? _publicador;
+    private readonly IRepositorioCamposAdif? _camposAdif;
+    private readonly IServicioConfiguracion? _configuracion;
+
+    /// <summary>Indicativo propio de reserva cuando la estacion aun no tiene uno configurado (conserva el comportamiento anterior).</summary>
+    private const string IndicativoPropioDeReserva = "MI0AAA";
 
     /// <summary>
     /// Tamanio maximo permitido para archivos ADIF (5 MB).
@@ -29,55 +38,101 @@ public sealed class LogbookApiController : ControllerBase
     public LogbookApiController(
         IRepositorioQso repositorioQso,
         IUnidadDeTrabajo unidadDeTrabajo,
-        ILogger<LogbookApiController> logger)
+        ILogger<LogbookApiController> logger,
+        IServicioPanelConfirmaciones? confirmaciones = null,
+        IPublicadorQsoGuardado? publicador = null,
+        IRepositorioCamposAdif? camposAdif = null,
+        IServicioConfiguracion? configuracion = null)
     {
+        _configuracion = configuracion;
+        _confirmaciones = confirmaciones;
+        _publicador = publicador;
+        _camposAdif = camposAdif;
         _repositorioQso = repositorioQso ?? throw new ArgumentNullException(nameof(repositorioQso));
         _unidadDeTrabajo = unidadDeTrabajo ?? throw new ArgumentNullException(nameof(unidadDeTrabajo));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
     /// <summary>
-    /// Obtiene QSOs paginados con filtro de busqueda opcional.
+    /// Obtiene QSOs paginados con filtro de busqueda opcional y filtros por estado de confirmacion.
     /// </summary>
+    /// <param name="pagina">Pagina (base 1).</param>
+    /// <param name="porPagina">Tamanio de pagina (1 a 200).</param>
+    /// <param name="busqueda">Indicativo (busqueda parcial).</param>
+    /// <param name="servicio">Servicio o medio: LoTW, EQsl, ClubLog o QslPapel.</param>
+    /// <param name="estado">Estado: SinEnviar, Enviado, Confirmado o Rechazado.</param>
+    /// <param name="envioDesde">Fecha de ultimo envio desde (AAAA-MM-DD).</param>
+    /// <param name="envioHasta">Fecha de ultimo envio hasta (AAAA-MM-DD).</param>
+    /// <param name="ct">Token de cancelacion.</param>
+    /// <returns>Pagina de QSOs; <c>confirmado</c> es true solo con una confirmacion real (no con "sincronizado").</returns>
     [HttpGet]
     public async Task<IActionResult> ObtenerQsos(
         [FromQuery] int pagina = 1,
         [FromQuery] int porPagina = 50,
         [FromQuery] string? busqueda = null,
+        [FromQuery] string? servicio = null,
+        [FromQuery] string? estado = null,
+        [FromQuery] string? envioDesde = null,
+        [FromQuery] string? envioHasta = null,
         CancellationToken ct = default)
     {
         if (pagina < 1) { pagina = 1; }
         if (porPagina < 1 || porPagina > 200) { porPagina = 50; }
 
-        FiltroQso? filtro = null;
-        if (!string.IsNullOrWhiteSpace(busqueda))
+        if (_confirmaciones is null)
         {
-            filtro = new FiltroQso(Indicativo: busqueda.Trim().ToUpperInvariant());
+            FiltroQso? filtroSimple = null;
+            if (!string.IsNullOrWhiteSpace(busqueda))
+            {
+                filtroSimple = new FiltroQso(Indicativo: busqueda.Trim().ToUpperInvariant());
+            }
+
+            ResultadoPaginado<Qso> simple = await _repositorioQso
+                .ObtenerPaginadoAsync(pagina, porPagina, filtroSimple, ct)
+                .ConfigureAwait(false);
+
+            // Sin servicio de confirmaciones no se puede saber si hay confirmacion real: nunca se usa "Sincronizado".
+            return Ok(new
+            {
+                total = simple.TotalElementos,
+                qsos = simple.Elementos.Select(q => DescribirQso(q, false, Array.Empty<EstadoContactoServicio>()))
+            });
         }
 
-        ResultadoPaginado<Qso> resultado = await _repositorioQso
-            .ObtenerPaginadoAsync(pagina, porPagina, filtro, ct)
+        if (!ConfirmacionesApiController.TryConstruirFiltro(busqueda, servicio, estado, envioDesde, envioHasta, out FiltroConfirmacionesContactos? filtro, out string? error))
+        {
+            return BadRequest(new { mensaje = error });
+        }
+
+        PaginaContactosConfirmaciones resultado = await _confirmaciones
+            .ListarContactosAsync(filtro!, pagina, porPagina, ct)
             .ConfigureAwait(false);
 
         object respuesta = new
         {
-            total = resultado.TotalElementos,
-            qsos = resultado.Elementos.Select(q => new
-            {
-                id = q.Id,
-                fechaHora = q.FechaHoraInicio.ToString("yyyy-MM-dd HH:mm"),
-                indicativo = q.IndicativoContacto.Valor,
-                banda = q.Frecuencia.ObtenerBanda()?.ToString() ?? "",
-                modo = q.Modo.ToString(),
-                rstEnviado = q.SenalEnviada,
-                rstRecibido = q.SenalRecibida,
-                grid = q.LocalizadorContacto?.ToString() ?? "",
-                dxcc = "",
-                confirmado = q.Sincronizado
-            })
+            total = resultado.Total,
+            qsos = resultado.Contactos.Select(c => DescribirQso(c.Qso, c.Confirmado, c.Estados))
         };
 
         return Ok(respuesta);
+    }
+
+    private static object DescribirQso(Qso q, bool confirmado, IReadOnlyList<EstadoContactoServicio> estados)
+    {
+        return new
+        {
+            id = q.Id,
+            fechaHora = q.FechaHoraInicio.ToString("yyyy-MM-dd HH:mm"),
+            indicativo = q.IndicativoContacto.Valor,
+            banda = q.Frecuencia.ObtenerBanda()?.ToString() ?? "",
+            modo = q.Modo.ToString(),
+            rstEnviado = q.SenalEnviada,
+            rstRecibido = q.SenalRecibida,
+            grid = q.LocalizadorContacto?.ToString() ?? "",
+            dxcc = "",
+            confirmado,
+            confirmaciones = estados.Select(ConfirmacionesApiController.DescribirEstado)
+        };
     }
 
     /// <summary>
@@ -153,7 +208,7 @@ public sealed class LogbookApiController : ControllerBase
             }
         }
 
-        Indicativo indicativoPropio = new Indicativo("MI0AAA");
+        Indicativo indicativoPropio = await ObtenerIndicativoPropioAsync(ct).ConfigureAwait(false);
 
         string? notas = null;
         List<string> partesNotas = new();
@@ -198,11 +253,54 @@ public sealed class LogbookApiController : ControllerBase
         await _repositorioQso.AgregarAsync(qso, ct).ConfigureAwait(false);
         await _unidadDeTrabajo.GuardarCambiosAsync(ct).ConfigureAwait(false);
 
+        // Avisa al UDP de WSJT-X, a N1MM+, a Wavelog y al roster (PRP interoperabilidad-log).
+        _publicador?.NotificarGuardado(qso, "local");
+
         _logger.LogInformation(
             "QSO registrado: {Indicativo} en {Frecuencia} modo {Modo}",
             registro.Indicativo, frecuencia, modo);
 
         return Ok(new { id = qso.Id });
+    }
+
+    /// <summary>
+    /// Lee el indicativo propio de la configuracion de la estacion; si falta o no es valido usa el marcador de reserva.
+    /// </summary>
+    private async Task<Indicativo> ObtenerIndicativoPropioAsync(CancellationToken ct)
+    {
+        if (_configuracion is not null)
+        {
+            try
+            {
+                string? texto = (await _configuracion.CargarAsync(ct).ConfigureAwait(false)).Estacion.IndicativoPropio;
+                if (!string.IsNullOrWhiteSpace(texto))
+                {
+                    return new Indicativo(texto.Trim());
+                }
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                _logger.LogWarning(ex, "No se pudo leer el indicativo propio de la configuracion; se usa el marcador de reserva.");
+            }
+        }
+
+        return new Indicativo(IndicativoPropioDeReserva);
+    }
+
+    /// <summary>
+    /// Exporta todo el logbook como un fichero ADIF descargable (boton "Exportar ADIF" del logbook).
+    /// </summary>
+    /// <param name="ct">Token de cancelacion.</param>
+    /// <returns>Fichero ADIF (<c>text/plain</c>) con todos los contactos.</returns>
+    [HttpGet("exportar-adif")]
+    public async Task<IActionResult> ExportarAdif(CancellationToken ct)
+    {
+        IReadOnlyList<Qso> todos = await _repositorioQso.ObtenerTodosAsync(ct).ConfigureAwait(false);
+        IReadOnlyList<RegistroAdif> registros = ConvertidorAdifQso.ConvertirListaAAdif(todos);
+        string contenido = GeneradorAdif.Generar(registros);
+        string nombre = $"radioaficionado-{DateTime.UtcNow:yyyyMMdd-HHmm}.adi";
+
+        return File(Encoding.UTF8.GetBytes(contenido), "text/plain; charset=utf-8", nombre);
     }
 
     /// <summary>
@@ -233,6 +331,7 @@ public sealed class LogbookApiController : ControllerBase
         }
 
         List<string> detallesErrores = new();
+        List<Qso> guardados = new();
         int importados = 0;
         int errores = 0;
         int duplicados = 0;
@@ -284,12 +383,27 @@ public sealed class LogbookApiController : ControllerBase
                 }
 
                 await _repositorioQso.AgregarAsync(qso, ct).ConfigureAwait(false);
+                if (_camposAdif is not null)
+                {
+                    // Los campos ADIF que la aplicacion no interpreta se conservan para reexportarlos sin perderlos.
+                    string? extras = RadioAficionado.Infraestructura.Adif.CamposAdifDesconocidos.ASerializar(RadioAficionado.Infraestructura.Adif.CamposAdifDesconocidos.Extraer(registro));
+                    if (extras is not null)
+                    {
+                        await _camposAdif.GuardarAsync(qso.Id, extras, ct).ConfigureAwait(false);
+                    }
+                }
+
+                guardados.Add(qso);
                 importados++;
             }
 
             if (importados > 0)
             {
                 await _unidadDeTrabajo.GuardarCambiosAsync(ct).ConfigureAwait(false);
+                foreach (Qso guardado in guardados)
+                {
+                    _publicador?.NotificarGuardado(guardado, "adif");
+                }
             }
 
             _logger.LogInformation(

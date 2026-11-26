@@ -5,23 +5,8 @@
  * Utiliza Chart.js 4.x para renderizar graficos de barras, pastel, lineas y dona.
  */
 
-const COLORES_BANDAS = [
-    '#58a6ff', '#3fb950', '#d29922', '#f85149',
-    '#bc8cff', '#79c0ff', '#56d364', '#e3b341',
-    '#ff7b72', '#d2a8ff', '#a5d6ff', '#7ee787'
-];
-
-const COLORES_MODOS = [
-    '#58a6ff', '#3fb950', '#d29922', '#f85149',
-    '#bc8cff', '#79c0ff', '#56d364', '#e3b341',
-    '#ff7b72', '#d2a8ff', '#a5d6ff', '#7ee787',
-    '#ffa657', '#ff9bce', '#9ecbff', '#b1bac4'
-];
-
-const COLORES_CONTINENTES = [
-    '#58a6ff', '#3fb950', '#d29922', '#f85149',
-    '#bc8cff', '#79c0ff', '#56d364'
-];
+// Los colores de los graficos vienen de la paleta de datos del tema activo (RaTemas, ra-temas.js);
+// cada dataset se marca con raPaleta/raSerie y se repinta solo al cambiar de tema.
 
 const OPCIONES_BASE = {
     responsive: true,
@@ -29,7 +14,6 @@ const OPCIONES_BASE = {
     plugins: {
         legend: {
             labels: {
-                color: '#c9d1d9',
                 font: { size: 12 }
             }
         }
@@ -59,15 +43,14 @@ async function crearGraficoBandas() {
     try {
         const datos = await cargarDatos('/Estadisticas/DatosBandas');
 
-        new Chart(canvas, {
+        RaTemas.registrarGrafico(new Chart(canvas, {
             type: 'bar',
             data: {
                 labels: datos.etiquetas,
                 datasets: [{
                     label: 'QSOs',
                     data: datos.cantidades,
-                    backgroundColor: COLORES_BANDAS.slice(0, datos.etiquetas.length),
-                    borderColor: COLORES_BANDAS.slice(0, datos.etiquetas.length),
+                    raPaleta: true,
                     borderWidth: 1,
                     borderRadius: 4
                 }]
@@ -80,21 +63,20 @@ async function crearGraficoBandas() {
                 },
                 scales: {
                     x: {
-                        ticks: { color: '#8b949e' },
-                        grid: { color: '#30363d' }
+                        ticks: {},
+                        grid: {}
                     },
                     y: {
                         beginAtZero: true,
                         ticks: {
-                            color: '#8b949e',
                             stepSize: 1,
                             precision: 0
                         },
-                        grid: { color: '#30363d' }
+                        grid: {}
                     }
                 }
             }
-        });
+        }));
     } catch (error) {
         console.error('Error al crear grafico de bandas:', error);
     }
@@ -110,14 +92,14 @@ async function crearGraficoModos() {
     try {
         const datos = await cargarDatos('/Estadisticas/DatosModos');
 
-        new Chart(canvas, {
+        RaTemas.registrarGrafico(new Chart(canvas, {
             type: 'doughnut',
             data: {
                 labels: datos.etiquetas,
                 datasets: [{
                     data: datos.cantidades,
-                    backgroundColor: COLORES_MODOS.slice(0, datos.etiquetas.length),
-                    borderColor: '#1c2128',
+                    raPaleta: true,
+                    raBordeFondo: true,
                     borderWidth: 2
                 }]
             },
@@ -128,7 +110,6 @@ async function crearGraficoModos() {
                     legend: {
                         position: 'bottom',
                         labels: {
-                            color: '#c9d1d9',
                             font: { size: 11 },
                             padding: 10,
                             usePointStyle: true,
@@ -137,7 +118,7 @@ async function crearGraficoModos() {
                     }
                 }
             }
-        });
+        }));
     } catch (error) {
         console.error('Error al crear grafico de modos:', error);
     }
@@ -153,20 +134,18 @@ async function crearGraficoTemporal() {
     try {
         const datos = await cargarDatos('/Estadisticas/DatosTemporales');
 
-        new Chart(canvas, {
+        RaTemas.registrarGrafico(new Chart(canvas, {
             type: 'line',
             data: {
                 labels: datos.etiquetas,
                 datasets: [{
                     label: 'QSOs',
                     data: datos.cantidades,
-                    borderColor: '#58a6ff',
-                    backgroundColor: 'rgba(88, 166, 255, 0.1)',
+                    raSerie: 0,
+                    raOpacidad: 0.1,
                     borderWidth: 2,
                     fill: true,
                     tension: 0.3,
-                    pointBackgroundColor: '#58a6ff',
-                    pointBorderColor: '#58a6ff',
                     pointRadius: 4,
                     pointHoverRadius: 6
                 }]
@@ -180,23 +159,21 @@ async function crearGraficoTemporal() {
                 scales: {
                     x: {
                         ticks: {
-                            color: '#8b949e',
                             maxRotation: 45
                         },
-                        grid: { color: '#30363d' }
+                        grid: {}
                     },
                     y: {
                         beginAtZero: true,
                         ticks: {
-                            color: '#8b949e',
                             stepSize: 1,
                             precision: 0
                         },
-                        grid: { color: '#30363d' }
+                        grid: {}
                     }
                 }
             }
-        });
+        }));
     } catch (error) {
         console.error('Error al crear grafico temporal:', error);
     }
@@ -212,14 +189,14 @@ async function crearGraficoContinentes() {
     try {
         const datos = await cargarDatos('/Estadisticas/DatosContinentes');
 
-        new Chart(canvas, {
+        RaTemas.registrarGrafico(new Chart(canvas, {
             type: 'doughnut',
             data: {
                 labels: datos.etiquetas,
                 datasets: [{
                     data: datos.cantidades,
-                    backgroundColor: COLORES_CONTINENTES.slice(0, datos.etiquetas.length),
-                    borderColor: '#1c2128',
+                    raPaleta: true,
+                    raBordeFondo: true,
                     borderWidth: 2
                 }]
             },
@@ -230,7 +207,6 @@ async function crearGraficoContinentes() {
                     legend: {
                         position: 'bottom',
                         labels: {
-                            color: '#c9d1d9',
                             font: { size: 11 },
                             padding: 10,
                             usePointStyle: true,
@@ -239,7 +215,7 @@ async function crearGraficoContinentes() {
                     }
                 }
             }
-        });
+        }));
     } catch (error) {
         console.error('Error al crear grafico de continentes:', error);
     }

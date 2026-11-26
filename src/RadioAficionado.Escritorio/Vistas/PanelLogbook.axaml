@@ -1,107 +1,152 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:txt="using:RadioAficionado.Escritorio.ViewModels"
              xmlns:vm="using:RadioAficionado.Escritorio.ViewModels"
              x:Class="RadioAficionado.Escritorio.Vistas.PanelLogbook"
              x:DataType="vm:PanelLogbookViewModel">
 
-    <Border Background="#16213e" CornerRadius="4" Padding="10">
+    <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="4" Padding="10">
         <DockPanel>
             <!-- Título y botones de importar/exportar -->
             <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,0,0,8">
-                <TextBlock Grid.Column="0" Text="Logbook" Foreground="White" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="0" Text="{Binding [Esc_Logbook], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" />
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                    <Button Content="Importar ADIF"
+                    <Button Content="{Binding [Esc_ImportarADIF], Source={x:Static txt:TextosEscritorio.Instancia}}"
                             Command="{Binding ImportarAdifCommand}"
-                            Background="#0f3460"
-                            Foreground="White"
+                            Background="{DynamicResource TemaFondoHundido}"
+                            Foreground="{DynamicResource TemaTexto}"
                             Padding="10,4" />
-                    <Button Content="Exportar ADIF"
+                    <Button Content="{Binding [Esc_ExportarADIF], Source={x:Static txt:TextosEscritorio.Instancia}}"
                             Command="{Binding ExportarAdifCommand}"
-                            Background="#0f3460"
-                            Foreground="White"
+                            Background="{DynamicResource TemaFondoHundido}"
+                            Foreground="{DynamicResource TemaTexto}"
                             Padding="10,4" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" Margin="15,0,0,0">
-                    <TextBlock Text="{Binding TotalQsos, StringFormat=QSOs: {0}}" Foreground="#e94560" FontWeight="Bold" VerticalAlignment="Center" />
-                    <TextBlock Text="{Binding TotalDxcc, StringFormat=DXCC: {0}}" Foreground="#aaaaaa" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding TotalQsos, StringFormat=QSOs: {0}}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding TotalDxcc, StringFormat=DXCC: {0}}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" />
                 </StackPanel>
             </Grid>
 
             <!-- Barra de filtros -->
-            <Border DockPanel.Dock="Top" Background="#0f3460" CornerRadius="4" Padding="8" Margin="0,0,0,6">
+            <Border DockPanel.Dock="Top" Background="{DynamicResource TemaFondoHundido}" CornerRadius="4" Padding="8" Margin="0,0,0,6">
                 <Grid ColumnDefinitions="Auto,150,Auto,120,Auto,120,Auto,140,Auto,140,Auto,Auto" RowDefinitions="Auto">
-                    <TextBlock Grid.Column="0" Text="Indicativo:" Foreground="#aaaaaa" VerticalAlignment="Center" Margin="0,0,5,0" />
-                    <TextBox Grid.Column="1" Text="{Binding FiltroIndicativo}" Watermark="Buscar..." Height="28" FontSize="12" />
+                    <TextBlock Grid.Column="0" Text="{Binding [Esc_Indicativo], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" Margin="0,0,5,0" />
+                    <TextBox Grid.Column="1" Text="{Binding FiltroIndicativo}" Watermark="{Binding [Esc_Buscar_2], Source={x:Static txt:TextosEscritorio.Instancia}}" Height="28" FontSize="12" />
 
-                    <TextBlock Grid.Column="2" Text="  Banda:" Foreground="#aaaaaa" VerticalAlignment="Center" Margin="5,0,5,0" />
-                    <ComboBox Grid.Column="3" ItemsSource="{Binding OpcionesBanda}" SelectedItem="{Binding FiltroBanda}" Height="28" FontSize="12" />
+                    <TextBlock Grid.Column="2" Text="{Binding [Esc_Banda_3], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" Margin="5,0,5,0" />
+                    <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_Banda], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Column="3" ItemsSource="{Binding OpcionesBanda}" SelectedItem="{Binding FiltroBanda}" Height="28" FontSize="12" />
 
-                    <TextBlock Grid.Column="4" Text="  Modo:" Foreground="#aaaaaa" VerticalAlignment="Center" Margin="5,0,5,0" />
-                    <ComboBox Grid.Column="5" ItemsSource="{Binding OpcionesModo}" SelectedItem="{Binding FiltroModo}" Height="28" FontSize="12" />
+                    <TextBlock Grid.Column="4" Text="{Binding [Esc_Modo_3], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" Margin="5,0,5,0" />
+                    <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_Modo], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Column="5" ItemsSource="{Binding OpcionesModo}" SelectedItem="{Binding FiltroModo}" Height="28" FontSize="12" />
 
-                    <TextBlock Grid.Column="6" Text="  Desde:" Foreground="#aaaaaa" VerticalAlignment="Center" Margin="5,0,5,0" />
-                    <DatePicker Grid.Column="7" SelectedDate="{Binding FiltroFechaDesde}" Height="28" FontSize="12" />
+                    <TextBlock Grid.Column="6" Text="{Binding [Esc_Desde], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" Margin="5,0,5,0" />
+                    <DatePicker AutomationProperties.Name="{Binding [Esc_Acc_Desde], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Column="7" SelectedDate="{Binding FiltroFechaDesde}" Height="28" FontSize="12" />
 
-                    <TextBlock Grid.Column="8" Text="  Hasta:" Foreground="#aaaaaa" VerticalAlignment="Center" Margin="5,0,5,0" />
-                    <DatePicker Grid.Column="9" SelectedDate="{Binding FiltroFechaHasta}" Height="28" FontSize="12" />
+                    <TextBlock Grid.Column="8" Text="{Binding [Esc_Hasta], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" Margin="5,0,5,0" />
+                    <DatePicker AutomationProperties.Name="{Binding [Esc_Acc_Hasta], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Column="9" SelectedDate="{Binding FiltroFechaHasta}" Height="28" FontSize="12" />
 
                     <Button Grid.Column="10"
-                            Content="Filtrar"
+                            Content="{Binding [Esc_Filtrar_3], Source={x:Static txt:TextosEscritorio.Instancia}}"
                             Command="{Binding AplicarFiltrosCommand}"
-                            Background="#e94560"
-                            Foreground="White"
+                            Background="{DynamicResource TemaAcento}"
+                            Foreground="{DynamicResource TemaSobreAcento}"
                             Padding="10,4"
                             Margin="8,0,0,0"
                             FontSize="12" />
                     <Button Grid.Column="11"
-                            Content="Limpiar"
+                            Content="{Binding [Esc_Limpiar], Source={x:Static txt:TextosEscritorio.Instancia}}"
                             Command="{Binding LimpiarFiltrosCommand}"
-                            Background="#533483"
-                            Foreground="White"
+                            Background="{DynamicResource TemaAcentoHover}"
+                            Foreground="{DynamicResource TemaSobreAcento}"
                             Padding="10,4"
                             Margin="4,0,0,0"
                             FontSize="12" />
                 </Grid>
             </Border>
 
+            <!-- Filtros de confirmación (servicio, estado y fecha de último envío) -->
+            <Border DockPanel.Dock="Top" Background="{DynamicResource TemaFondoHundido}" CornerRadius="4" Padding="8" Margin="0,0,0,6" IsVisible="{Binding HayConfirmaciones}">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock Text="{Binding Textos[Conf_Logbook_Filtro_Servicio]}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" />
+                    <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_FiltroServicioConfirmacion], Source={x:Static txt:TextosEscritorio.Instancia}}" ItemsSource="{Binding OpcionesServicioConfirmacion}" SelectedValueBinding="{Binding Valor}" SelectedValue="{Binding FiltroServicioConfirmacion}" Height="28" FontSize="12" MinWidth="120">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:OpcionFiltroConfirmacion">
+                                <TextBlock Text="{Binding Texto}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="{Binding Textos[Conf_Logbook_Filtro_Estado]}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                    <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_FiltroEstadoConfirmacion], Source={x:Static txt:TextosEscritorio.Instancia}}" ItemsSource="{Binding OpcionesEstadoConfirmacion}" SelectedValueBinding="{Binding Valor}" SelectedValue="{Binding FiltroEstadoConfirmacion}" Height="28" FontSize="12" MinWidth="120">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:OpcionFiltroConfirmacion">
+                                <TextBlock Text="{Binding Texto}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="{Binding Textos[Conf_Logbook_Filtro_Desde]}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                    <DatePicker AutomationProperties.Name="{Binding Textos[Conf_Logbook_Filtro_Desde]}" SelectedDate="{Binding FiltroEnvioDesde}" Height="28" FontSize="12" />
+                    <TextBlock Text="{Binding Textos[Conf_Logbook_Filtro_Hasta]}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" />
+                    <DatePicker AutomationProperties.Name="{Binding Textos[Conf_Logbook_Filtro_Hasta]}" SelectedDate="{Binding FiltroEnvioHasta}" Height="28" FontSize="12" />
+                    <Button Content="{Binding Textos[Conf_Esc_Filtrar]}"
+                            Command="{Binding AplicarFiltrosCommand}"
+                            Background="{DynamicResource TemaAcento}"
+                            Foreground="{DynamicResource TemaSobreAcento}"
+                            Padding="10,4"
+                            FontSize="12" />
+                </StackPanel>
+            </Border>
+
             <!-- Mensaje de estado -->
             <TextBlock DockPanel.Dock="Top"
                        Text="{Binding MensajeEstado}"
-                       Foreground="#e94560"
+                       Foreground="{DynamicResource TemaAcento}"
                        FontSize="11"
                        Margin="0,0,0,4"
                        IsVisible="{Binding MensajeEstado, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+            <!-- Estado de carga y estado vacío (siempre con texto) -->
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,4" IsVisible="{Binding EstaCargando}">
+                <ProgressBar IsIndeterminate="True" Width="100" />
+                <TextBlock Text="{Binding Textos[Conf_Logbook_Cargando]}" Foreground="{DynamicResource TemaTextoTenue}" FontSize="11" />
+            </StackPanel>
+            <TextBlock DockPanel.Dock="Top"
+                       Text="{Binding Textos[Conf_Logbook_Vacio]}"
+                       Foreground="{DynamicResource TemaTextoTenue}"
+                       FontStyle="Italic"
+                       Margin="0,0,0,4"
+                       IsVisible="{Binding SinResultados}" />
 
             <!-- Barra de paginación inferior -->
             <Border DockPanel.Dock="Bottom" Margin="0,6,0,0">
                 <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto">
                     <Button Grid.Column="0"
-                            Content="&lt; Anterior"
+                            Content="{Binding [Esc_Anterior], Source={x:Static txt:TextosEscritorio.Instancia}}"
                             Command="{Binding PaginaAnteriorCommand}"
-                            Background="#0f3460"
-                            Foreground="White"
+                            Background="{DynamicResource TemaFondoHundido}"
+                            Foreground="{DynamicResource TemaTexto}"
                             Padding="10,4"
                             FontSize="12" />
                     <Button Grid.Column="1"
-                            Content="Siguiente &gt;"
+                            Content="{Binding [Esc_Siguiente], Source={x:Static txt:TextosEscritorio.Instancia}}"
                             Command="{Binding PaginaSiguienteCommand}"
-                            Background="#0f3460"
-                            Foreground="White"
+                            Background="{DynamicResource TemaFondoHundido}"
+                            Foreground="{DynamicResource TemaTexto}"
                             Padding="10,4"
                             Margin="6,0,0,0"
                             FontSize="12" />
 
                     <TextBlock Grid.Column="3"
                                Text="{Binding TextoPaginacion}"
-                               Foreground="#aaaaaa"
+                               Foreground="{DynamicResource TemaTextoTenue}"
                                VerticalAlignment="Center"
                                Margin="0,0,10,0"
                                FontSize="12" />
                     <TextBlock Grid.Column="4"
                                Text="{Binding TotalQsos, StringFormat=Total: {0} QSOs}"
-                               Foreground="White"
+                               Foreground="{DynamicResource TemaTexto}"
                                VerticalAlignment="Center"
                                FontWeight="Bold"
                                FontSize="12" />
@@ -115,22 +160,24 @@
                       CanUserResizeColumns="True"
                       CanUserSortColumns="True"
                       GridLinesVisibility="Horizontal"
-                      Background="#1a1a2e"
-                      Foreground="White"
+                      Background="{DynamicResource TemaFondo}"
+                      Foreground="{DynamicResource TemaTexto}"
                       FontSize="12"
                       FontFamily="Consolas"
-                      RowBackground="#1a1a2e"
+                      RowBackground="{DynamicResource TemaFondo}"
                       HeadersVisibility="Column"
                       BorderThickness="0">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Fecha (UTC)" Binding="{Binding Fecha}" Width="140" />
-                    <DataGridTextColumn Header="Indicativo" Binding="{Binding Indicativo}" Width="110" />
-                    <DataGridTextColumn Header="Banda" Binding="{Binding Banda}" Width="70" />
-                    <DataGridTextColumn Header="Modo" Binding="{Binding Modo}" Width="70" />
-                    <DataGridTextColumn Header="Señal Env" Binding="{Binding SenalEnviada}" Width="80" />
-                    <DataGridTextColumn Header="Señal Rec" Binding="{Binding SenalRecibida}" Width="80" />
-                    <DataGridTextColumn Header="Frecuencia" Binding="{Binding Frecuencia}" Width="100" />
-                    <DataGridTextColumn Header="Notas" Binding="{Binding Notas}" Width="*" />
+                    <DataGridTextColumn Header="{Binding [Esc_FechaUTC], Source={x:Static txt:TextosEscritorio.Instancia}}" Binding="{Binding Fecha}" Width="140" />
+                    <DataGridTextColumn Header="{Binding [Esc_Indicativo_2], Source={x:Static txt:TextosEscritorio.Instancia}}" Binding="{Binding Indicativo}" Width="110" />
+                    <DataGridTextColumn Header="{Binding [Esc_Banda], Source={x:Static txt:TextosEscritorio.Instancia}}" Binding="{Binding Banda}" Width="70" />
+                    <DataGridTextColumn Header="{Binding [Esc_Modo], Source={x:Static txt:TextosEscritorio.Instancia}}" Binding="{Binding Modo}" Width="70" />
+                    <DataGridTextColumn Header="{Binding [Esc_SenalEnv], Source={x:Static txt:TextosEscritorio.Instancia}}" Binding="{Binding SenalEnviada}" Width="80" />
+                    <DataGridTextColumn Header="{Binding [Esc_SenalRec], Source={x:Static txt:TextosEscritorio.Instancia}}" Binding="{Binding SenalRecibida}" Width="80" />
+                    <DataGridTextColumn Header="{Binding [Esc_Frecuencia], Source={x:Static txt:TextosEscritorio.Instancia}}" Binding="{Binding Frecuencia}" Width="100" />
+                    <DataGridTextColumn Header="{Binding [Esc_Confirmado], Source={x:Static txt:TextosEscritorio.Instancia}}" Binding="{Binding Confirmado}" Width="110" />
+                    <DataGridTextColumn Header="{Binding [Esc_Confirmaciones], Source={x:Static txt:TextosEscritorio.Instancia}}" Binding="{Binding EstadosConfirmacion}" Width="320" />
+                    <DataGridTextColumn Header="{Binding [Esc_Notas], Source={x:Static txt:TextosEscritorio.Instancia}}" Binding="{Binding Notas}" Width="*" />
                 </DataGrid.Columns>
             </DataGrid>
         </DockPanel>

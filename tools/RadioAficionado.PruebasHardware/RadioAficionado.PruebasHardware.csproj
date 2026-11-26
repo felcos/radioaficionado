@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- ra-pruebas: herramienta de consola para probar la plataforma con hardware real (o simulado). prp-pruebas-hardware-real.
+       Ningun proyecto del producto la referencia. Sin paquetes nuevos de terceros. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <AssemblyName>ra-pruebas</AssemblyName>
+    <RootNamespace>RadioAficionado.PruebasHardware</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\RadioAficionado.Compartido\RadioAficionado.Compartido.csproj" />
+    <ProjectReference Include="..\..\src\RadioAficionado.Dominio\RadioAficionado.Dominio.csproj" />
+    <ProjectReference Include="..\..\src\RadioAficionado.Nativo.Rig\RadioAficionado.Nativo.Rig.csproj" />
+    <ProjectReference Include="..\..\src\RadioAficionado.Nativo.Sdr\RadioAficionado.Nativo.Sdr.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RadioAficionado.Hardware.Tests" />
+  </ItemGroup>
+
+</Project>

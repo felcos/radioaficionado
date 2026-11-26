@@ -1,0 +1,359 @@
+@{
+    ViewData["Title"] = L["Titulo_Packet"].Value;
+    ViewData["Seccion"] = "Packet";
+}
+
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@L["Titulo_Packet"]</h2>
+    </div>
+    <div class="pagina-panel-body panel-packet" id="pkt-raiz">
+        <partial name="~/Views/Paneles/_PktTextos.cshtml" />
+
+        <details class="pkt-ayuda">
+            <summary>@L["Pkt_Ayuda_Titulo"]</summary>
+            <p>@L["Pkt_Ayuda_Texto"]</p>
+        </details>
+
+        <div id="pkt-mensaje" class="ra-estado ra-estado--info pkt-mensaje" role="status" aria-live="polite" hidden></div>
+        <p id="pkt-sin-indicativo" class="ra-estado ra-estado--aviso pkt-aviso" role="alert" hidden>@L["Pkt_Sin_Indicativo"]</p>
+
+        <section class="pkt-seccion" aria-labelledby="pkt-h-enlace">
+            <h3 id="pkt-h-enlace">@L["Pkt_Sec_Enlace"]</h3>
+            <p id="pkt-enlace-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite">@L["Pkt_Cargando"]</p>
+            <p id="pkt-enlace-causa" class="pkt-nota" aria-live="polite"></p>
+            <p id="pkt-enlace-stats" class="pkt-nota"></p>
+            <div class="pkt-formulario">
+                <label for="pkt-tnc-tipo">@L["Pkt_Tnc_Tipo"]</label>
+                <select id="pkt-tnc-tipo" class="form-select form-select-sm">
+                    <option value="KissTcp">@L["Pkt_Tnc_KissTcp"]</option>
+                    <option value="KissSerie">@L["Pkt_Tnc_KissSerie"]</option>
+                    <option value="Agw">@L["Pkt_Tnc_Agw"]</option>
+                </select>
+                <label for="pkt-tnc-host" data-grupo="red">@L["Pkt_Tnc_Host"]</label>
+                <input type="text" id="pkt-tnc-host" data-grupo="red" class="form-control form-control-sm" maxlength="253" autocomplete="off" />
+                <label for="pkt-tnc-puerto" data-grupo="red">@L["Pkt_Tnc_Puerto"]</label>
+                <input type="number" id="pkt-tnc-puerto" data-grupo="red" class="form-control form-control-sm" min="1" max="65535" />
+                <label for="pkt-tnc-serie" data-grupo="serie">@L["Pkt_Tnc_PuertoSerie"]</label>
+                <input type="text" id="pkt-tnc-serie" data-grupo="serie" class="form-control form-control-sm" maxlength="80" autocomplete="off" />
+                <label for="pkt-tnc-baudios" data-grupo="serie">@L["Pkt_Tnc_Baudios"]</label>
+                <select id="pkt-tnc-baudios" data-grupo="serie" class="form-select form-select-sm">
+                    <option>1200</option><option>2400</option><option>4800</option><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option>
+                </select>
+                <label for="pkt-tnc-kiss" data-grupo="kiss">@L["Pkt_Tnc_PuertoKiss"]</label>
+                <input type="number" id="pkt-tnc-kiss" data-grupo="kiss" class="form-control form-control-sm" min="0" max="15" />
+                <label for="pkt-tnc-agw" data-grupo="agw">@L["Pkt_Tnc_PuertoAgw"]</label>
+                <input type="number" id="pkt-tnc-agw" data-grupo="agw" class="form-control form-control-sm" min="0" max="255" />
+                <label class="pkt-casilla"><input type="checkbox" id="pkt-tnc-reconectar" /> @L["Pkt_Tnc_Reconectar"]</label>
+                <label class="pkt-casilla"><input type="checkbox" id="pkt-tnc-arrancar" /> @L["Pkt_Tnc_Arrancar"]</label>
+                <div class="pkt-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="pkt-btn-guardar-tnc">@L["Pkt_Btn_Guardar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="pkt-btn-probar">@L["Pkt_Btn_Probar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="pkt-btn-conectar">@L["Pkt_Btn_Conectar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="pkt-btn-desconectar">@L["Pkt_Btn_Desconectar"]</button>
+                </div>
+            </div>
+            <p id="pkt-prueba" class="ra-estado ra-estado--info pkt-nota" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <section class="pkt-seccion" aria-labelledby="pkt-h-frec">
+            <h3 id="pkt-h-frec">@L["Pkt_Sec_Frecuencia"]</h3>
+            <div class="pkt-formulario">
+                <label for="pkt-region">@L["Pkt_Region"]</label>
+                <select id="pkt-region" class="form-select form-select-sm">
+                    <option value="">@L["Pkt_Region_Auto"]</option>
+                    <option value="Region1">@L["Pkt_Region_Region1"]</option>
+                    <option value="Region2">@L["Pkt_Region_Region2"]</option>
+                    <option value="Region3">@L["Pkt_Region_Region3"]</option>
+                </select>
+            </div>
+            <p id="pkt-frec-radio" class="pkt-nota"></p>
+            <p id="pkt-frec-preset" class="pkt-nota"></p>
+            <p id="pkt-frec-aviso" class="ra-estado ra-estado--info pkt-nota" role="status" hidden>@L["Pkt_Frec_Aviso"]</p>
+        </section>
+
+        <section class="pkt-seccion" aria-labelledby="pkt-h-est">
+            <h3 id="pkt-h-est">@L["Pkt_Sec_Estaciones"]</h3>
+            <div class="pkt-barra">
+                <label for="pkt-est-filtro">@L["Pkt_Est_Filtro"]</label>
+                <select id="pkt-est-filtro" class="form-select form-select-sm">
+                    <option value="todas">@L["Pkt_Est_Todas"]</option>
+                    <option value="radio">@L["Pkt_Est_SoloRadio"]</option>
+                    <option value="internet">@L["Pkt_Est_SoloInternet"]</option>
+                </select>
+                <span id="pkt-est-cantidad" class="pkt-nota"></span>
+                <button type="button" class="btn btn-sm btn-outline-light" id="pkt-btn-limpiar-est">@L["Pkt_Est_Limpiar"]</button>
+            </div>
+            <div id="pkt-mapa" class="pkt-mapa" role="img" aria-label="@L["Pkt_Sec_Estaciones"]"></div>
+            <p id="pkt-mapa-aviso" class="pkt-nota" hidden>@L["Pkt_Mapa_Sin"]</p>
+            <p id="pkt-est-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite">@L["Pkt_Cargando"]</p>
+            <div class="pkt-tabla-contenedor">
+                <table class="pkt-tabla" id="pkt-tabla-est">
+                    <caption>@L["Pkt_Sec_Estaciones"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@L["Pkt_Col_Estacion"]</th>
+                            <th scope="col">@L["Pkt_Col_Fuente"]</th>
+                            <th scope="col">@L["Pkt_Col_Posicion"]</th>
+                            <th scope="col">@L["Pkt_Col_Ultima"]</th>
+                            <th scope="col">@L["Pkt_Col_Datos"]</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pkt-est-filas"></tbody>
+                </table>
+            </div>
+            <h4>@L["Pkt_Obj_Oidos"]</h4>
+            <p id="pkt-obj-vacio" class="pkt-nota">@L["Pkt_Obj_Vacio"]</p>
+            <ul id="pkt-obj-lista" class="pkt-lista"></ul>
+        </section>
+
+        <section class="pkt-seccion" aria-labelledby="pkt-h-mon">
+            <h3 id="pkt-h-mon">@L["Pkt_Sec_Monitor"]</h3>
+            <div class="pkt-barra">
+                <label for="pkt-mon-sentido">@L["Pkt_Mon_Sentido"]</label>
+                <select id="pkt-mon-sentido" class="form-select form-select-sm">
+                    <option value="">@L["Pkt_Mon_Todas"]</option>
+                    <option value="RX">@L["Pkt_Mon_Rx"]</option>
+                    <option value="TX">@L["Pkt_Mon_Tx"]</option>
+                </select>
+                <label for="pkt-mon-texto">@L["Pkt_Mon_Filtro"]</label>
+                <input type="text" id="pkt-mon-texto" class="form-control form-control-sm" maxlength="80" autocomplete="off" />
+                <button type="button" class="btn btn-sm btn-outline-light" id="pkt-btn-pausar">@L["Pkt_Mon_Pausar"]</button>
+                <a class="btn btn-sm btn-outline-light" id="pkt-btn-exportar" href="/api/packet/registro/exportar" download>@L["Pkt_Mon_Exportar"]</a>
+            </div>
+            <p id="pkt-mon-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite">@L["Pkt_Cargando"]</p>
+            <div class="pkt-tabla-contenedor pkt-monitor">
+                <table class="pkt-tabla" id="pkt-tabla-mon">
+                    <caption>@L["Pkt_Sec_Monitor"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@L["Pkt_Col_Hora"]</th>
+                            <th scope="col">@L["Pkt_Col_Sentido"]</th>
+                            <th scope="col">@L["Pkt_Col_Trama"]</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pkt-mon-filas"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="pkt-seccion" aria-labelledby="pkt-h-msg">
+            <h3 id="pkt-h-msg">@L["Pkt_Sec_Mensajes"]</h3>
+            <div class="pkt-formulario">
+                <label for="pkt-msg-dest">@L["Pkt_Msg_Destinatario"]</label>
+                <input type="text" id="pkt-msg-dest" class="form-control form-control-sm" maxlength="9" autocomplete="off" />
+                <label for="pkt-msg-texto">@L["Pkt_Msg_Texto"]</label>
+                <input type="text" id="pkt-msg-texto" class="form-control form-control-sm" maxlength="67" autocomplete="off" />
+                <div class="pkt-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="pkt-btn-enviar-msg">@L["Pkt_Msg_Enviar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="pkt-btn-leidos">@L["Pkt_Msg_Marcar"]</button>
+                </div>
+            </div>
+            <h4>@L["Pkt_Msg_Salientes"]</h4>
+            <p id="pkt-msg-vacio-sal" class="pkt-nota">@L["Pkt_Msg_VacioSalientes"]</p>
+            <ul id="pkt-msg-salientes" class="pkt-lista"></ul>
+            <h4>@L["Pkt_Msg_Entrantes"]</h4>
+            <p id="pkt-msg-vacio-ent" class="pkt-nota">@L["Pkt_Msg_VacioEntrantes"]</p>
+            <ul id="pkt-msg-entrantes" class="pkt-lista"></ul>
+        </section>
+
+        <section class="pkt-seccion" aria-labelledby="pkt-h-tx">
+            <h3 id="pkt-h-tx">@L["Pkt_Sec_Transmision"]</h3>
+            <p id="pkt-tx-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite">@L["Pkt_Cargando"]</p>
+            <p id="pkt-tx-reserva" class="ra-estado ra-estado--aviso pkt-nota" role="status" hidden></p>
+            <p id="pkt-tx-tramas" class="pkt-nota"></p>
+            <p class="pkt-nota" id="pkt-tx-aviso"></p>
+            <div class="pkt-formulario">
+                <label class="pkt-casilla"><input type="checkbox" id="pkt-tx-acepto" /> @L["Pkt_Tx_Acepto"]</label>
+                <div class="pkt-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="pkt-btn-tx-activar">@L["Pkt_Tx_Activar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="pkt-btn-tx-desactivar">@L["Pkt_Tx_Desactivar"]</button>
+                </div>
+                <label class="pkt-casilla"><input type="checkbox" id="pkt-tx-ptt" /> @L["Pkt_Tx_PttCoord"]</label>
+                <label for="pkt-tx-max">@L["Pkt_Tx_MaxMinuto"]</label>
+                <input type="number" id="pkt-tx-max" class="form-control form-control-sm" min="1" max="600" />
+                <label class="pkt-casilla"><input type="checkbox" id="pkt-tx-fuera" /> @L["Pkt_Tx_FueraBanda"]</label>
+                <div class="pkt-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="pkt-btn-guardar-tx">@L["Pkt_Btn_Guardar"]</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="pkt-seccion" aria-labelledby="pkt-h-bal">
+            <h3 id="pkt-h-bal">@L["Pkt_Sec_Baliza"]</h3>
+            <div class="pkt-formulario">
+                <label class="pkt-casilla"><input type="checkbox" id="pkt-bal-activa" /> @L["Pkt_Bal_Activa"]</label>
+                <label for="pkt-bal-intervalo">@L["Pkt_Bal_Intervalo"]</label>
+                <input type="number" id="pkt-bal-intervalo" class="form-control form-control-sm" min="1" max="1440" />
+                <label for="pkt-bal-minimo">@L["Pkt_Bal_Minimo"]</label>
+                <input type="number" id="pkt-bal-minimo" class="form-control form-control-sm" min="1" max="1440" />
+                <label for="pkt-bal-comentario">@L["Pkt_Bal_Comentario"]</label>
+                <input type="text" id="pkt-bal-comentario" class="form-control form-control-sm" maxlength="43" autocomplete="off" />
+                <label for="pkt-bal-simbolo">@L["Pkt_Bal_Simbolo"]</label>
+                <input type="text" id="pkt-bal-simbolo" class="form-control form-control-sm" maxlength="1" />
+                <label for="pkt-bal-tabla">@L["Pkt_Bal_Tabla"]</label>
+                <input type="text" id="pkt-bal-tabla" class="form-control form-control-sm" maxlength="1" />
+                <label for="pkt-bal-ruta">@L["Pkt_Bal_Ruta"]</label>
+                <input type="text" id="pkt-bal-ruta" class="form-control form-control-sm" maxlength="120" autocomplete="off" />
+                <label for="pkt-bal-destino">@L["Pkt_Bal_Destino"]</label>
+                <input type="text" id="pkt-bal-destino" class="form-control form-control-sm" maxlength="9" autocomplete="off" />
+                <label for="pkt-bal-ssid">@L["Pkt_Bal_Ssid"]</label>
+                <input type="number" id="pkt-bal-ssid" class="form-control form-control-sm" min="0" max="15" />
+                <label for="pkt-bal-ambiguedad">@L["Pkt_Bal_Ambiguedad"]</label>
+                <select id="pkt-bal-ambiguedad" class="form-select form-select-sm">
+                    <option value="0">@L["Pkt_Bal_Ambiguedad_0"]</option>
+                    <option value="1">@L["Pkt_Bal_Ambiguedad_1"]</option>
+                    <option value="2">@L["Pkt_Bal_Ambiguedad_2"]</option>
+                    <option value="3">@L["Pkt_Bal_Ambiguedad_3"]</option>
+                    <option value="4">@L["Pkt_Bal_Ambiguedad_4"]</option>
+                </select>
+                <label class="pkt-casilla"><input type="checkbox" id="pkt-bal-comprimida" /> @L["Pkt_Bal_Comprimida"]</label>
+                <label for="pkt-bal-lat">@L["Pkt_Bal_Lat"]</label>
+                <input type="number" id="pkt-bal-lat" class="form-control form-control-sm" min="-90" max="90" step="0.0001" />
+                <label for="pkt-bal-lon">@L["Pkt_Bal_Lon"]</label>
+                <input type="number" id="pkt-bal-lon" class="form-control form-control-sm" min="-180" max="180" step="0.0001" />
+                <div class="pkt-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="pkt-btn-guardar-bal">@L["Pkt_Btn_Guardar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="pkt-btn-emitir-bal">@L["Pkt_Bal_Emitir"]</button>
+                </div>
+            </div>
+            <p id="pkt-bal-info" class="pkt-nota" aria-live="polite"></p>
+        </section>
+
+        <section class="pkt-seccion" aria-labelledby="pkt-h-dig">
+            <h3 id="pkt-h-dig">@L["Pkt_Sec_Digipeater"]</h3>
+            <p class="pkt-nota">@L["Pkt_Dig_Aviso"]</p>
+            <div class="pkt-formulario">
+                <label class="pkt-casilla"><input type="checkbox" id="pkt-dig-activo" /> @L["Pkt_Dig_Activo"]</label>
+                <label for="pkt-dig-alias">@L["Pkt_Dig_Alias"]</label>
+                <input type="text" id="pkt-dig-alias" class="form-control form-control-sm" maxlength="80" autocomplete="off" />
+                <label for="pkt-dig-ventana">@L["Pkt_Dig_Ventana"]</label>
+                <input type="number" id="pkt-dig-ventana" class="form-control form-control-sm" min="1" max="600" />
+                <label for="pkt-dig-limite">@L["Pkt_Dig_Limite"]</label>
+                <input type="number" id="pkt-dig-limite" class="form-control form-control-sm" min="1" max="600" />
+                <div class="pkt-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="pkt-btn-guardar-dig">@L["Pkt_Btn_Guardar"]</button>
+                </div>
+            </div>
+            <p id="pkt-dig-stats" class="pkt-nota"></p>
+        </section>
+
+        <section class="pkt-seccion" aria-labelledby="pkt-h-ig">
+            <h3 id="pkt-h-ig">@L["Pkt_Sec_Igate"]</h3>
+            <p class="pkt-nota">@L["Pkt_Ig_Aviso"]</p>
+            <p id="pkt-ig-estado" class="pkt-nota" aria-live="polite"></p>
+            <div class="pkt-formulario">
+                <label for="pkt-ig-servidor">@L["Pkt_Ig_Servidor"]</label>
+                <input type="text" id="pkt-ig-servidor" class="form-control form-control-sm" maxlength="253" autocomplete="off" />
+                <label for="pkt-ig-puerto">@L["Pkt_Ig_Puerto"]</label>
+                <input type="number" id="pkt-ig-puerto" class="form-control form-control-sm" min="1" max="65535" />
+                <label for="pkt-ig-ssid">@L["Pkt_Ig_Ssid"]</label>
+                <input type="number" id="pkt-ig-ssid" class="form-control form-control-sm" min="0" max="15" />
+                <label for="pkt-ig-filtro">@L["Pkt_Ig_Filtro"]</label>
+                <input type="text" id="pkt-ig-filtro" class="form-control form-control-sm" maxlength="200" autocomplete="off" />
+                <label class="pkt-casilla"><input type="checkbox" id="pkt-ig-radio" /> @L["Pkt_Ig_InternetARadio"]</label>
+                <label for="pkt-ig-ventana">@L["Pkt_Ig_Ventana"]</label>
+                <input type="number" id="pkt-ig-ventana" class="form-control form-control-sm" min="1" max="1440" />
+                <label for="pkt-ig-limite">@L["Pkt_Ig_Limite"]</label>
+                <input type="number" id="pkt-ig-limite" class="form-control form-control-sm" min="1" max="1000" />
+                <div class="pkt-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="pkt-btn-guardar-ig">@L["Pkt_Btn_Guardar"]</button>
+                </div>
+                <label for="pkt-ig-passcode">@L["Pkt_Ig_Passcode"]</label>
+                <input type="password" id="pkt-ig-passcode" class="form-control form-control-sm" maxlength="6" autocomplete="off" inputmode="numeric" />
+                <div class="pkt-botones">
+                    <button type="button" class="btn btn-sm btn-outline-light" id="pkt-btn-ig-guardar-codigo">@L["Pkt_Ig_Guardar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="pkt-btn-ig-borrar-codigo">@L["Pkt_Ig_Borrar"]</button>
+                </div>
+                <p id="pkt-ig-codigo" class="pkt-nota"></p>
+                <div class="pkt-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="pkt-btn-ig-activar">@L["Pkt_Ig_Activar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="pkt-btn-ig-desactivar">@L["Pkt_Ig_Desactivar"]</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="pkt-seccion" aria-labelledby="pkt-h-obj">
+            <h3 id="pkt-h-obj">@L["Pkt_Sec_Objetos"]</h3>
+            <p class="pkt-nota">@L["Pkt_Tx_SoloEscucha"]</p>
+            <div class="pkt-formulario">
+                <label for="pkt-obj-nombre">@L["Pkt_Obj_Nombre"]</label>
+                <input type="text" id="pkt-obj-nombre" class="form-control form-control-sm" maxlength="9" autocomplete="off" />
+                <label for="pkt-obj-lat">@L["Pkt_Obj_Lat"]</label>
+                <input type="number" id="pkt-obj-lat" class="form-control form-control-sm" min="-90" max="90" step="0.0001" />
+                <label for="pkt-obj-lon">@L["Pkt_Obj_Lon"]</label>
+                <input type="number" id="pkt-obj-lon" class="form-control form-control-sm" min="-180" max="180" step="0.0001" />
+                <label for="pkt-obj-comentario">@L["Pkt_Obj_Comentario"]</label>
+                <input type="text" id="pkt-obj-comentario" class="form-control form-control-sm" maxlength="43" autocomplete="off" />
+                <label class="pkt-casilla"><input type="checkbox" id="pkt-obj-vivo" checked /> @L["Pkt_Obj_Vivo"]</label>
+                <div class="pkt-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="pkt-btn-obj-enviar">@L["Pkt_Obj_Enviar"]</button>
+                </div>
+                <label for="pkt-obj-estado">@L["Pkt_Obj_Estado"]</label>
+                <input type="text" id="pkt-obj-estado" class="form-control form-control-sm" maxlength="62" autocomplete="off" />
+                <div class="pkt-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="pkt-btn-estado-enviar">@L["Pkt_Obj_EnviarEstado"]</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="pkt-seccion" aria-labelledby="pkt-h-dw">
+            <h3 id="pkt-h-dw">@L["Pkt_Sec_Direwolf"]</h3>
+            <p class="pkt-nota">@L["Pkt_Dw_Ayuda"]</p>
+            <p class="pkt-nota">@L["Pkt_Dw_AudioAviso"]</p>
+            <p id="pkt-dw-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite"></p>
+            <div class="pkt-formulario">
+                <label for="pkt-dw-ruta">@L["Pkt_Dw_Ruta"]</label>
+                <input type="text" id="pkt-dw-ruta" class="form-control form-control-sm" maxlength="260" autocomplete="off" />
+                <label for="pkt-dw-entrada">@L["Pkt_Dw_Entrada"]</label>
+                <input type="text" id="pkt-dw-entrada" class="form-control form-control-sm" maxlength="200" autocomplete="off" />
+                <label for="pkt-dw-salida">@L["Pkt_Dw_Salida"]</label>
+                <input type="text" id="pkt-dw-salida" class="form-control form-control-sm" maxlength="200" autocomplete="off" />
+                <label for="pkt-dw-ptt">@L["Pkt_Dw_MetodoPtt"]</label>
+                <select id="pkt-dw-ptt" class="form-select form-select-sm">
+                    <option value="Ninguno">@L["Pkt_Dw_Ptt_Ninguno"]</option>
+                    <option value="Serie">@L["Pkt_Dw_Ptt_Serie"]</option>
+                    <option value="Rigctld">@L["Pkt_Dw_Ptt_Rigctld"]</option>
+                </select>
+                <label for="pkt-dw-puerto-ptt">@L["Pkt_Dw_PuertoPtt"]</label>
+                <input type="text" id="pkt-dw-puerto-ptt" class="form-control form-control-sm" maxlength="80" autocomplete="off" />
+                <label for="pkt-dw-rigctld">@L["Pkt_Dw_Rigctld"]</label>
+                <input type="text" id="pkt-dw-rigctld" class="form-control form-control-sm" maxlength="80" autocomplete="off" />
+                <div class="pkt-botones">
+                    <button type="button" class="btn btn-sm btn-primary" id="pkt-btn-guardar-dw">@L["Pkt_Btn_Guardar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="pkt-btn-dw-iniciar">@L["Pkt_Dw_Iniciar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="pkt-btn-dw-detener">@L["Pkt_Dw_Detener"]</button>
+                </div>
+            </div>
+            <h4>@L["Pkt_Dw_Salida_Titulo"]</h4>
+            <pre id="pkt-dw-salida-texto" class="pkt-salida" aria-live="off"></pre>
+        </section>
+
+        <section class="pkt-seccion" aria-labelledby="pkt-h-cap">
+            <h3 id="pkt-h-cap">@L["Pkt_Sec_Captura"]</h3>
+            <p class="pkt-nota">@L["Pkt_Cap_Ayuda"]</p>
+            <div class="pkt-formulario">
+                <label for="pkt-cap-texto">@L["Pkt_Cap_Texto"]</label>
+                <textarea id="pkt-cap-texto" class="form-control form-control-sm" rows="5" spellcheck="false"></textarea>
+                <label for="pkt-cap-velocidad">@L["Pkt_Cap_Velocidad"]</label>
+                <input type="number" id="pkt-cap-velocidad" class="form-control form-control-sm" min="0.1" max="1000" step="0.1" value="10" />
+                <div class="pkt-botones">
+                    <button type="button" class="btn btn-sm btn-outline-light" id="pkt-btn-cap-ejemplo">@L["Pkt_Cap_Ejemplo"]</button>
+                    <button type="button" class="btn btn-sm btn-primary" id="pkt-btn-cap-reproducir">@L["Pkt_Cap_Reproducir"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="pkt-btn-cap-detener">@L["Pkt_Cap_Detener"]</button>
+                </div>
+            </div>
+            <p id="pkt-cap-estado" class="pkt-nota" aria-live="polite"></p>
+        </section>
+    </div>
+</div>
+
+@section Estilos {
+    <link rel="stylesheet" href="~/lib/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="~/css/packet.css" />
+}
+
+@section Scripts {
+    <script src="~/lib/leaflet/leaflet.js"></script>
+    <script src="~/js/packet.js"></script>
+}

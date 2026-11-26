@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Dominio.ObjetosDeValor;
 using RadioAficionado.Dominio.Satelites;
+using RadioAficionado.Escritorio.Satelites;
 using RadioAficionado.Infraestructura.Satelites;
 
 namespace RadioAficionado.Escritorio.ViewModels;
@@ -90,7 +91,10 @@ public sealed class PasoSateliteVm
 public partial class PanelSatelitesViewModel : ViewModelBase
 {
     private readonly IServicioSatelites _servicioSatelites;
+    private readonly IServicioConfiguracion? _configuracion;
+    private readonly IClienteSeguimiento? _cliente;
     private readonly ILogger<PanelSatelitesViewModel> _logger;
+    private CancellationTokenSource? _sondeo;
 
     /// <summary>
     /// Colección observable de satélites disponibles en el catálogo.
@@ -159,13 +163,13 @@ public partial class PanelSatelitesViewModel : ViewModelBase
     /// Latitud del observador en grados decimales.
     /// </summary>
     [ObservableProperty]
-    private double _latitudObservador = 40.4168;
+    private double? _latitudObservador;
 
     /// <summary>
     /// Longitud del observador en grados decimales.
     /// </summary>
     [ObservableProperty]
-    private double _longitudObservador = -3.7038;
+    private double? _longitudObservador;
 
     /// <summary>
     /// Texto de estado del panel.
@@ -186,12 +190,17 @@ public partial class PanelSatelitesViewModel : ViewModelBase
     /// <param name="logger">Logger para registro de eventos.</param>
     public PanelSatelitesViewModel(
         IServicioSatelites servicioSatelites,
-        ILogger<PanelSatelitesViewModel> logger)
+        ILogger<PanelSatelitesViewModel> logger,
+        IServicioConfiguracion? configuracion = null,
+        IClienteSeguimiento? cliente = null)
     {
         _servicioSatelites = servicioSatelites ?? throw new ArgumentNullException(nameof(servicioSatelites));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _configuracion = configuracion;
+        _cliente = cliente;
 
         CargarCatalogo();
+        _ = CargarUbicacionAsync();
     }
 
     /// <summary>
@@ -213,7 +222,14 @@ public partial class PanelSatelitesViewModel : ViewModelBase
             _logger.LogInformation("Calculando pasos de {Satelite} (NORAD {Norad})",
                 SateliteSeleccionado.Nombre, SateliteSeleccionado.NumeroNorad);
 
-            Coordenadas observador = new Coordenadas(LatitudObservador, LongitudObservador);
+            Coordenadas? observadorConfigurado = ObtenerObservador();
+            if (observadorConfigurado is null)
+            {
+                TextoEstado = Textos["Seg_SinUbicacion"];
+                return;
+            }
+
+            Coordenadas observador = observadorConfigurado.Value;
             DateTime ahora = DateTime.UtcNow;
 
             IReadOnlyList<PasoSatelite> pasos = await _servicioSatelites.PredecirPasosAsync(
@@ -283,7 +299,14 @@ public partial class PanelSatelitesViewModel : ViewModelBase
 
         try
         {
-            Coordenadas observador = new Coordenadas(LatitudObservador, LongitudObservador);
+            Coordenadas? observadorConfigurado = ObtenerObservador();
+            if (observadorConfigurado is null)
+            {
+                TextoEstado = Textos["Seg_SinUbicacion"];
+                return;
+            }
+
+            Coordenadas observador = observadorConfigurado.Value;
 
             PosicionSatelite posicion = await _servicioSatelites.CalcularPosicionAsync(
                 SateliteSeleccionado.NumeroNorad,
@@ -389,6 +412,264 @@ public partial class PanelSatelitesViewModel : ViewModelBase
         }
 
         _logger.LogInformation("{CantidadSatelites} satélites cargados del catálogo", catalogo.Count);
+    }
+
+    // ------------------------------------------------------------------
+    // Seguimiento automatico (el Servicio es el dueno del hardware; aqui solo se pide y se muestra)
+    // ------------------------------------------------------------------
+
+    /// <summary>Textos localizados (es/en) del seguimiento.</summary>
+    public TextosSeguimiento Textos { get; } = TextosSeguimiento.Instancia;
+
+    /// <summary>Estado del seguimiento como texto localizado.</summary>
+    [ObservableProperty]
+    private string _segEstadoTexto = string.Empty;
+
+    /// <summary>Hay un seguimiento que no esta inactivo.</summary>
+    [ObservableProperty]
+    private bool _segActivo;
+
+    /// <summary>El seguimiento esta preparando o siguiendo (se puede pausar).</summary>
+    [ObservableProperty]
+    private bool _segEnCurso;
+
+    /// <summary>El seguimiento esta pausado o en emergencia (se puede reanudar).</summary>
+    [ObservableProperty]
+    private bool _segPausado;
+
+    /// <summary>Azimut y elevacion del satelite seguido.</summary>
+    [ObservableProperty]
+    private string _segPosicion = "—";
+
+    /// <summary>Distancia al satelite.</summary>
+    [ObservableProperty]
+    private string _segDistancia = "—";
+
+    /// <summary>Doppler aplicado a la bajada.</summary>
+    [ObservableProperty]
+    private string _segDoppler = "—";
+
+    /// <summary>Frecuencia de bajada corregida.</summary>
+    [ObservableProperty]
+    private string _segBajada = "—";
+
+    /// <summary>Frecuencia de subida corregida.</summary>
+    [ObservableProperty]
+    private string _segSubida = "—";
+
+    /// <summary>Objetivo del rotor y su estado.</summary>
+    [ObservableProperty]
+    private string _segRotor = "—";
+
+    /// <summary>Estado del radio.</summary>
+    [ObservableProperty]
+    private string _segRadio = "—";
+
+    /// <summary>Tiempo restante del paso o hasta su inicio.</summary>
+    [ObservableProperty]
+    private string _segTiempo = "—";
+
+    /// <summary>Avisos activos (separados por salto de linea, solo codigos traducidos).</summary>
+    [ObservableProperty]
+    private string _segAvisos = string.Empty;
+
+    /// <summary>Mensaje de la ultima orden.</summary>
+    [ObservableProperty]
+    private string _segMensaje = string.Empty;
+
+    /// <summary>Opcion: solo mostrar (no se envia nada al radio ni al rotor).</summary>
+    [ObservableProperty]
+    private bool _segSoloMostrar;
+
+    /// <summary>Opcion: simular el paso con reloj acelerado.</summary>
+    [ObservableProperty]
+    private bool _segSimulacion;
+
+    /// <summary>
+    /// Resuelve la ubicacion del observador: la que el usuario haya escrito en el panel o, si no, la de su configuracion. Sin
+    /// ubicacion devuelve null: no se usa ninguna de ejemplo.
+    /// </summary>
+    /// <returns>Coordenadas, o null si no hay ubicacion.</returns>
+    private Coordenadas? ObtenerObservador()
+    {
+        if (LatitudObservador is double lat && LongitudObservador is double lon
+            && Math.Abs(lat) <= 90.0 && Math.Abs(lon) <= 180.0)
+        {
+            return new Coordenadas(lat, lon);
+        }
+
+        return null;
+    }
+
+    private async Task CargarUbicacionAsync()
+    {
+        if (_configuracion is null)
+        {
+            return;
+        }
+
+        try
+        {
+            RadioAficionado.Dominio.Configuracion.ConfiguracionCompleta completa = await _configuracion.CargarAsync().ConfigureAwait(false);
+            Textos.EstablecerIdioma(completa.General.IdiomaInterfaz);
+            Coordenadas? c = RadioAficionado.Dominio.Satelites.UbicacionEstacion.Resolver(completa.Estacion);
+            if (c.HasValue)
+            {
+                LatitudObservador = Math.Round(c.Value.Latitud, 4);
+                LongitudObservador = Math.Round(c.Value.Longitud, 4);
+            }
+            else
+            {
+                TextoEstado = Textos["Seg_SinUbicacion"];
+            }
+        }
+        catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException)
+        {
+            _logger.LogWarning(ex, "No se pudo leer la ubicacion de la estacion de la configuracion.");
+        }
+    }
+
+    /// <summary>
+    /// Aplica un estado recibido del Servicio a las propiedades que muestra el panel.
+    /// </summary>
+    /// <param name="estado">Estado del seguimiento, o null si el Servicio no responde.</param>
+    public void AplicarEstado(EstadoSeguimientoDto? estado)
+    {
+        if (estado is null)
+        {
+            SegActivo = false;
+            SegEnCurso = false;
+            SegPausado = false;
+            SegEstadoTexto = Textos["Seg_SinServicio"];
+            return;
+        }
+
+        SegActivo = estado.Estado is not ("inactivo" or "finalizado");
+        SegEnCurso = estado.Estado is "preparando" or "siguiendo";
+        SegPausado = estado.Estado is "pausado" or "emergencia";
+        SegEstadoTexto = Textos["Seg_Estado_" + estado.Estado];
+        if (SegActivo || estado.Estado == "finalizado")
+        {
+            SegPosicion = $"{estado.Azimut:F1}° / {estado.Elevacion:F1}°";
+            SegDistancia = $"{estado.DistanciaKm:F0} km";
+            SegDoppler = $"{estado.DopplerBajadaHz:+0;-0;0} Hz";
+            SegBajada = $"{estado.BajadaHz / 1_000_000.0:F6} MHz";
+            SegSubida = $"{estado.SubidaHz / 1_000_000.0:F6} MHz";
+            SegRotor = estado.RotorAzimutObjetivo.HasValue
+                ? $"{estado.RotorAzimutObjetivo.Value:F1}° / {estado.RotorElevacionObjetivo ?? 0.0:F1}° ({Textos["Seg_Equipo_" + estado.Rotor]})"
+                : Textos["Seg_Equipo_" + estado.Rotor];
+            SegRadio = Textos["Seg_Equipo_" + estado.Radio];
+            double segundos = estado.Estado == "preparando" ? estado.SegundosParaInicio : estado.SegundosRestantes;
+            SegTiempo = $"{(int)(segundos / 60)}:{(int)(segundos % 60):D2}";
+            SegAvisos = string.Join(Environment.NewLine, estado.Avisos);
+        }
+        else
+        {
+            SegAvisos = string.Empty;
+        }
+    }
+
+    /// <summary>
+    /// Empieza a consultar el estado del seguimiento al Servicio (cada segundo). Lo llama la vista al mostrarse.
+    /// </summary>
+    public void IniciarSondeo()
+    {
+        if (_cliente is null || _sondeo is not null)
+        {
+            return;
+        }
+
+        _sondeo = new CancellationTokenSource();
+        CancellationToken ct = _sondeo.Token;
+        _ = Task.Run(async () =>
+        {
+            using PeriodicTimer temporizador = new(TimeSpan.FromSeconds(1));
+            try
+            {
+                while (await temporizador.WaitForNextTickAsync(ct).ConfigureAwait(false))
+                {
+                    EstadoSeguimientoDto? estado = await _cliente.ObtenerEstadoAsync(ct).ConfigureAwait(false);
+                    Dispatcher.UIThread.Post(() => AplicarEstado(estado));
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // Sondeo detenido al ocultar el panel.
+            }
+        }, ct);
+    }
+
+    /// <summary>
+    /// Deja de consultar el estado (la vista se oculta).
+    /// </summary>
+    public void DetenerSondeo()
+    {
+        _sondeo?.Cancel();
+        _sondeo?.Dispose();
+        _sondeo = null;
+    }
+
+    /// <summary>
+    /// Inicia el seguimiento del proximo paso del satelite elegido.
+    /// </summary>
+    /// <param name="ct">Token de cancelacion.</param>
+    [RelayCommand]
+    private async Task SeguirAsync(CancellationToken ct)
+    {
+        if (SateliteSeleccionado is null)
+        {
+            SegMensaje = Textos["Seg_SinSatelite"];
+            return;
+        }
+
+        if (_cliente is null)
+        {
+            SegMensaje = Textos["Seg_SinServicio"];
+            return;
+        }
+
+        ResultadoOrdenCliente r = await _cliente.IniciarAsync(SateliteSeleccionado.NumeroNorad, null, SegSoloMostrar, SegSimulacion, ct).ConfigureAwait(true);
+        SegMensaje = r.Exito ? Textos["Seg_Iniciado"] : Textos.TextoDeError(r.Codigo);
+    }
+
+    /// <summary>Pausa el seguimiento.</summary>
+    /// <param name="ct">Token de cancelacion.</param>
+    [RelayCommand]
+    private Task PausarSeguimientoAsync(CancellationToken ct) => EnviarOrdenAsync("pausar", ct);
+
+    /// <summary>Reanuda el seguimiento.</summary>
+    /// <param name="ct">Token de cancelacion.</param>
+    [RelayCommand]
+    private Task ReanudarSeguimientoAsync(CancellationToken ct) => EnviarOrdenAsync("reanudar", ct);
+
+    /// <summary>Termina el seguimiento (rotor a reposo y radio restaurado).</summary>
+    /// <param name="ct">Token de cancelacion.</param>
+    [RelayCommand]
+    private Task TerminarSeguimientoAsync(CancellationToken ct) => EnviarOrdenAsync("detener", ct);
+
+    /// <summary>Parada de emergencia: rotor detenido, transmision liberada y seguimiento en pausa.</summary>
+    /// <param name="ct">Token de cancelacion.</param>
+    [RelayCommand]
+    private Task EmergenciaSeguimientoAsync(CancellationToken ct) => EnviarOrdenAsync("emergencia", ct);
+
+    /// <summary>
+    /// Envia una orden al Servicio y muestra el resultado.
+    /// </summary>
+    /// <param name="orden">pausar, reanudar, detener o emergencia.</param>
+    /// <param name="ct">Token de cancelacion.</param>
+    /// <returns>Tarea.</returns>
+    public async Task EnviarOrdenAsync(string orden, CancellationToken ct = default)
+    {
+        if (_cliente is null)
+        {
+            SegMensaje = Textos["Seg_SinServicio"];
+            return;
+        }
+
+        ResultadoOrdenCliente r = await _cliente.EnviarOrdenAsync(orden, ct).ConfigureAwait(true);
+        SegMensaje = r.Exito
+            ? (orden == "emergencia" ? Textos["Seg_EmergenciaHecha"] : string.Empty)
+            : Textos.TextoDeError(r.Codigo);
     }
 
     /// <summary>

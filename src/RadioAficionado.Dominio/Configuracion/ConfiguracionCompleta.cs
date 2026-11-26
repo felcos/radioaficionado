@@ -26,6 +26,12 @@ public sealed class ConfiguracionCompleta
 
     /// <summary>Configuración general de la aplicación.</summary>
     public ConfiguracionGeneral General { get; set; } = new();
+
+    /// <summary>Ajustes de confirmaciones de QSO (LoTW, eQSL, Club Log) y su automatización. Sin secretos.</summary>
+    public ConfiguracionConfirmacionesGuardada Confirmaciones { get; set; } = new();
+
+    /// <summary>Interoperabilidad del log: UDP de WSJT-X, roster, mapa, Wavelog, N1MM+ y ADIF (PRP interoperabilidad-log).</summary>
+    public ConfiguracionInteroperabilidad Interoperabilidad { get; set; } = new();
 }
 
 /// <summary>

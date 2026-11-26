@@ -6,13 +6,17 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <InternalsVisibleTo>RadioAficionado.Servicio.Tests</InternalsVisibleTo>
+    <!-- Los comentarios XML alimentan la descripcion formal de la interfaz local (PRP plataforma-accesibilidad); CS1591 se silencia porque solo se exige documentar los puntos de acceso (lo comprueba un test). -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1570;CS1571;CS1572;CS1573;CS1574;CS1584;CS1587;CS1591</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Win32.SystemEvents" Version="10.0.0" />
     <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
     <PackageReference Include="MediatR" Version="12.4.1" />
-    <PackageReference Include="SIPSorcery" Version="6.2.4" />
+    <PackageReference Include="SIPSorcery" Version="10.0.17" />
   </ItemGroup>
 
   <ItemGroup>
@@ -23,11 +27,41 @@
     <ProjectReference Include="..\RadioAficionado.Nativo.Dsp\RadioAficionado.Nativo.Dsp.csproj" />
     <ProjectReference Include="..\RadioAficionado.Nativo.ModosDigitales\RadioAficionado.Nativo.ModosDigitales.csproj" />
     <ProjectReference Include="..\RadioAficionado.Nativo.Rotador\RadioAficionado.Nativo.Rotador.csproj" />
+    <ProjectReference Include="..\RadioAficionado.Nativo.Packet\RadioAficionado.Nativo.Packet.csproj" />
     <ProjectReference Include="..\RadioAficionado.Nativo.Audio\RadioAficionado.Nativo.Audio.csproj" />
     <ProjectReference Include="..\RadioAficionado.Nativo.Rig\RadioAficionado.Nativo.Rig.csproj" />
     <ProjectReference Include="..\RadioAficionado.IA\RadioAficionado.IA.csproj" />
     <ProjectReference Include="..\RadioAficionado.Nativo.Sdr\RadioAficionado.Nativo.Sdr.csproj" />
     <ProjectReference Include="..\RadioAficionado.Compartido\RadioAficionado.Compartido.csproj" />
   </ItemGroup>
+
+  <!-- Umbrales de calidad de decodificadores (PRP calidad-decodificadores): la verificacion de la pantalla los lee junto al ejecutable. -->
+  <ItemGroup>
+    <Content Include="..\..\docs\calidad\umbrales-calidad.json" Link="umbrales-calidad.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\docs\calidad\umbrales-calidad.json')" />
+  </ItemGroup>
+
+  <!--
+    Empaquetado de Hamlib en el publish de Windows (Fase 8 del PRP control-rig-hamlib, ADR-009). NO se guardan binarios en el repositorio.
+    Uso:  dotnet publish -c Release -r win-x64 -p:HamlibDir=C:\ruta\hamlib-oficial\bin
+          (-p:HamlibObligatorio=true falla si no se indica HamlibDir; -p:HamlibExigirRotctld=true exige rotctld.exe)
+    La herramienta verifica version y SHA-256 de cada archivo contra empaquetado\hamlib\hamlib-manifiesto.json y SOLO si todo coincide copia
+    los binarios a hamlib\bin y los textos de licencia a hamlib\licencias del publish. Sin HamlibDir el publish no incluye Hamlib
+    (la aplicacion lo busca en RADIOAFICIONADO_HAMLIB_DIR, en el PATH o en instalaciones habituales).
+  -->
+  <PropertyGroup>
+    <HamlibManifiesto Condition="'$(HamlibManifiesto)' == ''">$(MSBuildThisFileDirectory)..\..\empaquetado\hamlib\hamlib-manifiesto.json</HamlibManifiesto>
+  </PropertyGroup>
+
+  <Target Name="IncluirHamlibOficial" AfterTargets="Publish" Condition="('$(HamlibDir)' != '' Or '$(HamlibObligatorio)' == 'true') And ('$(RuntimeIdentifier)' == '' Or $(RuntimeIdentifier.StartsWith('win')))">
+    <Error Condition="'$(HamlibDir)' == ''" Code="HAMLIB001" Text="HamlibObligatorio=true pero no se indico HamlibDir (carpeta con los binarios OFICIALES de Hamlib)." />
+    <PropertyGroup>
+      <HamlibDirLimpio>$(HamlibDir.TrimEnd('\'))</HamlibDirLimpio>
+      <HamlibDestino>$(PublishDir)hamlib\bin</HamlibDestino>
+      <HamlibDestinoLicencias>$(PublishDir)hamlib\licencias</HamlibDestinoLicencias>
+      <HamlibOpcionRotctld Condition="'$(HamlibExigirRotctld)' == 'true'">--exigir-rotctld</HamlibOpcionRotctld>
+    </PropertyGroup>
+    <Message Importance="high" Text="Verificando Hamlib oficial en $(HamlibDirLimpio) contra $(HamlibManifiesto)" />
+    <Exec Command="dotnet run --project &quot;$(MSBuildThisFileDirectory)..\RadioAficionado.Herramientas.Hamlib\RadioAficionado.Herramientas.Hamlib.csproj&quot; -c Release -- --directorio &quot;$(HamlibDirLimpio)&quot; --manifiesto &quot;$(HamlibManifiesto)&quot; --destino &quot;$(HamlibDestino)&quot; --licencias &quot;$(HamlibDestinoLicencias)&quot; $(HamlibOpcionRotctld)" />
+  </Target>
 
 </Project>

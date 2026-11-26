@@ -4,6 +4,7 @@ using Avalonia.Platform.Storage;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
+using RadioAficionado.Dominio.Confirmaciones;
 using RadioAficionado.Dominio.Entidades;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Dominio.ObjetosDeValor;
@@ -71,6 +72,19 @@ public partial class QsoEnLogbookVm : ViewModelBase
     private string _frecuencia = string.Empty;
 
     /// <summary>
+    /// Estado de confirmación por servicio, siempre con icono y texto (por ejemplo "LoTW: ✓ Confirmado | eQSL: ➤ Enviado").
+    /// Vacío si el contacto no tiene registros de confirmación.
+    /// </summary>
+    [ObservableProperty]
+    private string _estadosConfirmacion = string.Empty;
+
+    /// <summary>
+    /// "✓ Confirmado" solo si hay una confirmación real (LoTW, eQSL o QSL de papel recibida); vacío en otro caso.
+    /// </summary>
+    [ObservableProperty]
+    private string _confirmado = string.Empty;
+
+    /// <summary>
     /// Crea un QsoEnLogbookVm a partir de una entidad Qso del dominio.
     /// </summary>
     /// <param name="qso">Entidad QSO de origen.</param>
@@ -135,13 +149,27 @@ public partial class QsoEnLogbookVm : ViewModelBase
 }
 
 /// <summary>
+/// Opción de un filtro desplegable: valor técnico y texto localizado.
+/// </summary>
+/// <param name="Valor">Valor técnico (vacío = todos).</param>
+/// <param name="Texto">Texto mostrado al usuario.</param>
+public sealed record OpcionFiltroConfirmacion(string Valor, string Texto);
+
+/// <summary>
 /// ViewModel del panel Logbook (libro de guardia) con paginación, filtros,
 /// importación/exportación ADIF y estadísticas básicas.
 /// </summary>
 public partial class PanelLogbookViewModel : ViewModelBase
 {
     private readonly IRepositorioQso _repositorioQso;
+    private readonly IUnidadDeTrabajo? _unidadDeTrabajo;
     private readonly ILogger<PanelLogbookViewModel> _logger;
+    private readonly IServicioPanelConfirmaciones? _confirmaciones;
+
+    /// <summary>
+    /// Textos localizados (es/en) de las columnas y filtros de confirmación.
+    /// </summary>
+    public TextosConfirmaciones Textos { get; } = TextosConfirmaciones.Instancia;
 
     /// <summary>
     /// Colección de QSOs visibles en la página actual del DataGrid.
@@ -172,6 +200,7 @@ public partial class PanelLogbookViewModel : ViewModelBase
     /// Total de QSOs que coinciden con los filtros actuales.
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SinResultados))]
     private int _totalQsos;
 
     /// <summary>
@@ -212,6 +241,64 @@ public partial class PanelLogbookViewModel : ViewModelBase
     [ObservableProperty]
     private DateTimeOffset? _filtroFechaHasta;
 
+    /// <summary>
+    /// Filtro por servicio de confirmación: vacío (todos), LoTW, EQsl, ClubLog o QslPapel.
+    /// </summary>
+    [ObservableProperty]
+    private string _filtroServicioConfirmacion = string.Empty;
+
+    /// <summary>
+    /// Filtro por estado de confirmación: vacío (todos), SinEnviar, Enviado, Confirmado o Rechazado.
+    /// </summary>
+    [ObservableProperty]
+    private string _filtroEstadoConfirmacion = string.Empty;
+
+    /// <summary>
+    /// Filtro de fecha de último envío desde (inclusive).
+    /// </summary>
+    [ObservableProperty]
+    private DateTimeOffset? _filtroEnvioDesde;
+
+    /// <summary>
+    /// Filtro de fecha de último envío hasta (inclusive, hasta el final del día).
+    /// </summary>
+    [ObservableProperty]
+    private DateTimeOffset? _filtroEnvioHasta;
+
+    /// <summary>
+    /// True si no hay contactos que mostrar y no se está cargando (estado vacío).
+    /// </summary>
+    public bool SinResultados => !EstaCargando && TotalQsos == 0;
+
+    /// <summary>
+    /// True si el servicio de confirmaciones está disponible (se muestran la columna de estado y sus filtros).
+    /// </summary>
+    public bool HayConfirmaciones => _confirmaciones is not null;
+
+    /// <summary>
+    /// Opciones del filtro de servicio de confirmación (valor técnico y texto localizado).
+    /// </summary>
+    public IReadOnlyList<OpcionFiltroConfirmacion> OpcionesServicioConfirmacion => new[]
+    {
+        new OpcionFiltroConfirmacion(string.Empty, Textos["Conf_Logbook_Filtro_Todos"]),
+        new OpcionFiltroConfirmacion("LoTW", Textos["Conf_Servicio_LoTW"]),
+        new OpcionFiltroConfirmacion("EQsl", Textos["Conf_Servicio_EQsl"]),
+        new OpcionFiltroConfirmacion("ClubLog", Textos["Conf_Servicio_ClubLog"]),
+        new OpcionFiltroConfirmacion("QslPapel", Textos["Conf_Servicio_QslPapel"])
+    };
+
+    /// <summary>
+    /// Opciones del filtro de estado de confirmación (valor técnico y texto localizado).
+    /// </summary>
+    public IReadOnlyList<OpcionFiltroConfirmacion> OpcionesEstadoConfirmacion => new[]
+    {
+        new OpcionFiltroConfirmacion(string.Empty, Textos["Conf_Logbook_Filtro_Todos"]),
+        new OpcionFiltroConfirmacion("SinEnviar", Textos["Conf_Estado_SinEnviar"]),
+        new OpcionFiltroConfirmacion("Enviado", Textos["Conf_Estado_Enviado"]),
+        new OpcionFiltroConfirmacion("Confirmado", Textos["Conf_Estado_Confirmado"]),
+        new OpcionFiltroConfirmacion("Rechazado", Textos["Conf_Estado_Rechazado"])
+    };
+
     // ── Mensajes de estado ──────────────────────────────────────
 
     /// <summary>
@@ -224,6 +311,7 @@ public partial class PanelLogbookViewModel : ViewModelBase
     /// Indica si hay una operación en curso (carga, importación, exportación).
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SinResultados))]
     private bool _estaCargando;
 
     // ── Listas para los ComboBox de filtros ─────────────────────
@@ -258,10 +346,14 @@ public partial class PanelLogbookViewModel : ViewModelBase
     /// <param name="logger">Logger para diagnóstico.</param>
     public PanelLogbookViewModel(
         IRepositorioQso repositorioQso,
-        ILogger<PanelLogbookViewModel> logger)
+        ILogger<PanelLogbookViewModel> logger,
+        IServicioPanelConfirmaciones? confirmaciones = null,
+        IUnidadDeTrabajo? unidadDeTrabajo = null)
     {
+        _unidadDeTrabajo = unidadDeTrabajo;
         _repositorioQso = repositorioQso ?? throw new ArgumentNullException(nameof(repositorioQso));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _confirmaciones = confirmaciones;
     }
 
     /// <summary>
@@ -276,17 +368,47 @@ public partial class PanelLogbookViewModel : ViewModelBase
         try
         {
             FiltroQso? filtro = ConstruirFiltro();
+            FiltroConfirmacionesContactos? filtroConfirmacion = ConstruirFiltroConfirmacion(filtro);
 
-            ResultadoPaginado<Qso> resultado = await _repositorioQso.ObtenerPaginadoAsync(
-                PaginaActual, TamanoPagina, filtro, CancellationToken.None);
+            IReadOnlyList<Qso> elementos;
+            int totalElementos;
+            IReadOnlyDictionary<Guid, ContactoConConfirmaciones>? conEstados = null;
 
-            Qsos.Clear();
-            foreach (Qso qso in resultado.Elementos)
+            if (_confirmaciones is not null && filtroConfirmacion is not null)
             {
-                Qsos.Add(QsoEnLogbookVm.DesdeEntidad(qso));
+                // Filtro por estado de confirmación: lo resuelve la fachada (estado por servicio y fecha de último envío).
+                PaginaContactosConfirmaciones pagina = await _confirmaciones.ListarContactosAsync(
+                    filtroConfirmacion, PaginaActual, TamanoPagina, CancellationToken.None);
+                elementos = pagina.Contactos.Select(c => c.Qso).ToList();
+                totalElementos = pagina.Total;
+                conEstados = pagina.Contactos.ToDictionary(c => c.Qso.Id);
+            }
+            else
+            {
+                ResultadoPaginado<Qso> resultado = await _repositorioQso.ObtenerPaginadoAsync(
+                    PaginaActual, TamanoPagina, filtro, CancellationToken.None);
+                elementos = resultado.Elementos;
+                totalElementos = resultado.TotalElementos;
             }
 
-            TotalQsos = resultado.TotalElementos;
+            IReadOnlyDictionary<Guid, IReadOnlyList<EstadoContactoServicio>> estados = conEstados is not null
+                ? conEstados.ToDictionary(p => p.Key, p => p.Value.Estados)
+                : await ObtenerEstadosSeguroAsync(elementos);
+
+            Qsos.Clear();
+            foreach (Qso qso in elementos)
+            {
+                QsoEnLogbookVm fila = QsoEnLogbookVm.DesdeEntidad(qso);
+                if (estados.TryGetValue(qso.Id, out IReadOnlyList<EstadoContactoServicio>? lista))
+                {
+                    fila.EstadosConfirmacion = DescribirEstados(lista);
+                    fila.Confirmado = lista.Any(EsConfirmacionReal) ? "✓ " + Textos["Conf_Estado_Confirmado"] : string.Empty;
+                }
+
+                Qsos.Add(fila);
+            }
+
+            TotalQsos = totalElementos;
             TotalPaginas = Math.Max(1, (int)Math.Ceiling((double)TotalQsos / TamanoPagina));
 
             if (PaginaActual > TotalPaginas)
@@ -359,6 +481,10 @@ public partial class PanelLogbookViewModel : ViewModelBase
         FiltroModo = string.Empty;
         FiltroFechaDesde = null;
         FiltroFechaHasta = null;
+        FiltroServicioConfirmacion = string.Empty;
+        FiltroEstadoConfirmacion = string.Empty;
+        FiltroEnvioDesde = null;
+        FiltroEnvioHasta = null;
         PaginaActual = 1;
         await CargarPaginaAsync();
     }
@@ -461,27 +587,7 @@ public partial class PanelLogbookViewModel : ViewModelBase
             }
 
             await using Stream flujo = await archivos[0].OpenReadAsync();
-            ResultadoParserAdif resultadoParser = await ParserAdif.ParsearDesdeStreamAsync(flujo);
-
-            (IReadOnlyList<Qso> qsosImportados, int descartados) =
-                ConvertidorAdifQso.ConvertirListaAQsos(resultadoParser.Registros);
-
-            int importados = 0;
-            foreach (Qso qso in qsosImportados)
-            {
-                await _repositorioQso.AgregarAsync(qso, CancellationToken.None);
-                importados++;
-            }
-
-            MensajeEstado = $"Importados {importados} QSOs. Descartados: {descartados}.";
-            if (resultadoParser.Advertencias.Count > 0)
-            {
-                MensajeEstado += $" Advertencias: {resultadoParser.Advertencias.Count}.";
-            }
-
-            _logger.LogInformation(
-                "Importación ADIF completada: {Importados} importados, {Descartados} descartados, {Advertencias} advertencias.",
-                importados, descartados, resultadoParser.Advertencias.Count);
+            await ImportarDesdeFlujoAsync(flujo, CancellationToken.None);
 
             // Recargar la página actual
             PaginaActual = 1;
@@ -499,9 +605,111 @@ public partial class PanelLogbookViewModel : ViewModelBase
     }
 
     /// <summary>
+    /// Importa los contactos de un flujo ADIF: los agrega al repositorio y los PERSISTE con la unidad de trabajo
+    /// (antes quedaban solo en el contexto hasta que otro guardado los arrastraba).
+    /// </summary>
+    /// <param name="flujo">Flujo con el contenido ADIF.</param>
+    /// <param name="ct">Token de cancelacion.</param>
+    /// <returns>Numero de contactos importados.</returns>
+    public async Task<int> ImportarDesdeFlujoAsync(Stream flujo, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(flujo);
+
+        ResultadoParserAdif resultadoParser = await ParserAdif.ParsearDesdeStreamAsync(flujo, ct);
+
+        (IReadOnlyList<Qso> qsosImportados, int descartados) =
+            ConvertidorAdifQso.ConvertirListaAQsos(resultadoParser.Registros);
+
+        int importados = 0;
+        foreach (Qso qso in qsosImportados)
+        {
+            await _repositorioQso.AgregarAsync(qso, ct);
+            importados++;
+        }
+
+        if (importados > 0 && _unidadDeTrabajo is not null)
+        {
+            await _unidadDeTrabajo.GuardarCambiosAsync(ct);
+        }
+
+        MensajeEstado = $"Importados {importados} QSOs. Descartados: {descartados}.";
+        if (resultadoParser.Advertencias.Count > 0)
+        {
+            MensajeEstado += $" Advertencias: {resultadoParser.Advertencias.Count}.";
+        }
+
+        _logger.LogInformation(
+            "Importación ADIF completada: {Importados} importados, {Descartados} descartados, {Advertencias} advertencias.",
+            importados, descartados, resultadoParser.Advertencias.Count);
+
+        return importados;
+    }
+
+    /// <summary>
     /// Construye un FiltroQso a partir de los valores actuales de los filtros de la UI.
     /// Devuelve null si no hay ningún filtro activo.
     /// </summary>
+    /// <summary>
+    /// Obtiene los estados de confirmación de los contactos mostrados. Un fallo no impide ver el logbook (degradación elegante).
+    /// </summary>
+    private async Task<IReadOnlyDictionary<Guid, IReadOnlyList<EstadoContactoServicio>>> ObtenerEstadosSeguroAsync(IReadOnlyList<Qso> contactos)
+    {
+        if (_confirmaciones is null || contactos.Count == 0)
+        {
+            return new Dictionary<Guid, IReadOnlyList<EstadoContactoServicio>>();
+        }
+
+        try
+        {
+            return await _confirmaciones.ObtenerEstadosAsync(contactos.Select(q => q.Id).ToList(), CancellationToken.None)
+                   ?? new Dictionary<Guid, IReadOnlyList<EstadoContactoServicio>>();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "No se pudo obtener el estado de confirmación de los contactos.");
+            return new Dictionary<Guid, IReadOnlyList<EstadoContactoServicio>>();
+        }
+    }
+
+    /// <summary>
+    /// Construye el filtro de confirmación si el usuario eligió servicio, estado o fechas de último envío; null si no.
+    /// </summary>
+    private FiltroConfirmacionesContactos? ConstruirFiltroConfirmacion(FiltroQso? basico)
+    {
+        ServicioExterno? servicio = Enum.TryParse(FiltroServicioConfirmacion, out ServicioExterno s) && Enum.IsDefined(s) ? s : null;
+        EstadoConfirmacion? estado = Enum.TryParse(FiltroEstadoConfirmacion, out EstadoConfirmacion e) && Enum.IsDefined(e) ? e : null;
+
+        if (servicio is null && estado is null && FiltroEnvioDesde is null && FiltroEnvioHasta is null)
+        {
+            return null;
+        }
+
+        return new FiltroConfirmacionesContactos(basico, servicio, estado, FiltroEnvioDesde, FiltroEnvioHasta);
+    }
+
+    /// <summary>
+    /// Resume los estados de un contacto como texto con icono ("LoTW: ✓ Confirmado | eQSL: ➤ Enviado").
+    /// </summary>
+    private string DescribirEstados(IReadOnlyList<EstadoContactoServicio> estados)
+    {
+        return string.Join(" | ", estados.Select(e =>
+        {
+            string icono = e.Estado switch
+            {
+                EstadoConfirmacion.Confirmado => "✓",
+                EstadoConfirmacion.Enviado => "➤",
+                EstadoConfirmacion.Rechazado => "✖",
+                _ => "○"
+            };
+            return $"{Textos["Conf_Servicio_" + e.Servicio]}: {icono} {Textos["Conf_Estado_" + e.Estado]}";
+        }));
+    }
+
+    private static bool EsConfirmacionReal(EstadoContactoServicio e)
+    {
+        return e.Estado == EstadoConfirmacion.Confirmado && e.Servicio != ServicioExterno.ClubLog;
+    }
+
     private FiltroQso? ConstruirFiltro()
     {
         string? indicativo = string.IsNullOrWhiteSpace(FiltroIndicativo) ? null : FiltroIndicativo.Trim();

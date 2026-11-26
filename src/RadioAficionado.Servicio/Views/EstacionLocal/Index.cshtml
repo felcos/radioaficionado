@@ -1,0 +1,72 @@
+@{
+    ViewData["Title"] = L["Estl_Titulo"].Value;
+}
+
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@L["Estl_Titulo"]</h2>
+    </div>
+    <div class="pagina-panel-body" id="estl-raiz">
+        <script type="application/json" id="estl-textos">
+            {
+                "sinConexion": @Json.Serialize(L["Estl_Msg_SinConexion"].Value),
+                "hecho": @Json.Serialize(L["Estl_Msg_Hecho"].Value),
+                "error": @Json.Serialize(L["Estl_Msg_Error"].Value),
+                "compartida": @Json.Serialize(L["Estl_Estado_Compartida"].Value),
+                "noCompartida": @Json.Serialize(L["Estl_Estado_NoCompartida"].Value),
+                "estricto": @Json.Serialize(L["Estl_Estado_Estricto"].Value),
+                "noEstricto": @Json.Serialize(L["Estl_Estado_NoEstricto"].Value),
+                "corteActivo": @Json.Serialize(L["Estl_Estado_CorteActivo"].Value),
+                "corteLocal": @Json.Serialize(L["Estl_Estado_CorteLocal"].Value),
+                "presente": @Json.Serialize(L["Estl_Estado_Presente"].Value),
+                "ausente": @Json.Serialize(L["Estl_Estado_Ausente"].Value),
+                "firmaInvalida": @Json.Serialize(L["Estl_Msg_FirmaInvalida"].Value),
+                "libre": @Json.Serialize(L["Estl_Turno_Libre"].Value),
+                "suspendido": @Json.Serialize(L["Estl_Turno_Suspendido"].Value),
+                "aprobar": @Json.Serialize(L["Estl_Aprobar"].Value),
+                "retirar": @Json.Serialize(L["Estl_Retirar"].Value),
+                "bloquear": @Json.Serialize(L["Estl_Bloquear"].Value),
+                "desbloquear": @Json.Serialize(L["Estl_Desbloquear"].Value),
+                "conectado": @Json.Serialize(L["Estl_Conectado"].Value),
+                "permisos": @Json.Serialize(L["Estl_Permisos"].Value),
+                "confirmarCorte": @Json.Serialize(L["Estl_Confirmar_Corte"].Value)
+            }
+        </script>
+
+        <p class="texto-ayuda">@L["Estl_Intro"]</p>
+        <div id="estl-aviso" class="estl-aviso" role="status" aria-live="polite"></div>
+        <div id="estl-estado" class="estl-estado"></div>
+
+        <div class="estl-acciones">
+            <button type="button" id="estl-corte" class="btn-peligro">@L["Estl_Corte_Cortar"]</button>
+            <button type="button" id="estl-levantar" class="btn-secundario">@L["Estl_Corte_Levantar"]</button>
+            <button type="button" id="estl-tomar" class="btn-secundario">@L["Estl_Radio_Tomar"]</button>
+            <button type="button" id="estl-devolver" class="btn-secundario">@L["Estl_Radio_Devolver"]</button>
+        </div>
+
+        <h3>@L["Estl_Pendientes_Titulo"]</h3>
+        <p class="texto-ayuda">@L["Estl_Pendientes_Ayuda"]</p>
+        <ul id="estl-pendientes" class="estl-lista"></ul>
+        <p id="estl-pendientes-vacio" class="estl-vacio" role="status">@L["Estl_Pendientes_Vacio"]</p>
+
+        <h3>@L["Estl_Miembros_Titulo"]</h3>
+        <ul id="estl-miembros" class="estl-lista"></ul>
+        <p id="estl-miembros-vacio" class="estl-vacio" role="status">@L["Estl_Miembros_Vacio"]</p>
+
+        <h3>@L["Estl_Bloqueados_Titulo"]</h3>
+        <ul id="estl-bloqueados" class="estl-lista"></ul>
+        <p id="estl-bloqueados-vacio" class="estl-vacio" role="status">@L["Estl_Bloqueados_Vacio"]</p>
+
+        <h3>@L["Estl_Turno_Titulo"]</h3>
+        <p><span>@L["Estl_Turno_Titular"]</span> <strong id="estl-titular"></strong></p>
+        <p><span>@L["Estl_Turno_Cola"]</span> <span id="estl-cola">0</span></p>
+    </div>
+</div>
+
+@section Estilos {
+    <link rel="stylesheet" href="~/css/estacionLocal.css" />
+}
+
+@section Scripts {
+    <script src="~/js/estacionLocal.js"></script>
+}

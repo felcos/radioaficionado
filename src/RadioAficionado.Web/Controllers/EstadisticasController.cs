@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
+using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
+using RadioAficionado.Compartido.Idiomas;
 using RadioAficionado.Dominio.Dxcc;
 using RadioAficionado.Dominio.Entidades;
 using RadioAficionado.Dominio.Interfaces;
@@ -97,7 +99,7 @@ public class EstadisticasController(IRepositorioQso repositorioQso, ILogger<Esta
                 .OrderByDescending(g => g.Count())
                 .First();
 
-            viewModel.BandaMasUsada = bandaMasUsada.Key!.Value.ObtenerNombre();
+            viewModel.BandaMasUsada = NombresRadio.Banda(bandaMasUsada.Key!.Value.ToString(), CultureInfo.CurrentUICulture.Name);
 
             // Modo mas usado
             IGrouping<ModoOperacion, Qso> modoMasUsado = todosLosQsos
@@ -105,7 +107,7 @@ public class EstadisticasController(IRepositorioQso repositorioQso, ILogger<Esta
                 .OrderByDescending(g => g.Count())
                 .First();
 
-            viewModel.ModoMasUsado = modoMasUsado.Key.ToString();
+            viewModel.ModoMasUsado = NombresRadio.Modo(modoMasUsado.Key.ToString(), CultureInfo.CurrentUICulture.Name);
         }
 
         return View(viewModel);
@@ -129,7 +131,7 @@ public class EstadisticasController(IRepositorioQso repositorioQso, ILogger<Esta
             .GroupBy(b => b!.Value)
             .OrderBy(g => g.Key)
             .ToDictionary(
-                g => g.Key.ObtenerNombre(),
+                g => NombresRadio.Banda(g.Key.ToString(), CultureInfo.CurrentUICulture.Name),
                 g => g.Count());
 
         DatosBandasViewModel datos = new()
@@ -236,8 +238,7 @@ public class EstadisticasController(IRepositorioQso repositorioQso, ILogger<Esta
                 continue;
             }
 
-            string nombreContinente = NombresContinentes.GetValueOrDefault(
-                entidad.Continente, entidad.Continente);
+            string nombreContinente = NombresRadio.Continente(entidad.Continente, CultureInfo.CurrentUICulture.Name);
 
             if (qsosPorContinente.ContainsKey(nombreContinente))
             {

@@ -1,0 +1,327 @@
+/* RadioAficionado - Correo de radio (Winlink).
+   Todos los colores salen de los tokens del tema (--tema-*). El estado nunca depende solo del color: cada estado lleva texto
+   y, en la lista, un prefijo entre corchetes. Funciona a 200 % de texto y en pantalla estrecha (la bandeja pasa a una columna). */
+
+.panel-correo {
+    color: var(--tema-texto);
+}
+
+.cor-ayuda {
+    margin-bottom: 8px;
+    color: var(--tema-texto-tenue);
+}
+
+.cor-ayuda summary {
+    cursor: pointer;
+    color: var(--tema-texto);
+}
+
+.cor-mensaje,
+.cor-aviso {
+    display: block;
+    margin: 6px 0;
+    padding: 6px 10px;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 4px;
+    background: var(--tema-fondo-elevado);
+}
+
+.cor-mensaje[data-tipo="error"] {
+    border-color: var(--tema-error);
+}
+
+.cor-mensaje[data-tipo="ok"] {
+    border-color: var(--tema-correcto);
+}
+
+.cor-mensaje[data-tipo="aviso"] {
+    border-color: var(--tema-aviso);
+}
+
+.cor-resumen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0 10px;
+}
+
+.cor-etiqueta {
+    padding: 2px 8px;
+    border: 1px solid var(--tema-borde);
+    border-radius: 10px;
+    background: var(--tema-fondo-hundido);
+    color: var(--tema-texto-tenue);
+    font-size: 0.85em;
+}
+
+.cor-etiqueta:empty {
+    display: none;
+}
+
+.cor-pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 1px solid var(--tema-borde);
+    margin-bottom: 10px;
+}
+
+.cor-pestana {
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    background: transparent;
+    color: var(--tema-texto-tenue);
+    cursor: pointer;
+}
+
+.cor-pestana[aria-selected="true"] {
+    border-color: var(--tema-borde);
+    background: var(--tema-fondo-elevado);
+    color: var(--tema-texto);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.cor-pestana:focus-visible,
+.cor-carpeta:focus-visible,
+.cor-item-boton:focus-visible {
+    outline: 2px solid var(--tema-acento);
+    outline-offset: 2px;
+}
+
+.cor-barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.cor-buscar {
+    max-width: 260px;
+}
+
+.cor-casilla {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cor-nota {
+    margin: 4px 0;
+    color: var(--tema-texto-tenue);
+}
+
+.cor-bandeja {
+    display: grid;
+    grid-template-columns: 170px minmax(220px, 1fr) minmax(260px, 1.4fr);
+    gap: 10px;
+}
+
+.cor-carpetas {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cor-carpeta {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 4px;
+    background: var(--tema-fondo-elevado);
+    color: var(--tema-texto);
+    cursor: pointer;
+    text-align: start;
+}
+
+.cor-carpeta[aria-pressed="true"] {
+    border-color: var(--tema-acento);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.cor-cuenta {
+    color: var(--tema-texto-tenue);
+}
+
+.cor-lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cor-item {
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 4px;
+    background: var(--tema-fondo-elevado);
+}
+
+.cor-item[aria-current="true"] {
+    border-color: var(--tema-acento);
+}
+
+.cor-item-boton {
+    display: block;
+    width: 100%;
+    padding: 6px 10px;
+    border: 0;
+    background: transparent;
+    color: var(--tema-texto);
+    text-align: start;
+    cursor: pointer;
+}
+
+.cor-item-boton:hover {
+    background: var(--tema-fondo-hover);
+}
+
+.cor-item[data-leido="false"] .cor-item-asunto {
+    font-weight: 700;
+}
+
+.cor-item-meta {
+    display: block;
+    color: var(--tema-texto-tenue);
+    font-size: 0.85em;
+}
+
+.cor-item-asunto {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.cor-item-fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+}
+
+.cor-lector {
+    min-height: 200px;
+    padding: 10px;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 4px;
+    background: var(--tema-fondo-hundido);
+    overflow-wrap: anywhere;
+}
+
+.cor-lector-cabecera {
+    margin: 0 0 8px;
+    color: var(--tema-texto-tenue);
+}
+
+.cor-lector-cuerpo {
+    margin: 8px 0;
+    padding: 8px;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 4px;
+    background: var(--tema-fondo);
+    color: var(--tema-texto);
+    white-space: pre-wrap;
+    font-family: inherit;
+}
+
+.cor-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.cor-formulario {
+    display: grid;
+    grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+    gap: 6px 10px;
+    align-items: center;
+    max-width: 900px;
+}
+
+.cor-formulario > .cor-nota,
+.cor-formulario > .cor-botones,
+.cor-formulario > .cor-adjuntos,
+.cor-formulario > .cor-casilla,
+.cor-formulario > .cor-campos,
+.cor-formulario > .cor-confirmar,
+.cor-formulario > textarea {
+    grid-column: 1 / -1;
+}
+
+.cor-campos {
+    display: grid;
+    grid-template-columns: minmax(120px, 200px) minmax(0, 1fr);
+    gap: 4px 10px;
+}
+
+.cor-adjuntos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cor-adjuntos li {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 0;
+}
+
+.cor-confirmar {
+    margin: 8px 0;
+    padding: 8px 10px;
+    border: 1px solid var(--tema-aviso);
+    border-radius: 4px;
+    background: var(--tema-fondo-elevado);
+}
+
+.cor-toast {
+    position: fixed;
+    inset-inline-end: 16px;
+    inset-block-end: 16px;
+    max-width: 320px;
+    padding: 10px 14px;
+    border: 1px solid var(--tema-acento);
+    border-radius: 6px;
+    background: var(--tema-fondo-elevado);
+    color: var(--tema-texto);
+    z-index: 1080;
+}
+
+@media (max-width: 900px) {
+    .cor-bandeja {
+        grid-template-columns: 1fr;
+    }
+
+    .cor-carpetas {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .cor-formulario,
+    .cor-campos {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cor-toast {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .cor-pestana[aria-selected="true"],
+    .cor-carpeta[aria-pressed="true"],
+    .cor-item[aria-current="true"] {
+        border: 2px solid Highlight;
+    }
+}

@@ -78,6 +78,21 @@ public interface IRepositorioQso
     Task<ResultadoPaginado<Qso>> ObtenerPaginadoAsync(int pagina, int tamano, FiltroQso? filtro, CancellationToken ct);
 
     /// <summary>
+    /// Obtiene solo los N QSOs mas recientes (por fecha de inicio descendente), sin cargar la lista completa.
+    /// Usar donde una pantalla solo necesita los ultimos contactos; las exportaciones y estadisticas siguen usando <see cref="ObtenerTodosAsync"/>.
+    /// </summary>
+    /// <param name="cantidad">Numero de QSOs a devolver (mayor que 0).</param>
+    /// <param name="ct">Token de cancelacion.</param>
+    /// <returns>Hasta <paramref name="cantidad"/> QSOs, del mas reciente al mas antiguo.</returns>
+    /// <remarks>Implementacion por defecto sobre <see cref="ObtenerPaginadoAsync"/>; <c>RepositorioQso</c> la sobrescribe con una consulta acotada.</remarks>
+    async Task<IReadOnlyList<Qso>> ObtenerRecientesAsync(int cantidad, CancellationToken ct)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(cantidad);
+        ResultadoPaginado<Qso> pagina = await ObtenerPaginadoAsync(1, cantidad, null, ct).ConfigureAwait(false);
+        return pagina.Elementos;
+    }
+
+    /// <summary>
     /// Cuenta los QSOs que coinciden con un filtro.
     /// </summary>
     /// <param name="filtro">Filtros opcionales. Null para contar todos.</param>

@@ -1,3 +1,4 @@
+<partial name="~/Views/Paneles/_ConfTextos.cshtml" />
 <div class="panel-logbook-contenido">
     <div id="logbook-dropzone" class="logbook-dropzone" style="display:none;">
         <div class="logbook-dropzone-contenido">
@@ -17,8 +18,30 @@
                 @L["Logbook_ImportarAdif"]
             </button>
             <input type="file" id="input-archivo-adif" accept=".adi,.adif" style="display:none;" />
-            <span class="logbook-total" id="logbook-total">0 QSOs</span>
+            <span class="logbook-total" id="logbook-total">@L["Paneles_Logbook_0Qsos"]</span>
         </div>
+    </div>
+    <div class="logbook-filtros-conf">
+        <label for="logbook-filtro-servicio">@L["Conf_Logbook_Filtro_Servicio"]</label>
+        <select id="logbook-filtro-servicio" class="form-select form-select-sm">
+            <option value="">@L["Conf_Logbook_Filtro_Todos"]</option>
+            <option value="LoTW">@L["Conf_Servicio_LoTW"]</option>
+            <option value="EQsl">@L["Conf_Servicio_EQsl"]</option>
+            <option value="ClubLog">@L["Conf_Servicio_ClubLog"]</option>
+            <option value="QslPapel">@L["Conf_Servicio_QslPapel"]</option>
+        </select>
+        <label for="logbook-filtro-estado">@L["Conf_Logbook_Filtro_Estado"]</label>
+        <select id="logbook-filtro-estado" class="form-select form-select-sm">
+            <option value="">@L["Conf_Logbook_Filtro_Todos"]</option>
+            <option value="SinEnviar">@L["Conf_Estado_SinEnviar"]</option>
+            <option value="Enviado">@L["Conf_Estado_Enviado"]</option>
+            <option value="Confirmado">@L["Conf_Estado_Confirmado"]</option>
+            <option value="Rechazado">@L["Conf_Estado_Rechazado"]</option>
+        </select>
+        <label for="logbook-filtro-desde">@L["Conf_Logbook_Filtro_Desde"]</label>
+        <input type="date" id="logbook-filtro-desde" class="form-control form-control-sm" />
+        <label for="logbook-filtro-hasta">@L["Conf_Logbook_Filtro_Hasta"]</label>
+        <input type="date" id="logbook-filtro-hasta" class="form-control form-control-sm" />
     </div>
     <div class="logbook-tabla-wrapper">
         <table class="table table-dark table-sm" id="tabla-logbook">
@@ -33,6 +56,7 @@
                     <th>@L["Col_Grid"]</th>
                     <th>DXCC</th>
                     <th>@L["Col_Confirmado"]</th>
+                    <th>@L["Conf_Logbook_Col_Estado"]</th>
                 </tr>
             </thead>
             <tbody id="logbook-tbody">

@@ -1,6 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:txt="using:RadioAficionado.Escritorio.ViewModels"
         xmlns:vm="using:RadioAficionado.Escritorio.ViewModels"
+        xmlns:rig="using:RadioAficionado.Escritorio.Rig"
         xmlns:controles="using:RadioAficionado.Escritorio.Controles"
         xmlns:vistas="using:RadioAficionado.Escritorio.Vistas"
         x:Class="RadioAficionado.Escritorio.Vistas.VentanaPrincipal"
@@ -10,7 +12,7 @@
         MinHeight="700"
         WindowState="Maximized"
         WindowStartupLocation="CenterScreen"
-        Background="#0a0a0a">
+        Background="{DynamicResource TemaFondo}">
 
     <Design.DataContext>
         <vm:VentanaPrincipalViewModel />
@@ -20,22 +22,22 @@
     <!-- RECURSOS                                                      -->
     <!-- ============================================================ -->
     <Window.Resources>
-        <SolidColorBrush x:Key="FondoPanelOscuro" Color="#0d0d0d" />
-        <SolidColorBrush x:Key="FondoPanelMedio" Color="#1a1a1a" />
-        <SolidColorBrush x:Key="BordeMetalico" Color="#444444" />
-        <SolidColorBrush x:Key="AmbarLed" Color="#ff8c00" />
-        <SolidColorBrush x:Key="VerdeActivo" Color="#00ff41" />
-        <SolidColorBrush x:Key="RojoPtt" Color="#cc0000" />
-        <SolidColorBrush x:Key="TextoApagado" Color="#555555" />
-        <SolidColorBrush x:Key="TextoSec" Color="#888888" />
+        <!-- FondoPanelOscuro: alias de tema definido en AplicadorTemaAvalonia -->
+        <!-- FondoPanelMedio: alias de tema definido en AplicadorTemaAvalonia -->
+        <!-- BordeMetalico: alias de tema definido en AplicadorTemaAvalonia -->
+        <!-- AmbarLed: alias de tema definido en AplicadorTemaAvalonia -->
+        <!-- VerdeActivo: alias de tema definido en AplicadorTemaAvalonia -->
+        <!-- RojoPtt: alias de tema definido en AplicadorTemaAvalonia -->
+        <!-- TextoApagado: alias de tema definido en AplicadorTemaAvalonia -->
+        <!-- TextoSec: alias de tema definido en AplicadorTemaAvalonia -->
     </Window.Resources>
 
     <Window.Styles>
         <!-- Banda -->
         <Style Selector="ToggleButton.boton-banda">
-            <Setter Property="Background" Value="#222222" />
-            <Setter Property="Foreground" Value="#888888" />
-            <Setter Property="BorderBrush" Value="#444444" />
+            <Setter Property="Background" Value="{DynamicResource TemaFondoElevado}" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaTextoTenue}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TemaBorde}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="2" />
             <Setter Property="Padding" Value="6,2" />
@@ -48,22 +50,22 @@
             <Setter Property="Cursor" Value="Hand" />
         </Style>
         <Style Selector="ToggleButton.boton-banda:checked">
-            <Setter Property="Background" Value="#ff8c00" />
-            <Setter Property="Foreground" Value="#000000" />
-            <Setter Property="BorderBrush" Value="#ffa500" />
+            <Setter Property="Background" Value="{DynamicResource TemaAviso}" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaSobreAviso}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TemaAviso}" />
         </Style>
         <Style Selector="ToggleButton.boton-banda:pointerover">
-            <Setter Property="Background" Value="#333333" />
+            <Setter Property="Background" Value="{DynamicResource TemaFondoHover}" />
         </Style>
         <Style Selector="ToggleButton.boton-banda:checked:pointerover">
-            <Setter Property="Background" Value="#ffaa33" />
+            <Setter Property="Background" Value="{DynamicResource TemaAviso}" />
         </Style>
 
         <!-- Modo -->
         <Style Selector="ToggleButton.boton-modo">
-            <Setter Property="Background" Value="#222222" />
-            <Setter Property="Foreground" Value="#888888" />
-            <Setter Property="BorderBrush" Value="#3a3a3a" />
+            <Setter Property="Background" Value="{DynamicResource TemaFondoElevado}" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaTextoTenue}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TemaBordeSuave}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="2" />
             <Setter Property="Padding" Value="5,2" />
@@ -76,19 +78,19 @@
             <Setter Property="Cursor" Value="Hand" />
         </Style>
         <Style Selector="ToggleButton.boton-modo:checked">
-            <Setter Property="Background" Value="#00cc33" />
-            <Setter Property="Foreground" Value="#000000" />
-            <Setter Property="BorderBrush" Value="#00ff41" />
+            <Setter Property="Background" Value="{DynamicResource TemaCorrecto}" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaSobreCorrecto}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TemaCorrecto}" />
         </Style>
         <Style Selector="ToggleButton.boton-modo:pointerover">
-            <Setter Property="Background" Value="#333333" />
+            <Setter Property="Background" Value="{DynamicResource TemaFondoHover}" />
         </Style>
 
         <!-- PTT -->
         <Style Selector="Button.boton-ptt">
-            <Setter Property="Background" Value="#880000" />
-            <Setter Property="Foreground" Value="#ffcccc" />
-            <Setter Property="BorderBrush" Value="#660000" />
+            <Setter Property="Background" Value="{DynamicResource TemaError}" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaError}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TemaError}" />
             <Setter Property="BorderThickness" Value="2" />
             <Setter Property="CornerRadius" Value="4" />
             <Setter Property="FontSize" Value="14" />
@@ -101,15 +103,15 @@
             <Setter Property="Padding" Value="10,4" />
         </Style>
         <Style Selector="Button.boton-ptt:pointerover">
-            <Setter Property="Background" Value="#cc0000" />
-            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="{DynamicResource TemaError}" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaSobreError}" />
         </Style>
 
         <!-- Retro generico -->
         <Style Selector="Button.boton-retro">
-            <Setter Property="Background" Value="#222222" />
-            <Setter Property="Foreground" Value="#bbbbbb" />
-            <Setter Property="BorderBrush" Value="#444444" />
+            <Setter Property="Background" Value="{DynamicResource TemaFondoElevado}" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaTexto}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TemaBorde}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="2" />
             <Setter Property="Padding" Value="6,2" />
@@ -119,14 +121,14 @@
             <Setter Property="Cursor" Value="Hand" />
         </Style>
         <Style Selector="Button.boton-retro:pointerover">
-            <Setter Property="Background" Value="#333333" />
+            <Setter Property="Background" Value="{DynamicResource TemaFondoHover}" />
         </Style>
 
         <!-- Paso de sintonizacion -->
         <Style Selector="Button.boton-paso">
-            <Setter Property="Background" Value="#1a1a1a" />
-            <Setter Property="Foreground" Value="#666666" />
-            <Setter Property="BorderBrush" Value="#333333" />
+            <Setter Property="Background" Value="{DynamicResource TemaFondoElevado}" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaTextoTenue}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TemaBordeSuave}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="2" />
             <Setter Property="Padding" Value="4,1" />
@@ -138,15 +140,15 @@
             <Setter Property="Cursor" Value="Hand" />
         </Style>
         <Style Selector="Button.boton-paso:pointerover">
-            <Setter Property="Background" Value="#2a2a2a" />
-            <Setter Property="Foreground" Value="#ff8c00" />
+            <Setter Property="Background" Value="{DynamicResource TemaFondoElevado}" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaAviso}" />
         </Style>
 
         <!-- Flecha sintonizacion -->
         <Style Selector="Button.boton-flecha">
-            <Setter Property="Background" Value="#1a1a1a" />
-            <Setter Property="Foreground" Value="#ff8c00" />
-            <Setter Property="BorderBrush" Value="#333333" />
+            <Setter Property="Background" Value="{DynamicResource TemaFondoElevado}" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaAviso}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TemaBordeSuave}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="2" />
             <Setter Property="FontFamily" Value="Consolas" />
@@ -159,29 +161,29 @@
             <Setter Property="Padding" Value="0" />
         </Style>
         <Style Selector="Button.boton-flecha:pointerover">
-            <Setter Property="Background" Value="#2a2a2a" />
+            <Setter Property="Background" Value="{DynamicResource TemaFondoElevado}" />
         </Style>
 
         <!-- Slider -->
         <Style Selector="Slider.perilla-retro">
-            <Setter Property="Foreground" Value="#ff8c00" />
-            <Setter Property="Background" Value="#1a1a1a" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaAviso}" />
+            <Setter Property="Background" Value="{DynamicResource TemaFondoElevado}" />
             <Setter Property="MinHeight" Value="20" />
         </Style>
 
         <!-- Tabs compactos -->
         <Style Selector="TabItem">
-            <Setter Property="Foreground" Value="#777777" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaTextoTenue}" />
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="FontFamily" Value="Consolas" />
             <Setter Property="FontSize" Value="11" />
             <Setter Property="Padding" Value="8,3" />
         </Style>
         <Style Selector="TabItem:selected">
-            <Setter Property="Foreground" Value="#ff8c00" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaAviso}" />
         </Style>
         <Style Selector="TabItem:pointerover">
-            <Setter Property="Foreground" Value="#cccccc" />
+            <Setter Property="Foreground" Value="{DynamicResource TemaTexto}" />
         </Style>
     </Window.Styles>
 
@@ -192,30 +194,30 @@
 
         <!-- BARRA DE ESTADO INFERIOR -->
         <Border DockPanel.Dock="Bottom"
-                Background="#0e0e0e"
-                BorderBrush="#2a2a2a"
+                Background="{DynamicResource TemaFondoHundido}"
+                BorderBrush="{DynamicResource TemaBordeSuave}"
                 BorderThickness="0,1,0,0"
                 Padding="8,2">
             <Grid ColumnDefinitions="Auto,Auto,*,Auto">
                 <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="5">
-                    <Ellipse Width="7" Height="7"
-                             Fill="#cc0000"
+                    <Ellipse Width="7" Height="7" AutomationProperties.AccessibilityView="Raw"
+                             Fill="{DynamicResource TemaError}"
                              IsVisible="{Binding !PanelRig.Conectado}" />
-                    <Ellipse Width="7" Height="7"
-                             Fill="#00ff41"
+                    <Ellipse Width="7" Height="7" AutomationProperties.AccessibilityView="Raw"
+                             Fill="{DynamicResource TemaCorrecto}"
                              IsVisible="{Binding PanelRig.Conectado}" />
                     <TextBlock Text="{Binding PanelRig.TipoConexion}"
-                               Foreground="#888888" FontFamily="Consolas" FontSize="10"
+                               Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10"
                                VerticalAlignment="Center" />
                 </StackPanel>
-                <TextBlock Grid.Column="1" Text="  |  " Foreground="#333333" VerticalAlignment="Center" />
-                <TextBlock Grid.Column="2"
+                <TextBlock Grid.Column="1" Text="  |  " Foreground="{DynamicResource TemaTexto}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="2" AutomationProperties.LiveSetting="Polite"
                            Text="{Binding PanelRig.EstadoConexionDetalle}"
-                           Foreground="#666666" FontFamily="Consolas" FontSize="10"
+                           Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10"
                            VerticalAlignment="Center" />
                 <TextBlock Grid.Column="3"
                            Text="{Binding HoraUtc}"
-                           Foreground="#ff8c00" FontFamily="Consolas" FontSize="11"
+                           Foreground="{DynamicResource TemaAviso}" FontFamily="Consolas" FontSize="11"
                            FontWeight="Bold" VerticalAlignment="Center" />
             </Grid>
         </Border>
@@ -224,8 +226,8 @@
         <!-- CABECERA COMPACTA — CONTROL DEL RADIO                        -->
         <!-- ============================================================ -->
         <Border DockPanel.Dock="Top"
-                Background="#0e0e0e"
-                BorderBrush="#2a2a2a"
+                Background="{DynamicResource TemaFondoHundido}"
+                BorderBrush="{DynamicResource TemaBordeSuave}"
                 BorderThickness="0,0,0,1"
                 Padding="6,4">
 
@@ -241,7 +243,7 @@
                     </Button>
 
                     <!-- CONFIG -->
-                    <Button Grid.Column="1" Classes="boton-retro" Margin="0,0,6,0"
+                    <Button AutomationProperties.Name="{Binding [Esc_Acc_ConfiguracionDeLaRadio], Source={x:Static txt:TextosEscritorio.Instancia}}" ToolTip.Tip="{Binding [Esc_Acc_ConfiguracionDeLaRadio], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Column="1" Classes="boton-retro" Margin="0,0,6,0"
                             Command="{Binding PanelRig.MostrarConfiguracionCommand}"
                             Content="⚙" FontSize="12"
                             VerticalAlignment="Center" />
@@ -250,28 +252,28 @@
                     <StackPanel Grid.Column="2" Orientation="Horizontal"
                                 HorizontalAlignment="Center" Spacing="4">
                         <!-- Flecha abajo -->
-                        <Button Classes="boton-flecha" Content="◀"
+                        <Button AutomationProperties.Name="{Binding [Esc_Acc_BajarLaFrecuencia], Source={x:Static txt:TextosEscritorio.Instancia}}" ToolTip.Tip="{Binding [Esc_Acc_BajarLaFrecuencia], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="boton-flecha" Content="◀"
                                 Command="{Binding PanelRig.FrecuenciaAbajoCommand}"
                                 VerticalAlignment="Center" />
 
                         <!-- Display LED -->
-                        <Border Background="#080808" BorderBrush="#2a2a2a"
+                        <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaBordeSuave}"
                                 BorderThickness="2" CornerRadius="4"
                                 Padding="14,4" MinWidth="300">
                             <TextBlock Text="{Binding PanelRig.FrecuenciaDisplay}"
                                        FontFamily="Consolas" FontSize="40" FontWeight="Bold"
-                                       Foreground="#ff8c00"
+                                       Foreground="{DynamicResource TemaAviso}"
                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
 
                         <!-- Flecha arriba -->
-                        <Button Classes="boton-flecha" Content="▶"
+                        <Button AutomationProperties.Name="{Binding [Esc_Acc_SubirLaFrecuencia], Source={x:Static txt:TextosEscritorio.Instancia}}" ToolTip.Tip="{Binding [Esc_Acc_SubirLaFrecuencia], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="boton-flecha" Content="▶"
                                 Command="{Binding PanelRig.FrecuenciaArribaCommand}"
                                 VerticalAlignment="Center" />
 
                         <!-- Pasos de sintonizacion -->
                         <StackPanel Orientation="Vertical" Spacing="1" VerticalAlignment="Center" Margin="4,0,0,0">
-                            <TextBlock Text="STEP" Foreground="#555555" FontFamily="Consolas"
+                            <TextBlock Text="STEP" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas"
                                        FontSize="8" HorizontalAlignment="Center" />
                             <StackPanel Orientation="Horizontal" Spacing="1">
                                 <Button Classes="boton-paso" Content="1" Command="{Binding PanelRig.SeleccionarPasoCommand}" CommandParameter="0" />
@@ -285,28 +287,28 @@
                     </StackPanel>
 
                     <!-- S-meter compacto -->
-                    <Border Grid.Column="3" Background="#080808" BorderBrush="#2a2a2a"
+                    <Border Grid.Column="3" Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaBordeSuave}"
                             BorderThickness="1" CornerRadius="3" Padding="6,3"
                             MinWidth="200" VerticalAlignment="Center" Margin="6,0">
                         <StackPanel Spacing="1">
                             <Grid ColumnDefinitions="*,*,*,*,*,*,*,*,*,Auto,Auto,Auto">
-                                <TextBlock Grid.Column="0" Text="1" Foreground="#555555" FontFamily="Consolas" FontSize="8" HorizontalAlignment="Center" />
-                                <TextBlock Grid.Column="1" Text="3" Foreground="#555555" FontFamily="Consolas" FontSize="8" HorizontalAlignment="Center" />
-                                <TextBlock Grid.Column="2" Text="5" Foreground="#555555" FontFamily="Consolas" FontSize="8" HorizontalAlignment="Center" />
-                                <TextBlock Grid.Column="3" Text="7" Foreground="#555555" FontFamily="Consolas" FontSize="8" HorizontalAlignment="Center" />
-                                <TextBlock Grid.Column="4" Text="9" Foreground="#00ff41" FontFamily="Consolas" FontSize="8" FontWeight="Bold" HorizontalAlignment="Center" />
-                                <TextBlock Grid.Column="9" Text="+20" Foreground="#ffff00" FontFamily="Consolas" FontSize="7" HorizontalAlignment="Center" />
-                                <TextBlock Grid.Column="10" Text="+40" Foreground="#ff8800" FontFamily="Consolas" FontSize="7" HorizontalAlignment="Center" />
-                                <TextBlock Grid.Column="11" Text="+60" Foreground="#ff0000" FontFamily="Consolas" FontSize="7" HorizontalAlignment="Center" />
+                                <TextBlock Grid.Column="0" Text="1" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="8" HorizontalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="3" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="8" HorizontalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="5" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="8" HorizontalAlignment="Center" />
+                                <TextBlock Grid.Column="3" Text="7" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="8" HorizontalAlignment="Center" />
+                                <TextBlock Grid.Column="4" Text="9" Foreground="{DynamicResource TemaCorrecto}" FontFamily="Consolas" FontSize="8" FontWeight="Bold" HorizontalAlignment="Center" />
+                                <TextBlock Grid.Column="9" Text="+20" Foreground="{DynamicResource TemaAviso}" FontFamily="Consolas" FontSize="7" HorizontalAlignment="Center" />
+                                <TextBlock Grid.Column="10" Text="+40" Foreground="{DynamicResource TemaAviso}" FontFamily="Consolas" FontSize="7" HorizontalAlignment="Center" />
+                                <TextBlock Grid.Column="11" Text="+60" Foreground="{DynamicResource TemaError}" FontFamily="Consolas" FontSize="7" HorizontalAlignment="Center" />
                             </Grid>
                             <ProgressBar Value="{Binding PanelRig.NivelSenalPorcentaje}"
                                          Maximum="100" Height="10"
-                                         Foreground="#00ff41" Background="#1a1a1a" />
+                                         Foreground="{DynamicResource TemaCorrecto}" Background="{DynamicResource TemaFondoElevado}" />
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
                                 <TextBlock Text="{Binding PanelRig.NivelSenal, StringFormat=S{0}}"
-                                           Foreground="#00ff41" FontFamily="Consolas" FontSize="10" FontWeight="Bold" />
+                                           Foreground="{DynamicResource TemaCorrecto}" FontFamily="Consolas" FontSize="10" FontWeight="Bold" />
                                 <TextBlock Text="{Binding PanelRig.PotenciaVatios, StringFormat={}{0:F0}W}"
-                                           Foreground="#ff8c00" FontFamily="Consolas" FontSize="10" />
+                                           Foreground="{DynamicResource TemaAviso}" FontFamily="Consolas" FontSize="10" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
@@ -323,7 +325,7 @@
                 <!-- FILA 2: Bandas + Modos + VFO/Split/PWR en una sola linea -->
                 <Grid ColumnDefinitions="Auto,Auto,4,Auto,Auto,*,Auto">
                     <!-- Bandas -->
-                    <TextBlock Grid.Column="0" Text="BAND" Foreground="#555555" FontFamily="Consolas"
+                    <TextBlock Grid.Column="0" Text="BAND" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas"
                                FontSize="9" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,4,0" />
                     <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2">
                         <ToggleButton Classes="boton-banda" Content="160" IsChecked="{Binding PanelRig.EsBanda160m, Mode=OneWay}" Command="{Binding PanelRig.CambiarBandaCommand}" CommandParameter="160m" />
@@ -340,10 +342,10 @@
                     </StackPanel>
 
                     <!-- Separador -->
-                    <Border Grid.Column="2" Width="1" Background="#333333" Margin="2,2" />
+                    <Border Grid.Column="2" Width="1" Background="{DynamicResource TemaFondoHover}" Margin="2,2" />
 
                     <!-- Modos -->
-                    <TextBlock Grid.Column="3" Text="MODE" Foreground="#555555" FontFamily="Consolas"
+                    <TextBlock Grid.Column="3" Text="MODE" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas"
                                FontSize="9" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,4,0" />
                     <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="2">
                         <ToggleButton Classes="boton-modo" Content="LSB" IsChecked="{Binding PanelRig.EsModoLSB, Mode=OneWay}" Command="{Binding PanelRig.CambiarModoTextoCommand}" CommandParameter="LSB" />
@@ -365,34 +367,75 @@
                                 Command="{Binding PanelRig.CambiarVfoCommand}" />
                         <ToggleButton Classes="boton-modo" Content="SPLIT"
                                       IsChecked="{Binding PanelRig.SplitActivo}" />
-                        <TextBlock Text="PWR" Foreground="#555555" FontFamily="Consolas" FontSize="9"
+                        <TextBlock Text="PWR" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="9"
                                    VerticalAlignment="Center" />
-                        <Slider Classes="perilla-retro" Value="{Binding PanelRig.PotenciaPorcentaje}"
+                        <Slider AutomationProperties.Name="PWR" Classes="perilla-retro" Value="{Binding PanelRig.PotenciaPorcentaje}"
                                 Minimum="0" Maximum="100" Width="70" VerticalAlignment="Center" />
                         <TextBlock Text="{Binding PanelRig.PotenciaVatios, StringFormat={}{0:F0}W}"
-                                   Foreground="#ff8c00" FontFamily="Consolas" FontSize="10"
+                                   Foreground="{DynamicResource TemaAviso}" FontFamily="Consolas" FontSize="10"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Grid>
 
                 <!-- ===== PANEL DE CONFIGURACION AVANZADA ===== -->
                 <Border IsVisible="{Binding PanelRig.ConfiguracionVisible}"
-                        Background="#111111" BorderBrush="#333333"
+                        Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaBordeSuave}"
                         BorderThickness="1" CornerRadius="3"
                         Padding="8,6" Margin="0,2,0,0">
                     <StackPanel Spacing="6">
+                        <!-- Modo cliente del Servicio: se elige el perfil; la configuracion del radio se hace en el Servicio -->
+                        <StackPanel IsVisible="{Binding PanelRig.ModoServicio}" Spacing="4">
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <TextBlock Grid.Column="0" Text="{Binding PanelRig.Textos[Rig_Titulo]}"
+                                           Foreground="{DynamicResource TemaAviso}" FontFamily="Consolas" FontSize="11" FontWeight="Bold"
+                                           VerticalAlignment="Center" />
+                                <Button Grid.Column="2" Classes="boton-retro" Content="{Binding PanelRig.Textos[Rig_Btn_Recargar]}"
+                                        Command="{Binding PanelRig.CargarPerfilesCommand}" />
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="{Binding PanelRig.Textos[Rig_Perfil]}"
+                                           Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
+                                <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_Perfil], Source={x:Static txt:TextosEscritorio.Instancia}}" ItemsSource="{Binding PanelRig.PerfilesDisponibles}"
+                                          SelectedItem="{Binding PanelRig.PerfilSeleccionado}"
+                                          MinWidth="320" Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}"
+                                          FontFamily="Consolas" FontSize="10">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate x:DataType="rig:PerfilRigVm">
+                                            <TextBlock Text="{Binding Texto}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                                <TextBlock Text="{Binding PanelRig.TextoModoRespaldo}"
+                                           Foreground="{DynamicResource TemaAviso}" FontFamily="Consolas" FontSize="10" FontWeight="Bold"
+                                           IsVisible="{Binding PanelRig.ModoRespaldo}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding PanelRig.TextoSinPerfiles}" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10"
+                                       IsVisible="{Binding PanelRig.MostrarEstadoVacio}" />
+                            <TextBlock Text="{Binding PanelRig.Textos[Rig_Cargando]}"
+                                       Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10"
+                                       IsVisible="{Binding PanelRig.CargandoPerfiles}" />
+                            <TextBlock Text="{Binding PanelRig.ErrorServicio}" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource TemaError}" FontFamily="Consolas" FontSize="10"
+                                       IsVisible="{Binding PanelRig.ErrorServicio, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                            <TextBlock Text="{Binding PanelRig.TextoAyudaRadio}" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="9" />
+                        </StackPanel>
+
+                        <!-- Camino antiguo (configuracion de hardware desde Escritorio): sin uso desde la Fase 6, se conserva hasta aprobar su borrado -->
+                        <StackPanel IsVisible="{Binding !PanelRig.ModoServicio}" Spacing="6">
                         <!-- Titulo + Tipo conexion -->
                         <Grid ColumnDefinitions="Auto,*,Auto,Auto">
-                            <TextBlock Grid.Column="0" Text="CONEXION"
-                                       Foreground="#ff8c00" FontFamily="Consolas" FontSize="11" FontWeight="Bold"
+                            <TextBlock Grid.Column="0" Text="{Binding [Esc_CONEXION], Source={x:Static txt:TextosEscritorio.Instancia}}"
+                                       Foreground="{DynamicResource TemaAviso}" FontFamily="Consolas" FontSize="11" FontWeight="Bold"
                                        VerticalAlignment="Center" />
                             <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
-                                <RadioButton GroupName="TipoConexion" Content="CAT Serial"
+                                <RadioButton GroupName="TipoConexion" Content="{Binding [Esc_CATSerial], Source={x:Static txt:TextosEscritorio.Instancia}}"
                                              IsChecked="{Binding PanelRig.UsarCatSerial}"
-                                             Foreground="#cccccc" FontFamily="Consolas" FontSize="10" />
+                                             Foreground="{DynamicResource TemaTexto}" FontFamily="Consolas" FontSize="10" />
                                 <RadioButton GroupName="TipoConexion" Content="rigctld TCP"
                                              IsChecked="{Binding !PanelRig.UsarCatSerial}"
-                                             Foreground="#cccccc" FontFamily="Consolas" FontSize="10" />
+                                             Foreground="{DynamicResource TemaTexto}" FontFamily="Consolas" FontSize="10" />
                             </StackPanel>
                             <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="4" Margin="12,0,0,0">
                                 <Button Classes="boton-retro" Content="TEST CAT"
@@ -404,86 +447,88 @@
                         <StackPanel IsVisible="{Binding PanelRig.UsarCatSerial}" Spacing="4">
                             <!-- Fila 1: Puerto, Baudios, Radio -->
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <TextBlock Text="Puerto:" Foreground="#777777" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
-                                <ComboBox ItemsSource="{Binding PanelRig.PuertosDisponibles}"
+                                <TextBlock Text="{Binding [Esc_Puerto], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
+                                <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_Puerto], Source={x:Static txt:TextosEscritorio.Instancia}}" ItemsSource="{Binding PanelRig.PuertosDisponibles}"
                                           SelectedItem="{Binding PanelRig.PuertoSerieSeleccionado}"
-                                          MinWidth="90" Background="#1a1a1a" Foreground="#cccccc"
+                                          MinWidth="90" Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}"
                                           FontFamily="Consolas" FontSize="10" />
-                                <Button Classes="boton-retro" Content="↻"
+                                <Button AutomationProperties.Name="{Binding [Esc_Acc_ActualizarLaListaDePuertos], Source={x:Static txt:TextosEscritorio.Instancia}}" ToolTip.Tip="{Binding [Esc_Acc_ActualizarLaListaDePuertos], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="boton-retro" Content="↻"
                                         Command="{Binding PanelRig.RefrescarPuertosDisponiblesCommand}" />
 
-                                <TextBlock Text="Baudios:" Foreground="#777777" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
-                                <ComboBox ItemsSource="{Binding PanelRig.VelocidadesBaudios}"
+                                <TextBlock Text="{Binding [Esc_Baudios], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
+                                <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_Baudios], Source={x:Static txt:TextosEscritorio.Instancia}}" ItemsSource="{Binding PanelRig.VelocidadesBaudios}"
                                           SelectedItem="{Binding PanelRig.VelocidadBaudios}"
-                                          MinWidth="75" Background="#1a1a1a" Foreground="#cccccc"
+                                          MinWidth="75" Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}"
                                           FontFamily="Consolas" FontSize="10" />
 
-                                <TextBlock Text="Radio:" Foreground="#777777" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
-                                <ComboBox ItemsSource="{Binding PanelRig.ModelosRadio}"
+                                <TextBlock Text="{Binding [Esc_Radio_2], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
+                                <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_Radio], Source={x:Static txt:TextosEscritorio.Instancia}}" ItemsSource="{Binding PanelRig.ModelosRadio}"
                                           SelectedItem="{Binding PanelRig.ModeloRadioSeleccionado}"
-                                          MinWidth="120" Background="#1a1a1a" Foreground="#cccccc"
+                                          MinWidth="120" Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}"
                                           FontFamily="Consolas" FontSize="10" />
                             </StackPanel>
 
                             <!-- Fila 2: Data bits, Stop bits, Paridad, Handshake, PTT Method -->
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <TextBlock Text="Data:" Foreground="#666666" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
-                                <ComboBox ItemsSource="{Binding PanelRig.OpcionesBitsDeDatos}"
+                                <TextBlock Text="{Binding [Esc_Data], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
+                                <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_Data], Source={x:Static txt:TextosEscritorio.Instancia}}" ItemsSource="{Binding PanelRig.OpcionesBitsDeDatos}"
                                           SelectedItem="{Binding PanelRig.BitsDeDatos}"
-                                          MinWidth="50" Background="#1a1a1a" Foreground="#aaaaaa"
+                                          MinWidth="50" Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTextoTenue}"
                                           FontFamily="Consolas" FontSize="10" />
 
-                                <TextBlock Text="Stop:" Foreground="#666666" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
-                                <ComboBox ItemsSource="{Binding PanelRig.OpcionesBitsDeParada}"
+                                <TextBlock Text="{Binding [Esc_Stop], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
+                                <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_Stop], Source={x:Static txt:TextosEscritorio.Instancia}}" ItemsSource="{Binding PanelRig.OpcionesBitsDeParada}"
                                           SelectedItem="{Binding PanelRig.BitsDeParada}"
-                                          MinWidth="55" Background="#1a1a1a" Foreground="#aaaaaa"
+                                          MinWidth="55" Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTextoTenue}"
                                           FontFamily="Consolas" FontSize="10" />
 
-                                <TextBlock Text="Paridad:" Foreground="#666666" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
-                                <ComboBox ItemsSource="{Binding PanelRig.OpcionesParidad}"
+                                <TextBlock Text="{Binding [Esc_Paridad], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
+                                <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_Paridad], Source={x:Static txt:TextosEscritorio.Instancia}}" ItemsSource="{Binding PanelRig.OpcionesParidad}"
                                           SelectedItem="{Binding PanelRig.Paridad}"
-                                          MinWidth="65" Background="#1a1a1a" Foreground="#aaaaaa"
+                                          MinWidth="65" Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTextoTenue}"
                                           FontFamily="Consolas" FontSize="10" />
 
                                 <CheckBox Content="RTS" IsChecked="{Binding PanelRig.RtsEnable}"
-                                          Foreground="#888888" FontFamily="Consolas" FontSize="10" />
+                                          Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" />
                                 <CheckBox Content="DTR" IsChecked="{Binding PanelRig.DtrEnable}"
-                                          Foreground="#888888" FontFamily="Consolas" FontSize="10" />
+                                          Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" />
 
-                                <TextBlock Text="PTT:" Foreground="#666666" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
-                                <ComboBox ItemsSource="{Binding PanelRig.MetodosPtt}"
+                                <TextBlock Text="PTT:" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
+                                <ComboBox AutomationProperties.Name="PTT" ItemsSource="{Binding PanelRig.MetodosPtt}"
                                           SelectedItem="{Binding PanelRig.MetodoPtt}"
-                                          MinWidth="60" Background="#1a1a1a" Foreground="#aaaaaa"
+                                          MinWidth="60" Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTextoTenue}"
                                           FontFamily="Consolas" FontSize="10" />
 
-                                <TextBlock Text="Poll:" Foreground="#666666" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
-                                <TextBox Text="{Binding PanelRig.IntervaloPollingMs}" Width="45"
-                                         Background="#1a1a1a" Foreground="#aaaaaa" FontFamily="Consolas" FontSize="10" />
-                                <TextBlock Text="ms" Foreground="#555555" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding [Esc_Poll], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
+                                <TextBox AutomationProperties.Name="{Binding [Esc_Acc_Poll], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding PanelRig.IntervaloPollingMs}" Width="45"
+                                         Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" />
+                                <TextBlock Text="ms" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
                             </StackPanel>
                         </StackPanel>
 
                         <!-- Config rigctld TCP -->
                         <StackPanel IsVisible="{Binding !PanelRig.UsarCatSerial}"
                                     Orientation="Horizontal" Spacing="6">
-                            <TextBlock Text="Host:" Foreground="#777777" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
-                            <TextBox Text="{Binding PanelRig.HostRigctld}" MinWidth="140"
-                                     Background="#1a1a1a" Foreground="#cccccc" FontFamily="Consolas" FontSize="10" />
-                            <TextBlock Text="Puerto:" Foreground="#777777" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
-                            <TextBox Text="{Binding PanelRig.PuertoRigctld}" MinWidth="60"
-                                     Background="#1a1a1a" Foreground="#cccccc" FontFamily="Consolas" FontSize="10" />
+                            <TextBlock Text="{Binding [Esc_Host], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
+                            <TextBox AutomationProperties.Name="{Binding [Esc_Acc_Host], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding PanelRig.HostRigctld}" MinWidth="140"
+                                     Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}" FontFamily="Consolas" FontSize="10" />
+                            <TextBlock Text="{Binding [Esc_Puerto], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
+                            <TextBox AutomationProperties.Name="{Binding [Esc_Acc_Puerto], Source={x:Static txt:TextosEscritorio.Instancia}}" Text="{Binding PanelRig.PuertoRigctld}" MinWidth="60"
+                                     Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}" FontFamily="Consolas" FontSize="10" />
+                        </StackPanel>
+
                         </StackPanel>
 
                         <!-- Config Audio -->
                         <StackPanel Orientation="Horizontal" Spacing="6">
-                            <TextBlock Text="AUDIO" Foreground="#ff8c00" FontFamily="Consolas"
+                            <TextBlock Text="AUDIO" Foreground="{DynamicResource TemaAviso}" FontFamily="Consolas"
                                        FontSize="10" FontWeight="Bold" VerticalAlignment="Center" />
-                            <Border Width="1" Background="#333333" Margin="2,2" />
+                            <Border Width="1" Background="{DynamicResource TemaFondoHover}" Margin="2,2" />
 
-                            <TextBlock Text="Entrada:" Foreground="#777777" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
-                            <ComboBox ItemsSource="{Binding PanelRig.DispositivosAudioDisponibles}"
+                            <TextBlock Text="{Binding [Esc_Entrada], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
+                            <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_Entrada], Source={x:Static txt:TextosEscritorio.Instancia}}" ItemsSource="{Binding PanelRig.DispositivosAudioDisponibles}"
                                       SelectedItem="{Binding PanelRig.DispositivoAudioEntradaVm}"
-                                      MinWidth="250" Background="#1a1a1a" Foreground="#cccccc"
+                                      MinWidth="250" Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}"
                                       FontFamily="Consolas" FontSize="10">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate x:DataType="vm:DispositivoAudioVm">
@@ -491,31 +536,31 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Button Classes="boton-retro" Content="↻"
+                            <Button AutomationProperties.Name="{Binding [Esc_Acc_ActualizarLosDispositivosDeAudio], Source={x:Static txt:TextosEscritorio.Instancia}}" ToolTip.Tip="{Binding [Esc_Acc_ActualizarLosDispositivosDeAudio], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="boton-retro" Content="↻"
                                     Command="{Binding PanelRig.RefrescarDispositivosAudioCommand}" />
 
-                            <TextBlock Text="Muestreo:" Foreground="#777777" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
-                            <ComboBox ItemsSource="{Binding PanelRig.TasasDeMuestreo}"
+                            <TextBlock Text="{Binding [Esc_Muestreo], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
+                            <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_Muestreo], Source={x:Static txt:TextosEscritorio.Instancia}}" ItemsSource="{Binding PanelRig.TasasDeMuestreo}"
                                       SelectedItem="{Binding PanelRig.TasaDeMuestreoHz}"
-                                      MinWidth="70" Background="#1a1a1a" Foreground="#cccccc"
+                                      MinWidth="70" Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}"
                                       FontFamily="Consolas" FontSize="10" />
-                            <TextBlock Text="Hz" Foreground="#555555" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
+                            <TextBlock Text="Hz" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" />
 
                             <Ellipse Width="7" Height="7" Margin="6,0,2,0"
-                                     Fill="#cc0000"
+                                     Fill="{DynamicResource TemaError}"
                                      IsVisible="{Binding !PanelRig.AudioCapturando}" VerticalAlignment="Center" />
                             <Ellipse Width="7" Height="7" Margin="6,0,2,0"
-                                     Fill="#00ff41"
+                                     Fill="{DynamicResource TemaCorrecto}"
                                      IsVisible="{Binding PanelRig.AudioCapturando}" VerticalAlignment="Center" />
-                            <TextBlock Text="AUDIO ON" Foreground="#00ff41" FontFamily="Consolas" FontSize="9"
+                            <TextBlock Text="AUDIO ON" Foreground="{DynamicResource TemaCorrecto}" FontFamily="Consolas" FontSize="9"
                                        IsVisible="{Binding PanelRig.AudioCapturando}" VerticalAlignment="Center" />
-                            <TextBlock Text="AUDIO OFF" Foreground="#666666" FontFamily="Consolas" FontSize="9"
+                            <TextBlock Text="AUDIO OFF" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="9"
                                        IsVisible="{Binding !PanelRig.AudioCapturando}" VerticalAlignment="Center" />
                         </StackPanel>
 
                         <!-- Status del test -->
                         <TextBlock Text="{Binding PanelRig.EstadoConexionDetalle}"
-                                   Foreground="#00ff41" FontFamily="Consolas" FontSize="10"
+                                   Foreground="{DynamicResource TemaCorrecto}" FontFamily="Consolas" FontSize="10"
                                    IsVisible="{Binding PanelRig.EstadoConexionDetalle, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                     </StackPanel>
                 </Border>
@@ -528,35 +573,35 @@
         <Grid RowDefinitions="3*,2*,5*">
 
             <!-- WATERFALL -->
-            <Border Grid.Row="0" Background="#0a0a0a"
-                    BorderBrush="#2a2a2a" BorderThickness="0,0,0,1" Margin="1">
+            <Border Grid.Row="0" Background="{DynamicResource TemaFondo}"
+                    BorderBrush="{DynamicResource TemaBordeSuave}" BorderThickness="0,0,0,1" Margin="1">
                 <controles:ControlWaterfall x:Name="Waterfall"
                                             AnchoFft="1025" DbMinimo="-120" DbMaximo="0"
                                             ClipToBounds="True" />
             </Border>
 
             <!-- MENSAJES DECODIFICADOS -->
-            <Border Grid.Row="1" Background="#0d0d0d"
-                    BorderBrush="#2a2a2a" BorderThickness="0,0,0,1"
+            <Border Grid.Row="1" Background="{DynamicResource TemaFondoHundido}"
+                    BorderBrush="{DynamicResource TemaBordeSuave}" BorderThickness="0,0,0,1"
                     Margin="1" Padding="6,2">
                 <DockPanel>
                     <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto,*" Margin="0,0,0,2">
                         <TextBlock Grid.Column="0" Text="DECODE"
-                                   Foreground="#ff8c00" FontFamily="Consolas" FontSize="11" FontWeight="Bold"
+                                   Foreground="{DynamicResource TemaAviso}" FontFamily="Consolas" FontSize="11" FontWeight="Bold"
                                    VerticalAlignment="Center" Margin="0,0,6,0" />
-                        <Border Grid.Column="1" Background="#1a1a1a" BorderBrush="#00cc33"
+                        <Border Grid.Column="1" Background="{DynamicResource TemaFondoElevado}" BorderBrush="{DynamicResource TemaCorrecto}"
                                 BorderThickness="1" CornerRadius="2" Padding="4,1">
                             <TextBlock Text="{Binding PanelMensajes.ModoDigital}"
-                                       Foreground="#00ff41" FontFamily="Consolas" FontSize="10" FontWeight="Bold" />
+                                       Foreground="{DynamicResource TemaCorrecto}" FontFamily="Consolas" FontSize="10" FontWeight="Bold" />
                         </Border>
                     </Grid>
 
                     <Grid DockPanel.Dock="Top" ColumnDefinitions="55,40,40,50,*" Margin="0,0,0,1">
-                        <TextBlock Grid.Column="0" Text="UTC" Foreground="#444444" FontFamily="Consolas" FontSize="9" FontWeight="Bold" />
-                        <TextBlock Grid.Column="1" Text="dB" Foreground="#444444" FontFamily="Consolas" FontSize="9" FontWeight="Bold" />
-                        <TextBlock Grid.Column="2" Text="DT" Foreground="#444444" FontFamily="Consolas" FontSize="9" FontWeight="Bold" />
-                        <TextBlock Grid.Column="3" Text="Freq" Foreground="#444444" FontFamily="Consolas" FontSize="9" FontWeight="Bold" />
-                        <TextBlock Grid.Column="4" Text="Message" Foreground="#444444" FontFamily="Consolas" FontSize="9" FontWeight="Bold" />
+                        <TextBlock Grid.Column="0" Text="UTC" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="9" FontWeight="Bold" />
+                        <TextBlock Grid.Column="1" Text="dB" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="9" FontWeight="Bold" />
+                        <TextBlock Grid.Column="2" Text="DT" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="9" FontWeight="Bold" />
+                        <TextBlock Grid.Column="3" Text="{Binding [Esc_Freq], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="9" FontWeight="Bold" />
+                        <TextBlock Grid.Column="4" Text="{Binding [Esc_Message], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="9" FontWeight="Bold" />
                     </Grid>
 
                     <ListBox ItemsSource="{Binding PanelMensajes.Mensajes}"
@@ -565,15 +610,15 @@
                             <DataTemplate x:DataType="vm:MensajeDigitalVm">
                                 <Grid ColumnDefinitions="55,40,40,50,*">
                                     <TextBlock Grid.Column="0" Text="{Binding Hora}"
-                                               Foreground="#777777" FontFamily="Consolas" FontSize="11" />
+                                               Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="11" />
                                     <TextBlock Grid.Column="1" Text="{Binding Snr, StringFormat={}{0:+0;-0}}"
-                                               Foreground="#00ff41" FontFamily="Consolas" FontSize="11" />
+                                               Foreground="{DynamicResource TemaCorrecto}" FontFamily="Consolas" FontSize="11" />
                                     <TextBlock Grid.Column="2" Text="{Binding DeltaTiempo, StringFormat={}{0:F1}}"
-                                               Foreground="#555555" FontFamily="Consolas" FontSize="11" />
+                                               Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="11" />
                                     <TextBlock Grid.Column="3" Text="{Binding FrecuenciaHz}"
-                                               Foreground="#ff8c00" FontFamily="Consolas" FontSize="11" />
+                                               Foreground="{DynamicResource TemaAviso}" FontFamily="Consolas" FontSize="11" />
                                     <TextBlock Grid.Column="4" Text="{Binding Mensaje}"
-                                               Foreground="#cccccc" FontFamily="Consolas" FontSize="11" />
+                                               Foreground="{DynamicResource TemaTexto}" FontFamily="Consolas" FontSize="11" />
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
@@ -584,26 +629,26 @@
             <!-- PESTANAS SECUNDARIAS — ahora con mas espacio (5*) -->
             <TabControl Grid.Row="2"
                         SelectedIndex="{Binding PestanaActiva}"
-                        Margin="1" Background="#0a0a0a">
+                        Margin="1" Background="{DynamicResource TemaFondo}">
 
                 <TabItem Header="QSO">
-                    <Border Background="#0d0d0d" Padding="8,4">
+                    <Border Background="{DynamicResource TemaFondoHundido}" Padding="8,4">
                         <Grid ColumnDefinitions="*,*">
                             <StackPanel Grid.Column="0" Spacing="4">
-                                <TextBlock Text="REGISTRAR QSO" Foreground="#ff8c00" FontWeight="Bold" FontFamily="Consolas" FontSize="12" />
+                                <TextBlock Text="{Binding [Esc_REGISTRARQSO], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaAviso}" FontWeight="Bold" FontFamily="Consolas" FontSize="12" />
                                 <Grid ColumnDefinitions="Auto,*,Auto,75" RowDefinitions="Auto,Auto,Auto" HorizontalAlignment="Stretch">
-                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="CALL:" Foreground="#777777" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" Margin="0,0,4,0" />
-                                    <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding PanelRegistroQso.IndicativoContacto}" Background="#1a1a1a" Foreground="#cccccc" FontFamily="Consolas" FontSize="11" Margin="0,1" />
-                                    <TextBlock Grid.Row="0" Grid.Column="2" Text=" RST TX:" Foreground="#777777" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" Margin="4,0" />
-                                    <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding PanelRegistroQso.SenalEnviada}" Background="#1a1a1a" Foreground="#cccccc" FontFamily="Consolas" FontSize="11" Margin="0,1" />
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="CALL:" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                    <TextBox AutomationProperties.Name="{Binding [Esc_Acc_CALL], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="0" Grid.Column="1" Text="{Binding PanelRegistroQso.IndicativoContacto}" Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}" FontFamily="Consolas" FontSize="11" Margin="0,1" />
+                                    <TextBlock Grid.Row="0" Grid.Column="2" Text=" RST TX:" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" Margin="4,0" />
+                                    <TextBox AutomationProperties.Name="{Binding [Esc_Acc_RSTTX], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="0" Grid.Column="3" Text="{Binding PanelRegistroQso.SenalEnviada}" Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}" FontFamily="Consolas" FontSize="11" Margin="0,1" />
 
-                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="LOC:" Foreground="#777777" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" Margin="0,0,4,0" />
-                                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding PanelRegistroQso.Localizador}" Background="#1a1a1a" Foreground="#cccccc" FontFamily="Consolas" FontSize="11" Margin="0,1" />
-                                    <TextBlock Grid.Row="1" Grid.Column="2" Text=" RST RX:" Foreground="#777777" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" Margin="4,0" />
-                                    <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding PanelRegistroQso.SenalRecibida}" Background="#1a1a1a" Foreground="#cccccc" FontFamily="Consolas" FontSize="11" Margin="0,1" />
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="LOC:" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                    <TextBox AutomationProperties.Name="{Binding [Esc_Acc_LOC], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="1" Grid.Column="1" Text="{Binding PanelRegistroQso.Localizador}" Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}" FontFamily="Consolas" FontSize="11" Margin="0,1" />
+                                    <TextBlock Grid.Row="1" Grid.Column="2" Text=" RST RX:" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" Margin="4,0" />
+                                    <TextBox AutomationProperties.Name="{Binding [Esc_Acc_RSTRX], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="1" Grid.Column="3" Text="{Binding PanelRegistroQso.SenalRecibida}" Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}" FontFamily="Consolas" FontSize="11" Margin="0,1" />
 
-                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="NOTAS:" Foreground="#777777" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" Margin="0,0,4,0" />
-                                    <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding PanelRegistroQso.Notas}" Background="#1a1a1a" Foreground="#cccccc" FontFamily="Consolas" FontSize="11" Margin="0,1" />
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [Esc_NOTAS], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                    <TextBox AutomationProperties.Name="{Binding [Esc_Acc_NOTAS], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding PanelRegistroQso.Notas}" Background="{DynamicResource TemaFondoElevado}" Foreground="{DynamicResource TemaTexto}" FontFamily="Consolas" FontSize="11" Margin="0,1" />
                                     <Button Grid.Row="2" Grid.Column="3" Content="LOG" Classes="boton-retro"
                                             Command="{Binding PanelRegistroQso.GuardarQsoCommand}"
                                             HorizontalAlignment="Stretch" Margin="0,1" />
@@ -612,15 +657,15 @@
 
                             <StackPanel Grid.Column="1" Margin="8,0,0,0">
                                 <TextBlock Text="{Binding PanelRegistroQso.TotalQsos, StringFormat=QSOs: {0}}"
-                                           Foreground="#ff8c00" FontWeight="Bold" FontFamily="Consolas" FontSize="12" />
+                                           Foreground="{DynamicResource TemaAviso}" FontWeight="Bold" FontFamily="Consolas" FontSize="12" />
                                 <ListBox ItemsSource="{Binding PanelRegistroQso.QsosRecientes}" MaxHeight="200" Background="Transparent" BorderThickness="0">
                                     <ListBox.ItemTemplate>
                                         <DataTemplate x:DataType="vm:QsoRecienteVm">
                                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                                <TextBlock Text="{Binding Hora}" Foreground="#555555" FontFamily="Consolas" FontSize="10" Width="45" />
-                                                <TextBlock Text="{Binding Indicativo}" Foreground="#ff8c00" FontWeight="Bold" FontFamily="Consolas" FontSize="10" Width="90" />
-                                                <TextBlock Text="{Binding SenalEnviada}" Foreground="#777777" FontFamily="Consolas" FontSize="10" Width="35" />
-                                                <TextBlock Text="{Binding SenalRecibida}" Foreground="#777777" FontFamily="Consolas" FontSize="10" Width="35" />
+                                                <TextBlock Text="{Binding Hora}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" Width="45" />
+                                                <TextBlock Text="{Binding Indicativo}" Foreground="{DynamicResource TemaAviso}" FontWeight="Bold" FontFamily="Consolas" FontSize="10" Width="90" />
+                                                <TextBlock Text="{Binding SenalEnviada}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" Width="35" />
+                                                <TextBlock Text="{Binding SenalRecibida}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="10" Width="35" />
                                             </StackPanel>
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
@@ -630,25 +675,31 @@
                     </Border>
                 </TabItem>
 
-                <TabItem Header="Logbook">
+                <TabItem Header="{Binding [Esc_Logbook], Source={x:Static txt:TextosEscritorio.Instancia}}">
                     <vistas:PanelLogbook DataContext="{Binding PanelLogbook}" />
                 </TabItem>
-                <TabItem Header="DX Cluster">
+                <TabItem Header="{Binding [Esc_DXCluster], Source={x:Static txt:TextosEscritorio.Instancia}}">
                     <vistas:PanelDxCluster DataContext="{Binding PanelDxCluster}" />
                 </TabItem>
-                <TabItem Header="Contest">
+                <TabItem Header="{Binding [Esc_Contest_2], Source={x:Static txt:TextosEscritorio.Instancia}}">
                     <vistas:PanelContest DataContext="{Binding PanelContest}" />
                 </TabItem>
-                <TabItem Header="Activaciones">
+                <TabItem Header="{Binding [Esc_Activaciones], Source={x:Static txt:TextosEscritorio.Instancia}}">
                     <vistas:PanelActivaciones DataContext="{Binding PanelActivaciones}" />
                 </TabItem>
-                <TabItem Header="Propagacion">
+                <TabItem Header="{Binding [Esc_Propagacion], Source={x:Static txt:TextosEscritorio.Instancia}}">
                     <vistas:PanelPropagacion DataContext="{Binding PanelPropagacion}" />
                 </TabItem>
                 <TabItem Header="DXCC">
                     <vistas:PanelDxcc DataContext="{Binding PanelDxcc}" />
                 </TabItem>
-                <TabItem Header="Satelites">
+                <TabItem Header="{Binding PanelConfirmaciones.Textos[Nav_Confirmaciones]}">
+                    <vistas:PanelConfirmaciones DataContext="{Binding PanelConfirmaciones}" />
+                </TabItem>
+                <TabItem Header="{Binding PanelRoster.Textos[Nav_Roster]}">
+                    <vistas:PanelRoster DataContext="{Binding PanelRoster}" />
+                </TabItem>
+                <TabItem Header="{Binding [Esc_Satelites], Source={x:Static txt:TextosEscritorio.Instancia}}">
                     <vistas:PanelSatelites DataContext="{Binding PanelSatelites}" />
                 </TabItem>
                 <TabItem Header="APRS">
@@ -657,7 +708,7 @@
                 <TabItem Header="SDR">
                     <vistas:PanelSdr DataContext="{Binding PanelSdr}" />
                 </TabItem>
-                <TabItem Header="Waterfall">
+                <TabItem Header="{Binding [Esc_Waterfall], Source={x:Static txt:TextosEscritorio.Instancia}}">
                     <vistas:PanelWaterfall DataContext="{Binding PanelWaterfall}" />
                 </TabItem>
             </TabControl>

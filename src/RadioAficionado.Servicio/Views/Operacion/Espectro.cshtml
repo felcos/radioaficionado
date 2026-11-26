@@ -14,29 +14,29 @@
     <div class="pagina-panel-body">
         <!-- Leyenda de colores -->
         <div class="espectro-leyenda">
-            <span class="espectro-leyenda-item" style="border-color: #10b981; background: #064e3b;">HAM</span>
-            <span class="espectro-leyenda-item" style="border-color: #818cf8; background: #1e1b4b;">Broadcasting</span>
-            <span class="espectro-leyenda-item" style="border-color: #f97316; background: #7c2d12;">@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "Aeronautical" : "Aeronautico")</span>
-            <span class="espectro-leyenda-item" style="border-color: #ef4444; background: #450a0a;">@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "Military" : "Militar")</span>
-            <span class="espectro-leyenda-item" style="border-color: #3b82f6; background: #172554;">Telecom</span>
-            <span class="espectro-leyenda-item" style="border-color: #a855f7; background: #3b0764;">@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "Scientific" : "Cientifico")</span>
-            <span class="espectro-leyenda-item" style="border-color: #d97706; background: #422006;">ISM/CB</span>
-            <span class="espectro-leyenda-item" style="border-color: #78716c; background: #1c1917;">@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "Pirate" : "Pirata")</span>
+            <span class="espectro-leyenda-item" style="border-color: var(--tema-dato-1); background: color-mix(in srgb, var(--tema-dato-1) 22%, var(--tema-fondo-elevado));">HAM</span>
+            <span class="espectro-leyenda-item" style="border-color: var(--tema-dato-2); background: color-mix(in srgb, var(--tema-dato-2) 22%, var(--tema-fondo-elevado));">@L["Operacion_Espectro_Broadcasting"]</span>
+            <span class="espectro-leyenda-item" style="border-color: var(--tema-dato-3); background: color-mix(in srgb, var(--tema-dato-3) 22%, var(--tema-fondo-elevado));">@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "Aeronautical" : "Aeronautico")</span>
+            <span class="espectro-leyenda-item" style="border-color: var(--tema-dato-4); background: color-mix(in srgb, var(--tema-dato-4) 22%, var(--tema-fondo-elevado));">@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "Military" : "Militar")</span>
+            <span class="espectro-leyenda-item" style="border-color: var(--tema-dato-5); background: color-mix(in srgb, var(--tema-dato-5) 22%, var(--tema-fondo-elevado));">@L["Operacion_Espectro_Telecom"]</span>
+            <span class="espectro-leyenda-item" style="border-color: var(--tema-dato-6); background: color-mix(in srgb, var(--tema-dato-6) 22%, var(--tema-fondo-elevado));">@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "Scientific" : "Cientifico")</span>
+            <span class="espectro-leyenda-item" style="border-color: var(--tema-dato-7); background: color-mix(in srgb, var(--tema-dato-7) 22%, var(--tema-fondo-elevado));">ISM/CB</span>
+            <span class="espectro-leyenda-item" style="border-color: var(--tema-dato-8); background: color-mix(in srgb, var(--tema-dato-8) 22%, var(--tema-fondo-elevado));">@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "Pirate" : "Pirata")</span>
         </div>
 
         <!-- Filtros -->
         <div class="espectro-filtros">
-            <label class="form-check form-check-inline">
+            <label class="form-check form-check-inline" for="espectro-filtro-cat">
                 <input class="form-check-input" type="checkbox" id="espectro-filtro-ham">
-                <span style="color: #10b981; font-weight: 600;">@L["Espectro_SoloBandasHam"]</span>
+                <span style="color: var(--tema-dato-1); font-weight: 600;">@L["Espectro_SoloBandasHam"]</span>
             </label>
             <select class="form-select form-select-sm" id="espectro-filtro-cat" style="width: auto; display: inline-block;">
                 <option value="">@L["Espectro_TodasCategorias"]</option>
                 <option value="ham">HAM</option>
-                <option value="broadcasting">Broadcasting</option>
+                <option value="broadcasting">@L["Operacion_Espectro_Broadcasting"]</option>
                 <option value="aeronautico">@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "Aeronautical" : "Aeronautico")</option>
                 <option value="militar">@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "Military/Security" : "Militar/Seguridad")</option>
-                <option value="telecom">Telecom</option>
+                <option value="telecom">@L["Operacion_Espectro_Telecom"]</option>
                 <option value="cientifico">@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "Scientific" : "Cientifico")</option>
                 <option value="ism">ISM/CB</option>
                 <option value="pirata">@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "Pirate" : "Pirata")</option>

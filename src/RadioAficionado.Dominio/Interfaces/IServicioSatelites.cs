@@ -16,6 +16,18 @@ public sealed class ConfiguracionSatelites
 
     /// <summary>Elevación mínima en grados para considerar un paso válido.</summary>
     public double ElevacionMinimaPaso { get; set; } = 5.0;
+
+    /// <summary>
+    /// Descarga automática de elementos orbitales. Si es false solo se usa la copia guardada y la actualización manual o
+    /// la importación de un archivo.
+    /// </summary>
+    public bool DescargaAutomatica { get; set; } = true;
+
+    /// <summary>Tamaño máximo de la descarga en bytes.</summary>
+    public int TamanoMaximoDescargaBytes { get; set; } = 4 * 1024 * 1024;
+
+    /// <summary>Tiempo máximo de la descarga en segundos.</summary>
+    public int TiempoMaximoDescargaSegundos { get; set; } = 20;
 }
 
 /// <summary>

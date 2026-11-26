@@ -1,0 +1,14 @@
+<Project>
+
+  <!--
+    Saneamiento tecnico (PRP saneamiento-tecnico, Fase 1): solo auditoria de NuGet. No se activan otros ajustes globales
+    para no generar avisos nuevos de golpe (analizadores como errores: PRP futuro).
+    NuGetAuditMode=all audita tambien las dependencias transitivas; NuGetAuditLevel=high solo avisa de severidad alta o critica.
+  -->
+  <PropertyGroup>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>high</NuGetAuditLevel>
+  </PropertyGroup>
+
+</Project>

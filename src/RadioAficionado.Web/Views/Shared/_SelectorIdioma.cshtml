@@ -1,0 +1,25 @@
+@using System.Globalization
+@using RadioAficionado.Compartido.Idiomas
+@inject RegistroIdiomas RegistroDeIdiomas
+@{
+    // Selector de idioma (PRP i18n-web): cada idioma escrito en su propio idioma. Solo salen los visibles
+    // (mas el activo, por si llega por cookie un idioma aun sin revision humana). Sin JavaScript queda el boton.
+    string idiomaActivo = RegistroDeIdiomas.Resolver(CultureInfo.CurrentUICulture.Name);
+    string sufijo = ViewData["SufijoIdioma"]?.ToString() ?? "cabecera";
+    string idSelector = "ra-selector-idioma-" + sufijo;
+    IReadOnlyList<DefinicionIdioma> opciones = RegistroDeIdiomas.Todos
+        .Where(i => i.Visible || i.Codigo == idiomaActivo)
+        .ToList();
+    string urlRetorno = Context.Request.Path.Value + Context.Request.QueryString.Value;
+}
+<form asp-controller="Idioma" asp-action="Establecer" asp-route-urlRetorno="@urlRetorno" method="post"
+      class="ra-selector-idioma d-inline-flex align-items-center gap-2" data-ra-idioma>
+    <label for="@idSelector" class="visually-hidden">@L["Idioma_Etiqueta"]</label>
+    <select id="@idSelector" name="codigo" class="form-select form-select-sm w-auto" title="@L["Idioma_Ayuda"]">
+        @foreach (DefinicionIdioma idioma in opciones)
+        {
+            <option value="@idioma.Codigo" lang="@idioma.Codigo" selected="@(idioma.Codigo == idiomaActivo)">@idioma.Autoglotonimo</option>
+        }
+    </select>
+    <button type="submit" class="btn btn-sm btn-outline-secondary" data-ra-idioma-boton>@L["Idioma_Cambiar"]</button>
+</form>

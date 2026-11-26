@@ -28,4 +28,11 @@ public sealed record EstadoRigRemotoDto(
     bool SplitActivo,
     bool Conectado,
     double Swr,
-    double Alc);
+    double Alc)
+{
+    /// <summary>
+    /// True si el estado viene de la demostracion a distancia (radio simulada): la Web y el movil muestran el aviso de simulacion.
+    /// Campo anadido de forma compatible hacia atras: por defecto es false.
+    /// </summary>
+    public bool Simulado { get; init; }
+}

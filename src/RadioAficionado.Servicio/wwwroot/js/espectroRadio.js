@@ -85,17 +85,18 @@ const EspectroRadio = (function () {
         { ini: 250000000e3, fin: 3000000000e3, banda: 'Infrarrojo', onda: '1,2 mm–100 µm', uso: 'Astronomía infrarroja, comunicaciones ópticas, espectroscopia. Fin del espectro radio.', ham: false, restriccion: 'Científico', cat: 'cientifico' }
     ];
 
-    // Colores por categoría
-    const colores = {
-        'ham': { fondo: '#064e3b', borde: '#10b981', texto: '#6ee7b7' },
-        'broadcasting': { fondo: '#1e1b4b', borde: '#818cf8', texto: '#a5b4fc' },
-        'aeronautico': { fondo: '#7c2d12', borde: '#f97316', texto: '#fdba74' },
-        'militar': { fondo: '#450a0a', borde: '#ef4444', texto: '#fca5a5' },
-        'telecom': { fondo: '#172554', borde: '#3b82f6', texto: '#93c5fd' },
-        'cientifico': { fondo: '#3b0764', borde: '#a855f7', texto: '#d8b4fe' },
-        'ism': { fondo: '#422006', borde: '#d97706', texto: '#fcd34d' },
-        'pirata': { fondo: '#1c1917', borde: '#78716c', texto: '#a8a29e' }
-    };
+    // Colores por categoria: salen de la paleta de datos del tema activo (variables CSS --tema-dato-1 a --tema-dato-8),
+    // asi que cambian solos con el tema. El texto usa el color de texto del tema (contraste AA).
+    const categorias = ['ham', 'broadcasting', 'aeronautico', 'militar', 'telecom', 'cientifico', 'ism', 'pirata'];
+    const colores = {};
+    categorias.forEach(function (categoria, indice) {
+        const serie = 'var(--tema-dato-' + (indice + 1) + ')';
+        colores[categoria] = {
+            fondo: 'color-mix(in srgb, ' + serie + ' 22%, var(--tema-fondo-elevado))',
+            borde: serie,
+            texto: 'var(--tema-texto)'
+        };
+    });
 
     function init() {
         renderizarTabla();

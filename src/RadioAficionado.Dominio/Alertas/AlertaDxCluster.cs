@@ -21,7 +21,22 @@ public enum TipoAlerta
     Indicativo,
 
     /// <summary>Alerta cuando aparece un spot en una banda+modo combinados.</summary>
-    BandaYModo
+    BandaYModo,
+
+    /// <summary>Spot de una activacion de parque (POTA); regla evaluada por <c>ServicioNotificaciones</c> (servicios en linea).</summary>
+    ActivacionPota,
+
+    /// <summary>Spot de una activacion de cumbre (SOTA); regla evaluada por <c>ServicioNotificaciones</c>.</summary>
+    ActivacionSota,
+
+    /// <summary>Spot de una isla (IOTA) que el usuario aun no ha trabajado.</summary>
+    IslaNueva,
+
+    /// <summary>Spot de un prefijo de CQ WPX que el usuario aun no ha trabajado.</summary>
+    PrefijoNuevo,
+
+    /// <summary>Un concurso favorito empieza dentro del plazo de recordatorio.</summary>
+    ConcursoProximo
 }
 
 /// <summary>

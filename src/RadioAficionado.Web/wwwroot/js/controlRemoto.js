@@ -11,7 +11,15 @@ const ControlRemoto = (function () {
     let conexion = null;
     let pttActivo = false;
     let pttIntervalId = null;
+    let pttLatidoId = null;
+    let pttInicioMs = 0;
+    let ultimoComandoPtt = null;
     let pttSegundosRestantes = 0;
+
+    // El servicio de casa suelta el PTT si deja de recibir latidos durante 2 s (conexion perdida): se envia uno cada 500 ms.
+    const PTT_LATIDO_MS = 500;
+    // Margen tras pulsar PTT durante el cual un estado antiguo (sin transmitir) no apaga el boton.
+    const PTT_MARGEN_ESTADO_MS = 2000;
 
     // --- Elementos del DOM ---
     function el(id) {
@@ -47,7 +55,12 @@ const ControlRemoto = (function () {
 
         const entrada = document.createElement('div');
         entrada.className = 'log-entrada ' + (clase || 'log-info');
-        entrada.innerHTML = '<span class="log-timestamp">[' + horaActual() + ']</span> ' + mensaje;
+        // Seguridad: el mensaje puede incluir texto del equipo de casa o del propio usuario (errores, nombres): NUNCA se inserta como HTML.
+        const marcaHora = document.createElement('span');
+        marcaHora.className = 'log-timestamp';
+        marcaHora.textContent = '[' + horaActual() + ']';
+        entrada.appendChild(marcaHora);
+        entrada.appendChild(document.createTextNode(' ' + String(mensaje)));
 
         logDiv.appendChild(entrada);
 
@@ -64,8 +77,8 @@ const ControlRemoto = (function () {
     function limpiarLog() {
         const logDiv = el('logComandos');
         if (logDiv) {
-            logDiv.innerHTML = '';
-            agregarLog('Log limpiado.', 'log-info');
+            logDiv.textContent = '';
+            agregarLog(RA.i18n.t('js.remoto.logLimpiado'), 'log-info');
         }
     }
 
@@ -77,11 +90,43 @@ const ControlRemoto = (function () {
 
         if (conectado) {
             indicador.className = 'indicador-conexion indicador-conectado';
-            texto.textContent = 'Servicio conectado';
+            texto.textContent = RA.i18n.t('js.remoto.servicioConectado');
         } else {
             indicador.className = 'indicador-conexion indicador-desconectado';
-            texto.textContent = 'Servicio desconectado';
+            texto.textContent = RA.i18n.t('js.remoto.servicioDesconectado');
         }
+    }
+
+    function actualizarEstadoSeguimiento(estado) {
+        const caja = el('estadoSeguimiento');
+        const boton = el('btnPararSeguimiento');
+        if (!caja || !estado) { return; }
+        const nombre = String(estado.estado || 'inactivo').toLowerCase();
+        const activo = nombre === 'preparando' || nombre === 'siguiendo' || nombre === 'pausado';
+        if (boton) { boton.disabled = !activo; }
+        const clavesEstado = {
+            inactivo: 'js.remoto.seguimiento.estado.inactivo',
+            preparando: 'js.remoto.seguimiento.estado.preparando',
+            siguiendo: 'js.remoto.seguimiento.estado.siguiendo',
+            pausado: 'js.remoto.seguimiento.estado.pausado',
+            emergencia: 'js.remoto.seguimiento.estado.emergencia',
+            finalizado: 'js.remoto.seguimiento.estado.finalizado'
+        };
+        let texto = RA.i18n.t(clavesEstado[nombre] || clavesEstado.inactivo);
+        if (nombre === 'siguiendo' || nombre === 'preparando') {
+            texto += ' - ' + RA.i18n.t('js.remoto.seguimiento.linea', {
+                satelite: estado.satelite,
+                azimut: Math.round(estado.azimut),
+                elevacion: Math.round(estado.elevacion),
+                restante: Math.round(nombre === 'preparando' ? estado.segundosParaInicio : estado.segundosRestantes)
+            });
+        }
+        caja.textContent = texto;
+    }
+
+    function pararSeguimiento() {
+        enviarComando('DetenerSeguimiento', null, true);
+        agregarLog(RA.i18n.t('js.remoto.seguimiento.paradaEnviada'), 'log-info');
     }
 
     function actualizarEstadoRig(estado) {
@@ -116,6 +161,12 @@ const ControlRemoto = (function () {
         if (badgeSplit) {
             badgeSplit.textContent = 'Split ' + (estado.splitActivo ? 'ON' : 'OFF');
             badgeSplit.className = 'badge badge-modo ' + (estado.splitActivo ? 'bg-warning' : 'bg-secondary');
+        }
+
+        // Si el servicio de casa solto el PTT (limite de 180 s, otro cliente, conexion perdida), el boton lo refleja.
+        if (pttActivo && estado.transmitiendo === false && Date.now() - pttInicioMs > PTT_MARGEN_ESTADO_MS) {
+            restablecerPttEnPantalla();
+            agregarLog(RA.i18n.t('js.remoto.pttLiberado'), 'log-info');
         }
 
         // TX/RX
@@ -224,8 +275,13 @@ const ControlRemoto = (function () {
         if (countdown) countdown.style.display = 'block';
         if (timer) timer.textContent = pttSegundosRestantes;
 
+        pttInicioMs = Date.now();
         enviarComando('CambiarPtt', 'true');
-        agregarLog('PTT activado (timeout: ' + PTT_TIMEOUT_SEGUNDOS + 's)', 'log-info');
+        agregarLog(RA.i18n.t('js.remoto.pttActivado', { segundos: PTT_TIMEOUT_SEGUNDOS }), 'log-info');
+
+        pttLatidoId = setInterval(function () {
+            enviarComando('LatidoPtt', null, true);
+        }, PTT_LATIDO_MS);
 
         pttIntervalId = setInterval(function () {
             pttSegundosRestantes--;
@@ -233,17 +289,23 @@ const ControlRemoto = (function () {
 
             if (pttSegundosRestantes <= 0) {
                 desactivarPtt();
-                agregarLog('PTT desactivado por timeout de seguridad.', 'log-error');
+                agregarLog(RA.i18n.t('js.remoto.pttTimeout'), 'log-error');
             }
         }, 1000);
     }
 
-    function desactivarPtt() {
+    /** Deja el boton de PTT como "no transmitiendo" SIN enviar ninguna orden (el servicio ya lo solto o lo rechazo). */
+    function restablecerPttEnPantalla() {
         pttActivo = false;
 
         if (pttIntervalId) {
             clearInterval(pttIntervalId);
             pttIntervalId = null;
+        }
+
+        if (pttLatidoId) {
+            clearInterval(pttLatidoId);
+            pttLatidoId = null;
         }
 
         const btnPtt = el('btnPtt');
@@ -254,19 +316,23 @@ const ControlRemoto = (function () {
 
         const countdown = el('pttCountdown');
         if (countdown) countdown.style.display = 'none';
+    }
 
+    function desactivarPtt() {
+        restablecerPttEnPantalla();
         enviarComando('CambiarPtt', 'false');
-        agregarLog('PTT desactivado.', 'log-info');
+        agregarLog(RA.i18n.t('js.remoto.pttDesactivado'), 'log-info');
     }
 
     // --- Comandos ---
-    function enviarComando(tipoTexto, payload) {
+    function enviarComando(tipoTexto, payload, silencioso) {
         if (!conexion || conexion.state !== signalR.HubConnectionState.Connected) {
-            agregarLog('No conectado al servidor. Comando descartado.', 'log-error');
+            if (!silencioso) { agregarLog(RA.i18n.t('js.remoto.noConectado'), 'log-error'); }
             return;
         }
 
         const usuarioId = el('usuarioId')?.value || '';
+        // Valores numericos de TipoComandoRig (un test los fija: no se renumera nada, solo se anade al final).
         const tipoMap = {
             'CambiarFrecuencia': 0,
             'CambiarModo': 1,
@@ -277,23 +343,31 @@ const ControlRemoto = (function () {
             'Desconectar': 6,
             'ObtenerEstado': 7,
             'CambiarPotencia': 8,
-            'CambiarSplit': 9
+            'CambiarSplit': 9,
+            'LatidoPtt': 18,
+            'DetenerSeguimiento': 22
         };
 
+        // Forma real de ComandoRemotoRig: id, tipo, usuarioId, payload (diccionario clave-valor con "valor") y fechaCreacion.
+        // El servidor web pone la identidad del cliente (clienteId) y descarta lo que el navegador intente poner.
         const comando = {
-            comandoId: crypto.randomUUID(),
+            id: crypto.randomUUID(),
             tipo: tipoMap[tipoTexto] !== undefined ? tipoMap[tipoTexto] : 7,
             usuarioId: usuarioId,
-            payload: payload || null,
-            creadoEn: new Date().toISOString()
+            payload: (payload === null || payload === undefined) ? {} : { valor: String(payload) },
+            fechaCreacion: new Date().toISOString()
         };
+        if (tipoTexto === 'CambiarPtt') { ultimoComandoPtt = comando.id; }
 
         conexion.invoke('EnviarComando', comando)
             .then(function () {
-                agregarLog('Comando enviado: ' + tipoTexto + (payload ? ' [' + payload + ']' : ''), 'log-info');
+                if (!silencioso) {
+                    agregarLog(RA.i18n.t('js.remoto.comandoEnviado', { comando: tipoTexto }) + (payload ? ' [' + payload + ']' : ''), 'log-info');
+                }
             })
             .catch(function (err) {
-                agregarLog('Error enviando comando: ' + err.toString(), 'log-error');
+                agregarLog(RA.i18n.t('js.remoto.errorEnviando', { error: err.toString() }), 'log-error');
+                if (tipoTexto === 'CambiarPtt' && payload === 'true') { restablecerPttEnPantalla(); }
             });
     }
 
@@ -310,31 +384,42 @@ const ControlRemoto = (function () {
             actualizarEstadoRig(estado);
         });
 
+        // Seguimiento de satelites (solo lectura): estado, azimut y elevacion; la unica orden es la parada de emergencia del propietario.
+        conexion.on('RecibirEstadoSeguimiento', function (estado) {
+            actualizarEstadoSeguimiento(estado);
+        });
+
         conexion.on('RecibirRespuestaComando', function (respuesta) {
             if (respuesta.exitoso) {
-                agregarLog('Respuesta OK: ' + (respuesta.datos || 'sin datos'), 'log-exito');
+                if (respuesta.comandoId !== ultimoComandoPtt || !respuesta.datos) {
+                    agregarLog(RA.i18n.t('js.remoto.respuestaOk'), 'log-exito');
+                }
             } else {
-                agregarLog('Respuesta ERROR: ' + (respuesta.mensajeError || 'error desconocido'), 'log-error');
+                agregarLog(RA.i18n.t('js.remoto.respuestaError', { codigo: (respuesta.codigoHttp ? ' (' + respuesta.codigoHttp + ')' : ''), mensaje: (respuesta.mensajeError || RA.i18n.t('js.remoto.errorDesconocido')) }), 'log-error');
+                // Si el arbitro del servicio rechazo el PTT (otro cliente transmite, radio no disponible...), el boton vuelve a reposo.
+                if (respuesta.comandoId === ultimoComandoPtt && pttActivo) {
+                    restablecerPttEnPantalla();
+                }
             }
         });
 
         conexion.on('RecibirConexionServicio', function (conectado) {
             actualizarIndicadorConexion(conectado);
-            const mensaje = conectado ? 'Servicio de escritorio conectado.' : 'Servicio de escritorio desconectado.';
+            const mensaje = conectado ? RA.i18n.t('js.remoto.escritorioConectado') : RA.i18n.t('js.remoto.escritorioDesconectado');
             agregarLog(mensaje, conectado ? 'log-exito' : 'log-error');
         });
 
         conexion.onreconnecting(function () {
-            agregarLog('Reconectando al servidor...', 'log-info');
+            agregarLog(RA.i18n.t('js.remoto.reconectando'), 'log-info');
         });
 
         conexion.onreconnected(function () {
-            agregarLog('Reconectado al servidor.', 'log-exito');
+            agregarLog(RA.i18n.t('js.remoto.reconectado'), 'log-exito');
             enviarComando('ObtenerEstado', null);
         });
 
         conexion.onclose(function () {
-            agregarLog('Conexion cerrada. Intentando reconectar...', 'log-error');
+            agregarLog(RA.i18n.t('js.remoto.conexionCerrada'), 'log-error');
             setTimeout(function () {
                 iniciarConexionHub();
             }, 5000);
@@ -346,11 +431,11 @@ const ControlRemoto = (function () {
     function iniciarConexionHub() {
         conexion.start()
             .then(function () {
-                agregarLog('Conectado al servidor SignalR.', 'log-exito');
+                agregarLog(RA.i18n.t('js.remoto.conectadoSignalR'), 'log-exito');
                 enviarComando('ObtenerEstado', null);
             })
             .catch(function (err) {
-                agregarLog('Error de conexion: ' + err.toString(), 'log-error');
+                agregarLog(RA.i18n.t('js.remoto.errorConexion', { error: err.toString() }), 'log-error');
                 setTimeout(function () {
                     iniciarConexionHub();
                 }, 5000);
@@ -435,6 +520,11 @@ const ControlRemoto = (function () {
         }
 
         // Limpiar log
+        const btnParar = el('btnPararSeguimiento');
+        if (btnParar) {
+            btnParar.addEventListener('click', pararSeguimiento);
+        }
+
         const btnLimpiar = el('btnLimpiarLog');
         if (btnLimpiar) {
             btnLimpiar.addEventListener('click', limpiarLog);

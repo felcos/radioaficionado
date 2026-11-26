@@ -1,0 +1,6 @@
+/* apariencia.css: pantallas de apariencia y muestrario de la app de casa (PRP sistema-temas-ux). Solo tokens del tema (--tema-*). */
+#apa-raiz .acc-fila label, #mue-raiz .acc-fila label { margin-right: 0.25rem; }
+#apa-propios-filas th[scope="row"] { font-weight: 600; }
+#apa-errores-importar { margin: 0.5rem 0; padding-left: 1.25rem; color: var(--tema-error-texto); }
+.apa-aviso-estado { color: var(--tema-texto); }
+.apa-aviso-estado[data-tipo="error"] { color: var(--tema-error-texto); }

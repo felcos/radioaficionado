@@ -1,0 +1,1022 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ApiKeys_Index_Acciones" xml:space="preserve"><value>Acciones</value></data>
+  <data name="ApiKeys_Index_Activa" xml:space="preserve"><value>Activa</value></data>
+  <data name="ApiKeys_Index_ClaveGenerada" xml:space="preserve"><value>Clave generada: {0}</value></data>
+  <data name="ApiKeys_Index_ClavesDeApi" xml:space="preserve"><value>Claves de API</value></data>
+  <data name="ApiKeys_Index_CopiaEstaClaveAhoraNo" xml:space="preserve"><value>Copia esta clave ahora. No podras volver a verla.</value></data>
+  <data name="ApiKeys_Index_Copiar" xml:space="preserve"><value>Copiar</value></data>
+  <data name="ApiKeys_Index_Creada" xml:space="preserve"><value>Creada</value></data>
+  <data name="ApiKeys_Index_Desactivar" xml:space="preserve"><value>Desactivar</value></data>
+  <data name="ApiKeys_Index_EjPcDeLaEstacion" xml:space="preserve"><value>Ej: PC de la estacion, Portatil campo</value></data>
+  <data name="ApiKeys_Index_Estado" xml:space="preserve"><value>Estado</value></data>
+  <data name="ApiKeys_Index_GenerarClave" xml:space="preserve"><value>Generar clave</value></data>
+  <data name="ApiKeys_Index_GenerarNuevaClave" xml:space="preserve"><value>Generar nueva clave</value></data>
+  <data name="ApiKeys_Index_Inactiva" xml:space="preserve"><value>Inactiva</value></data>
+  <data name="ApiKeys_Index_LasClavesDeApiPermiten" xml:space="preserve"><value>Las claves de API permiten que tu servicio de escritorio se conecte de forma segura al servidor. Cada clave solo se muestra una vez al crearla. Guardala en un lugar seguro.</value></data>
+  <data name="ApiKeys_Index_Nombre" xml:space="preserve"><value>Nombre</value></data>
+  <data name="ApiKeys_Index_NombreDescriptivo" xml:space="preserve"><value>Nombre descriptivo</value></data>
+  <data name="ApiKeys_Index_NoTienesClavesDeApi" xml:space="preserve"><value>No tienes claves de API creadas.</value></data>
+  <data name="ApiKeys_Index_Nunca" xml:space="preserve"><value>Nunca</value></data>
+  <data name="ApiKeys_Index_Prefijo" xml:space="preserve"><value>Prefijo</value></data>
+  <data name="ApiKeys_Index_UltimoUso" xml:space="preserve"><value>Ultimo uso</value></data>
+  <data name="Biografía" xml:space="preserve"><value>Biografía</value></data>
+  <data name="Categoría" xml:space="preserve"><value>Categoría</value></data>
+  <data name="Clave desactivada correctamente." xml:space="preserve"><value>Clave desactivada correctamente.</value></data>
+  <data name="Comun_LocalizadorCorto" xml:space="preserve"><value>Loc: {0}</value></data>
+  <data name="Comun_PaginaDe" xml:space="preserve"><value>Página {0} de {1}</value></data>
+  <data name="Confirma la contraseña." xml:space="preserve"><value>Confirma la contraseña.</value></data>
+  <data name="Confirmar contraseña" xml:space="preserve"><value>Confirmar contraseña</value></data>
+  <data name="Contenido" xml:space="preserve"><value>Contenido</value></data>
+  <data name="Contraseña" xml:space="preserve"><value>Contraseña</value></data>
+  <data name="ControlRemoto_Index_Banda" xml:space="preserve"><value>Banda</value></data>
+  <data name="ControlRemoto_Index_Cambiar" xml:space="preserve"><value>Cambiar</value></data>
+  <data name="ControlRemoto_Index_ConectarRig" xml:space="preserve"><value>Conectar Rig</value></data>
+  <data name="ControlRemoto_Index_ConfiguracionDeRadioPerfilesPruebas" xml:space="preserve"><value>Configuración de radio (perfiles, pruebas de CAT y PTT)</value></data>
+  <data name="ControlRemoto_Index_Controles" xml:space="preserve"><value>Controles</value></data>
+  <data name="ControlRemoto_Index_ControlRemotoDelRig" xml:space="preserve"><value>Control Remoto del Rig</value></data>
+  <data name="ControlRemoto_Index_DesconectarRig" xml:space="preserve"><value>Desconectar Rig</value></data>
+  <data name="ControlRemoto_Index_EsperandoConexion" xml:space="preserve"><value>Esperando conexion...</value></data>
+  <data name="ControlRemoto_Index_FrecuenciaHz" xml:space="preserve"><value>Frecuencia (Hz)</value></data>
+  <data name="ControlRemoto_Index_Limpiar" xml:space="preserve"><value>Limpiar</value></data>
+  <data name="ControlRemoto_Index_LogDeComandos" xml:space="preserve"><value>Log de comandos</value></data>
+  <data name="ControlRemoto_Index_Modo" xml:space="preserve"><value>Modo</value></data>
+  <data name="ControlRemoto_Index_Potencia" xml:space="preserve"><value>Potencia:</value></data>
+  <data name="ControlRemoto_Index_SMeter" xml:space="preserve"><value>S-Meter</value></data>
+  <data name="ControlRemoto_Index_SplitOff" xml:space="preserve"><value>Split OFF</value></data>
+  <data name="ControlRemoto_Index_TimeoutEn" xml:space="preserve"><value>Timeout en:</value></data>
+  <data name="ControlRemoto_Radio_ConfiguracionDeRadio" xml:space="preserve"><value>Configuración de radio</value></data>
+  <data name="ControlRemoto_Radio_ConfiguracionDeRadioRemota" xml:space="preserve"><value>Configuración de radio (remota)</value></data>
+  <data name="ControlRemoto_Radio_PerfilesDelRadioDeCasa" xml:space="preserve"><value>Perfiles del radio de casa. Todo perfil nuevo o editado queda pendiente hasta que lo apruebes en el PC de casa.</value></data>
+  <data name="ControlRemoto_Radio_VolverAlControlRemoto" xml:space="preserve"><value>Volver al control remoto</value></data>
+  <data name="Correo electrónico" xml:space="preserve"><value>Correo electrónico</value></data>
+  <data name="Correo electrónico o contraseña incorrectos." xml:space="preserve"><value>Correo electrónico o contraseña incorrectos.</value></data>
+  <data name="Cuenta_EditarPerfil_Cancelar" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Cuenta_EditarPerfil_CuentanosSobreTiYTu" xml:space="preserve"><value>Cuéntanos sobre ti y tu estación...</value></data>
+  <data name="Cuenta_EditarPerfil_Editar" xml:space="preserve"><value>Editar</value></data>
+  <data name="Cuenta_EditarPerfil_EditarPerfil" xml:space="preserve"><value>Editar perfil</value></data>
+  <data name="Cuenta_EditarPerfil_EjEa4abc" xml:space="preserve"><value>Ej: EA4ABC</value></data>
+  <data name="Cuenta_EditarPerfil_EjIn80dk" xml:space="preserve"><value>Ej: IN80dk</value></data>
+  <data name="Cuenta_EditarPerfil_GuardarCambios" xml:space="preserve"><value>Guardar cambios</value></data>
+  <data name="Cuenta_EditarPerfil_Perfil" xml:space="preserve"><value>perfil</value></data>
+  <data name="Cuenta_EditarPerfil_Region1EuropaAfricaOriente" xml:space="preserve"><value>Región 1 — Europa, África, Oriente Medio</value></data>
+  <data name="Cuenta_EditarPerfil_Region2America" xml:space="preserve"><value>Región 2 — América</value></data>
+  <data name="Cuenta_EditarPerfil_Region3AsiaOceania" xml:space="preserve"><value>Región 3 — Asia, Oceanía</value></data>
+  <data name="Cuenta_EditarPerfil_SeleccionarOpcional" xml:space="preserve"><value>— Seleccionar (opcional) —</value></data>
+  <data name="Cuenta_IniciarSesion_Iniciar" xml:space="preserve"><value>Iniciar</value></data>
+  <data name="Cuenta_IniciarSesion_IniciarSesion" xml:space="preserve"><value>Iniciar sesión</value></data>
+  <data name="Cuenta_IniciarSesion_NoTienesCuenta" xml:space="preserve"><value>¿No tienes cuenta?</value></data>
+  <data name="Cuenta_IniciarSesion_Registrate" xml:space="preserve"><value>Regístrate</value></data>
+  <data name="Cuenta_IniciarSesion_Sesion" xml:space="preserve"><value>sesión</value></data>
+  <data name="Cuenta_Perfil_Biografia" xml:space="preserve"><value>Biografía</value></data>
+  <data name="Cuenta_Perfil_Cerrar" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Cuenta_Perfil_CorreoElectronico" xml:space="preserve"><value>Correo electrónico</value></data>
+  <data name="Cuenta_Perfil_Localizador" xml:space="preserve"><value>Localizador</value></data>
+  <data name="Cuenta_Perfil_MiembroDesde" xml:space="preserve"><value>Miembro desde</value></data>
+  <data name="Cuenta_Perfil_NoEspecificada" xml:space="preserve"><value>No especificada</value></data>
+  <data name="Cuenta_Perfil_NoEspecificado" xml:space="preserve"><value>No especificado</value></data>
+  <data name="Cuenta_Perfil_RegionItu" xml:space="preserve"><value>Región ITU</value></data>
+  <data name="Cuenta_Perfil_RegionNumero" xml:space="preserve"><value>Región {0}</value></data>
+  <data name="Cuenta_Perfil_SinBiografia" xml:space="preserve"><value>Sin biografía</value></data>
+  <data name="Cuenta_Perfil_Titulo" xml:space="preserve"><value>Perfil — {0}</value></data>
+  <data name="Cuenta_Registrar_Crear" xml:space="preserve"><value>Crear</value></data>
+  <data name="Cuenta_Registrar_CrearCuenta" xml:space="preserve"><value>Crear cuenta</value></data>
+  <data name="Cuenta_Registrar_Cuenta" xml:space="preserve"><value>cuenta</value></data>
+  <data name="Cuenta_Registrar_IniciaSesion" xml:space="preserve"><value>Inicia sesión</value></data>
+  <data name="Cuenta_Registrar_LocalizadorMaidenheadOpcional" xml:space="preserve"><value>Localizador Maidenhead (opcional).</value></data>
+  <data name="Cuenta_Registrar_Registro" xml:space="preserve"><value>Registro</value></data>
+  <data name="Cuenta_Registrar_TuIndicativoDeRadioaficionadoObligatorio" xml:space="preserve"><value>Tu indicativo de radioaficionado (obligatorio).</value></data>
+  <data name="Cuenta_Registrar_TuNombreCompleto" xml:space="preserve"><value>Tu nombre completo</value></data>
+  <data name="Cuenta_Registrar_YaTienesCuenta" xml:space="preserve"><value>¿Ya tienes cuenta?</value></data>
+  <data name="El contenido debe tener al menos 10 caracteres." xml:space="preserve"><value>El contenido debe tener al menos 10 caracteres.</value></data>
+  <data name="El contenido es obligatorio." xml:space="preserve"><value>El contenido es obligatorio.</value></data>
+  <data name="El correo electrónico es obligatorio." xml:space="preserve"><value>El correo electrónico es obligatorio.</value></data>
+  <data name="El correo electrónico no es válido." xml:space="preserve"><value>El correo electrónico no es válido.</value></data>
+  <data name="El indicativo contiene caracteres no permitidos." xml:space="preserve"><value>El indicativo contiene caracteres no permitidos.</value></data>
+  <data name="El indicativo debe tener entre 3 y 10 caracteres." xml:space="preserve"><value>El indicativo debe tener entre 3 y 10 caracteres.</value></data>
+  <data name="El indicativo debe tener entre 3 y 20 caracteres." xml:space="preserve"><value>El indicativo debe tener entre 3 y 20 caracteres.</value></data>
+  <data name="El indicativo del contacto es obligatorio." xml:space="preserve"><value>El indicativo del contacto es obligatorio.</value></data>
+  <data name="El indicativo es obligatorio." xml:space="preserve"><value>El indicativo es obligatorio.</value></data>
+  <data name="El indicativo solo puede contener letras, números y /." xml:space="preserve"><value>El indicativo solo puede contener letras, números y /.</value></data>
+  <data name="El localizador Maidenhead no es válido (ej: IN80dk)." xml:space="preserve"><value>El localizador Maidenhead no es válido (ej: IN80dk).</value></data>
+  <data name="El localizador no puede superar 8 caracteres." xml:space="preserve"><value>El localizador no puede superar 8 caracteres.</value></data>
+  <data name="El modo de operacion es obligatorio." xml:space="preserve"><value>El modo de operacion es obligatorio.</value></data>
+  <data name="El nombre de la clave no puede estar vacio." xml:space="preserve"><value>El nombre de la clave no puede estar vacio.</value></data>
+  <data name="El nombre debe tener entre 2 y 200 caracteres." xml:space="preserve"><value>El nombre debe tener entre 2 y 200 caracteres.</value></data>
+  <data name="El nombre es obligatorio." xml:space="preserve"><value>El nombre es obligatorio.</value></data>
+  <data name="El título debe tener entre 5 y 200 caracteres." xml:space="preserve"><value>El título debe tener entre 5 y 200 caracteres.</value></data>
+  <data name="El título es obligatorio." xml:space="preserve"><value>El título es obligatorio.</value></data>
+  <data name="Estadisticas_Index_Actividad" xml:space="preserve"><value>Actividad</value></data>
+  <data name="Estadisticas_Index_ActividadMensualUltimos12Meses" xml:space="preserve"><value>Actividad mensual (ultimos 12 meses)</value></data>
+  <data name="Estadisticas_Index_BandaFavorita" xml:space="preserve"><value>Banda favorita:</value></data>
+  <data name="Estadisticas_Index_BandasUsadas" xml:space="preserve"><value>Bandas usadas</value></data>
+  <data name="Estadisticas_Index_DiaRecord" xml:space="preserve"><value>Dia record</value></data>
+  <data name="Estadisticas_Index_ElDia" xml:space="preserve"><value>el {0}</value></data>
+  <data name="Estadisticas_Index_EntidadesDxcc" xml:space="preserve"><value>Entidades DXCC</value></data>
+  <data name="Estadisticas_Index_EstacionesDiferentesContactadas" xml:space="preserve"><value>estaciones diferentes contactadas</value></data>
+  <data name="Estadisticas_Index_Estadisticas" xml:space="preserve"><value>Estadisticas</value></data>
+  <data name="Estadisticas_Index_EstadisticasDelLogbook" xml:space="preserve"><value>Estadisticas del Logbook</value></data>
+  <data name="Estadisticas_Index_IndicativosUnicos" xml:space="preserve"><value>Indicativos unicos</value></data>
+  <data name="Estadisticas_Index_ModoFavorito" xml:space="preserve"><value>Modo favorito:</value></data>
+  <data name="Estadisticas_Index_ModosUsados" xml:space="preserve"><value>Modos usados</value></data>
+  <data name="Estadisticas_Index_Preferencias" xml:space="preserve"><value>Preferencias</value></data>
+  <data name="Estadisticas_Index_PrimerQso" xml:space="preserve"><value>Primer QSO:</value></data>
+  <data name="Estadisticas_Index_PromedioEnDiasConActividad" xml:space="preserve"><value>promedio en dias con actividad</value></data>
+  <data name="Estadisticas_Index_QsosPorBanda" xml:space="preserve"><value>QSOs por banda</value></data>
+  <data name="Estadisticas_Index_QsosPorContinente" xml:space="preserve"><value>QSOs por continente</value></data>
+  <data name="Estadisticas_Index_QsosPorModo" xml:space="preserve"><value>QSOs por modo</value></data>
+  <data name="Estadisticas_Index_RangoTemporal" xml:space="preserve"><value>Rango temporal</value></data>
+  <data name="Estadisticas_Index_SinDatos" xml:space="preserve"><value>Sin datos</value></data>
+  <data name="Estadisticas_Index_TotalQsos" xml:space="preserve"><value>Total QSOs</value></data>
+  <data name="Estadisticas_Index_UltimoQso" xml:space="preserve"><value>Ultimo QSO:</value></data>
+  <data name="Este hilo está cerrado y no acepta nuevas respuestas." xml:space="preserve"><value>Este hilo está cerrado y no acepta nuevas respuestas.</value></data>
+  <data name="Fecha/Hora Fin (UTC)" xml:space="preserve"><value>Fecha/Hora Fin (UTC)</value></data>
+  <data name="Fecha/Hora Inicio (UTC)" xml:space="preserve"><value>Fecha/Hora Inicio (UTC)</value></data>
+  <data name="Foro_CrearHilo_Activaciones" xml:space="preserve"><value>Activaciones</value></data>
+  <data name="Foro_CrearHilo_Compraventa" xml:space="preserve"><value>Compraventa</value></data>
+  <data name="Foro_CrearHilo_Contests" xml:space="preserve"><value>Contests</value></data>
+  <data name="Foro_CrearHilo_CrearNuevoHilo" xml:space="preserve"><value>Crear nuevo hilo</value></data>
+  <data name="Foro_CrearHilo_EscribeElContenidoDeTu" xml:space="preserve"><value>Escribe el contenido de tu hilo...</value></data>
+  <data name="Foro_CrearHilo_Foro" xml:space="preserve"><value>Foro</value></data>
+  <data name="Foro_CrearHilo_General" xml:space="preserve"><value>General</value></data>
+  <data name="Foro_CrearHilo_NuevoHilo" xml:space="preserve"><value>Nuevo hilo</value></data>
+  <data name="Foro_CrearHilo_PublicarHilo" xml:space="preserve"><value>Publicar hilo</value></data>
+  <data name="Foro_CrearHilo_Tecnico" xml:space="preserve"><value>Técnico</value></data>
+  <data name="Foro_CrearHilo_TituloDelHilo" xml:space="preserve"><value>Título del hilo</value></data>
+  <data name="Foro_Detalle_Anterior" xml:space="preserve"><value>Anterior</value></data>
+  <data name="Foro_Detalle_Cerrado" xml:space="preserve"><value>Cerrado</value></data>
+  <data name="Foro_Detalle_Editado" xml:space="preserve"><value>(editado {0} UTC)</value></data>
+  <data name="Foro_Detalle_EscribeTuRespuesta" xml:space="preserve"><value>Escribe tu respuesta...</value></data>
+  <data name="Foro_Detalle_EsteHiloEstaCerradoY" xml:space="preserve"><value>Este hilo está cerrado y no acepta nuevas respuestas.</value></data>
+  <data name="Foro_Detalle_IniciaSesionParaResponderA" xml:space="preserve"><value>Inicia sesión para responder a este hilo.</value></data>
+  <data name="Foro_Detalle_PaginacionDeRespuestas" xml:space="preserve"><value>Paginación de respuestas</value></data>
+  <data name="Foro_Detalle_PublicarRespuesta" xml:space="preserve"><value>Publicar respuesta</value></data>
+  <data name="Foro_Detalle_Responder" xml:space="preserve"><value>Responder</value></data>
+  <data name="Foro_Detalle_RespuestasTotal" xml:space="preserve"><value>Respuestas ({0})</value></data>
+  <data name="Foro_Detalle_Siguiente" xml:space="preserve"><value>Siguiente</value></data>
+  <data name="Foro_Index_Autor" xml:space="preserve"><value>Autor</value></data>
+  <data name="Foro_Index_Fijado" xml:space="preserve"><value>Fijado</value></data>
+  <data name="Foro_Index_ForoDeLaComunidad" xml:space="preserve"><value>Foro de la Comunidad</value></data>
+  <data name="Foro_Index_Hilo" xml:space="preserve"><value>Hilo</value></data>
+  <data name="Foro_Index_NoHayHilosEnEsta" xml:space="preserve"><value>No hay hilos en esta categoría. ¡Sé el primero en crear uno!</value></data>
+  <data name="Foro_Index_PaginacionDelForo" xml:space="preserve"><value>Paginación del foro</value></data>
+  <data name="Foro_Index_Respuestas" xml:space="preserve"><value>Respuestas</value></data>
+  <data name="Foro_Index_Todas" xml:space="preserve"><value>Todas</value></data>
+  <data name="Foro_Index_UltimaActividad" xml:space="preserve"><value>Última actividad</value></data>
+  <data name="Frecuencia (MHz)" xml:space="preserve"><value>Frecuencia (MHz)</value></data>
+  <data name="Idioma_Ayuda" xml:space="preserve"><value>Elige el idioma de la web; se recuerda en este navegador y en tu cuenta.</value></data>
+  <data name="Idioma_Cambiar" xml:space="preserve"><value>Cambiar idioma</value></data>
+  <data name="Idioma_Etiqueta" xml:space="preserve"><value>Idioma</value></data>
+  <data name="Idioma_SaltarAlContenido" xml:space="preserve"><value>Saltar al contenido</value></data>
+  <data name="Indicativo" xml:space="preserve"><value>Indicativo</value></data>
+  <data name="Indicativo Contacto" xml:space="preserve"><value>Indicativo Contacto</value></data>
+  <data name="Inicio_Index_ComparteExperienciasResuelveDudasY" xml:space="preserve"><value>Comparte experiencias, resuelve dudas y conecta con otros radioaficionados.</value></data>
+  <data name="Inicio_Index_ControlDeRadioCat" xml:space="preserve"><value>Control de Radio CAT</value></data>
+  <data name="Inicio_Index_ControlDirectoDeTuRadio" xml:space="preserve"><value>Control directo de tu radio via CAT/CI-V con rigctld o serie.</value></data>
+  <data name="Inicio_Index_CrearCuentaGratis" xml:space="preserve"><value>Crear Cuenta Gratis</value></data>
+  <data name="Inicio_Index_DecodificacionNativaDeFt8Ft4" xml:space="preserve"><value>Decodificacion nativa de FT8, FT4, JT65, JT9, WSPR y mas.</value></data>
+  <data name="Inicio_Index_DescargaLaAppDeEscritorio" xml:space="preserve"><value>Descarga la App de Escritorio</value></data>
+  <data name="Inicio_Index_DescargarAppDeEscritorio" xml:space="preserve"><value>Descargar App de Escritorio</value></data>
+  <data name="Inicio_Index_DisponibleParaWindowsLinuxY" xml:space="preserve"><value>Disponible para Windows, Linux y macOS. Interfaz nativa con Avalonia, rendimiento nativo y sin dependencias externas.</value></data>
+  <data name="Inicio_Index_DxccTracking" xml:space="preserve"><value>DXCC Tracking</value></data>
+  <data name="Inicio_Index_DxCluster" xml:space="preserve"><value>DX Cluster</value></data>
+  <data name="Inicio_Index_EspectroWaterfall" xml:space="preserve"><value>Espectro / Waterfall</value></data>
+  <data name="Inicio_Index_Funcionalidades" xml:space="preserve"><value>Funcionalidades</value></data>
+  <data name="Inicio_Index_GeneradorQslMapaDeContactos" xml:space="preserve"><value>Generador QSL, mapa de contactos, estadisticas y mas utilidades.</value></data>
+  <data name="Inicio_Index_GraficosDeBandasModosContinentes" xml:space="preserve"><value>Graficos de bandas, modos, continentes y evolucion temporal de tu actividad.</value></data>
+  <data name="Inicio_Index_Herramientas" xml:space="preserve"><value>Herramientas</value></data>
+  <data name="Inicio_Index_IndicesSolaresPrediccionesDePropagacion" xml:space="preserve"><value>Indices solares, predicciones de propagacion HF y alertas.</value></data>
+  <data name="Inicio_Index_IniciaSesion" xml:space="preserve"><value>Inicia sesion</value></data>
+  <data name="Inicio_Index_LinuxX64" xml:space="preserve"><value>Linux (x64)</value></data>
+  <data name="Inicio_Index_Logbook" xml:space="preserve"><value>Logbook</value></data>
+  <data name="Inicio_Index_MacosArm64" xml:space="preserve"><value>macOS (arm64)</value></data>
+  <data name="Inicio_Index_ModosDigitalesFt8" xml:space="preserve"><value>Modos Digitales (FT8)</value></data>
+  <data name="Inicio_Index_PerfilPublico" xml:space="preserve"><value>Perfil Publico</value></data>
+  <data name="Inicio_Index_PropagacionSolar" xml:space="preserve"><value>Propagacion Solar</value></data>
+  <data name="Inicio_Index_RegistrarseGratis" xml:space="preserve"><value>Registrarse Gratis</value></data>
+  <data name="Inicio_Index_RegistrateGratisParaObtenerTu" xml:space="preserve"><value>Registrate gratis para obtener tu perfil publico de operador, participar en el foro, acceder a estadisticas avanzadas y compartir tu logbook con otros radioaficionados.</value></data>
+  <data name="Inicio_Index_RegistroDeQsosConFiltros" xml:space="preserve"><value>Registro de QSOs con filtros, paginacion y formato ADIF 3.1.4.</value></data>
+  <data name="Inicio_Index_RequiereNet8Runtime" xml:space="preserve"><value>Requiere .NET 8 Runtime</value></data>
+  <data name="Inicio_Index_SeguimientoDeEntidadesDxccTrabajadas" xml:space="preserve"><value>Seguimiento de entidades DXCC trabajadas y confirmadas.</value></data>
+  <data name="Inicio_Index_SoftwareDeRadioAmateurTodo" xml:space="preserve"><value>Software de Radio Amateur Todo-en-Uno</value></data>
+  <data name="Inicio_Index_SoftwareDeRadioAmateurTodo2" xml:space="preserve"><value>Software de radio amateur todo-en-uno. Logbook, modos digitales, control de radio, espectro, propagacion y mucho mas — todo desde una sola plataforma.</value></data>
+  <data name="Inicio_Index_SpotsEnTiempoRealDe" xml:space="preserve"><value>Spots en tiempo real de estaciones DX activas en todas las bandas.</value></data>
+  <data name="Inicio_Index_TodoLoQueUnRadioaficionado" xml:space="preserve"><value>Todo lo que un radioaficionado necesita en un solo lugar</value></data>
+  <data name="Inicio_Index_TuTarjetaDePresentacionComo" xml:space="preserve"><value>Tu tarjeta de presentacion como operador con indicativo, localizador y estadisticas.</value></data>
+  <data name="Inicio_Index_UneteALaComunidad" xml:space="preserve"><value>Unete a la Comunidad</value></data>
+  <data name="Inicio_Index_VisualizacionDeEspectroEnTiempo" xml:space="preserve"><value>Visualizacion de espectro en tiempo real con FFT de alta resolucion.</value></data>
+  <data name="Inicio_Index_WindowsX64" xml:space="preserve"><value>Windows (x64)</value></data>
+  <data name="Inicio_Index_YaTienesCuenta" xml:space="preserve"><value>Ya tienes cuenta?</value></data>
+  <data name="Inicio_Privacy_EstaPaginaDescribeLaPolitica" xml:space="preserve"><value>Esta página describe la política de privacidad del sitio. Aquí se detallará cómo se recopilan, almacenan y protegen los datos personales de los usuarios.</value></data>
+  <data name="Inicio_Privacy_PoliticaDePrivacidad" xml:space="preserve"><value>Política de Privacidad</value></data>
+  <data name="Introduce un correo electrónico válido." xml:space="preserve"><value>Introduce un correo electrónico válido.</value></data>
+  <data name="js.comun.cargando" xml:space="preserve"><value>Cargando…</value></data>
+  <data name="js.comun.cerrar" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="js.comun.error" xml:space="preserve"><value>No se pudo completar la operación.</value></data>
+  <data name="js.comun.errorEtiqueta" xml:space="preserve"><value>Error</value></data>
+  <data name="js.comun.reintentar" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="js.comun.sinDatos" xml:space="preserve"><value>Sin datos.</value></data>
+  <data name="js.herr.azimutAB" xml:space="preserve"><value>Azimut A→B</value></data>
+  <data name="js.herr.azimutBA" xml:space="preserve"><value>Azimut B→A</value></data>
+  <data name="js.herr.coordenadasA" xml:space="preserve"><value>Coordenadas A</value></data>
+  <data name="js.herr.coordenadasB" xml:space="preserve"><value>Coordenadas B</value></data>
+  <data name="js.herr.coordenadasInvalidas" xml:space="preserve"><value>Coordenadas no validas (lat: -90 a 90, lng: -180 a 180).</value></data>
+  <data name="js.herr.distancia" xml:space="preserve"><value>Distancia</value></data>
+  <data name="js.herr.errorUbicacion" xml:space="preserve"><value>Error al obtener ubicacion: {error}</value></data>
+  <data name="js.herr.geoNoDisponible" xml:space="preserve"><value>Geolocalizacion no disponible en este navegador.</value></data>
+  <data name="js.herr.gridInvalido" xml:space="preserve"><value>Grid no valido.</value></data>
+  <data name="js.herr.gridLocatorInvalido" xml:space="preserve"><value>Grid locator no valido. Usa formato de 4 o 6 caracteres (ej: IN80 o IN80dk).</value></data>
+  <data name="js.herr.gridMaidenhead" xml:space="preserve"><value>Grid Maidenhead</value></data>
+  <data name="js.herr.latitud" xml:space="preserve"><value>Latitud</value></data>
+  <data name="js.herr.longitud" xml:space="preserve"><value>Longitud</value></data>
+  <data name="js.mapa.banda" xml:space="preserve"><value>Banda: {valor}</value></data>
+  <data name="js.mapa.contactosMostrados.one" xml:space="preserve"><value>{n} contacto con localizador mostrado en el mapa.</value></data>
+  <data name="js.mapa.contactosMostrados.other" xml:space="preserve"><value>{n} contactos con localizador mostrados en el mapa.</value></data>
+  <data name="js.mapa.errorContactos" xml:space="preserve"><value>Error al cargar los contactos. Intenta recargar la página.</value></data>
+  <data name="js.mapa.errorMapa" xml:space="preserve"><value>Error al cargar el mapa de contactos.</value></data>
+  <data name="js.mapa.loc" xml:space="preserve"><value>Loc: {valor}</value></data>
+  <data name="js.mapa.miEstacion" xml:space="preserve"><value>Mi estación</value></data>
+  <data name="js.mapa.modo" xml:space="preserve"><value>Modo: {valor}</value></data>
+  <data name="js.mapa.sinContactos" xml:space="preserve"><value>No hay contactos con localizador para mostrar en el mapa.</value></data>
+  <data name="js.remoto.comandoEnviado" xml:space="preserve"><value>Comando enviado: {comando}</value></data>
+  <data name="js.remoto.conectadoSignalR" xml:space="preserve"><value>Conectado al servidor SignalR.</value></data>
+  <data name="js.remoto.conexionCerrada" xml:space="preserve"><value>Conexion cerrada. Intentando reconectar...</value></data>
+  <data name="js.remoto.errorConexion" xml:space="preserve"><value>Error de conexion: {error}</value></data>
+  <data name="js.remoto.errorDesconocido" xml:space="preserve"><value>error desconocido</value></data>
+  <data name="js.remoto.errorEnviando" xml:space="preserve"><value>Error enviando comando: {error}</value></data>
+  <data name="js.remoto.escritorioConectado" xml:space="preserve"><value>Servicio de escritorio conectado.</value></data>
+  <data name="js.remoto.escritorioDesconectado" xml:space="preserve"><value>Servicio de escritorio desconectado.</value></data>
+  <data name="js.remoto.logLimpiado" xml:space="preserve"><value>Log limpiado.</value></data>
+  <data name="js.remoto.noConectado" xml:space="preserve"><value>No conectado al servidor. Comando descartado.</value></data>
+  <data name="js.remoto.pttActivado" xml:space="preserve"><value>PTT activado (timeout: {segundos}s)</value></data>
+  <data name="js.remoto.pttDesactivado" xml:space="preserve"><value>PTT desactivado.</value></data>
+  <data name="js.remoto.pttLiberado" xml:space="preserve"><value>El PTT se ha liberado en el equipo de casa.</value></data>
+  <data name="js.remoto.pttTimeout" xml:space="preserve"><value>PTT desactivado por timeout de seguridad.</value></data>
+  <data name="js.remoto.reconectado" xml:space="preserve"><value>Reconectado al servidor.</value></data>
+  <data name="js.remoto.reconectando" xml:space="preserve"><value>Reconectando al servidor...</value></data>
+  <data name="js.remoto.respuestaError" xml:space="preserve"><value>Respuesta ERROR{codigo}: {mensaje}</value></data>
+  <data name="js.remoto.respuestaOk" xml:space="preserve"><value>Respuesta OK</value></data>
+  <data name="js.remoto.servicioConectado" xml:space="preserve"><value>Servicio conectado</value></data>
+  <data name="js.remoto.servicioDesconectado" xml:space="preserve"><value>Servicio desconectado</value></data>
+  <data name="js.solar.actualizado" xml:space="preserve"><value>Actualizado: {fecha} UTC</value></data>
+  <data name="js.solar.alertaNoaa" xml:space="preserve"><value>Alerta NOAA</value></data>
+  <data name="js.solar.errorAlertas" xml:space="preserve"><value>No se pudieron cargar las alertas</value></data>
+  <data name="js.solar.sfi30" xml:space="preserve"><value>SFI (30 dias)</value></data>
+  <data name="js.solar.sinAlertas" xml:space="preserve"><value>Sin alertas activas</value></data>
+  <data name="La biografía no puede superar 2000 caracteres." xml:space="preserve"><value>La biografía no puede superar 2000 caracteres.</value></data>
+  <data name="La categoría es obligatoria." xml:space="preserve"><value>La categoría es obligatoria.</value></data>
+  <data name="La contraseña debe contener al menos un carácter especial." xml:space="preserve"><value>La contraseña debe contener al menos un carácter especial.</value></data>
+  <data name="La contraseña debe contener al menos un número." xml:space="preserve"><value>La contraseña debe contener al menos un número.</value></data>
+  <data name="La contraseña debe contener al menos una letra mayúscula." xml:space="preserve"><value>La contraseña debe contener al menos una letra mayúscula.</value></data>
+  <data name="La contraseña debe contener al menos una letra minúscula." xml:space="preserve"><value>La contraseña debe contener al menos una letra minúscula.</value></data>
+  <data name="La contraseña debe contener caracteres más variados." xml:space="preserve"><value>La contraseña debe contener caracteres más variados.</value></data>
+  <data name="La contraseña debe tener al menos 8 caracteres." xml:space="preserve"><value>La contraseña debe tener al menos 8 caracteres.</value></data>
+  <data name="La contraseña es demasiado corta (mínimo 8 caracteres)." xml:space="preserve"><value>La contraseña es demasiado corta (mínimo 8 caracteres).</value></data>
+  <data name="La contraseña es obligatoria." xml:space="preserve"><value>La contraseña es obligatoria.</value></data>
+  <data name="La cuenta ha sido bloqueada temporalmente por demasiados intentos fallidos. Intenta de nuevo en unos minutos." xml:space="preserve"><value>La cuenta ha sido bloqueada temporalmente por demasiados intentos fallidos. Intenta de nuevo en unos minutos.</value></data>
+  <data name="La fecha y hora de inicio es obligatoria." xml:space="preserve"><value>La fecha y hora de inicio es obligatoria.</value></data>
+  <data name="La frecuencia debe estar entre 0.001 y 300000 MHz." xml:space="preserve"><value>La frecuencia debe estar entre 0.001 y 300000 MHz.</value></data>
+  <data name="La frecuencia es obligatoria." xml:space="preserve"><value>La frecuencia es obligatoria.</value></data>
+  <data name="La potencia debe estar entre 0.1 y 100000 vatios." xml:space="preserve"><value>La potencia debe estar entre 0.1 y 100000 vatios.</value></data>
+  <data name="La región ITU debe ser 1, 2 o 3." xml:space="preserve"><value>La región ITU debe ser 1, 2 o 3.</value></data>
+  <data name="La respuesta debe tener al menos 5 caracteres." xml:space="preserve"><value>La respuesta debe tener al menos 5 caracteres.</value></data>
+  <data name="La respuesta no puede estar vacía." xml:space="preserve"><value>La respuesta no puede estar vacía.</value></data>
+  <data name="La senal enviada es obligatoria." xml:space="preserve"><value>La senal enviada es obligatoria.</value></data>
+  <data name="La senal enviada no puede superar 10 caracteres." xml:space="preserve"><value>La senal enviada no puede superar 10 caracteres.</value></data>
+  <data name="La senal recibida no puede superar 10 caracteres." xml:space="preserve"><value>La senal recibida no puede superar 10 caracteres.</value></data>
+  <data name="Las contraseñas no coinciden." xml:space="preserve"><value>Las contraseñas no coinciden.</value></data>
+  <data name="Las notas no pueden superar 500 caracteres." xml:space="preserve"><value>Las notas no pueden superar 500 caracteres.</value></data>
+  <data name="Localizador Contacto" xml:space="preserve"><value>Localizador Contacto</value></data>
+  <data name="Localizador Maidenhead" xml:space="preserve"><value>Localizador Maidenhead</value></data>
+  <data name="Logbook_Detalle_Creado" xml:space="preserve"><value>Creado:</value></data>
+  <data name="Logbook_Detalle_DatosDelContacto" xml:space="preserve"><value>Datos del Contacto</value></data>
+  <data name="Logbook_Detalle_DetalleDelQso" xml:space="preserve"><value>Detalle del QSO</value></data>
+  <data name="Logbook_Detalle_Duracion" xml:space="preserve"><value>Duración</value></data>
+  <data name="Logbook_Detalle_FinUtc" xml:space="preserve"><value>Fin (UTC)</value></data>
+  <data name="Logbook_Detalle_Frecuencia" xml:space="preserve"><value>Frecuencia</value></data>
+  <data name="Logbook_Detalle_InicioUtc" xml:space="preserve"><value>Inicio (UTC)</value></data>
+  <data name="Logbook_Detalle_Modificado" xml:space="preserve"><value>Modificado:</value></data>
+  <data name="Logbook_Detalle_NoProporcionado" xml:space="preserve"><value>No proporcionado</value></data>
+  <data name="Logbook_Detalle_NoRegistrada" xml:space="preserve"><value>No registrada</value></data>
+  <data name="Logbook_Detalle_Notas" xml:space="preserve"><value>Notas</value></data>
+  <data name="Logbook_Detalle_Potencia" xml:space="preserve"><value>Potencia</value></data>
+  <data name="Logbook_Detalle_SenalEnviada" xml:space="preserve"><value>Señal Enviada</value></data>
+  <data name="Logbook_Detalle_SenalesYPotencia" xml:space="preserve"><value>Señales y Potencia</value></data>
+  <data name="Logbook_Detalle_SenalRecibida" xml:space="preserve"><value>Señal Recibida</value></data>
+  <data name="Logbook_Detalle_TituloQso" xml:space="preserve"><value>QSO — {0} → {1}</value></data>
+  <data name="Logbook_Detalle_VolverAlLogbook" xml:space="preserve"><value>Volver al Logbook</value></data>
+  <data name="Logbook_Index_BuscarIndicativo" xml:space="preserve"><value>Buscar indicativo...</value></data>
+  <data name="Logbook_Index_Desde" xml:space="preserve"><value>Desde</value></data>
+  <data name="Logbook_Index_FechaHoraUtc" xml:space="preserve"><value>Fecha/Hora (UTC)</value></data>
+  <data name="Logbook_Index_Filtrar" xml:space="preserve"><value>Filtrar</value></data>
+  <data name="Logbook_Index_Hasta" xml:space="preserve"><value>Hasta</value></data>
+  <data name="Logbook_Index_Indicativo" xml:space="preserve"><value>Indicativo</value></data>
+  <data name="Logbook_Index_IndicativoContacto" xml:space="preserve"><value>Indicativo Contacto</value></data>
+  <data name="Logbook_Index_IndicativoPropio" xml:space="preserve"><value>Indicativo Propio</value></data>
+  <data name="Logbook_Index_LimpiarFiltros" xml:space="preserve"><value>Limpiar filtros</value></data>
+  <data name="Logbook_Index_LogbookPublico" xml:space="preserve"><value>Logbook Público</value></data>
+  <data name="Logbook_Index_Mostrando.one" xml:space="preserve"><value>Mostrando {0}-{1} de {2} contacto</value></data>
+  <data name="Logbook_Index_Mostrando.other" xml:space="preserve"><value>Mostrando {0}-{1} de {2} contactos</value></data>
+  <data name="Logbook_Index_NoSeEncontraronContactosCon" xml:space="preserve"><value>No se encontraron contactos con los filtros seleccionados.</value></data>
+  <data name="Logbook_Index_PaginacionDelLogbook" xml:space="preserve"><value>Paginación del logbook</value></data>
+  <data name="Logbook_Index_Todos" xml:space="preserve"><value>Todos</value></data>
+  <data name="Logbook_Index_Ver" xml:space="preserve"><value>Ver</value></data>
+  <data name="Logbook_Mapa_CargandoContactos" xml:space="preserve"><value>Cargando contactos...</value></data>
+  <data name="Logbook_Mapa_MapaDeContactos" xml:space="preserve"><value>Mapa de Contactos</value></data>
+  <data name="LogbookPrivado_Crear_Ej100" xml:space="preserve"><value>Ej: 100</value></data>
+  <data name="LogbookPrivado_Crear_Ej14074" xml:space="preserve"><value>Ej: 14.074</value></data>
+  <data name="LogbookPrivado_Crear_Ej59" xml:space="preserve"><value>Ej: 59</value></data>
+  <data name="LogbookPrivado_Crear_EjIo91wm" xml:space="preserve"><value>Ej: IO91WM</value></data>
+  <data name="LogbookPrivado_Crear_EjW1aw" xml:space="preserve"><value>Ej: W1AW</value></data>
+  <data name="LogbookPrivado_Crear_GuardarQso" xml:space="preserve"><value>Guardar QSO</value></data>
+  <data name="LogbookPrivado_Crear_MiLogbook" xml:space="preserve"><value>Mi Logbook</value></data>
+  <data name="LogbookPrivado_Crear_NotasAdicionalesSobreElContacto" xml:space="preserve"><value>Notas adicionales sobre el contacto...</value></data>
+  <data name="LogbookPrivado_Crear_NuevoQso" xml:space="preserve"><value>Nuevo QSO</value></data>
+  <data name="LogbookPrivado_Crear_RegistrarNuevoQso" xml:space="preserve"><value>Registrar nuevo QSO</value></data>
+  <data name="LogbookPrivado_Detalle_Duracion" xml:space="preserve"><value>Duracion</value></data>
+  <data name="LogbookPrivado_Detalle_Eliminar" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="LogbookPrivado_Detalle_SenalEnviada" xml:space="preserve"><value>Senal Enviada</value></data>
+  <data name="LogbookPrivado_Detalle_SenalesYPotencia" xml:space="preserve"><value>Senales y Potencia</value></data>
+  <data name="LogbookPrivado_Detalle_SenalRecibida" xml:space="preserve"><value>Senal Recibida</value></data>
+  <data name="LogbookPrivado_Editar_EditarQso" xml:space="preserve"><value>Editar QSO</value></data>
+  <data name="LogbookPrivado_Index_Mostrando.one" xml:space="preserve"><value>Mostrando {0}-{1} de {2} contacto</value></data>
+  <data name="LogbookPrivado_Index_Mostrando.other" xml:space="preserve"><value>Mostrando {0}-{1} de {2} contactos</value></data>
+  <data name="LogbookPrivado_Index_NoSeEncontraronContactosEn" xml:space="preserve"><value>No se encontraron contactos en tu logbook.</value></data>
+  <data name="LogbookPrivado_Index_PaginacionDelLogbookPrivado" xml:space="preserve"><value>Paginacion del logbook privado</value></data>
+  <data name="LogbookPrivado_Index_RegistrarTuPrimerQso" xml:space="preserve"><value>Registrar tu primer QSO</value></data>
+  <data name="LogbookPrivado_Index_Titulo" xml:space="preserve"><value>Mi Logbook — {0}</value></data>
+  <data name="Modo" xml:space="preserve"><value>Modo</value></data>
+  <data name="Nombre" xml:space="preserve"><value>Nombre</value></data>
+  <data name="Notas" xml:space="preserve"><value>Notas</value></data>
+  <data name="Operadores_Index_Buscar" xml:space="preserve"><value>Buscar</value></data>
+  <data name="Operadores_Index_BuscarPorIndicativoONombre" xml:space="preserve"><value>Buscar por indicativo o nombre</value></data>
+  <data name="Operadores_Index_DirectorioDeOperadores" xml:space="preserve"><value>Directorio de Operadores</value></data>
+  <data name="Operadores_Index_EjEa4abcJuan" xml:space="preserve"><value>Ej: EA4ABC, Juan...</value></data>
+  <data name="Operadores_Index_LimpiarBusqueda" xml:space="preserve"><value>Limpiar búsqueda</value></data>
+  <data name="Operadores_Index_MiembroDesde" xml:space="preserve"><value>Miembro desde {0}</value></data>
+  <data name="Operadores_Index_Mostrando.one" xml:space="preserve"><value>Mostrando {0}-{1} de {2} operador</value></data>
+  <data name="Operadores_Index_Mostrando.other" xml:space="preserve"><value>Mostrando {0}-{1} de {2} operadores</value></data>
+  <data name="Operadores_Index_NingunOperador" xml:space="preserve"><value>0 operadores encontrados</value></data>
+  <data name="Operadores_Index_Operadores" xml:space="preserve"><value>Operadores</value></data>
+  <data name="Operadores_Index_PaginacionDeOperadores" xml:space="preserve"><value>Paginación de operadores</value></data>
+  <data name="Operadores_Index_SinCoincidencias" xml:space="preserve"><value>No se encontraron operadores que coincidan con "{0}".</value></data>
+  <data name="Operadores_Index_SinOperadores" xml:space="preserve"><value>No hay operadores registrados aún.</value></data>
+  <data name="Operadores_Perfil_BandasFavoritas" xml:space="preserve"><value>Bandas favoritas</value></data>
+  <data name="Operadores_Perfil_EsteOperadorNoHaAnadido" xml:space="preserve"><value>Este operador no ha añadido una biografía todavía.</value></data>
+  <data name="Operadores_Perfil_EsteOperadorNoTieneContactos" xml:space="preserve"><value>Este operador no tiene contactos registrados.</value></data>
+  <data name="Operadores_Perfil_FechaRegistro" xml:space="preserve"><value>Fecha Registro</value></data>
+  <data name="Operadores_Perfil_IndicativoContacto" xml:space="preserve"><value>Indicativo contacto</value></data>
+  <data name="Operadores_Perfil_IndicativosUnicos" xml:space="preserve"><value>Indicativos únicos</value></data>
+  <data name="Operadores_Perfil_IndicativosUnicos2" xml:space="preserve"><value>Indicativos Únicos</value></data>
+  <data name="Operadores_Perfil_MapaDeContactos" xml:space="preserve"><value>Mapa de contactos</value></data>
+  <data name="Operadores_Perfil_QsosTotales" xml:space="preserve"><value>QSOs totales</value></data>
+  <data name="Operadores_Perfil_SinQsosRegistrados" xml:space="preserve"><value>Sin QSOs registrados.</value></data>
+  <data name="Operadores_Perfil_Titulo" xml:space="preserve"><value>{0} — Perfil</value></data>
+  <data name="Operadores_Perfil_UltimosContactos" xml:space="preserve"><value>Últimos contactos</value></data>
+  <data name="Operadores_Perfil_VolverAlDirectorio" xml:space="preserve"><value>Volver al directorio</value></data>
+  <data name="Perfil actualizado correctamente." xml:space="preserve"><value>Perfil actualizado correctamente.</value></data>
+  <data name="Potencia (W)" xml:space="preserve"><value>Potencia (W)</value></data>
+  <data name="Recordarme" xml:space="preserve"><value>Recordarme</value></data>
+  <data name="Región ITU" xml:space="preserve"><value>Región ITU</value></data>
+  <data name="Respuesta" xml:space="preserve"><value>Respuesta</value></data>
+  <data name="Senal Enviada" xml:space="preserve"><value>Senal Enviada</value></data>
+  <data name="Senal Recibida" xml:space="preserve"><value>Senal Recibida</value></data>
+  <data name="Shared_Error_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Shared_Error_IdDeSolicitud" xml:space="preserve"><value>ID de solicitud:</value></data>
+  <data name="Shared_Error_OcurrioUnErrorAlProcesar" xml:space="preserve"><value>Ocurrió un error al procesar tu solicitud.</value></data>
+  <data name="Shared_Layout_AbrirNavegacion" xml:space="preserve"><value>Abrir navegación</value></data>
+  <data name="Shared_Layout_ApiKeys" xml:space="preserve"><value>API Keys</value></data>
+  <data name="Shared_Layout_AutomaticoSigueAlSistema" xml:space="preserve"><value>Automatico (sigue al sistema)</value></data>
+  <data name="Shared_Layout_AzulClaroOContrasteAlto" xml:space="preserve"><value>Azul claro, o contraste alto si tu sistema lo pide.</value></data>
+  <data name="Shared_Layout_CambiaSoloEntreClaroY" xml:space="preserve"><value>Cambia solo entre claro y oscuro segun tu sistema operativo.</value></data>
+  <data name="Shared_Layout_CerrarSesion" xml:space="preserve"><value>Cerrar sesion</value></data>
+  <data name="Shared_Layout_ControlRemoto" xml:space="preserve"><value>Control Remoto</value></data>
+  <data name="Shared_Layout_DescargarAplicacionDeEscritorio" xml:space="preserve"><value>Descargar aplicacion de escritorio</value></data>
+  <data name="Shared_Layout_DescargarApp" xml:space="preserve"><value>Descargar App</value></data>
+  <data name="Shared_Layout_EspectroRadio" xml:space="preserve"><value>Espectro Radio</value></data>
+  <data name="Shared_Layout_IniciarSesion" xml:space="preserve"><value>Iniciar sesion</value></data>
+  <data name="Shared_Layout_Inicio" xml:space="preserve"><value>Inicio</value></data>
+  <data name="Shared_Layout_MacosX64" xml:space="preserve"><value>macOS (x64)</value></data>
+  <data name="Shared_Layout_Mapa" xml:space="preserve"><value>Mapa</value></data>
+  <data name="Shared_Layout_MetaDescripcion" xml:space="preserve"><value>Logbook público de radioaficionado. Registro de contactos de radio (QSOs).</value></data>
+  <data name="Shared_Layout_NoSePudoGuardarEl" xml:space="preserve"><value>No se pudo guardar el tema; se aplica solo en esta sesion.</value></data>
+  <data name="Shared_Layout_PieLogbook" xml:space="preserve"><value>Logbook de contactos de radio</value></data>
+  <data name="Shared_Layout_PredeterminadoAzulClaro" xml:space="preserve"><value>Predeterminado (azul claro)</value></data>
+  <data name="Shared_Layout_Registrarse" xml:space="preserve"><value>Registrarse</value></data>
+  <data name="Shared_Layout_Satelites" xml:space="preserve"><value>Satelites</value></data>
+  <data name="Shared_Layout_Tema" xml:space="preserve"><value>Tema</value></data>
+  <data name="Shared_Layout_TemaAplicadoEnEsteNavegador" xml:space="preserve"><value>Tema aplicado en este navegador. Inicia sesion para recordarlo en todos tus dispositivos.</value></data>
+  <data name="Shared_Layout_TemaGuardadoEnTuCuenta" xml:space="preserve"><value>Tema guardado en tu cuenta.</value></data>
+  <data name="Shared_Layout_Utilidades" xml:space="preserve"><value>Utilidades</value></data>
+  <data name="Tema_AzulClaro" xml:space="preserve"><value>Azul claro</value></data>
+  <data name="Tema_AzulClaro_Descripcion" xml:space="preserve"><value>Tema de partida: fondos claros azulados y texto azul marino. Cómodo con buena luz.</value></data>
+  <data name="Tema_ContrasteClaro" xml:space="preserve"><value>Contraste claro</value></data>
+  <data name="Tema_ContrasteClaro_Descripcion" xml:space="preserve"><value>Alto contraste sobre fondo blanco (AAA, 7:1). Para baja visión o mucha luz.</value></data>
+  <data name="Tema_ContrasteOscuro" xml:space="preserve"><value>Contraste oscuro</value></data>
+  <data name="Tema_ContrasteOscuro_Descripcion" xml:space="preserve"><value>Alto contraste sobre fondo negro (AAA, 7:1). Para baja visión o sensibilidad a la luz.</value></data>
+  <data name="Tema_DaltonismoClaro" xml:space="preserve"><value>Daltonismo claro</value></data>
+  <data name="Tema_DaltonismoClaro_Descripcion" xml:space="preserve"><value>Claro sin depender de rojo y verde: correcto en azul marino y error en naranja, con iconos y texto.</value></data>
+  <data name="Tema_DaltonismoOscuro" xml:space="preserve"><value>Daltonismo oscuro</value></data>
+  <data name="Tema_DaltonismoOscuro_Descripcion" xml:space="preserve"><value>Oscuro sin depender de rojo y verde: correcto en celeste claro y error en naranja, con iconos y texto.</value></data>
+  <data name="Tema_Oscuro" xml:space="preserve"><value>Oscuro</value></data>
+  <data name="Tema_Oscuro_Descripcion" xml:space="preserve"><value>Oscuro neutro de uso general. Reduce el brillo en ambientes con poca luz.</value></data>
+  <data name="Tema_SuaveCalido" xml:space="preserve"><value>Suave cálido</value></data>
+  <data name="Tema_SuaveCalido_Descripcion" xml:space="preserve"><value>Claro cálido de bajo brillo, tono papel: sin blancos puros. Para ambientes luminosos sin deslumbrar.</value></data>
+  <data name="Tema_SuaveOscuro" xml:space="preserve"><value>Suave oscuro</value></data>
+  <data name="Tema_SuaveOscuro_Descripcion" xml:space="preserve"><value>Oscuro atenuado para los ojos: sin negros ni blancos puros y colores contenidos. Para sesiones largas de noche.</value></data>
+  <data name="Título" xml:space="preserve"><value>Título</value></data>
+  <data name="Utilidades_Espectro_Aeronautico" xml:space="preserve"><value>Aeronautico</value></data>
+  <data name="Utilidades_Espectro_Broadcasting" xml:space="preserve"><value>Broadcasting</value></data>
+  <data name="Utilidades_Espectro_Categoria" xml:space="preserve"><value>Categoria</value></data>
+  <data name="Utilidades_Espectro_Cientifico" xml:space="preserve"><value>Cientifico</value></data>
+  <data name="Utilidades_Espectro_Entradas" xml:space="preserve"><value>entradas (</value></data>
+  <data name="Utilidades_Espectro_EspectroRadioelectrico" xml:space="preserve"><value>Espectro Radioelectrico</value></data>
+  <data name="Utilidades_Espectro_LongOnda" xml:space="preserve"><value>Long. Onda</value></data>
+  <data name="Utilidades_Espectro_Militar" xml:space="preserve"><value>Militar</value></data>
+  <data name="Utilidades_Espectro_Mostrando" xml:space="preserve"><value>Mostrando</value></data>
+  <data name="Utilidades_Espectro_Pirata" xml:space="preserve"><value>Pirata</value></data>
+  <data name="Utilidades_Espectro_Restricciones" xml:space="preserve"><value>Restricciones</value></data>
+  <data name="Utilidades_Espectro_SoloBandasHam" xml:space="preserve"><value>Solo bandas HAM</value></data>
+  <data name="Utilidades_Espectro_TablaCompletaDelEspectroDe" xml:space="preserve"><value>Tabla completa del espectro de frecuencias de 0 Hz a THz. Datos basados en IARU Region 1 y regulaciones ITU.</value></data>
+  <data name="Utilidades_Espectro_Telecom" xml:space="preserve"><value>Telecom</value></data>
+  <data name="Utilidades_Espectro_TextoLibre" xml:space="preserve"><value>Texto libre...</value></data>
+  <data name="Utilidades_Espectro_UsoDescripcion" xml:space="preserve"><value>Uso / Descripcion</value></data>
+  <data name="Utilidades_Herramientas_70Cm" xml:space="preserve"><value>70 cm</value></data>
+  <data name="Utilidades_Herramientas_Aceptable" xml:space="preserve"><value>Aceptable</value></data>
+  <data name="Utilidades_Herramientas_AlfabetoFoneticoNatoIcao" xml:space="preserve"><value>Alfabeto Fonetico NATO / ICAO</value></data>
+  <data name="Utilidades_Herramientas_ApenasLegible" xml:space="preserve"><value>Apenas legible</value></data>
+  <data name="Utilidades_Herramientas_ApenasPerceptible" xml:space="preserve"><value>Apenas perceptible</value></data>
+  <data name="Utilidades_Herramientas_Buena" xml:space="preserve"><value>Buena</value></data>
+  <data name="Utilidades_Herramientas_CalculaDistanciaYAzimutEntre" xml:space="preserve"><value>Calcula distancia y azimut entre dos localizadores Maidenhead.</value></data>
+  <data name="Utilidades_Herramientas_Calcular" xml:space="preserve"><value>Calcular</value></data>
+  <data name="Utilidades_Herramientas_CodigoRstReadabilityStrengthTone" xml:space="preserve"><value>Codigo RST (Readability-Strength-Tone)</value></data>
+  <data name="Utilidades_Herramientas_ConversorDePotencia" xml:space="preserve"><value>Conversor de Potencia</value></data>
+  <data name="Utilidades_Herramientas_ConversorMaidenhead" xml:space="preserve"><value>Conversor Maidenhead</value></data>
+  <data name="Utilidades_Herramientas_Convertir" xml:space="preserve"><value>Convertir</value></data>
+  <data name="Utilidades_Herramientas_ConvierteEntreDbmWattsY" xml:space="preserve"><value>Convierte entre dBm, Watts y miliWatts en tiempo real.</value></data>
+  <data name="Utilidades_Herramientas_ConvierteEntreGridLocatorMaidenhead" xml:space="preserve"><value>Convierte entre grid locator Maidenhead y coordenadas GPS.</value></data>
+  <data name="Utilidades_Herramientas_CoordenadasAGrid" xml:space="preserve"><value>Coordenadas a Grid</value></data>
+  <data name="Utilidades_Herramientas_Debil" xml:space="preserve"><value>Debil</value></data>
+  <data name="Utilidades_Herramientas_DistanciaEntreGridLocators" xml:space="preserve"><value>Distancia entre Grid Locators</value></data>
+  <data name="Utilidades_Herramientas_DxEnCiclosSolaresAltos" xml:space="preserve"><value>DX en ciclos solares altos</value></data>
+  <data name="Utilidades_Herramientas_DxMenosSaturadaWarc" xml:space="preserve"><value>DX, menos saturada (WARC)</value></data>
+  <data name="Utilidades_Herramientas_DxMundialAbierta24h" xml:space="preserve"><value>DX mundial, abierta ~24h</value></data>
+  <data name="Utilidades_Herramientas_Ej1" xml:space="preserve"><value>ej: 1</value></data>
+  <data name="Utilidades_Herramientas_Ej1000" xml:space="preserve"><value>ej: 1000</value></data>
+  <data name="Utilidades_Herramientas_Ej30" xml:space="preserve"><value>ej: 30</value></data>
+  <data name="Utilidades_Herramientas_Ejemplo" xml:space="preserve"><value>Ejemplo:</value></data>
+  <data name="Utilidades_Herramientas_EjFn31" xml:space="preserve"><value>ej: FN31</value></data>
+  <data name="Utilidades_Herramientas_EjIn80" xml:space="preserve"><value>ej: IN80</value></data>
+  <data name="Utilidades_Herramientas_EjIn80dk" xml:space="preserve"><value>ej: IN80dk</value></data>
+  <data name="Utilidades_Herramientas_EsporadicaEF2Solar" xml:space="preserve"><value>Esporadica E, F2 solar</value></data>
+  <data name="Utilidades_Herramientas_EsporadicaEPicosSolares" xml:space="preserve"><value>Esporadica E, picos solares</value></data>
+  <data name="Utilidades_Herramientas_EstableSoloDigitalCw" xml:space="preserve"><value>Estable, solo digital/CW</value></data>
+  <data name="Utilidades_Herramientas_ExtremadamenteFuerte" xml:space="preserve"><value>Extremadamente fuerte</value></data>
+  <data name="Utilidades_Herramientas_Fuerte" xml:space="preserve"><value>Fuerte</value></data>
+  <data name="Utilidades_Herramientas_GridA" xml:space="preserve"><value>Grid A</value></data>
+  <data name="Utilidades_Herramientas_GridACoordenadas" xml:space="preserve"><value>Grid a Coordenadas</value></data>
+  <data name="Utilidades_Herramientas_GridB" xml:space="preserve"><value>Grid B</value></data>
+  <data name="Utilidades_Herramientas_HerramientasDeRadioaficionado" xml:space="preserve"><value>Herramientas de Radioaficionado</value></data>
+  <data name="Utilidades_Herramientas_Ilegible" xml:space="preserve"><value>Ilegible</value></data>
+  <data name="Utilidades_Herramientas_IntroduceDosGridLocatorsY" xml:space="preserve"><value>Introduce dos grid locators y pulsa Calcular.</value></data>
+  <data name="Utilidades_Herramientas_Latitud" xml:space="preserve"><value>Latitud</value></data>
+  <data name="Utilidades_Herramientas_LegibleConDificultad" xml:space="preserve"><value>Legible con dificultad</value></data>
+  <data name="Utilidades_Herramientas_LegibleConEsfuerzo" xml:space="preserve"><value>Legible con esfuerzo</value></data>
+  <data name="Utilidades_Herramientas_LocalRegionalEmeESkip" xml:space="preserve"><value>Local/regional, EME, E-skip</value></data>
+  <data name="Utilidades_Herramientas_LocalSatelitesRepetidores" xml:space="preserve"><value>Local, satelites, repetidores</value></data>
+  <data name="Utilidades_Herramientas_Longitud" xml:space="preserve"><value>Longitud</value></data>
+  <data name="Utilidades_Herramientas_MagicBandESkipF2" xml:space="preserve"><value>Magic band: E-skip, F2</value></data>
+  <data name="Utilidades_Herramientas_Moderada" xml:space="preserve"><value>Moderada</value></data>
+  <data name="Utilidades_Herramientas_ModeradamenteFuerte" xml:space="preserve"><value>Moderadamente fuerte</value></data>
+  <data name="Utilidades_Herramientas_ModosPrincipales" xml:space="preserve"><value>Modos principales</value></data>
+  <data name="Utilidades_Herramientas_MuyDebil" xml:space="preserve"><value>Muy debil</value></data>
+  <data name="Utilidades_Herramientas_NocturnaNvisDxInvierno" xml:space="preserve"><value>Nocturna, NVIS, DX invierno</value></data>
+  <data name="Utilidades_Herramientas_Nvis200500KmDx" xml:space="preserve"><value>NVIS 200-500 km, DX nocturno</value></data>
+  <data name="Utilidades_Herramientas_NvisEmergencias" xml:space="preserve"><value>NVIS, emergencias</value></data>
+  <data name="Utilidades_Herramientas_PerfectamenteLegible" xml:space="preserve"><value>Perfectamente legible</value></data>
+  <data name="Utilidades_Herramientas_PlanDeBandasHfResumen" xml:space="preserve"><value>Plan de Bandas HF (Resumen IARU R1)</value></data>
+  <data name="Utilidades_Herramientas_PropagacionTipica" xml:space="preserve"><value>Propagacion tipica</value></data>
+  <data name="Utilidades_Herramientas_ReferenciaRapidaDeLasBandas" xml:space="preserve"><value>Referencia rapida de las bandas de radioaficionado en HF.</value></data>
+  <data name="Utilidades_Herramientas_ReferenciasRapidas" xml:space="preserve"><value>Referencias rapidas:</value></data>
+  <data name="Utilidades_Herramientas_ResultadoApareceraAqui" xml:space="preserve"><value>Resultado aparecera aqui.</value></data>
+  <data name="Utilidades_Herramientas_RLegibilidad" xml:space="preserve"><value>R (Legibilidad)</value></data>
+  <data name="Utilidades_Herramientas_Rst599PerfectamenteLegibleSenal" xml:space="preserve"><value>RST 599 = Perfectamente legible, senal extremadamente fuerte, tono perfecto. En fonia (SSB/FM) solo se dan RS (ej: 59).</value></data>
+  <data name="Utilidades_Herramientas_SeDicenNormal" xml:space="preserve"><value>Se dicen normal</value></data>
+  <data name="Utilidades_Herramientas_SFuerzaSenal" xml:space="preserve"><value>S (Fuerza senal)</value></data>
+  <data name="Utilidades_Herramientas_SistemaDeReportesDeSenal" xml:space="preserve"><value>Sistema de reportes de senal usado en radioaficion.</value></data>
+  <data name="Utilidades_Herramientas_SsbDigital" xml:space="preserve"><value>SSB, Digital</value></data>
+  <data name="Utilidades_Herramientas_TonoCasiPerfecto" xml:space="preserve"><value>Tono casi perfecto</value></data>
+  <data name="Utilidades_Herramientas_TonoConRippleMusical" xml:space="preserve"><value>Tono con ripple musical</value></data>
+  <data name="Utilidades_Herramientas_TonoCuasiPuroLeveRipple" xml:space="preserve"><value>Tono cuasi-puro, leve ripple</value></data>
+  <data name="Utilidades_Herramientas_TonoModuladoLeveTraza" xml:space="preserve"><value>Tono modulado, leve traza</value></data>
+  <data name="Utilidades_Herramientas_TonoPerfecto" xml:space="preserve"><value>Tono perfecto</value></data>
+  <data name="Utilidades_Herramientas_TTonoCw" xml:space="preserve"><value>T (Tono CW)</value></data>
+  <data name="Utilidades_Herramientas_UniversalDiaNoche" xml:space="preserve"><value>Universal dia/noche</value></data>
+  <data name="Utilidades_Herramientas_UsadoUniversalmenteEnComunicacionesDe" xml:space="preserve"><value>Usado universalmente en comunicaciones de radio para deletrear indicativos.</value></data>
+  <data name="Utilidades_Herramientas_UsarMiUbicacionGps" xml:space="preserve"><value>Usar mi ubicacion GPS</value></data>
+  <data name="Utilidades_Herramientas_Valor" xml:space="preserve"><value>Valor</value></data>
+  <data name="Utilidades_Herramientas_Watts" xml:space="preserve"><value>Watts</value></data>
+  <data name="Utilidades_Herramientas_ZumbidoAcFuerte" xml:space="preserve"><value>Zumbido AC fuerte</value></data>
+  <data name="Utilidades_Herramientas_ZumbidoAcModerado" xml:space="preserve"><value>Zumbido AC moderado</value></data>
+  <data name="Utilidades_Herramientas_ZumbidoAcMuyFuerte" xml:space="preserve"><value>Zumbido AC muy fuerte</value></data>
+  <data name="Utilidades_Herramientas_ZumbidoExtremoAc" xml:space="preserve"><value>Zumbido extremo AC</value></data>
+  <data name="Utilidades_Propagacion_400Tranquilo400600Elevado" xml:space="preserve"><value>&lt;400 tranquilo | 400-600 elevado | &gt;600 alto</value></data>
+  <data name="Utilidades_Propagacion_ActualizarDatos" xml:space="preserve"><value>Actualizar datos</value></data>
+  <data name="Utilidades_Propagacion_AIndex" xml:space="preserve"><value>A Index</value></data>
+  <data name="Utilidades_Propagacion_AlertasEspacialesNoaa" xml:space="preserve"><value>Alertas Espaciales NOAA</value></data>
+  <data name="Utilidades_Propagacion_AltoProbableImpactoEnHf" xml:space="preserve"><value>— Alto, probable impacto en HF</value></data>
+  <data name="Utilidades_Propagacion_BtMagnitudTotal" xml:space="preserve"><value>Bt (magnitud total)</value></data>
+  <data name="Utilidades_Propagacion_BzComponenteNorteSur" xml:space="preserve"><value>Bz (componente norte-sur)</value></data>
+  <data name="Utilidades_Propagacion_CargandoAlertas" xml:space="preserve"><value>Cargando alertas...</value></data>
+  <data name="Utilidades_Propagacion_CargandoDatos" xml:space="preserve"><value>Cargando datos...</value></data>
+  <data name="Utilidades_Propagacion_CondicionesDegradadas" xml:space="preserve"><value>= Condiciones degradadas</value></data>
+  <data name="Utilidades_Propagacion_CondicionesGeomagneticasTranquilas" xml:space="preserve"><value>— Condiciones geomagneticas tranquilas</value></data>
+  <data name="Utilidades_Propagacion_CondicionesHfPorBanda" xml:space="preserve"><value>Condiciones HF por Banda</value></data>
+  <data name="Utilidades_Propagacion_CondicionesModeradasBandasAltasIntermitentes" xml:space="preserve"><value>— Condiciones moderadas, bandas altas intermitentes</value></data>
+  <data name="Utilidades_Propagacion_DatosEnTiempoRealDe" xml:space="preserve"><value>Datos en tiempo real de NOAA — Space Weather Prediction Center</value></data>
+  <data name="Utilidades_Propagacion_Dia" xml:space="preserve"><value>Dia</value></data>
+  <data name="Utilidades_Propagacion_ElevadoPosiblesPerturbaciones" xml:space="preserve"><value>— Elevado, posibles perturbaciones</value></data>
+  <data name="Utilidades_Propagacion_FlujoTranquiloCondicionesNormales" xml:space="preserve"><value>— Flujo tranquilo, condiciones normales</value></data>
+  <data name="Utilidades_Propagacion_GuiaDeInterpretacion" xml:space="preserve"><value>Guia de Interpretacion</value></data>
+  <data name="Utilidades_Propagacion_HistoricoSfi30Dias" xml:space="preserve"><value>Historico SFI (30 dias)</value></data>
+  <data name="Utilidades_Propagacion_Interpretacion" xml:space="preserve"><value>Interpretacion</value></data>
+  <data name="Utilidades_Propagacion_KpAltoBzNegativo" xml:space="preserve"><value>Kp alto + Bz negativo</value></data>
+  <data name="Utilidades_Propagacion_KpIndex" xml:space="preserve"><value>Kp Index</value></data>
+  <data name="Utilidades_Propagacion_KpIndex09" xml:space="preserve"><value>Kp Index (0-9)</value></data>
+  <data name="Utilidades_Propagacion_MayorMejorPropagacionHf" xml:space="preserve"><value>Mayor = mejor propagacion HF</value></data>
+  <data name="Utilidades_Propagacion_MenorMenosPerturbacionGeomagnetica" xml:space="preserve"><value>Menor = menos perturbacion geomagnetica</value></data>
+  <data name="Utilidades_Propagacion_MenorPropagacionMasEstable" xml:space="preserve"><value>Menor = propagacion mas estable</value></data>
+  <data name="Utilidades_Propagacion_NegativoPosibleTormentaGeomagnetica" xml:space="preserve"><value>Negativo = posible tormenta geomagnetica</value></data>
+  <data name="Utilidades_Propagacion_Noche" xml:space="preserve"><value>Noche</value></data>
+  <data name="Utilidades_Propagacion_PerturbacionModeradaPosibleDegradacion" xml:space="preserve"><value>— Perturbacion moderada, posible degradacion</value></data>
+  <data name="Utilidades_Propagacion_PropagacionHfExcelente" xml:space="preserve"><value>= Propagacion HF excelente</value></data>
+  <data name="Utilidades_Propagacion_PropagacionHfExcelenteEnTodas" xml:space="preserve"><value>— Propagacion HF excelente en todas las bandas</value></data>
+  <data name="Utilidades_Propagacion_PropagacionPobreEn10m15m" xml:space="preserve"><value>— Propagacion pobre en 10m-15m, mejor en bandas bajas</value></data>
+  <data name="Utilidades_Propagacion_SfiAltoKpBajo" xml:space="preserve"><value>SFI alto + Kp bajo</value></data>
+  <data name="Utilidades_Propagacion_SfiSolarFluxIndex" xml:space="preserve"><value>SFI (Solar Flux Index)</value></data>
+  <data name="Utilidades_Propagacion_SolarFluxIndexSfi" xml:space="preserve"><value>Solar Flux Index (SFI)</value></data>
+  <data name="Utilidades_Propagacion_TormentaGeomagneticaPropagacionHfDegradada" xml:space="preserve"><value>— Tormenta geomagnetica, propagacion HF degradada</value></data>
+  <data name="Utilidades_Propagacion_VientoSolar" xml:space="preserve"><value>Viento Solar</value></data>
+  <data name="Utilidades_Satelites_AcquisitionOfSignalInicioDel" xml:space="preserve"><value>Acquisition of Signal — inicio del pase</value></data>
+  <data name="Utilidades_Satelites_AmsatSatelliteStatus" xml:space="preserve"><value>AMSAT Satellite Status</value></data>
+  <data name="Utilidades_Satelites_ArissIssContacts" xml:space="preserve"><value>ARISS (ISS Contacts)</value></data>
+  <data name="Utilidades_Satelites_Consejos" xml:space="preserve"><value>Consejos</value></data>
+  <data name="Utilidades_Satelites_CorreccionDeFrecuenciaPorVelocidad" xml:space="preserve"><value>Correccion de frecuencia por velocidad orbital</value></data>
+  <data name="Utilidades_Satelites_Digipeater" xml:space="preserve"><value>Digipeater</value></data>
+  <data name="Utilidades_Satelites_Doppler" xml:space="preserve"><value>Doppler:</value></data>
+  <data name="Utilidades_Satelites_Downlink" xml:space="preserve"><value>Downlink</value></data>
+  <data name="Utilidades_Satelites_EnFmSatelitesTransmiteRapido" xml:space="preserve"><value>En FM satelites, transmite rapido: indicativo + grid + 73</value></data>
+  <data name="Utilidades_Satelites_EquipoMinimo" xml:space="preserve"><value>Equipo Minimo</value></data>
+  <data name="Utilidades_Satelites_FmRepeater" xml:space="preserve"><value>FM Repeater</value></data>
+  <data name="Utilidades_Satelites_FmSatelites" xml:space="preserve"><value>FM Satelites:</value></data>
+  <data name="Utilidades_Satelites_Geoestacionario" xml:space="preserve"><value>Geoestacionario</value></data>
+  <data name="Utilidades_Satelites_Geostationary35786Km" xml:space="preserve"><value>Geostationary (35786 km)</value></data>
+  <data name="Utilidades_Satelites_HeavensAbove" xml:space="preserve"><value>Heavens Above</value></data>
+  <data name="Utilidades_Satelites_HerramientasSatpc32GpredictLook4satAndroid" xml:space="preserve"><value>Herramientas: SatPC32, GPredict, Look4Sat (Android), AMSAT Pass Times</value></data>
+  <data name="Utilidades_Satelites_HtDualBandEjBaofeng" xml:space="preserve"><value>HT dual-band (ej: Baofeng UV-5R) + antena Yagi portatil o Arrow antenna</value></data>
+  <data name="Utilidades_Satelites_LossOfSignalFinDel" xml:space="preserve"><value>Loss of Signal — fin del pase</value></data>
+  <data name="Utilidades_Satelites_LowEarthOrbit2002000" xml:space="preserve"><value>Low Earth Orbit (200-2000 km)</value></data>
+  <data name="Utilidades_Satelites_MediumEarthOrbit200035000" xml:space="preserve"><value>Medium Earth Orbit (2000-35000 km)</value></data>
+  <data name="Utilidades_Satelites_Meteorologico" xml:space="preserve"><value>Meteorologico</value></data>
+  <data name="Utilidades_Satelites_Meteorologicos" xml:space="preserve"><value>Meteorologicos:</value></data>
+  <data name="Utilidades_Satelites_N2yoTracking" xml:space="preserve"><value>N2YO Tracking</value></data>
+  <data name="Utilidades_Satelites_NombreModo" xml:space="preserve"><value>Nombre, modo...</value></data>
+  <data name="Utilidades_Satelites_Orbita" xml:space="preserve"><value>Orbita</value></data>
+  <data name="Utilidades_Satelites_PasesConElevacion30Grados" xml:space="preserve"><value>Pases con elevacion &gt;30 grados son los mejores para contactos FM</value></data>
+  <data name="Utilidades_Satelites_RecursosExternos" xml:space="preserve"><value>Recursos externos</value></data>
+  <data name="Utilidades_Satelites_ReferenciaDeSatelitesAmateurActivos" xml:space="preserve"><value>Referencia de satelites amateur activos con frecuencias, modos y estado. Pasa el cursor sobre una fila para ver la descripcion.</value></data>
+  <data name="Utilidades_Satelites_RtlSdrAntenaVDipole" xml:space="preserve"><value>RTL-SDR + antena V-dipole o QFH</value></data>
+  <data name="Utilidades_Satelites_Satelite" xml:space="preserve"><value>Satelite</value></data>
+  <data name="Utilidades_Satelites_SatelitesDeRadioaficion" xml:space="preserve"><value>Satelites de Radioaficion</value></data>
+  <data name="Utilidades_Satelites_SatnogsDatabase" xml:space="preserve"><value>SatNOGS Database</value></data>
+  <data name="Utilidades_Satelites_SsbCwSatelites" xml:space="preserve"><value>SSB/CW Satelites:</value></data>
+  <data name="Utilidades_Satelites_SunSynchronousOrbit" xml:space="preserve"><value>Sun-Synchronous Orbit</value></data>
+  <data name="Utilidades_Satelites_Terminologia" xml:space="preserve"><value>Terminologia</value></data>
+  <data name="Utilidades_Satelites_Tipo" xml:space="preserve"><value>Tipo</value></data>
+  <data name="Utilidades_Satelites_TonoSubaudioRequeridoParaActivar" xml:space="preserve"><value>Tono subaudio requerido para activar el repetidor</value></data>
+  <data name="Utilidades_Satelites_TransceptorMultimodoIc705Ft" xml:space="preserve"><value>Transceptor multimodo (IC-705, FT-817) + antena direccional</value></data>
+  <data name="Utilidades_Satelites_TranspondedorLineal" xml:space="preserve"><value>Transpondedor Lineal</value></data>
+  <data name="Utilidades_Satelites_Transverter24GhzLnb" xml:space="preserve"><value>Transverter 2.4 GHz, LNB modificado, plato parabolico (60-80 cm)</value></data>
+  <data name="Utilidades_Satelites_TripuladoIss" xml:space="preserve"><value>Tripulado (ISS)</value></data>
+  <data name="Utilidades_Satelites_Uplink" xml:space="preserve"><value>Uplink</value></data>
+  <data name="Utilidades_Satelites_UsaPasesBajosParaPracticar" xml:space="preserve"><value>Usa pases bajos para practicar antes de intentar los buenos</value></data>
+  <data name="Val_DebeSerNumero" xml:space="preserve"><value>El campo {0} debe ser un número.</value></data>
+  <data name="Val_DebeSerNumeroSimple" xml:space="preserve"><value>El valor debe ser un número.</value></data>
+  <data name="Val_FaltaValor" xml:space="preserve"><value>Falta un valor obligatorio para '{0}'.</value></data>
+  <data name="Val_ValorNoValido" xml:space="preserve"><value>El valor '{0}' no es válido para {1}.</value></data>
+  <data name="Val_ValorNoValidoCampo" xml:space="preserve"><value>El valor introducido no es válido para {0}.</value></data>
+  <data name="Val_ValorNoValidoSolo" xml:space="preserve"><value>El valor '{0}' no es válido.</value></data>
+  <data name="Val_ValorObligatorio" xml:space="preserve"><value>Es necesario introducir un valor.</value></data>
+  <data name="Ya existe un usuario con ese correo electrónico." xml:space="preserve"><value>Ya existe un usuario con ese correo electrónico.</value></data>
+  <data name="Ya existe un usuario con ese indicativo." xml:space="preserve"><value>Ya existe un usuario con ese indicativo.</value></data>
+  <data name="ControlRemoto_Index_SeguimientoTitulo" xml:space="preserve"><value>Seguimiento de satélites</value></data>
+  <data name="ControlRemoto_Index_SeguimientoParar" xml:space="preserve"><value>Parada de emergencia</value></data>
+  <data name="ControlRemoto_Index_SeguimientoAyuda" xml:space="preserve"><value>Solo puedes ver el estado y detener el seguimiento. Para iniciarlo, pausarlo o mover el rotor hay que estar en el equipo de casa.</value></data>
+  <data name="ControlRemoto_Index_SeguimientoInactivo" xml:space="preserve"><value>Sin seguimiento activo.</value></data>
+  <data name="js.remoto.seguimiento.estado.inactivo" xml:space="preserve"><value>Sin seguimiento activo.</value></data>
+  <data name="js.remoto.seguimiento.estado.preparando" xml:space="preserve"><value>Preparando el paso</value></data>
+  <data name="js.remoto.seguimiento.estado.siguiendo" xml:space="preserve"><value>Siguiendo</value></data>
+  <data name="js.remoto.seguimiento.estado.pausado" xml:space="preserve"><value>En pausa</value></data>
+  <data name="js.remoto.seguimiento.estado.emergencia" xml:space="preserve"><value>PARADA DE EMERGENCIA</value></data>
+  <data name="js.remoto.seguimiento.estado.finalizado" xml:space="preserve"><value>Paso terminado</value></data>
+  <data name="js.remoto.seguimiento.linea" xml:space="preserve"><value>{satelite}: azimut {azimut}°, elevación {elevacion}°, {restante} s</value></data>
+  <data name="js.remoto.seguimiento.paradaEnviada" xml:space="preserve"><value>Parada de emergencia del seguimiento solicitada.</value></data>
+  <data name="Movil_Dispositivos_Titulo" xml:space="preserve"><value>Mis dispositivos moviles</value></data>
+  <data name="Movil_Dispositivos_Ayuda" xml:space="preserve"><value>Telefonos autorizados a operar tu radio desde la app movil. Revoca los que ya no uses o no reconozcas: dejan de poder enviar comandos en menos de 10 segundos.</value></data>
+  <data name="Movil_Dispositivos_Vacio" xml:space="preserve"><value>Todavia no hay ningun telefono. Inicia sesion desde la app movil para autorizar uno.</value></data>
+  <data name="Movil_Dispositivos_Nombre" xml:space="preserve"><value>Nombre</value></data>
+  <data name="Movil_Dispositivos_Plataforma" xml:space="preserve"><value>Sistema</value></data>
+  <data name="Movil_Dispositivos_Alta" xml:space="preserve"><value>Alta</value></data>
+  <data name="Movil_Dispositivos_UltimoUso" xml:space="preserve"><value>Ultimo uso</value></data>
+  <data name="Movil_Dispositivos_Estado" xml:space="preserve"><value>Estado</value></data>
+  <data name="Movil_Dispositivos_Acciones" xml:space="preserve"><value>Acciones</value></data>
+  <data name="Movil_Dispositivos_Activo" xml:space="preserve"><value>Activo</value></data>
+  <data name="Movil_Dispositivos_Revocado" xml:space="preserve"><value>Revocado</value></data>
+  <data name="Movil_Dispositivos_Nuevo" xml:space="preserve"><value>Nuevo</value></data>
+  <data name="Movil_Dispositivos_Nunca" xml:space="preserve"><value>Nunca</value></data>
+  <data name="Movil_Dispositivos_Confirmar" xml:space="preserve"><value>Lo reconozco</value></data>
+  <data name="Movil_Dispositivos_Revocar" xml:space="preserve"><value>Revocar</value></data>
+  <data name="Movil_Dispositivos_RevocarTodos" xml:space="preserve"><value>Cerrar sesion en todos los dispositivos</value></data>
+  <data name="Movil_Dispositivos_AvisoNuevos" xml:space="preserve"><value>Hay {0} dispositivo(s) nuevo(s) sin confirmar. Si no los reconoces, revocalos.</value></data>
+  <data name="Movil_Dispositivos_RevocadoOk" xml:space="preserve"><value>Dispositivo revocado.</value></data>
+  <data name="Movil_Dispositivos_TodosRevocadosOk" xml:space="preserve"><value>Sesion cerrada en todos los dispositivos.</value></data>
+  <data name="Movil_Dispositivos_ConfirmadoOk" xml:space="preserve"><value>Dispositivo confirmado.</value></data>
+  <data name="Movil_Dispositivos_Ajeno" xml:space="preserve"><value>No autorizado.</value></data>
+  <data name="Movil_Dispositivos_NoEncontrado" xml:space="preserve"><value>Dispositivo no encontrado.</value></data>
+  <data name="Movil_Dispositivos_Nav" xml:space="preserve"><value>Moviles</value></data>
+  <data name="HX_Nav_Calculadoras" xml:space="preserve"><value>Calculadoras de antena</value></data>
+  <data name="Est_Index_Titulo" xml:space="preserve"><value>Estación compartida</value></data>
+  <data name="Est_Index_Intro" xml:space="preserve"><value>Invita a otras personas a escuchar y operar tu radio a distancia, con roles, límites, cuotas y turnos. Tú siempre tienes la última palabra.</value></data>
+  <data name="Est_Aviso_NoVerifica" xml:space="preserve"><value>Este producto no verifica licencias ni da asesoramiento legal: muestra avisos, registra lo declarado y deja la responsabilidad al propietario y al operador. La normativa depende de cada país.</value></data>
+  <data name="Est_Corte_Region" xml:space="preserve"><value>Corte de acceso</value></data>
+  <data name="Est_Corte_Cortar" xml:space="preserve"><value>Cortar acceso a todos</value></data>
+  <data name="Est_Corte_Levantar" xml:space="preserve"><value>Levantar el corte</value></data>
+  <data name="Est_Estado_Compartida" xml:space="preserve"><value>Compartida</value></data>
+  <data name="Est_Estado_NoCompartida" xml:space="preserve"><value>No compartida</value></data>
+  <data name="Est_Estado_Estricto" xml:space="preserve"><value>Modo estricto</value></data>
+  <data name="Est_Estado_NoEstricto" xml:space="preserve"><value>Modo estricto desactivado</value></data>
+  <data name="Est_Estado_CorteActivo" xml:space="preserve"><value>Corte activo</value></data>
+  <data name="Est_Estado_Comprobando" xml:space="preserve"><value>Comprobando conexión…</value></data>
+  <data name="Est_Activar_Titulo" xml:space="preserve"><value>Uso compartido</value></data>
+  <data name="Est_Activar_Ayuda" xml:space="preserve"><value>Mientras esté desactivado nadie más puede usar tu estación. La primera vez debes leer y aceptar el aviso legal.</value></data>
+  <data name="Est_Activar_Boton" xml:space="preserve"><value>Activar uso compartido</value></data>
+  <data name="Est_Activar_Desactivar" xml:space="preserve"><value>Desactivar uso compartido</value></data>
+  <data name="Est_Legal_Titulo" xml:space="preserve"><value>Aviso legal</value></data>
+  <data name="Est_Legal_Texto" xml:space="preserve"><value>Operar una radio a distancia por terceros puede estar permitido o no según tu país y la clase de licencia de cada operador. Consulta la normativa local antes de compartir. Este texto es general: no hay un texto legal revisado por país.</value></data>
+  <data name="Est_Legal_Acepto" xml:space="preserve"><value>He leído y acepto el aviso legal.</value></data>
+  <data name="Est_Legal_Reaceptar" xml:space="preserve"><value>Si cambia la versión del aviso legal debes aceptarlo de nuevo antes de volver a transmitir.</value></data>
+  <data name="Est_Legal_BotonReaceptar" xml:space="preserve"><value>Aceptar la versión vigente</value></data>
+  <data name="Est_Estricto_Confirmo" xml:space="preserve"><value>Entiendo que sigo siendo responsable de todo lo que se emita desde mi estación.</value></data>
+  <data name="Est_Estricto_Desactivar" xml:space="preserve"><value>Desactivar modo estricto</value></data>
+  <data name="Est_Estricto_Activar" xml:space="preserve"><value>Activar modo estricto</value></data>
+  <data name="Est_Estricto_Ayuda" xml:space="preserve"><value>Modo estricto: exige tu presencia, aprobar en el PC de casa a quien pueda transmitir, recordar la identificación cada 10 minutos y límites duros.</value></data>
+  <data name="Est_Guardar" xml:space="preserve"><value>Guardar</value></data>
+  <data name="Est_Volver" xml:space="preserve"><value>Volver</value></data>
+  <data name="Est_Inv_Titulo" xml:space="preserve"><value>Invitaciones</value></data>
+  <data name="Est_Inv_Nueva" xml:space="preserve"><value>Invitación creada. Copia el enlace ahora: no se puede volver a ver.</value></data>
+  <data name="Est_Inv_Copiar" xml:space="preserve"><value>Copiar enlace</value></data>
+  <data name="Est_Inv_Qr" xml:space="preserve"><value>Código QR de la invitación</value></data>
+  <data name="Est_Inv_Rol" xml:space="preserve"><value>Rol</value></data>
+  <data name="Est_Inv_Plantilla" xml:space="preserve"><value>Plantilla propia</value></data>
+  <data name="Est_Inv_SinPlantilla" xml:space="preserve"><value>(ninguna)</value></data>
+  <data name="Est_Inv_Horas" xml:space="preserve"><value>Caduca en (horas)</value></data>
+  <data name="Est_Inv_Usos" xml:space="preserve"><value>Usos máximos</value></data>
+  <data name="Est_Inv_Etiqueta" xml:space="preserve"><value>Nombre o uso</value></data>
+  <data name="Est_Inv_Mensaje" xml:space="preserve"><value>Mensaje de bienvenida y reglas</value></data>
+  <data name="Est_Inv_LimitesAvanzados" xml:space="preserve"><value>Límites y cuotas</value></data>
+  <data name="Est_Inv_Emergencia" xml:space="preserve"><value>Plantilla rápida de emergencia (operador, 4 horas, un solo uso)</value></data>
+  <data name="Est_Inv_Crear" xml:space="preserve"><value>Crear invitación</value></data>
+  <data name="Est_Inv_Existentes" xml:space="preserve"><value>Invitaciones existentes</value></data>
+  <data name="Est_Inv_Vacio" xml:space="preserve"><value>Todavía no has creado ninguna invitación.</value></data>
+  <data name="Est_Inv_ColEtiqueta" xml:space="preserve"><value>Nombre</value></data>
+  <data name="Est_Inv_ColRol" xml:space="preserve"><value>Rol</value></data>
+  <data name="Est_Inv_ColUsos" xml:space="preserve"><value>Usos</value></data>
+  <data name="Est_Inv_ColCaduca" xml:space="preserve"><value>Caduca (UTC)</value></data>
+  <data name="Est_Inv_ColEstado" xml:space="preserve"><value>Estado</value></data>
+  <data name="Est_Inv_EmergenciaPastilla" xml:space="preserve"><value>Emergencia</value></data>
+  <data name="Est_Inv_Revocar" xml:space="preserve"><value>Revocar</value></data>
+  <data name="Est_Rol_SoloEscucha" xml:space="preserve"><value>Solo escucha</value></data>
+  <data name="Est_Rol_Invitado" xml:space="preserve"><value>Invitado con límites</value></data>
+  <data name="Est_Rol_Operador" xml:space="preserve"><value>Operador</value></data>
+  <data name="Est_Rol_Personalizado" xml:space="preserve"><value>Plantilla propia</value></data>
+  <data name="Est_Limites_Titulo" xml:space="preserve"><value>Límites del miembro</value></data>
+  <data name="Est_Limites_Bandas" xml:space="preserve"><value>Bandas permitidas</value></data>
+  <data name="Est_Limites_AyudaBandas" xml:space="preserve"><value>Sin selección: las que permita la licencia.</value></data>
+  <data name="Est_Limites_Modos" xml:space="preserve"><value>Modos permitidos</value></data>
+  <data name="Est_Limites_AyudaModos" xml:space="preserve"><value>Sin selección: los que permita la licencia.</value></data>
+  <data name="Est_Limites_Potencia" xml:space="preserve"><value>Potencia máxima (W)</value></data>
+  <data name="Est_Limites_Recortar" xml:space="preserve"><value>Recortar en lugar de rechazar</value></data>
+  <data name="Est_Limites_FranjaDesde" xml:space="preserve"><value>Franja desde</value></data>
+  <data name="Est_Limites_FranjaHasta" xml:space="preserve"><value>Franja hasta</value></data>
+  <data name="Est_Limites_TxDia" xml:space="preserve"><value>Transmisión por día (min)</value></data>
+  <data name="Est_Limites_TxSemana" xml:space="preserve"><value>Transmisión por semana (min)</value></data>
+  <data name="Est_Limites_TxMes" xml:space="preserve"><value>Transmisión por mes (min)</value></data>
+  <data name="Est_Limites_ConDia" xml:space="preserve"><value>Conectado por día (min)</value></data>
+  <data name="Est_Limites_SesionesDia" xml:space="preserve"><value>Sesiones por día</value></data>
+  <data name="Est_Limites_AyudaCero" xml:space="preserve"><value>0 o vacío = sin límite. Las franjas usan la zona horaria de la estación. La licencia declarada y el plan de banda siempre se aplican además.</value></data>
+  <data name="Est_Miembros_Titulo" xml:space="preserve"><value>Miembros</value></data>
+  <data name="Est_Miembros_Vacio" xml:space="preserve"><value>Aún no hay miembros. Crea una invitación y entrega el enlace o el QR.</value></data>
+  <data name="Est_Miembros_ColIndicativo" xml:space="preserve"><value>Indicativo</value></data>
+  <data name="Est_Miembros_ColRol" xml:space="preserve"><value>Rol</value></data>
+  <data name="Est_Miembros_ColEstado" xml:space="preserve"><value>Estado</value></data>
+  <data name="Est_Miembros_ColLicencia" xml:space="preserve"><value>Licencia declarada</value></data>
+  <data name="Est_Miembros_ColAcciones" xml:space="preserve"><value>Acciones</value></data>
+  <data name="Est_Miembros_AprobarEnCasa" xml:space="preserve"><value>Pendiente: apruébalo en el PC de casa (modo estricto).</value></data>
+  <data name="Est_Miembros_AprobarAqui" xml:space="preserve"><value>Pendiente de aprobación.</value></data>
+  <data name="Est_Miembros_SinLicencia" xml:space="preserve"><value>Sin licencia</value></data>
+  <data name="Est_Miembros_ConfirmarLicencia" xml:space="preserve"><value>Confirmar que la he comprobado</value></data>
+  <data name="Est_Miembros_LicenciaComprobada" xml:space="preserve"><value>Comprobada</value></data>
+  <data name="Est_Miembros_Aprobar" xml:space="preserve"><value>Aprobar</value></data>
+  <data name="Est_Miembros_Suspender" xml:space="preserve"><value>Suspender</value></data>
+  <data name="Est_Miembros_Reanudar" xml:space="preserve"><value>Reanudar</value></data>
+  <data name="Est_Miembros_Revocar" xml:space="preserve"><value>Revocar</value></data>
+  <data name="Est_Miembros_Estadisticas" xml:space="preserve"><value>Estadísticas</value></data>
+  <data name="Est_Miembros_Actividad" xml:space="preserve"><value>Actividad</value></data>
+  <data name="Est_Miembros_CambiarRol" xml:space="preserve"><value>Rol y límites</value></data>
+  <data name="Est_Plantillas_Titulo" xml:space="preserve"><value>Plantillas de rol propias</value></data>
+  <data name="Est_Plantillas_Ayuda" xml:space="preserve"><value>Define permisos y límites reutilizables. Al editar una plantilla, el cambio se aplica a las siguientes órdenes de quien la usa.</value></data>
+  <data name="Est_Plantillas_Nombre" xml:space="preserve"><value>Nombre de la plantilla</value></data>
+  <data name="Est_Plantillas_Crear" xml:space="preserve"><value>Crear plantilla</value></data>
+  <data name="Est_Ajustes_Titulo" xml:space="preserve"><value>Ajustes de la estación</value></data>
+  <data name="Est_Ajustes_Oyentes" xml:space="preserve"><value>Oyentes de audio simultáneos (0 a 20)</value></data>
+  <data name="Est_Ajustes_Zona" xml:space="preserve"><value>Zona horaria</value></data>
+  <data name="Est_Ajustes_Turno" xml:space="preserve"><value>Turno máximo (s)</value></data>
+  <data name="Est_Ajustes_Inactividad" xml:space="preserve"><value>Inactividad máxima (s)</value></data>
+  <data name="Est_Ajustes_Swr" xml:space="preserve"><value>Umbral de SWR</value></data>
+  <data name="Est_Ajustes_Retencion" xml:space="preserve"><value>Retención del registro (días)</value></data>
+  <data name="Est_Ajustes_SinComprobar" xml:space="preserve"><value>Permitir transmitir a quien aún no he comprobado</value></data>
+  <data name="Est_Ajustes_Reglas" xml:space="preserve"><value>Reglas de la casa</value></data>
+  <data name="Est_Ajustes_AyudaValores" xml:space="preserve"><value>Valores de partida de diseño (turno 10 min, inactividad 60 s, SWR 3:1, 3 oyentes): ajústalos a tu radio y a tu conexión de subida.</value></data>
+  <data name="Est_Reservas_Titulo" xml:space="preserve"><value>Reservas</value></data>
+  <data name="Est_Reservas_Vacio" xml:space="preserve"><value>No hay reservas próximas.</value></data>
+  <data name="Est_Reservas_Inicio" xml:space="preserve"><value>Inicio (hora local del navegador)</value></data>
+  <data name="Est_Reservas_Minutos" xml:space="preserve"><value>Minutos</value></data>
+  <data name="Est_Reservas_Reservar" xml:space="preserve"><value>Reservar</value></data>
+  <data name="Est_Reservas_Cancelar" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Est_Reservas_AyudaUtc" xml:space="preserve"><value>Durante tu franja tienes prioridad en la cola (no sobre el propietario).</value></data>
+  <data name="Est_Registro_Titulo" xml:space="preserve"><value>Registro de actividad</value></data>
+  <data name="Est_Registro_IntroPropietario" xml:space="preserve"><value>Registro encadenado por hash de todo lo que ocurre en tu estación. Una alteración se detecta.</value></data>
+  <data name="Est_Registro_IntroMiembro" xml:space="preserve"><value>Solo ves tu propia actividad.</value></data>
+  <data name="Est_Registro_Integridad" xml:space="preserve"><value>Cadena íntegra: {0} entradas comprobadas.</value></data>
+  <data name="Est_Registro_IntegridadFallo" xml:space="preserve"><value>¡El registro ha sido alterado! Motivo detectado: {0}</value></data>
+  <data name="Est_Registro_VerTodo" xml:space="preserve"><value>Ver todo</value></data>
+  <data name="Est_Registro_ExportarCsv" xml:space="preserve"><value>Exportar registro (CSV)</value></data>
+  <data name="Est_Registro_Vacio" xml:space="preserve"><value>Todavía no hay actividad registrada.</value></data>
+  <data name="Est_Registro_Anonimo" xml:space="preserve"><value>(anónimo)</value></data>
+  <data name="Est_Registro_ColFecha" xml:space="preserve"><value>Fecha (UTC)</value></data>
+  <data name="Est_Registro_ColPersona" xml:space="preserve"><value>Persona</value></data>
+  <data name="Est_Registro_ColEvento" xml:space="preserve"><value>Evento</value></data>
+  <data name="Est_Registro_ColRadio" xml:space="preserve"><value>Radio</value></data>
+  <data name="Est_Libro_Csv" xml:space="preserve"><value>Libro de estación (CSV)</value></data>
+  <data name="Est_Libro_Adif" xml:space="preserve"><value>Libro de estación (ADIF con OPERATOR)</value></data>
+  <data name="Est_Stats_Titulo" xml:space="preserve"><value>Estadísticas de</value></data>
+  <data name="Est_Stats_HorasConectado" xml:space="preserve"><value>Horas conectado</value></data>
+  <data name="Est_Stats_HorasTransmitidas" xml:space="preserve"><value>Horas transmitidas</value></data>
+  <data name="Est_Stats_Contactos" xml:space="preserve"><value>Contactos atribuidos</value></data>
+  <data name="Est_Stats_Turnos" xml:space="preserve"><value>Turnos</value></data>
+  <data name="Est_Stats_Bandas" xml:space="preserve"><value>Bandas usadas:</value></data>
+  <data name="Est_Stats_Modos" xml:space="preserve"><value>Modos usados:</value></data>
+  <data name="Est_Stats_Ninguna" xml:space="preserve"><value>ninguna</value></data>
+  <data name="Est_Stats_Ninguno" xml:space="preserve"><value>ninguno</value></data>
+  <data name="Est_Stats_Sesiones" xml:space="preserve"><value>Historial de sesiones</value></data>
+  <data name="Est_Stats_SinSesiones" xml:space="preserve"><value>Todavía no hay sesiones.</value></data>
+  <data name="Est_Stats_EnCurso" xml:space="preserve"><value>en curso</value></data>
+  <data name="Est_Stats_AyudaContactos" xml:space="preserve"><value>Los contactos se atribuyen por el turno que tenía cada persona en el momento del QSO; se toman de los contactos de tu libro sincronizado con la web.</value></data>
+  <data name="Est_Unirse_Titulo" xml:space="preserve"><value>Unirse a una estación</value></data>
+  <data name="Est_Unirse_Te_Invitan" xml:space="preserve"><value>{0} te invita a su estación con el rol: {1}.</value></data>
+  <data name="Est_Unirse_Mensaje" xml:space="preserve"><value>Mensaje del propietario</value></data>
+  <data name="Est_Unirse_Reglas" xml:space="preserve"><value>Reglas de la casa</value></data>
+  <data name="Est_Unirse_EstrictoAviso" xml:space="preserve"><value>La estación está en modo estricto: el propietario debe aprobarte en su PC de casa antes de que puedas transmitir.</value></data>
+  <data name="Est_Unirse_Declaracion" xml:space="preserve"><value>Tu declaración (no se verifica)</value></data>
+  <data name="Est_Unirse_Pais" xml:space="preserve"><value>País (2 letras)</value></data>
+  <data name="Est_Unirse_Nivel" xml:space="preserve"><value>Clase de licencia</value></data>
+  <data name="Est_Unirse_SinLicencia" xml:space="preserve"><value>No tengo licencia (solo escucha)</value></data>
+  <data name="Est_Nivel_Basico" xml:space="preserve"><value>Básica</value></data>
+  <data name="Est_Nivel_Intermedio" xml:space="preserve"><value>Intermedia</value></data>
+  <data name="Est_Nivel_Avanzado" xml:space="preserve"><value>Avanzada</value></data>
+  <data name="Est_Unirse_Caduca" xml:space="preserve"><value>Caducidad de la licencia</value></data>
+  <data name="Est_Unirse_AceptoReglas" xml:space="preserve"><value>Acepto las reglas de la casa.</value></data>
+  <data name="Est_Unirse_Boton" xml:space="preserve"><value>Unirme</value></data>
+  <data name="Est_Unirse_NoValida" xml:space="preserve"><value>La invitación no es válida.</value></data>
+  <data name="Est_Unirse_PideOtra" xml:space="preserve"><value>Pide al propietario una invitación nueva.</value></data>
+  <data name="Est_Mis_Titulo" xml:space="preserve"><value>Mis estaciones compartidas</value></data>
+  <data name="Est_Mis_Intro" xml:space="preserve"><value>Estaciones de otras personas a las que te han invitado.</value></data>
+  <data name="Est_Mis_Vacio" xml:space="preserve"><value>Todavía no perteneces a ninguna estación compartida.</value></data>
+  <data name="Est_Mis_VacioAyuda" xml:space="preserve"><value>Abre el enlace de invitación que te dé el propietario.</value></data>
+  <data name="Est_Mis_PendienteAyuda" xml:space="preserve"><value>Estás pendiente de aprobación: el propietario debe aprobarte en el PC de casa. Mientras tanto solo puedes escuchar.</value></data>
+  <data name="Est_Mis_Abrir" xml:space="preserve"><value>Abrir</value></data>
+  <data name="Est_Mis_MiActividad" xml:space="preserve"><value>Mi actividad</value></data>
+  <data name="Est_Operar_Titulo" xml:space="preserve"><value>Estación de</value></data>
+  <data name="Est_Operar_NoDisponible" xml:space="preserve"><value>Estación no disponible</value></data>
+  <data name="Est_Operar_NoDisponibleAyuda" xml:space="preserve"><value>La estación no está disponible: no está compartida, está cortada o no está conectada. No hay cola ni turnos hasta que vuelva.</value></data>
+  <data name="Est_Operar_SinAcceso" xml:space="preserve"><value>Ya no tienes acceso a esta estación.</value></data>
+  <data name="Est_Operar_Radio" xml:space="preserve"><value>Radio</value></data>
+  <data name="Est_Operar_Recepcion" xml:space="preserve"><value>Recepción</value></data>
+  <data name="Est_Operar_EsperandoEstado" xml:space="preserve"><value>Esperando el estado de la radio…</value></data>
+  <data name="Est_Operar_Espectro" xml:space="preserve"><value>Espectro</value></data>
+  <data name="Est_Operar_Decodificaciones" xml:space="preserve"><value>Decodificaciones</value></data>
+  <data name="Est_Operar_DecodVacio" xml:space="preserve"><value>Aún no hay decodificaciones.</value></data>
+  <data name="Est_Turno_Titulo" xml:space="preserve"><value>Turno de transmisión</value></data>
+  <data name="Est_Turno_Titular" xml:space="preserve"><value>Titular:</value></data>
+  <data name="Est_Turno_Libre" xml:space="preserve"><value>libre</value></data>
+  <data name="Est_Turno_Cola" xml:space="preserve"><value>En cola:</value></data>
+  <data name="Est_Turno_Restante" xml:space="preserve"><value>Tiempo restante:</value></data>
+  <data name="Est_Turno_PropietarioTomaRadio" xml:space="preserve"><value>El propietario ha tomado la radio.</value></data>
+  <data name="Est_Turno_Pedir" xml:space="preserve"><value>Pedir turno</value></data>
+  <data name="Est_Turno_Liberar" xml:space="preserve"><value>Liberar turno</value></data>
+  <data name="Est_Turno_SoloEscucha" xml:space="preserve"><value>Tu rol es de solo escucha: no puedes pedir turno ni enviar órdenes.</value></data>
+  <data name="Est_Controles_Titulo" xml:space="preserve"><value>Controles</value></data>
+  <data name="Est_Controles_Ayuda" xml:space="preserve"><value>Solo funcionan con el turno. La estación de casa comprueba cada orden contra tu rol, tu licencia y tus cuotas.</value></data>
+  <data name="Est_Controles_Frecuencia" xml:space="preserve"><value>Frecuencia (kHz)</value></data>
+  <data name="Est_Controles_Modo" xml:space="preserve"><value>Modo</value></data>
+  <data name="Est_Controles_Potencia" xml:space="preserve"><value>Potencia (W)</value></data>
+  <data name="Est_Controles_Aplicar" xml:space="preserve"><value>Aplicar</value></data>
+  <data name="Est_Controles_Ptt" xml:space="preserve"><value>Mantener pulsado para transmitir</value></data>
+  <data name="Est_Controles_PttAyuda" xml:space="preserve"><value>Si se corta la conexión, el PTT se libera solo en menos de 2 segundos.</value></data>
+  <data name="Est_Permiso_VerEstado" xml:space="preserve"><value>Ver estado</value></data>
+  <data name="Est_Permiso_EscucharAudio" xml:space="preserve"><value>Escuchar audio</value></data>
+  <data name="Est_Permiso_VerEspectro" xml:space="preserve"><value>Ver espectro</value></data>
+  <data name="Est_Permiso_VerDecodificaciones" xml:space="preserve"><value>Ver decodificaciones</value></data>
+  <data name="Est_Permiso_CambiarFrecuencia" xml:space="preserve"><value>Cambiar frecuencia</value></data>
+  <data name="Est_Permiso_CambiarModo" xml:space="preserve"><value>Cambiar modo</value></data>
+  <data name="Est_Permiso_Transmitir" xml:space="preserve"><value>Transmitir</value></data>
+  <data name="Est_Permiso_EnviarAudio" xml:space="preserve"><value>Enviar audio</value></data>
+  <data name="Est_Permiso_EscucharSdr" xml:space="preserve"><value>Escuchar el receptor SDR</value></data>
+  <data name="Est_EstadoMiembro_Pendiente" xml:space="preserve"><value>Pendiente</value></data>
+  <data name="Est_EstadoMiembro_Activo" xml:space="preserve"><value>Activo</value></data>
+  <data name="Est_EstadoMiembro_Suspendido" xml:space="preserve"><value>Suspendido</value></data>
+  <data name="Est_EstadoMiembro_Revocado" xml:space="preserve"><value>Revocado</value></data>
+  <data name="Est_EstadoMiembro_Caducado" xml:space="preserve"><value>Caducado</value></data>
+  <data name="Est_RolNombre_Propietario" xml:space="preserve"><value>Propietario</value></data>
+  <data name="Est_RolNombre_Operador" xml:space="preserve"><value>Operador</value></data>
+  <data name="Est_RolNombre_Invitado" xml:space="preserve"><value>Invitado con límites</value></data>
+  <data name="Est_RolNombre_SoloEscucha" xml:space="preserve"><value>Solo escucha</value></data>
+  <data name="Est_RolNombre_Personalizado" xml:space="preserve"><value>Plantilla propia</value></data>
+  <data name="Est_EstadoInv_Vigente" xml:space="preserve"><value>Vigente</value></data>
+  <data name="Est_EstadoInv_Caducada" xml:space="preserve"><value>Caducada</value></data>
+  <data name="Est_EstadoInv_Agotada" xml:space="preserve"><value>Agotada</value></data>
+  <data name="Est_EstadoInv_Revocada" xml:space="preserve"><value>Revocada</value></data>
+  <data name="Est_EstadoInv_CodigoInvalido" xml:space="preserve"><value>Código no válido</value></data>
+  <data name="Est_Evento_EstacionHabilitada" xml:space="preserve"><value>Uso compartido activado</value></data>
+  <data name="Est_Evento_EstacionDeshabilitada" xml:space="preserve"><value>Uso compartido desactivado</value></data>
+  <data name="Est_Evento_AvisoLegalAceptado" xml:space="preserve"><value>Aviso legal aceptado</value></data>
+  <data name="Est_Evento_ModoEstrictoCambiado" xml:space="preserve"><value>Modo estricto cambiado</value></data>
+  <data name="Est_Evento_CorteGeneral" xml:space="preserve"><value>Corte general</value></data>
+  <data name="Est_Evento_CorteLevantado" xml:space="preserve"><value>Corte levantado</value></data>
+  <data name="Est_Evento_InvitacionCreada" xml:space="preserve"><value>Invitación creada</value></data>
+  <data name="Est_Evento_InvitacionRevocada" xml:space="preserve"><value>Invitación revocada</value></data>
+  <data name="Est_Evento_InvitacionUsada" xml:space="preserve"><value>Invitación usada</value></data>
+  <data name="Est_Evento_InvitacionRechazada" xml:space="preserve"><value>Invitación rechazada</value></data>
+  <data name="Est_Evento_MiembroAlta" xml:space="preserve"><value>Alta de miembro</value></data>
+  <data name="Est_Evento_MiembroAprobado" xml:space="preserve"><value>Miembro aprobado</value></data>
+  <data name="Est_Evento_MiembroSuspendido" xml:space="preserve"><value>Miembro suspendido</value></data>
+  <data name="Est_Evento_MiembroReanudado" xml:space="preserve"><value>Miembro reanudado</value></data>
+  <data name="Est_Evento_MiembroRevocado" xml:space="preserve"><value>Miembro revocado</value></data>
+  <data name="Est_Evento_MiembroRolCambiado" xml:space="preserve"><value>Rol o límites cambiados</value></data>
+  <data name="Est_Evento_AprobacionRechazadaRemota" xml:space="preserve"><value>Aprobación remota rechazada</value></data>
+  <data name="Est_Evento_SesionEntrada" xml:space="preserve"><value>Entrada a la estación</value></data>
+  <data name="Est_Evento_SesionSalida" xml:space="preserve"><value>Salida de la estación</value></data>
+  <data name="Est_Evento_TurnoPedido" xml:space="preserve"><value>Turno pedido</value></data>
+  <data name="Est_Evento_TurnoConcedido" xml:space="preserve"><value>Turno concedido</value></data>
+  <data name="Est_Evento_TurnoTerminado" xml:space="preserve"><value>Turno terminado</value></data>
+  <data name="Est_Evento_TurnoSuspendido" xml:space="preserve"><value>Turno suspendido</value></data>
+  <data name="Est_Evento_TransmisionInicio" xml:space="preserve"><value>Inicio de transmisión</value></data>
+  <data name="Est_Evento_TransmisionFin" xml:space="preserve"><value>Fin de transmisión</value></data>
+  <data name="Est_Evento_OrdenAceptada" xml:space="preserve"><value>Orden aceptada</value></data>
+  <data name="Est_Evento_OrdenDenegada" xml:space="preserve"><value>Orden denegada</value></data>
+  <data name="Est_Evento_Expulsion" xml:space="preserve"><value>Expulsión</value></data>
+  <data name="Est_Evento_ProteccionSwr" xml:space="preserve"><value>Protección por SWR</value></data>
+  <data name="Est_Evento_CuotaAviso" xml:space="preserve"><value>Aviso de cuota (80 %)</value></data>
+  <data name="Est_Evento_CuotaAgotada" xml:space="preserve"><value>Cuota agotada</value></data>
+  <data name="Est_Evento_IdentificacionRecordada" xml:space="preserve"><value>Recordatorio de identificación</value></data>
+  <data name="Est_Evento_ReservaCreada" xml:space="preserve"><value>Reserva creada</value></data>
+  <data name="Est_Evento_ReservaCancelada" xml:space="preserve"><value>Reserva cancelada</value></data>
+  <data name="Est_Evento_RegistroAnonimizado" xml:space="preserve"><value>Registro anonimizado o depurado</value></data>
+  <data name="Est_Evento_LicenciaCaducada" xml:space="preserve"><value>Licencia declarada caducada</value></data>
+  <data name="Est_Evento_PropietarioTomaRadio" xml:space="preserve"><value>El propietario tomó la radio</value></data>
+  <data name="Est_Evento_LicenciaComprobada" xml:space="preserve"><value>Licencia comprobada</value></data>
+  <data name="js.estacion.conexion.conectado" xml:space="preserve"><value>Conectado</value></data>
+  <data name="js.estacion.conexion.desconectado" xml:space="preserve"><value>Desconectado</value></data>
+  <data name="js.estacion.conexion.reconectando" xml:space="preserve"><value>Reconectando…</value></data>
+  <data name="js.estacion.conexion.sinAcceso" xml:space="preserve"><value>Sin acceso</value></data>
+  <data name="js.estacion.conexion.expulsado" xml:space="preserve"><value>Fuera de la estación</value></data>
+  <data name="js.estacion.conexion.desconocido" xml:space="preserve"><value>Comprobando…</value></data>
+  <data name="js.estacion.sinConexion" xml:space="preserve"><value>No hay conexión con la web.</value></data>
+  <data name="js.estacion.ordenRechazada" xml:space="preserve"><value>La orden no se pudo enviar.</value></data>
+  <data name="js.estacion.sinAcceso" xml:space="preserve"><value>No tienes acceso a esta estación o no está disponible.</value></data>
+  <data name="js.estacion.valorNoValido" xml:space="preserve"><value>El valor no es válido.</value></data>
+  <data name="js.estacion.tx" xml:space="preserve"><value>TX</value></data>
+  <data name="js.estacion.rx" xml:space="preserve"><value>RX</value></data>
+  <data name="js.estacion.libre" xml:space="preserve"><value>libre</value></data>
+  <data name="js.estacion.titularTu" xml:space="preserve"><value>tú</value></data>
+  <data name="js.estacion.titularOtro" xml:space="preserve"><value>otra persona</value></data>
+  <data name="js.estacion.posicion" xml:space="preserve"><value>Posición {n}</value></data>
+  <data name="js.estacion.aviso.generico" xml:space="preserve"><value>Aviso de la estación.</value></data>
+  <data name="js.estacion.aviso.turno_concedido" xml:space="preserve"><value>Tienes el turno de transmisión.</value></data>
+  <data name="js.estacion.aviso.turno_terminado" xml:space="preserve"><value>Tu turno ha terminado.</value></data>
+  <data name="js.estacion.aviso.propietario_toma_radio" xml:space="preserve"><value>El propietario ha tomado la radio.</value></data>
+  <data name="js.estacion.aviso.cuota_80" xml:space="preserve"><value>Has consumido el 80 % de tu cuota.</value></data>
+  <data name="js.estacion.aviso.cuota_agotada" xml:space="preserve"><value>Has agotado tu cuota: a partir de ahora solo puedes escuchar.</value></data>
+  <data name="js.estacion.aviso.proteccion_swr" xml:space="preserve"><value>SWR alto: se ha liberado el PTT para proteger el equipo.</value></data>
+  <data name="js.estacion.aviso.recordar_identificacion" xml:space="preserve"><value>Recuerda identificarte con el indicativo de la estación.</value></data>
+  <data name="js.estacion.aviso.oyentes_maximos" xml:space="preserve"><value>Se alcanzó el máximo de oyentes de audio: puedes seguir viendo el estado y las decodificaciones.</value></data>
+  <data name="js.estacion.aviso.webrtc_no_disponible" xml:space="preserve"><value>El audio no está disponible ahora mismo.</value></data>
+  <data name="js.estacion.avisoProp.miembro_nuevo" xml:space="preserve"><value>Una persona se ha unido a tu estación.</value></data>
+  <data name="js.estacion.avisoProp.aprobacion_pendiente" xml:space="preserve"><value>Hay una persona pendiente de tu aprobación en el PC de casa.</value></data>
+  <data name="js.estacion.avisoProp.cuota_agotada" xml:space="preserve"><value>Un miembro ha agotado su cuota.</value></data>
+  <data name="js.estacion.avisoProp.proteccion_swr" xml:space="preserve"><value>Se ha liberado el PTT por SWR alto durante la transmisión de un miembro.</value></data>
+  <data name="js.estacion.avisoProp.licencia_caducada" xml:space="preserve"><value>La licencia declarada de un miembro ha caducado: queda suspendido.</value></data>
+  <data name="js.estacion.avisoProp.licencia_caduca_pronto" xml:space="preserve"><value>La licencia declarada de un miembro caduca en menos de 24 horas.</value></data>
+  <data name="js.estacion.avisoProp.invitacion_caduca_pronto" xml:space="preserve"><value>Una invitación caduca en menos de 24 horas.</value></data>
+  <data name="js.estacion.expulsion.generica" xml:space="preserve"><value>Has salido de la estación.</value></data>
+  <data name="js.estacion.expulsion.revocado" xml:space="preserve"><value>El propietario ha revocado tu acceso.</value></data>
+  <data name="js.estacion.expulsion.suspendido" xml:space="preserve"><value>El propietario ha suspendido tu acceso.</value></data>
+  <data name="js.estacion.expulsion.corte" xml:space="preserve"><value>El propietario ha cortado el acceso.</value></data>
+  <data name="js.estacion.expulsion.licencia_caducada" xml:space="preserve"><value>Tu licencia declarada ha caducado.</value></data>
+  <data name="js.estacion.expulsion.acceso_caducado" xml:space="preserve"><value>Tu acceso ha caducado.</value></data>
+  <data name="js.estacion.motivo.error" xml:space="preserve"><value>La estación ha rechazado la orden.</value></data>
+  <data name="js.estacion.motivo.no_autorizado" xml:space="preserve"><value>No autorizado.</value></data>
+  <data name="js.estacion.motivo.solo_propietario" xml:space="preserve"><value>Esa orden es solo del propietario.</value></data>
+  <data name="js.estacion.motivo.sin_permiso" xml:space="preserve"><value>Tu rol no permite esa orden.</value></data>
+  <data name="js.estacion.motivo.aprobacion_pendiente" xml:space="preserve"><value>Pendiente de aprobación en el PC de casa.</value></data>
+  <data name="js.estacion.motivo.corte_activo" xml:space="preserve"><value>El propietario ha cortado el acceso.</value></data>
+  <data name="js.estacion.motivo.propietario_ausente" xml:space="preserve"><value>El propietario no está presente (modo estricto).</value></data>
+  <data name="js.estacion.motivo.estacion_no_compartida" xml:space="preserve"><value>La estación no está compartida.</value></data>
+  <data name="js.estacion.motivo.no_es_titular" xml:space="preserve"><value>Necesitas el turno para hacer eso.</value></data>
+  <data name="js.estacion.motivo.demasiados_comandos" xml:space="preserve"><value>Demasiadas órdenes por segundo.</value></data>
+  <data name="js.estacion.motivo.fuera_de_banda" xml:space="preserve"><value>Frecuencia fuera de las bandas permitidas.</value></data>
+  <data name="js.estacion.motivo.modo_no_permitido" xml:space="preserve"><value>Modo no permitido.</value></data>
+  <data name="js.estacion.motivo.potencia_excedida" xml:space="preserve"><value>Potencia por encima del máximo permitido.</value></data>
+  <data name="js.estacion.motivo.licencia_insuficiente" xml:space="preserve"><value>Tu clase de licencia no permite esa operación.</value></data>
+  <data name="js.estacion.motivo.licencia_caducada" xml:space="preserve"><value>Tu licencia declarada ha caducado.</value></data>
+  <data name="js.estacion.motivo.licencia_no_comprobada" xml:space="preserve"><value>El propietario aún no ha comprobado tu licencia.</value></data>
+  <data name="js.estacion.motivo.sin_licencia" xml:space="preserve"><value>No has declarado licencia.</value></data>
+  <data name="js.estacion.motivo.fuera_de_franja" xml:space="preserve"><value>Fuera de tu franja horaria permitida.</value></data>
+  <data name="js.estacion.motivo.cuota_agotada" xml:space="preserve"><value>Cuota agotada hasta que se reinicie el periodo.</value></data>
+  <data name="js.estacion.motivo.aviso_legal_pendiente" xml:space="preserve"><value>Debes aceptar de nuevo el aviso legal.</value></data>
+  <data name="js.estacion.motivo.radio_no_disponible" xml:space="preserve"><value>La radio no está disponible.</value></data>
+  <data name="js.estacion.motivo.en_cola" xml:space="preserve"><value>Estás en la cola de espera.</value></data>
+  <data name="Codigo QR de la invitacion" xml:space="preserve"><value>Codigo QR de la invitacion</value></data>
+  <data name="Invitacion creada. Copia el enlace ahora: no se puede volver a ver." xml:space="preserve"><value>Invitacion creada. Copia el enlace ahora: no se puede volver a ver.</value></data>
+  <data name="Te has unido. El propietario debe aprobarte en el PC de casa antes de que puedas transmitir." xml:space="preserve"><value>Te has unido. El propietario debe aprobarte en el PC de casa antes de que puedas transmitir.</value></data>
+  <data name="Te has unido a la estacion." xml:space="preserve"><value>Te has unido a la estacion.</value></data>
+  <data name="Reserva confirmada." xml:space="preserve"><value>Reserva confirmada.</value></data>
+  <data name="Reserva cancelada." xml:space="preserve"><value>Reserva cancelada.</value></data>
+  <data name="Hecho." xml:space="preserve"><value>Hecho.</value></data>
+  <data name="Debes aceptar el aviso legal vigente para continuar." xml:space="preserve"><value>Debes aceptar el aviso legal vigente para continuar.</value></data>
+  <data name="Esta accion exige confirmar que conoces tus responsabilidades." xml:space="preserve"><value>Esta accion exige confirmar que conoces tus responsabilidades.</value></data>
+  <data name="En modo estricto la aprobacion se hace en el PC de casa, no desde la web ni el movil." xml:space="preserve"><value>En modo estricto la aprobacion se hace en el PC de casa, no desde la web ni el movil.</value></data>
+  <data name="La invitacion ha caducado." xml:space="preserve"><value>La invitacion ha caducado.</value></data>
+  <data name="La invitacion ya se uso todas las veces permitidas." xml:space="preserve"><value>La invitacion ya se uso todas las veces permitidas.</value></data>
+  <data name="La invitacion fue revocada por el propietario." xml:space="preserve"><value>La invitacion fue revocada por el propietario.</value></data>
+  <data name="Ya eres miembro de esta estacion." xml:space="preserve"><value>Ya eres miembro de esta estacion.</value></data>
+  <data name="Eres el propietario de esta estacion." xml:space="preserve"><value>Eres el propietario de esta estacion.</value></data>
+  <data name="El propietario ha bloqueado las entradas temporalmente." xml:space="preserve"><value>El propietario ha bloqueado las entradas temporalmente.</value></data>
+  <data name="Activa el uso compartido antes de invitar." xml:space="preserve"><value>Activa el uso compartido antes de invitar.</value></data>
+  <data name="Los datos de la invitacion no son validos." xml:space="preserve"><value>Los datos de la invitacion no son validos.</value></data>
+  <data name="La plantilla no existe." xml:space="preserve"><value>La plantilla no existe.</value></data>
+  <data name="La franja se solapa con otra reserva." xml:space="preserve"><value>La franja se solapa con otra reserva.</value></data>
+  <data name="La franja de la reserva no es valida." xml:space="preserve"><value>La franja de la reserva no es valida.</value></data>
+  <data name="El numero de oyentes debe estar entre 0 y 20." xml:space="preserve"><value>El numero de oyentes debe estar entre 0 y 20.</value></data>
+  <data name="El tiempo de turno o de inactividad esta fuera de rango." xml:space="preserve"><value>El tiempo de turno o de inactividad esta fuera de rango.</value></data>
+  <data name="El umbral de SWR debe estar entre 1,5 y 10." xml:space="preserve"><value>El umbral de SWR debe estar entre 1,5 y 10.</value></data>
+  <data name="La zona horaria no existe." xml:space="preserve"><value>La zona horaria no existe.</value></data>
+  <data name="Alguno de los ajustes no es valido." xml:space="preserve"><value>Alguno de los ajustes no es valido.</value></data>
+  <data name="El nombre no es valido." xml:space="preserve"><value>El nombre no es valido.</value></data>
+  <data name="La persona no esta en un estado que permita esa accion." xml:space="preserve"><value>La persona no esta en un estado que permita esa accion.</value></data>
+  <data name="El rol no es valido." xml:space="preserve"><value>El rol no es valido.</value></data>
+  <data name="El pais debe ser un codigo de dos letras." xml:space="preserve"><value>El pais debe ser un codigo de dos letras.</value></data>
+  <data name="No autorizado." xml:space="preserve"><value>No autorizado.</value></data>
+  <data name="No encontrado." xml:space="preserve"><value>No encontrado.</value></data>
+  <data name="Peticion no valida." xml:space="preserve"><value>Peticion no valida.</value></data>
+  <data name="Shared_Layout_EstacionCompartida" xml:space="preserve"><value>Estación compartida</value></data>
+  <data name="Tema_SalaNocturna" xml:space="preserve"><value>Sala nocturna</value></data>
+  <data name="Tema_SalaNocturna_Descripcion" xml:space="preserve"><value>Solo tonos rojos tenues para conservar la visión nocturna en la estación o en campo. Sin blancos ni azules.</value></data>
+  <data name="Tema_Proyector" xml:space="preserve"><value>Proyector</value></data>
+  <data name="Tema_Proyector_Descripcion" xml:space="preserve"><value>Claro de brillo alto con texto un 25 % más grande, para demostraciones en clubes y pantallas lejanas.</value></data>
+  <data name="Perfil_RegionItu_Detalle1" xml:space="preserve"><value>— Europa, África, Oriente Medio</value></data>
+  <data name="Perfil_RegionItu_Detalle2" xml:space="preserve"><value>— América</value></data>
+  <data name="Perfil_RegionItu_Detalle3" xml:space="preserve"><value>— Asia, Oceanía</value></data>
+  <data name="Perfil_RegionItu_Etiqueta" xml:space="preserve"><value>ITU Región {0}</value></data>
+</root>

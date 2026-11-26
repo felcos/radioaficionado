@@ -107,7 +107,7 @@ const Propagacion = (function () {
     function actualizarTimestamp(actualizacion) {
         const elem = document.getElementById('propagacion-actualizacion');
         if (elem) {
-            elem.textContent = actualizacion ? 'Actualizado: ' + actualizacion : 'Sin datos';
+            elem.textContent = actualizacion ? RA.i18n.t('js.prop.actualizado', { fecha: actualizacion }) : RA.i18n.t('js.prop.sinDatos');
         }
     }
 
@@ -169,7 +169,7 @@ const Propagacion = (function () {
         }
 
         const contexto = canvas.getContext('2d');
-        instanciaGrafico = new Chart(contexto, {
+        instanciaGrafico = RaTemas.registrarGrafico(new Chart(contexto, {
             type: 'bar',
             data: {
                 labels: etiquetas,
@@ -177,15 +177,15 @@ const Propagacion = (function () {
                     {
                         label: 'Dia',
                         data: datosDia,
-                        backgroundColor: 'rgba(34, 197, 94, 0.7)',
-                        borderColor: 'rgba(34, 197, 94, 1)',
+                        raSerie: 2,
+                        raOpacidad: 0.7,
                         borderWidth: 1
                     },
                     {
                         label: 'Noche',
                         data: datosNoche,
-                        backgroundColor: 'rgba(59, 130, 246, 0.7)',
-                        borderColor: 'rgba(59, 130, 246, 1)',
+                        raSerie: 4,
+                        raOpacidad: 0.7,
                         borderWidth: 1
                     }
                 ]
@@ -196,7 +196,6 @@ const Propagacion = (function () {
                 plugins: {
                     legend: {
                         labels: {
-                            color: '#c9d1d9',
                             font: { size: 11 }
                         }
                     },
@@ -212,26 +211,25 @@ const Propagacion = (function () {
                 },
                 scales: {
                     x: {
-                        ticks: { color: '#8b949e', font: { size: 10 } },
-                        grid: { color: '#21262d' }
+                        ticks: { font: { size: 10 } },
+                        grid: {}
                     },
                     y: {
                         min: 0,
                         max: 3,
                         ticks: {
                             stepSize: 1,
-                            color: '#8b949e',
                             font: { size: 10 },
                             callback: function (valor) {
                                 const mapa = { 0: 'Cerrada', 1: 'Pobre', 2: 'Regular', 3: 'Buena' };
                                 return mapa[valor] || valor;
                             }
                         },
-                        grid: { color: '#21262d' }
+                        grid: {}
                     }
                 }
             }
-        });
+        }));
     }
 
     function claseCondicion(condicion) {

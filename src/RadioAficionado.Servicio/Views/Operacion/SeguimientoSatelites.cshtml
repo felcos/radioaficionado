@@ -1,0 +1,247 @@
+@{
+    ViewData["Title"] = L["Titulo_Seguimiento"].Value;
+    ViewData["Seccion"] = "SeguimientoSatelites";
+}
+
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@L["Titulo_Seguimiento"]</h2>
+    </div>
+    <div class="pagina-panel-body panel-seguimiento" id="seg-raiz">
+        <partial name="~/Views/Paneles/_SegTextos.cshtml" />
+
+        <details class="seg-ayuda">
+            <summary>@L["Seg_Ayuda_Titulo"]</summary>
+            <p>@L["Seg_Ayuda_Texto"]</p>
+            <p class="seg-nota">@L["Seg_Atajos"]</p>
+        </details>
+
+        <div class="seg-barra">
+            <span id="seg-conexion" class="ra-estado ra-estado--aviso" role="status" aria-live="polite">@L["Seg_Conexion_Reconectando"]</span>
+            <span id="seg-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite">@L["Seg_Estado_inactivo"]</span>
+            <span id="seg-modo" class="ra-estado ra-estado--aviso" hidden></span>
+        </div>
+        <div id="seg-mensaje" class="ra-estado ra-estado--info seg-mensaje" role="status" aria-live="polite" hidden></div>
+        <ul id="seg-avisos" class="seg-avisos" aria-live="polite"></ul>
+
+        <div class="seg-botones" role="group" aria-label="@L["Titulo_Seguimiento"]">
+            <button type="button" class="btn btn-sm btn-outline-light" id="seg-btn-pausar" disabled>@L["Seg_Btn_Pausar"]</button>
+            <button type="button" class="btn btn-sm btn-outline-light" id="seg-btn-reanudar" disabled>@L["Seg_Btn_Reanudar"]</button>
+            <button type="button" class="btn btn-sm btn-outline-light" id="seg-btn-detener" disabled>@L["Seg_Btn_Detener"]</button>
+            <button type="button" class="seg-emergencia" id="seg-btn-emergencia" aria-keyshortcuts="Alt+X">&#9888; @L["Seg_Btn_Emergencia"]</button>
+        </div>
+
+        <!-- Estado vacio y panel del seguimiento en curso -->
+        <section class="seg-seccion" aria-labelledby="seg-t-seguimiento">
+            <h3 id="seg-t-seguimiento">@L["Seg_S_Seguimiento"]</h3>
+            <p id="seg-vacio" class="seg-vacio">@L["Seg_Vacio_Texto"]</p>
+            <div id="seg-panel" hidden>
+                <div id="seg-locutor" class="seg-locutor" role="status" aria-live="polite"></div>
+                <dl class="seg-datos">
+                    <div><dt>@L["Seg_L_Satelite"]</dt><dd id="seg-d-satelite"></dd></div>
+                    <div><dt>@L["Seg_L_Transpondedor"]</dt><dd id="seg-d-transpondedor"></dd></div>
+                    <div><dt>@L["Seg_L_Azimut"]</dt><dd id="seg-d-azimut"></dd></div>
+                    <div><dt>@L["Seg_L_Elevacion"]</dt><dd id="seg-d-elevacion"></dd></div>
+                    <div><dt>@L["Seg_L_Distancia"]</dt><dd id="seg-d-distancia"></dd></div>
+                    <div><dt>@L["Seg_L_VelRadial"]</dt><dd id="seg-d-velradial"></dd></div>
+                    <div><dt>@L["Seg_L_DopplerBajada"]</dt><dd id="seg-d-dopplerb"></dd></div>
+                    <div><dt>@L["Seg_L_DopplerSubida"]</dt><dd id="seg-d-dopplers"></dd></div>
+                    <div><dt>@L["Seg_L_Bajada"]</dt><dd id="seg-d-bajada"></dd></div>
+                    <div><dt>@L["Seg_L_Subida"]</dt><dd id="seg-d-subida"></dd></div>
+                    <div><dt>@L["Seg_L_BajadaNominal"]</dt><dd id="seg-d-bajadan"></dd></div>
+                    <div><dt>@L["Seg_L_SubidaNominal"]</dt><dd id="seg-d-subidan"></dd></div>
+                    <div><dt>@L["Seg_L_RotorObjetivo"]</dt><dd id="seg-d-rotor-objetivo"></dd></div>
+                    <div><dt>@L["Seg_L_Rotor"]</dt><dd id="seg-d-rotor"></dd></div>
+                    <div><dt>@L["Seg_L_Radio"]</dt><dd id="seg-d-radio"></dd></div>
+                    <div><dt>@L["Seg_L_Tono"]</dt><dd id="seg-d-tono"></dd></div>
+                    <div><dt>@L["Seg_L_ParaInicio"]</dt><dd id="seg-d-inicio"></dd></div>
+                    <div><dt>@L["Seg_L_Restante"]</dt><dd id="seg-d-restante"></dd></div>
+                </dl>
+                <label class="seg-campo">@L["Seg_L_AjusteMando"]
+                    <input type="number" id="seg-ajuste-mando" step="0.01" />
+                </label>
+                <button type="button" class="btn btn-sm btn-outline-light" id="seg-btn-ajustar">@L["Seg_Btn_Actualizar"]</button>
+            </div>
+        </section>
+
+        <div class="seg-rejilla">
+            <section class="seg-seccion" aria-labelledby="seg-t-cielo">
+                <h3 id="seg-t-cielo">@L["Seg_S_Cielo"]</h3>
+                <canvas id="seg-cielo" width="320" height="320" role="img" aria-label="@L["Seg_S_Cielo"]"></canvas>
+            </section>
+            <section class="seg-seccion" aria-labelledby="seg-t-mapa">
+                <h3 id="seg-t-mapa">@L["Seg_S_Mapa"]</h3>
+                <div id="seg-mapa" class="seg-mapa" role="img" aria-label="@L["Seg_S_Mapa"]"></div>
+            </section>
+        </div>
+
+        <!-- Pasos -->
+        <section class="seg-seccion" id="seg-zona-impresion" aria-labelledby="seg-t-pasos">
+            <h3 id="seg-t-pasos">@L["Seg_S_Pasos"]</h3>
+            <div class="seg-filtros">
+                <label class="seg-campo">@L["Seg_F_Satelite"]
+                    <select id="seg-f-satelite"></select>
+                </label>
+                <label class="seg-campo">@L["Seg_F_ElevMin"]
+                    <input type="number" id="seg-f-elev" min="0" max="90" step="1" />
+                </label>
+                <label class="seg-campo">@L["Seg_F_Horas"]
+                    <input type="number" id="seg-f-horas" min="1" max="168" step="1" value="24" />
+                </label>
+                <label class="seg-campo">@L["Seg_F_Desde"]
+                    <input type="number" id="seg-f-desde" min="0" max="23" step="1" value="0" />
+                </label>
+                <label class="seg-campo">@L["Seg_F_Hasta"]
+                    <input type="number" id="seg-f-hasta" min="0" max="24" step="1" value="0" />
+                </label>
+                <label class="seg-check"><input type="checkbox" id="seg-f-dia" /> @L["Seg_F_SoloDia"]</label>
+                <label class="seg-check"><input type="checkbox" id="seg-f-alta" /> @L["Seg_F_SoloAlta"]</label>
+                <button type="button" class="btn btn-sm btn-outline-light" id="seg-btn-pasos">@L["Seg_Btn_Actualizar"]</button>
+            </div>
+            <div class="seg-opciones-paso">
+                <label class="seg-campo">@L["Seg_O_Transpondedor"]
+                    <select id="seg-o-transpondedor"></select>
+                </label>
+                <label class="seg-check"><input type="checkbox" id="seg-o-solomostrar" /> @L["Seg_O_SoloMostrar"]</label>
+                <label class="seg-check"><input type="checkbox" id="seg-o-simulacion" /> @L["Seg_O_Simulacion"]</label>
+                <label class="seg-check"><input type="checkbox" id="seg-o-elementos" /> @L["Seg_O_ConfirmoElementos"]</label>
+            </div>
+            <p id="seg-elementos-estado" class="seg-nota"></p>
+            <div id="seg-pasos-estado" class="seg-estado" role="status">@L["Seg_Cargando"]</div>
+            <div class="seg-tabla-contenedor">
+                <table class="table table-dark table-sm seg-tabla" id="seg-tabla-pasos" hidden>
+                    <thead>
+                        <tr>
+                            <th>@L["Seg_C_Satelite"]</th>
+                            <th>@L["Seg_C_Inicio"]</th>
+                            <th>@L["Seg_C_Fin"]</th>
+                            <th>@L["Seg_C_Elev"]</th>
+                            <th>@L["Seg_C_Direccion"]</th>
+                            <th>@L["Seg_C_Duracion"]</th>
+                            <th>@L["Seg_C_Accion"]</th>
+                        </tr>
+                    </thead>
+                    <tbody id="seg-pasos"></tbody>
+                </table>
+            </div>
+            <div class="seg-botones">
+                <a class="btn btn-sm btn-outline-light" id="seg-btn-ics" href="/api/satelites/pasos.ics" download>@L["Seg_Btn_Calendario"]</a>
+                <button type="button" class="btn btn-sm btn-outline-light" id="seg-btn-imprimir">@L["Seg_Btn_Imprimir"]</button>
+            </div>
+        </section>
+
+        <!-- Autodiagnostico -->
+        <section class="seg-seccion" aria-labelledby="seg-t-diagnostico">
+            <h3 id="seg-t-diagnostico">@L["Seg_S_Diagnostico"]</h3>
+            <button type="button" class="btn btn-sm btn-outline-light" id="seg-btn-diagnostico">@L["Seg_Btn_Autodiagnostico"]</button>
+            <ul id="seg-diagnostico" class="seg-diagnostico"></ul>
+        </section>
+
+        <!-- Alertas y resumenes -->
+        <section class="seg-seccion" aria-labelledby="seg-t-alertas">
+            <h3 id="seg-t-alertas">@L["Seg_S_Alertas"]</h3>
+            <ul id="seg-alertas" class="seg-lista"></ul>
+        </section>
+        <section class="seg-seccion" aria-labelledby="seg-t-resumenes">
+            <h3 id="seg-t-resumenes">@L["Seg_S_Resumenes"]</h3>
+            <ul id="seg-resumenes" class="seg-lista"></ul>
+        </section>
+
+        <!-- Favoritos -->
+        <section class="seg-seccion" aria-labelledby="seg-t-favoritos">
+            <h3 id="seg-t-favoritos">@L["Seg_S_Favoritos"]</h3>
+            <ul id="seg-favoritos" class="seg-lista"></ul>
+            <div class="seg-filtros">
+                <label class="seg-campo">@L["Seg_F_Satelite"]
+                    <select id="seg-fav-satelite"></select>
+                </label>
+                <label class="seg-campo">@L["Seg_F_ElevMin"]
+                    <input type="number" id="seg-fav-elev" min="0" max="90" step="1" value="5" />
+                </label>
+                <label class="seg-check"><input type="checkbox" id="seg-fav-dia" /> @L["Seg_F_SoloDia"]</label>
+                <label class="seg-check"><input type="checkbox" id="seg-fav-alta" /> @L["Seg_F_SoloAlta"]</label>
+                <button type="button" class="btn btn-sm btn-outline-light" id="seg-btn-fav">@L["Seg_Btn_AnadirFavorito"]</button>
+            </div>
+        </section>
+
+        <!-- Elementos orbitales -->
+        <section class="seg-seccion" aria-labelledby="seg-t-elementos">
+            <h3 id="seg-t-elementos">@L["Seg_S_Elementos"]</h3>
+            <div class="seg-botones">
+                <button type="button" class="btn btn-sm btn-outline-light" id="seg-btn-tle-actualizar">@L["Seg_Btn_ActualizarElementos"]</button>
+                <label class="btn btn-sm btn-outline-light seg-archivo">@L["Seg_Btn_ImportarElementos"]
+                    <input type="file" id="seg-tle-archivo" accept=".txt,.tle,.3le" hidden />
+                </label>
+            </div>
+            <p id="seg-tle-resultado" class="seg-nota" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- Ajustes -->
+        <section class="seg-seccion" aria-labelledby="seg-t-ajustes">
+            <h3 id="seg-t-ajustes">@L["Seg_S_Ajustes"]</h3>
+            <div class="seg-formulario" id="seg-ajustes">
+                <label class="seg-campo">@L["Seg_A_ElevMin"]<input type="number" id="seg-a-elevmin" min="0" max="90" step="1" /></label>
+                <label class="seg-campo">@L["Seg_A_Intervalo"]<input type="number" id="seg-a-intervalo" min="0.2" max="10" step="0.1" /></label>
+                <label class="seg-campo">@L["Seg_A_PasoSsb"]<input type="number" id="seg-a-pasossb" min="1" max="10000" step="1" /></label>
+                <label class="seg-campo">@L["Seg_A_PasoFm"]<input type="number" id="seg-a-pasofm" min="1" max="10000" step="1" /></label>
+                <label class="seg-campo">@L["Seg_A_AntelAlerta"]<input type="number" id="seg-a-antelalerta" min="0" max="240" step="1" /></label>
+                <label class="seg-campo">@L["Seg_A_AntelPrep"]<input type="number" id="seg-a-antelprep" min="0" max="30" step="1" /></label>
+                <label class="seg-campo">@L["Seg_A_Offset"]<input type="number" id="seg-a-offset" min="-100000" max="100000" step="10" /></label>
+                <label class="seg-campo">@L["Seg_A_DesfaseRotor"]<input type="number" id="seg-a-desfase" min="-60" max="60" step="0.5" /></label>
+                <label class="seg-campo">@L["Seg_A_ElevPred"]<input type="number" id="seg-a-elevpred" min="0" max="90" step="1" /></label>
+                <label class="seg-campo">@L["Seg_A_ServidorHora"]<input type="text" id="seg-a-servidorhora" maxlength="120" /></label>
+                <label class="seg-check"><input type="checkbox" id="seg-a-alertas" /> @L["Seg_A_Alertas"]</label>
+                <label class="seg-check"><input type="checkbox" id="seg-a-descargatle" /> @L["Seg_A_DescargaTle"]</label>
+                <label class="seg-check"><input type="checkbox" id="seg-a-automatico" /> @L["Seg_A_Automatico"]</label>
+                <p class="seg-nota">@L["Seg_A_AutomaticoAviso"]</p>
+            </div>
+
+            <h4 id="seg-t-rotor">@L["Seg_S_Rotor"]</h4>
+            <p class="seg-nota">@L["Seg_R_Ayuda"]</p>
+            <div class="seg-formulario" id="seg-rotor">
+                <label class="seg-check"><input type="checkbox" id="seg-r-activado" /> @L["Seg_R_Activado"]</label>
+                <label class="seg-campo">@L["Seg_R_Modelo"]<input type="number" id="seg-r-modelo" min="0" max="99999" step="1" /></label>
+                <label class="seg-campo">@L["Seg_R_PuertoSerie"]<input type="text" id="seg-r-puertoserie" maxlength="64" /></label>
+                <label class="seg-campo">@L["Seg_R_Baudios"]<input type="number" id="seg-r-baudios" min="0" max="1000000" step="1" /></label>
+                <label class="seg-campo">@L["Seg_R_PuertoTcp"]<input type="number" id="seg-r-puertotcp" min="1" max="65535" step="1" /></label>
+                <label class="seg-campo">@L["Seg_R_Ruta"]<input type="text" id="seg-r-ruta" maxlength="260" /></label>
+                <label class="seg-campo">@L["Seg_R_AzMin"]<input type="number" id="seg-r-azmin" min="0" max="449" step="1" /></label>
+                <label class="seg-campo">@L["Seg_R_AzMax"]<input type="number" id="seg-r-azmax" min="1" max="450" step="1" /></label>
+                <label class="seg-campo">@L["Seg_R_ElMin"]<input type="number" id="seg-r-elmin" min="0" max="179" step="1" /></label>
+                <label class="seg-campo">@L["Seg_R_ElMax"]<input type="number" id="seg-r-elmax" min="1" max="180" step="1" /></label>
+                <label class="seg-campo">@L["Seg_R_VelAz"]<input type="number" id="seg-r-velaz" min="0" max="360" step="0.5" /></label>
+                <label class="seg-campo">@L["Seg_R_VelEl"]<input type="number" id="seg-r-velel" min="0" max="360" step="0.5" /></label>
+                <label class="seg-campo">@L["Seg_R_ReposoAz"]<input type="number" id="seg-r-reposoaz" min="0" max="450" step="1" /></label>
+                <label class="seg-campo">@L["Seg_R_ReposoEl"]<input type="number" id="seg-r-reposoel" min="0" max="180" step="1" /></label>
+                <label class="seg-check"><input type="checkbox" id="seg-r-soportaaz" /> @L["Seg_R_SoportaAz"]</label>
+                <label class="seg-check"><input type="checkbox" id="seg-r-soportael" /> @L["Seg_R_SoportaEl"]</label>
+                <label class="seg-check seg-check--importante"><input type="checkbox" id="seg-r-limites" /> @L["Seg_R_Limites"]</label>
+            </div>
+            <div class="seg-botones">
+                <button type="button" class="btn btn-sm btn-outline-light" id="seg-btn-rotor-probar">@L["Seg_Btn_Probar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="seg-btn-zona">@L["Seg_Btn_ConfirmarZona"]</button>
+            </div>
+
+            <h4>@L["Seg_S_Accesibilidad"]</h4>
+            <label class="seg-check"><input type="checkbox" id="seg-sonidos" /> @L["Seg_Sonidos"]</label>
+
+            <div class="seg-botones">
+                <button type="button" class="btn btn-sm btn-primary" id="seg-btn-guardar">@L["Seg_Btn_Guardar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="seg-btn-exportar">@L["Seg_Btn_Exportar"]</button>
+                <label class="btn btn-sm btn-outline-light seg-archivo">@L["Seg_Btn_Importar"]
+                    <input type="file" id="seg-importar-archivo" accept=".json,application/json" hidden />
+                </label>
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Estilos {
+    <link rel="stylesheet" href="~/lib/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="~/css/seguimientoSatelites.css" />
+}
+
+@section Scripts {
+    <script src="~/lib/leaflet/leaflet.js"></script>
+    <script src="~/js/seguimientoSatelites.js"></script>
+}

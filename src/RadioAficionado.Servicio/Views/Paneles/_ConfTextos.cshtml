@@ -1,0 +1,6 @@
+@using System.Text.Json
+@{
+    // Textos del panel de confirmaciones para el JavaScript (i18n es/en): salen de los mismos recursos que las vistas.
+    Dictionary<string, string> textosConf = ClavesConfirmaciones.Todas.ToDictionary(clave => clave, clave => L[clave].Value);
+}
+<script type="application/json" id="conf-textos">@Html.Raw(JsonSerializer.Serialize(textosConf))</script>

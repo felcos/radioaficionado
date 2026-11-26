@@ -4,121 +4,143 @@
              xmlns:vistas="using:RadioAficionado.Mobile.Vistas"
              x:Class="RadioAficionado.Mobile.Vistas.VentanaPrincipalMobile"
              x:DataType="vm:VentanaPrincipalMobileViewModel"
-             Background="#1a1a2e">
+             Background="{DynamicResource TemaFondo}">
 
-    <Design.DataContext>
-        <vm:VentanaPrincipalMobileViewModel />
-    </Design.DataContext>
-
-    <DockPanel>
-        <!-- Cabecera -->
-        <Border DockPanel.Dock="Top" Background="#16213e" Padding="16,12">
-            <TextBlock Text="{Binding Titulo}"
-                       FontSize="20"
-                       FontWeight="Bold"
-                       Foreground="#e94560"
-                       HorizontalAlignment="Center" />
+    <Grid>
+        <!-- Pantalla de conexion: sin sesion no hay pestanas de radio -->
+        <Border IsVisible="{Binding MostrarConexion}">
+            <vistas:PantallaConexionMobile DataContext="{Binding Remotos.Conexion}" />
         </Border>
 
-        <!-- Barra de pestañas inferior -->
-        <Border DockPanel.Dock="Bottom" Background="#16213e" Padding="0,4">
-            <Grid ColumnDefinitions="*,*,*,*">
-                <!-- Logbook -->
-                <Button Grid.Column="0"
-                        Command="{Binding NavegarALogbookCommand}"
-                        Background="Transparent"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Center"
-                        Padding="8,10">
-                    <StackPanel Spacing="4" HorizontalAlignment="Center">
-                        <TextBlock Text="&#x1F4D6;" FontSize="20" HorizontalAlignment="Center" />
-                        <TextBlock Text="Logbook" FontSize="11" Foreground="#aaaaaa" HorizontalAlignment="Center" />
-                    </StackPanel>
-                </Button>
+        <DockPanel IsVisible="{Binding !MostrarConexion}">
+            <!-- Cabecera -->
+            <Border DockPanel.Dock="Top" Background="{DynamicResource TemaFondoElevado}" Padding="16,12">
+                <TextBlock Text="{Binding Titulo}"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource TemaAcento}"
+                           HorizontalAlignment="Center" />
+            </Border>
 
-                <!-- Mapa -->
-                <Button Grid.Column="1"
-                        Command="{Binding NavegarAMapaCommand}"
-                        Background="Transparent"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Center"
-                        Padding="8,10">
-                    <StackPanel Spacing="4" HorizontalAlignment="Center">
-                        <TextBlock Text="&#x1F30D;" FontSize="20" HorizontalAlignment="Center" />
-                        <TextBlock Text="Mapa" FontSize="11" Foreground="#aaaaaa" HorizontalAlignment="Center" />
-                    </StackPanel>
-                </Button>
+            <!-- Ultima alerta dentro de la app (texto e icono, no solo color) -->
+            <Border DockPanel.Dock="Top" IsVisible="{Binding HayAlertas}" Background="{DynamicResource TemaAvisoFondo}" Padding="12,6">
+                <TextBlock Text="{Binding UltimaAlerta, StringFormat='&#x26A0; {0}'}" Foreground="{DynamicResource TemaAvisoTexto}" FontSize="12"
+                           TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            </Border>
 
-                <!-- Propagación -->
-                <Button Grid.Column="2"
-                        Command="{Binding NavegarAPropagacionCommand}"
-                        Background="Transparent"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Center"
-                        Padding="8,10">
-                    <StackPanel Spacing="4" HorizontalAlignment="Center">
-                        <TextBlock Text="&#x2600;" FontSize="20" HorizontalAlignment="Center" />
-                        <TextBlock Text="Propagación" FontSize="11" Foreground="#aaaaaa" HorizontalAlignment="Center" />
-                    </StackPanel>
-                </Button>
+            <!-- Barra de pestanas inferior -->
+            <Border DockPanel.Dock="Bottom" Background="{DynamicResource TemaFondoElevado}" Padding="0,2">
+                <Grid ColumnDefinitions="*,*,*,*,*,*,*">
+                    <Button Grid.Column="0" Command="{Binding NavegarARadioCommand}" Background="Transparent" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" Padding="2,8" MinHeight="48" AutomationProperties.Name="{Binding Textos[nav.radio]}">
+                        <StackPanel Spacing="2" HorizontalAlignment="Center">
+                            <TextBlock Text="&#x1F4FB;" FontSize="18" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding Textos[nav.radio]}" FontSize="10" Foreground="{DynamicResource TemaTextoTenue}" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="1" Command="{Binding NavegarAEspectroCommand}" Background="Transparent" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" Padding="2,8" MinHeight="48" AutomationProperties.Name="{Binding Textos[nav.espectro]}">
+                        <StackPanel Spacing="2" HorizontalAlignment="Center">
+                            <TextBlock Text="&#x1F4C8;" FontSize="18" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding Textos[nav.espectro]}" FontSize="10" Foreground="{DynamicResource TemaTextoTenue}" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="2" Command="{Binding NavegarADecodificacionesCommand}" Background="Transparent" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" Padding="2,8" MinHeight="48" AutomationProperties.Name="{Binding Textos[nav.decod]}">
+                        <StackPanel Spacing="2" HorizontalAlignment="Center">
+                            <TextBlock Text="&#x1F4AC;" FontSize="18" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding Textos[nav.decod]}" FontSize="10" Foreground="{DynamicResource TemaTextoTenue}" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="3" Command="{Binding NavegarALogbookCommand}" Background="Transparent" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" Padding="2,8" MinHeight="48" AutomationProperties.Name="{Binding Textos[nav.logbook]}">
+                        <StackPanel Spacing="2" HorizontalAlignment="Center">
+                            <TextBlock Text="&#x1F4D6;" FontSize="18" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding Textos[nav.logbook]}" FontSize="10" Foreground="{DynamicResource TemaTextoTenue}" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="4" Command="{Binding NavegarAMapaCommand}" Background="Transparent" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" Padding="2,8" MinHeight="48" AutomationProperties.Name="{Binding Textos[nav.mapa]}">
+                        <StackPanel Spacing="2" HorizontalAlignment="Center">
+                            <TextBlock Text="&#x1F30D;" FontSize="18" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding Textos[nav.mapa]}" FontSize="10" Foreground="{DynamicResource TemaTextoTenue}" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="5" Command="{Binding NavegarAPropagacionCommand}" Background="Transparent" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" Padding="2,8" MinHeight="48" AutomationProperties.Name="{Binding Textos[nav.propagacion]}">
+                        <StackPanel Spacing="2" HorizontalAlignment="Center">
+                            <TextBlock Text="&#x2600;" FontSize="18" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding Textos[nav.propagacion]}" FontSize="10" Foreground="{DynamicResource TemaTextoTenue}" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="6" Command="{Binding NavegarAConfiguracionCommand}" Background="Transparent" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" Padding="2,8" MinHeight="48" AutomationProperties.Name="{Binding Textos[nav.ajustes]}">
+                        <StackPanel Spacing="2" HorizontalAlignment="Center">
+                            <TextBlock Text="&#x2699;" FontSize="18" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding Textos[nav.ajustes]}" FontSize="10" Foreground="{DynamicResource TemaTextoTenue}" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
 
-                <!-- Configuración -->
-                <Button Grid.Column="3"
-                        Command="{Binding NavegarAConfiguracionCommand}"
-                        Background="Transparent"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Center"
-                        Padding="8,10">
-                    <StackPanel Spacing="4" HorizontalAlignment="Center">
-                        <TextBlock Text="&#x2699;" FontSize="20" HorizontalAlignment="Center" />
-                        <TextBlock Text="Config" FontSize="11" Foreground="#aaaaaa" HorizontalAlignment="Center" />
-                    </StackPanel>
-                </Button>
-            </Grid>
-        </Border>
+            <!-- Contenido principal con TabControl oculto (controlado por PestanaSeleccionada) -->
+            <TabControl SelectedIndex="{Binding PestanaSeleccionada}"
+                        TabStripPlacement="Top"
+                        Padding="0">
+                <TabControl.Styles>
+                    <Style Selector="TabItem">
+                        <Setter Property="IsVisible" Value="False" />
+                    </Style>
+                </TabControl.Styles>
 
-        <!-- Contenido principal con TabControl oculto (controlado por PestanaSeleccionada) -->
-        <TabControl SelectedIndex="{Binding PestanaSeleccionada}"
-                    TabStripPlacement="Top"
-                    Padding="0">
-            <!-- Ocultar las pestañas superiores del TabControl (la navegación está abajo) -->
-            <TabControl.Styles>
-                <Style Selector="TabItem">
-                    <Setter Property="IsVisible" Value="False" />
-                </Style>
-            </TabControl.Styles>
+                <TabItem>
+                    <vistas:PanelRadioMobile DataContext="{Binding Remotos.Radio}" />
+                </TabItem>
+                <TabItem>
+                    <vistas:PanelWaterfallMobile DataContext="{Binding Remotos.Waterfall}" />
+                </TabItem>
+                <TabItem>
+                    <vistas:PanelDecodificacionesMobile x:Name="Decodificaciones" DataContext="{Binding Remotos.Decodificaciones}" />
+                </TabItem>
+                <TabItem>
+                    <vistas:PanelLogbookMobile DataContext="{Binding PanelLogbook}" />
+                </TabItem>
+                <TabItem>
+                    <vistas:PanelMapaMobile DataContext="{Binding PanelMapa}" />
+                </TabItem>
+                <TabItem>
+                    <vistas:PanelPropagacionMobile DataContext="{Binding PanelPropagacion}" />
+                </TabItem>
+                <TabItem>
+                    <ScrollViewer>
+                        <StackPanel Margin="16" Spacing="16">
+                            <TextBlock Text="{Binding Textos[ajustes.titulo]}"
+                                       FontSize="22"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TemaTexto}" />
 
-            <TabItem>
-                <vistas:PanelLogbookMobile DataContext="{Binding PanelLogbook}" />
-            </TabItem>
-            <TabItem>
-                <vistas:PanelMapaMobile DataContext="{Binding PanelMapa}" />
-            </TabItem>
-            <TabItem>
-                <vistas:PanelPropagacionMobile DataContext="{Binding PanelPropagacion}" />
-            </TabItem>
-            <TabItem>
-                <!-- Panel de configuración placeholder -->
-                <ScrollViewer>
-                    <StackPanel Margin="16" Spacing="16">
-                        <TextBlock Text="Configuración"
-                                   FontSize="22"
-                                   FontWeight="Bold"
-                                   Foreground="White" />
-                        <Border Background="#16213e" CornerRadius="8" Padding="16">
-                            <StackPanel Spacing="8">
-                                <TextBlock Text="Indicativo:" Foreground="#aaaaaa" />
-                                <TextBox PlaceholderText="Ej: EA4FKR" />
-                                <TextBlock Text="Locator:" Foreground="#aaaaaa" Margin="0,8,0,0" />
-                                <TextBox PlaceholderText="Ej: IN80dl" />
-                                <TextBlock Text="Versión: 1.0.0 Mobile"
-                                           Foreground="#666666"
-                                           Margin="0,16,0,0" />
-                            </StackPanel>
-                        </Border>
-                    </StackPanel>
-                </ScrollViewer>
-            </TabItem>
-        </TabControl>
-    </DockPanel>
+                            <vistas:AjustesMobile DataContext="{Binding Remotos.Ajustes}" />
+
+                            <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="8" Padding="16">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="{Binding Textos[ajustes.tema]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                    <ComboBox ItemsSource="{Binding OpcionesTema}"
+                                              SelectedItem="{Binding OpcionTemaSeleccionada}"
+                                              AutomationProperties.Name="{Binding Textos[ajustes.tema]}"
+                                              MinHeight="48"
+                                              HorizontalAlignment="Stretch" />
+                                    <TextBlock Text="{Binding AyudaTema}"
+                                               Foreground="{DynamicResource TemaTextoTenue}"
+                                               FontSize="12" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding MensajeTema}"
+                                               Foreground="{DynamicResource TemaTextoTenue}"
+                                               FontSize="12" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+        </DockPanel>
+    </Grid>
 </UserControl>

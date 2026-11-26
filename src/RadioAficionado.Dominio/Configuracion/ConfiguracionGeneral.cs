@@ -32,4 +32,29 @@ public sealed class ConfiguracionGeneral
     /// Numero maximo de backups a retener. Los mas antiguos se eliminan automaticamente.
     /// </summary>
     public int MaxBackups { get; set; } = 10;
+
+    /// <summary>
+    /// Preferencia de tema de la interfaz: identificador de un tema del catalogo
+    /// (por ejemplo "azul-claro", "oscuro", "contraste-claro") o "automatico" (sigue al sistema).
+    /// Por defecto "azul-claro".
+    /// </summary>
+    public string Tema { get; set; } = "azul-claro";
+
+    /// <summary>
+    /// Si es true, el usuario eligio el tema de forma explicita. Con false, el sistema puede aplicar
+    /// un tema de contraste cuando pide mas contraste o colores forzados; una eleccion explicita manda siempre.
+    /// </summary>
+    public bool TemaElegidoPorUsuario { get; set; }
+
+    /// <summary>Tamano del texto de la interfaz, en porcentaje (100 a 200).</summary>
+    public int TamanoTexto { get; set; } = 100;
+
+    /// <summary>Densidad de la interfaz: "comoda" (por defecto) o "compacta".</summary>
+    public string Densidad { get; set; } = "comoda";
+
+    /// <summary>Movimiento: "sistema" (por defecto, respeta el sistema), "reducir" o "normal".</summary>
+    public string ReducirMovimiento { get; set; } = "sistema";
+
+    /// <summary>Si el usuario ya completo o salto el recorrido inicial.</summary>
+    public bool OnboardingCompletado { get; set; }
 }

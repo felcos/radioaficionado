@@ -40,4 +40,19 @@ public class ControlRemotoController : Controller
         _logger.LogInformation("Usuario {UsuarioId} accede al control remoto del rig.", usuarioId);
         return View();
     }
+
+    /// <summary>
+    /// Pantalla de configuracion de radio (remota): catalogo, perfiles y pruebas del radio de casa.
+    /// Los perfiles nuevos o editados quedan pendientes de aprobacion en el PC de casa; esta pantalla no puede aprobarlos.
+    /// </summary>
+    /// <returns>Vista de configuracion de radio.</returns>
+    public IActionResult Radio()
+    {
+        string? usuarioId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? string.Empty;
+        ViewData["UsuarioId"] = usuarioId;
+        ViewData["ServicioConectado"] = _registro.EstaConectado(usuarioId);
+
+        _logger.LogInformation("Usuario {UsuarioId} accede a la configuracion remota de radio.", usuarioId);
+        return View();
+    }
 }

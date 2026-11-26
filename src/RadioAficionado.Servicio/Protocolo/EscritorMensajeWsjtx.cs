@@ -11,21 +11,32 @@ public sealed class EscritorMensajeWsjtx
 {
     private readonly MemoryStream _stream;
     private readonly BinaryWriter _writer;
+    private readonly uint _esquema;
 
     /// <summary>
-    /// Crea un nuevo escritor de mensajes WSJT-X.
+    /// Crea un nuevo escritor de mensajes WSJT-X con el esquema por defecto.
     /// </summary>
     public EscritorMensajeWsjtx()
+        : this(ProtocoloWsjtx.SchemaVersion)
+    {
+    }
+
+    /// <summary>
+    /// Crea un nuevo escritor de mensajes WSJT-X con el esquema negociado.
+    /// </summary>
+    /// <param name="esquema">Numero de esquema de la cabecera (2 o 3).</param>
+    public EscritorMensajeWsjtx(uint esquema)
     {
         _stream = new MemoryStream();
         _writer = new BinaryWriter(_stream);
+        _esquema = Math.Clamp(esquema, ProtocoloWsjtx.EsquemaMinimo, ProtocoloWsjtx.EsquemaMaximo);
     }
 
     /// <summary>Escribe el header del mensaje (magic + schema + tipo).</summary>
     public void EscribirHeader(TipoMensajeWsjtx tipo)
     {
         EscribirUInt32(ProtocoloWsjtx.Magic);
-        EscribirUInt32(ProtocoloWsjtx.SchemaVersion);
+        EscribirUInt32(_esquema);
         EscribirUInt32((uint)tipo);
     }
 
@@ -106,6 +117,11 @@ public sealed class EscritorMensajeWsjtx
         // QTime: milliseconds since midnight como uint32
         // Timespec: 1 = UTC
 
+        if (valor.Kind == DateTimeKind.Local)
+        {
+            valor = valor.ToUniversalTime();
+        }
+
         long julianDay = CalcularDiaJuliano(valor);
         EscribirUInt64((ulong)julianDay);
 
@@ -127,9 +143,9 @@ public sealed class EscritorMensajeWsjtx
     // ================================================================
 
     /// <summary>Serializa un mensaje Heartbeat.</summary>
-    public static byte[] SerializarHeartbeat(MensajeHeartbeat heartbeat)
+    public static byte[] SerializarHeartbeat(MensajeHeartbeat heartbeat, uint esquema = ProtocoloWsjtx.SchemaVersion)
     {
-        EscritorMensajeWsjtx escritor = new();
+        EscritorMensajeWsjtx escritor = new(esquema);
         escritor.EscribirHeader(TipoMensajeWsjtx.Heartbeat);
         escritor.EscribirString(heartbeat.Id);
         escritor.EscribirUInt32(heartbeat.MaxSchemaVersion);
@@ -139,9 +155,9 @@ public sealed class EscritorMensajeWsjtx
     }
 
     /// <summary>Serializa un mensaje Status.</summary>
-    public static byte[] SerializarStatus(MensajeStatus status)
+    public static byte[] SerializarStatus(MensajeStatus status, uint esquema = ProtocoloWsjtx.SchemaVersion)
     {
-        EscritorMensajeWsjtx escritor = new();
+        EscritorMensajeWsjtx escritor = new(esquema);
         escritor.EscribirHeader(TipoMensajeWsjtx.Status);
         escritor.EscribirString(status.Id);
         escritor.EscribirUInt64(status.FrecuenciaDialHz);
@@ -164,13 +180,14 @@ public sealed class EscritorMensajeWsjtx
         escritor.EscribirUInt32(status.FrequencyTolerance);
         escritor.EscribirUInt32(status.TRPeriod);
         escritor.EscribirString(status.ConfigurationName);
+        escritor.EscribirString(status.TxMessage);
         return escritor.ObtenerBytes();
     }
 
     /// <summary>Serializa un mensaje Decode.</summary>
-    public static byte[] SerializarDecode(MensajeDecode decode)
+    public static byte[] SerializarDecode(MensajeDecode decode, uint esquema = ProtocoloWsjtx.SchemaVersion)
     {
-        EscritorMensajeWsjtx escritor = new();
+        EscritorMensajeWsjtx escritor = new(esquema);
         escritor.EscribirHeader(TipoMensajeWsjtx.Decode);
         escritor.EscribirString(decode.Id);
         escritor.EscribirBool(decode.New);
@@ -186,9 +203,9 @@ public sealed class EscritorMensajeWsjtx
     }
 
     /// <summary>Serializa un mensaje QSO Logged.</summary>
-    public static byte[] SerializarQsoLogged(MensajeQsoLogged qso)
+    public static byte[] SerializarQsoLogged(MensajeQsoLogged qso, uint esquema = ProtocoloWsjtx.SchemaVersion)
     {
-        EscritorMensajeWsjtx escritor = new();
+        EscritorMensajeWsjtx escritor = new(esquema);
         escritor.EscribirHeader(TipoMensajeWsjtx.QSOLogged);
         escritor.EscribirString(qso.Id);
         escritor.EscribirDateTime(qso.DateTimeOff);
@@ -205,16 +222,181 @@ public sealed class EscritorMensajeWsjtx
         escritor.EscribirString(qso.OperatorCall);
         escritor.EscribirString(qso.MyCall);
         escritor.EscribirString(qso.MyGrid);
+        escritor.EscribirString(qso.ExchangeSent);
+        escritor.EscribirString(qso.ExchangeReceived);
+        escritor.EscribirString(qso.PropagationMode);
         return escritor.ObtenerBytes();
     }
 
     /// <summary>Serializa un string ADIF como mensaje LoggedADIF.</summary>
-    public static byte[] SerializarAdif(string id, string adif)
+    public static byte[] SerializarAdif(string id, string adif, uint esquema = ProtocoloWsjtx.SchemaVersion)
     {
-        EscritorMensajeWsjtx escritor = new();
+        EscritorMensajeWsjtx escritor = new(esquema);
         escritor.EscribirHeader(TipoMensajeWsjtx.LoggedADIF);
         escritor.EscribirString(id);
         escritor.EscribirString(adif);
+        return escritor.ObtenerBytes();
+    }
+
+
+    /// <summary>Escribe un QColor de Qt 5 (spec quint8 + 5 quint16: alfa, rojo, verde, azul y relleno).</summary>
+    public void EscribirColor(ColorQt color)
+    {
+        EscribirByte(color.Valido ? (byte)1 : (byte)0);
+        EscribirUInt16(color.Valido ? (ushort)0xFFFF : (ushort)0);
+        EscribirUInt16(color.Valido ? (ushort)(color.Rojo * 257) : (ushort)0);
+        EscribirUInt16(color.Valido ? (ushort)(color.Verde * 257) : (ushort)0);
+        EscribirUInt16(color.Valido ? (ushort)(color.Azul * 257) : (ushort)0);
+        EscribirUInt16(0);
+    }
+
+    /// <summary>Escribe un uint16 big-endian.</summary>
+    public void EscribirUInt16(ushort valor)
+    {
+        _writer.Write((byte)(valor >> 8));
+        _writer.Write((byte)(valor & 0xFF));
+    }
+
+    /// <summary>Serializa un mensaje Clear.</summary>
+    public static byte[] SerializarClear(MensajeClear mensaje, uint esquema = ProtocoloWsjtx.SchemaVersion)
+    {
+        EscritorMensajeWsjtx escritor = new(esquema);
+        escritor.EscribirHeader(TipoMensajeWsjtx.Clear);
+        escritor.EscribirString(mensaje.Id);
+        escritor.EscribirByte(mensaje.Window);
+        return escritor.ObtenerBytes();
+    }
+    /// <summary>Serializa un mensaje Reply.</summary>
+    public static byte[] SerializarReply(MensajeReply mensaje, uint esquema = ProtocoloWsjtx.SchemaVersion)
+    {
+        EscritorMensajeWsjtx escritor = new(esquema);
+        escritor.EscribirHeader(TipoMensajeWsjtx.Reply);
+        escritor.EscribirString(mensaje.Id);
+        escritor.EscribirUInt32(mensaje.TimeMs);
+        escritor.EscribirInt32(mensaje.Snr);
+        escritor.EscribirDouble(mensaje.DeltaTime);
+        escritor.EscribirUInt32(mensaje.DeltaFrequency);
+        escritor.EscribirString(mensaje.Mode);
+        escritor.EscribirString(mensaje.Message);
+        escritor.EscribirBool(mensaje.LowConfidence);
+        escritor.EscribirByte(mensaje.Modifiers);
+        return escritor.ObtenerBytes();
+    }
+    /// <summary>Serializa un mensaje Close.</summary>
+    public static byte[] SerializarClose(MensajeClose mensaje, uint esquema = ProtocoloWsjtx.SchemaVersion)
+    {
+        EscritorMensajeWsjtx escritor = new(esquema);
+        escritor.EscribirHeader(TipoMensajeWsjtx.Close);
+        escritor.EscribirString(mensaje.Id);
+        return escritor.ObtenerBytes();
+    }
+    /// <summary>Serializa un mensaje Replay.</summary>
+    public static byte[] SerializarReplay(MensajeReplay mensaje, uint esquema = ProtocoloWsjtx.SchemaVersion)
+    {
+        EscritorMensajeWsjtx escritor = new(esquema);
+        escritor.EscribirHeader(TipoMensajeWsjtx.Replay);
+        escritor.EscribirString(mensaje.Id);
+        return escritor.ObtenerBytes();
+    }
+    /// <summary>Serializa un mensaje HaltTx.</summary>
+    public static byte[] SerializarHaltTx(MensajeHaltTx mensaje, uint esquema = ProtocoloWsjtx.SchemaVersion)
+    {
+        EscritorMensajeWsjtx escritor = new(esquema);
+        escritor.EscribirHeader(TipoMensajeWsjtx.HaltTx);
+        escritor.EscribirString(mensaje.Id);
+        escritor.EscribirBool(mensaje.AutoTxOnly);
+        return escritor.ObtenerBytes();
+    }
+    /// <summary>Serializa un mensaje FreeText.</summary>
+    public static byte[] SerializarFreeText(MensajeFreeText mensaje, uint esquema = ProtocoloWsjtx.SchemaVersion)
+    {
+        EscritorMensajeWsjtx escritor = new(esquema);
+        escritor.EscribirHeader(TipoMensajeWsjtx.FreeText);
+        escritor.EscribirString(mensaje.Id);
+        escritor.EscribirString(mensaje.Text);
+        escritor.EscribirBool(mensaje.Send);
+        return escritor.ObtenerBytes();
+    }
+    /// <summary>Serializa un mensaje WsprDecode.</summary>
+    public static byte[] SerializarWsprDecode(MensajeWsprDecode mensaje, uint esquema = ProtocoloWsjtx.SchemaVersion)
+    {
+        EscritorMensajeWsjtx escritor = new(esquema);
+        escritor.EscribirHeader(TipoMensajeWsjtx.WSPRDecode);
+        escritor.EscribirString(mensaje.Id);
+        escritor.EscribirBool(mensaje.New);
+        escritor.EscribirUInt32(mensaje.TimeMs);
+        escritor.EscribirInt32(mensaje.Snr);
+        escritor.EscribirDouble(mensaje.DeltaTime);
+        escritor.EscribirUInt64(mensaje.FrequencyHz);
+        escritor.EscribirInt32(mensaje.Drift);
+        escritor.EscribirString(mensaje.Callsign);
+        escritor.EscribirString(mensaje.Grid);
+        escritor.EscribirInt32(mensaje.PowerDbm);
+        escritor.EscribirBool(mensaje.OffAir);
+        return escritor.ObtenerBytes();
+    }
+    /// <summary>Serializa un mensaje Location.</summary>
+    public static byte[] SerializarLocation(MensajeLocation mensaje, uint esquema = ProtocoloWsjtx.SchemaVersion)
+    {
+        EscritorMensajeWsjtx escritor = new(esquema);
+        escritor.EscribirHeader(TipoMensajeWsjtx.Location);
+        escritor.EscribirString(mensaje.Id);
+        escritor.EscribirString(mensaje.Location);
+        return escritor.ObtenerBytes();
+    }
+    /// <summary>Serializa un mensaje SwitchConfiguration.</summary>
+    public static byte[] SerializarSwitchConfiguration(MensajeSwitchConfiguration mensaje, uint esquema = ProtocoloWsjtx.SchemaVersion)
+    {
+        EscritorMensajeWsjtx escritor = new(esquema);
+        escritor.EscribirHeader(TipoMensajeWsjtx.SwitchConfiguration);
+        escritor.EscribirString(mensaje.Id);
+        escritor.EscribirString(mensaje.ConfigurationName);
+        return escritor.ObtenerBytes();
+    }
+    /// <summary>Serializa un mensaje Configure.</summary>
+    public static byte[] SerializarConfigure(MensajeConfigure mensaje, uint esquema = ProtocoloWsjtx.SchemaVersion)
+    {
+        EscritorMensajeWsjtx escritor = new(esquema);
+        escritor.EscribirHeader(TipoMensajeWsjtx.Configure);
+        escritor.EscribirString(mensaje.Id);
+        escritor.EscribirString(mensaje.Mode);
+        escritor.EscribirUInt32(mensaje.FrequencyTolerance);
+        escritor.EscribirString(mensaje.SubMode);
+        escritor.EscribirBool(mensaje.FastMode);
+        escritor.EscribirUInt32(mensaje.TrPeriod);
+        escritor.EscribirUInt32(mensaje.RxDf);
+        escritor.EscribirString(mensaje.DxCall);
+        escritor.EscribirString(mensaje.DxGrid);
+        escritor.EscribirBool(mensaje.GenerateMessages);
+        return escritor.ObtenerBytes();
+    }
+    /// <summary>Serializa un mensaje AnnotationInfo.</summary>
+    public static byte[] SerializarAnnotationInfo(MensajeAnnotationInfo mensaje, uint esquema = ProtocoloWsjtx.SchemaVersion)
+    {
+        EscritorMensajeWsjtx escritor = new(esquema);
+        escritor.EscribirHeader(TipoMensajeWsjtx.AnnotationInfo);
+        escritor.EscribirString(mensaje.Id);
+        escritor.EscribirString(mensaje.DxCall);
+        escritor.EscribirBool(mensaje.SortOrderProvided);
+        escritor.EscribirUInt32(mensaje.SortOrder);
+        return escritor.ObtenerBytes();
+    }
+    /// <summary>Serializa un mensaje LoggedADIF a partir de su registro.</summary>
+    public static byte[] SerializarLoggedAdif(MensajeLoggedAdif mensaje, uint esquema = ProtocoloWsjtx.SchemaVersion)
+    {
+        return SerializarAdif(mensaje.Id, mensaje.Adif, esquema);
+    }
+
+    /// <summary>Serializa un mensaje HighlightCallsign.</summary>
+    public static byte[] SerializarHighlightCallsign(MensajeHighlightCallsign mensaje, uint esquema = ProtocoloWsjtx.SchemaVersion)
+    {
+        EscritorMensajeWsjtx escritor = new(esquema);
+        escritor.EscribirHeader(TipoMensajeWsjtx.HighlightCallsign);
+        escritor.EscribirString(mensaje.Id);
+        escritor.EscribirString(mensaje.Callsign);
+        escritor.EscribirColor(mensaje.Fondo);
+        escritor.EscribirColor(mensaje.Texto);
+        escritor.EscribirBool(mensaje.HighlightLast);
         return escritor.ObtenerBytes();
     }
 

@@ -1,0 +1,63 @@
+/* Pantalla local de la estacion compartida: solo tokens semanticos del tema (nada de colores sueltos). */
+.estl-estado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.5rem 0 1rem;
+}
+
+.estl-pastilla {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--ra-borde, currentColor);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* El estado nunca se indica solo con el color: cada pastilla lleva su simbolo. */
+.estl-ok::before {
+    content: "\2713\00a0";
+}
+
+.estl-aviso::before {
+    content: "\26A0\00a0";
+}
+
+.estl-error::before {
+    content: "\2716\00a0";
+}
+
+.estl-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.estl-lista {
+    list-style: none;
+    padding: 0;
+}
+
+.estl-lista li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--ra-borde, currentColor);
+}
+
+.estl-vacio {
+    padding: 0.75rem;
+    border: 1px dashed var(--ra-borde, currentColor);
+    border-radius: 6px;
+    opacity: 0.8;
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+    .estl-pastilla {
+        border-width: 2px;
+    }
+}

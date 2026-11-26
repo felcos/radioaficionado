@@ -4,6 +4,19 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
+
+  <!-- TemasAvalonia: fuentes que NO se compilan aqui (dependen de Avalonia); las enlazan Escritorio y Movil -->
+  <!-- Recursos web de temas: un unico origen compartido por Servicio y Web (sin duplicar ficheros) -->
+  <ItemGroup>
+    <Compile Remove="TemasAvalonia\**" />
+    <None Include="TemasAvalonia\**" />
+    <EmbeddedResource Include="Temas\Recursos\*" LogicalName="RadioAficionado.Compartido.Recursos.%(Filename)%(Extension)" />
+    <!-- Avisos de licencia de terceros (NOTICES.md de la raiz): se muestran en Acerca de -->
+    <EmbeddedResource Include="..\..\NOTICES.md" Condition="Exists('..\..\NOTICES.md')" LogicalName="RadioAficionado.Compartido.Recursos.NOTICES.md" />
+    <!-- Recursos web de idiomas (ra-i18n.js): mismo origen unico para Servicio y Web -->
+    <EmbeddedResource Include="Idiomas\Recursos\*" LogicalName="RadioAficionado.Compartido.RecursosIdiomas.%(Filename)%(Extension)" />
+  </ItemGroup>
 
 </Project>

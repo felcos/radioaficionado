@@ -78,7 +78,7 @@ public sealed class ClienteClubLog : IClienteClubLog
             if (!respuesta.IsSuccessStatusCode)
             {
                 _logger.LogWarning("Club Log respondió con código {Codigo}: {Cuerpo}", (int)respuesta.StatusCode, cuerpoRespuesta);
-                return new ResultadoSubida(false, 0, 0, $"Error HTTP {(int)respuesta.StatusCode}: {cuerpoRespuesta}", ServicioExterno.ClubLog);
+                return new ResultadoSubida(false, 0, 0, $"Error HTTP {(int)respuesta.StatusCode}: {cuerpoRespuesta}", ServicioExterno.ClubLog, EsFalloTransitorio: (int)respuesta.StatusCode >= 500 || (int)respuesta.StatusCode == 429);
             }
 
             ResultadoSubida resultado = ParsearRespuestaSubida(cuerpoRespuesta, (int)respuesta.StatusCode);
@@ -93,12 +93,12 @@ public sealed class ClienteClubLog : IClienteClubLog
         catch (HttpRequestException ex)
         {
             _logger.LogError(ex, "Error de conexión al subir ADIF a Club Log.");
-            return new ResultadoSubida(false, 0, 0, $"Error de conexión: {ex.Message}", ServicioExterno.ClubLog);
+            return new ResultadoSubida(false, 0, 0, $"Error de conexión: {ex.Message}", ServicioExterno.ClubLog, EsFalloTransitorio: true);
         }
         catch (TaskCanceledException ex) when (ex.InnerException is TimeoutException)
         {
             _logger.LogError(ex, "Timeout al subir ADIF a Club Log.");
-            return new ResultadoSubida(false, 0, 0, "La conexión con Club Log ha expirado.", ServicioExterno.ClubLog);
+            return new ResultadoSubida(false, 0, 0, "La conexión con Club Log ha expirado.", ServicioExterno.ClubLog, EsFalloTransitorio: true);
         }
     }
 

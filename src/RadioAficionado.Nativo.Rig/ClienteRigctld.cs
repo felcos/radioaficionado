@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Net.Sockets;
+using RadioAficionado.Dominio.ControlRig;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Dominio.ObjetosDeValor;
 
@@ -9,7 +10,7 @@ namespace RadioAficionado.Nativo.Rig;
 /// Cliente TCP para comunicarse con el demonio rigctld (Hamlib) y controlar equipos de radio.
 /// Implementa <see cref="IControlRig"/> con polling periódico del estado del radio.
 /// </summary>
-public sealed class ClienteRigctld : IControlRig
+public sealed class ClienteRigctld : IControlRig, IDiagnosticoCat
 {
     private readonly ConfiguracionRig _configuracion;
     private readonly SemaphoreSlim _semaforo = new(1, 1);
@@ -30,6 +31,9 @@ public sealed class ClienteRigctld : IControlRig
 
     /// <inheritdoc />
     public event EventHandler<EstadoRig>? EstadoCambiado;
+
+    /// <inheritdoc />
+    public event EventHandler<IntercambioCat>? IntercambioRealizado;
 
     /// <summary>
     /// Crea una nueva instancia del cliente rigctld con la configuración especificada.
@@ -304,14 +308,34 @@ public sealed class ClienteRigctld : IControlRig
 
             if (respuesta is null)
             {
+                NotificarIntercambio(comando, "(conexion cerrada)", true);
                 throw new IOException("La conexión con rigctld se cerró inesperadamente.");
             }
 
+            NotificarIntercambio(comando, respuesta, respuesta.StartsWith("RPRT -", StringComparison.Ordinal));
             return respuesta;
         }
         finally
         {
             _semaforo.Release();
+        }
+    }
+
+    private void NotificarIntercambio(string comando, string respuesta, bool esError)
+    {
+        EventHandler<IntercambioCat>? manejador = IntercambioRealizado;
+        if (manejador is null)
+        {
+            return;
+        }
+
+        try
+        {
+            manejador(this, new IntercambioCat(DateTimeOffset.UtcNow, "rigctld", comando, respuesta, esError));
+        }
+        catch (Exception)
+        {
+            // Un suscriptor defectuoso del diagnostico no debe romper el control del radio.
         }
     }
 
@@ -341,12 +365,14 @@ public sealed class ClienteRigctld : IControlRig
 
                 if (linea is null)
                 {
+                    NotificarIntercambio(comando, "(conexion cerrada)", true);
                     throw new IOException("La conexión con rigctld se cerró inesperadamente.");
                 }
 
                 lineas.Add(linea);
             }
 
+            NotificarIntercambio(comando, string.Join(" | ", lineas), false);
             return lineas;
         }
         finally

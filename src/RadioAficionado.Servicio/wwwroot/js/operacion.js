@@ -80,8 +80,11 @@ const Operacion = (function () {
 
         hubWaterfall.on('RecibirLineaEspectro', function (linea) {
             if (waterfall && linea.magnitudesDb) {
+                // Bajo consumo: se omiten fotogramas para respetar la tasa del perfil (PRP plataforma-accesibilidad).
+                if (window.RaAccesibilidad && !window.RaAccesibilidad.permitirFotograma('waterfall')) { return; }
                 const magnitudes = new Uint8Array(linea.magnitudesDb);
                 waterfall.agregarLinea(magnitudes, linea.resolucionHz, linea.frecuenciaMinHz);
+                if (window.RaAccesibilidad) { window.RaAccesibilidad.actualizarResumenEspectro(magnitudes, linea.resolucionHz, linea.frecuenciaMinHz); }
             }
         });
         hubWaterfall.start().catch(function (err) { console.error('HubWaterfall:', err); });
@@ -137,7 +140,10 @@ const Operacion = (function () {
             } else {
                 btnPtt.classList.remove('transmitiendo');
             }
+            // Accesibilidad: el estado de transmision no puede depender solo del color de la clase.
+            btnPtt.setAttribute('aria-pressed', estado.transmitiendo ? 'true' : 'false');
         }
+        if (window.RaAccesibilidad) { window.RaAccesibilidad.estadoTransmision(Boolean(estado.transmitiendo)); }
 
         // SWR y ALC (solo visibles durante transmision)
         const swrContenedor = document.getElementById('swr-contenedor');
@@ -201,6 +207,7 @@ const Operacion = (function () {
 
     function actualizarConexion(conectado, detalle) {
         conectadoAlRig = conectado;
+        if (window.RaAccesibilidad) { window.RaAccesibilidad.estadoConexion(conectado, detalle); }
         const indicador = document.getElementById('indicador-conexion');
         const texto = document.getElementById('texto-conexion');
         const btnConectar = document.getElementById('btn-conectar-rig');
@@ -225,8 +232,23 @@ const Operacion = (function () {
         const tbody = document.getElementById('tbody-decodificaciones');
         if (!tbody) { return; }
 
+        // Orden de limpiar las ventanas de decodificaciones (la envia el servidor cuando otra aplicacion lo pide por UDP).
+        if (mensaje.claseNecesidad === 'limpiar') {
+            tbody.innerHTML = '';
+            return;
+        }
+
+        // Accesibilidad: anuncio resumido para lector de pantalla y aviso por voz de llamadas y alertas DX.
+        if (window.RaAccesibilidad) { window.RaAccesibilidad.eventoDecodificacion(mensaje); }
+
         const tr = document.createElement('tr');
-        tr.style.color = mensaje.colorIndicativo;
+        if (mensaje.claseNecesidad) {
+            // Necesidad calculada contra el logbook: la clase CSS usa el tema y el icono repite el estado (no solo color).
+            tr.className = 'dec-nec-' + mensaje.claseNecesidad;
+            tr.title = mensaje.claseNecesidad.replace(/-/g, ' ');
+        } else if (mensaje.colorIndicativo) {
+            tr.style.color = mensaje.colorIndicativo;
+        }
 
         const hora = new Date(mensaje.marcaDeTiempo);
         const utc = hora.getUTCHours().toString().padStart(2, '0') + ':' +
@@ -485,7 +507,7 @@ const Operacion = (function () {
 
     function crearBackupManual() {
         const resultado = document.getElementById('backup-resultado');
-        if (resultado) { resultado.textContent = 'Creando backup...'; }
+        if (resultado) { resultado.textContent = RA.i18n.t('js.op.creandoBackup'); }
 
         fetch('/api/configuracion/backup', { method: 'POST' })
             .then(function (r) { return r.json(); })
@@ -493,7 +515,7 @@ const Operacion = (function () {
                 if (resultado) { resultado.textContent = data.mensaje; }
             })
             .catch(function (err) {
-                if (resultado) { resultado.textContent = 'Error: ' + err; }
+                if (resultado) { resultado.textContent = RA.i18n.t('js.op.errorGenerico', { error: err }); }
             });
     }
 
@@ -555,10 +577,10 @@ const Operacion = (function () {
         };
 
         const configEstado = document.getElementById('config-estado');
-        if (configEstado) { configEstado.textContent = 'Conectando...'; }
+        if (configEstado) { configEstado.textContent = RA.i18n.t('js.op.conectando'); }
 
         hubRig.invoke('ConectarRig', config).catch(function (err) {
-            if (configEstado) { configEstado.textContent = 'Error: ' + err; }
+            if (configEstado) { configEstado.textContent = RA.i18n.t('js.op.errorGenerico', { error: err }); }
         });
     }
 
@@ -587,6 +609,9 @@ const Operacion = (function () {
     // ================================================================
 
     function manejarAtajoTeclado(e) {
+        // Accesibilidad (PRP plataforma-accesibilidad): si existe el motor de atajos reasignables (accesibilidad.js), el decide. Este bloque
+        // queda como respaldo con los atajos de fabrica si ese script no se cargo.
+        if (window.RaAtajos && window.RaAtajos.activo()) { return; }
         // No capturar si esta en un input
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') { return; }
 
@@ -638,12 +663,12 @@ const Operacion = (function () {
         const rstRecibido = inputRptRcvd ? inputRptRcvd.value.trim() : '';
 
         if (!indicativo) {
-            mostrarNotificacion('El indicativo es obligatorio.', true);
+            mostrarNotificacion(RA.i18n.t('js.op.indicativoObligatorio'), true);
             return;
         }
 
         if (!rstEnviado || !rstRecibido) {
-            mostrarNotificacion('Los reportes RST enviado y recibido son obligatorios.', true);
+            mostrarNotificacion(RA.i18n.t('js.op.rstObligatorios'), true);
             return;
         }
 
@@ -670,37 +695,38 @@ const Operacion = (function () {
         })
         .then(function (resultado) {
             if (resultado.ok) {
-                mostrarNotificacion('QSO registrado con ' + indicativo, false);
+                mostrarNotificacion(RA.i18n.t('js.op.qsoRegistrado', { indicativo: indicativo }), false);
                 // Limpiar campos
                 if (inputDxCall) { inputDxCall.value = ''; }
                 if (inputGrid) { inputGrid.value = ''; }
                 if (inputRptSent) { inputRptSent.value = ''; }
                 if (inputRptRcvd) { inputRptRcvd.value = ''; }
             } else {
-                const mensaje = resultado.cuerpo.mensaje || 'Error al registrar el QSO.';
+                const mensaje = resultado.cuerpo.mensaje || RA.i18n.t('js.op.errorRegistrar');
                 mostrarNotificacion(mensaje, true);
             }
         })
         .catch(function (err) {
-            mostrarNotificacion('Error de red: ' + err.message, true);
+            mostrarNotificacion(RA.i18n.t('js.op.errorRed', { error: err.message }), true);
         });
     }
 
     function mostrarNotificacion(mensaje, esError) {
         const div = document.createElement('div');
-        div.textContent = mensaje;
+        // El estado no depende solo del color: se antepone un icono (tick o aspa).
+        div.textContent = (esError ? '✕ ' : '✓ ') + mensaje;
         div.style.position = 'fixed';
         div.style.top = '20px';
         div.style.right = '20px';
         div.style.padding = '12px 20px';
         div.style.borderRadius = '6px';
-        div.style.color = '#fff';
+        div.style.color = esError ? 'var(--tema-sobre-error)' : 'var(--tema-sobre-correcto)';
         div.style.fontSize = '14px';
         div.style.fontWeight = '500';
         div.style.zIndex = '9999';
-        div.style.boxShadow = '0 4px 12px rgba(0,0,0,0.3)';
+        div.style.boxShadow = '0 4px 12px color-mix(in srgb, var(--tema-texto) 30%, transparent)';
         div.style.transition = 'opacity 0.3s ease';
-        div.style.backgroundColor = esError ? '#dc3545' : '#28a745';
+        div.style.backgroundColor = esError ? 'var(--tema-error)' : 'var(--tema-correcto)';
 
         document.body.appendChild(div);
 

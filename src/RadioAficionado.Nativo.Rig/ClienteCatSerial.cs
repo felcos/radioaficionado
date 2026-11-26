@@ -1,4 +1,5 @@
 using System.IO.Ports;
+using RadioAficionado.Dominio.ControlRig;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Dominio.ObjetosDeValor;
 using RadioAficionado.Nativo.Rig.Cat;
@@ -10,7 +11,7 @@ namespace RadioAficionado.Nativo.Rig;
 /// Soporta protocolos Yaesu, Icom CI-V y Kenwood/Elecraft.
 /// Implementa <see cref="IControlRig"/> con polling periódico del estado del radio.
 /// </summary>
-public sealed class ClienteCatSerial : IControlRig
+public sealed class ClienteCatSerial : IControlRig, IDiagnosticoCat
 {
     private readonly ConfiguracionPuertoSerie _configuracion;
     private readonly SemaphoreSlim _semaforo = new(1, 1);
@@ -30,6 +31,9 @@ public sealed class ClienteCatSerial : IControlRig
 
     /// <inheritdoc />
     public event EventHandler<EstadoRig>? EstadoCambiado;
+
+    /// <inheritdoc />
+    public event EventHandler<IntercambioCat>? IntercambioRealizado;
 
     /// <summary>
     /// Crea una nueva instancia del cliente CAT serial con la configuración especificada.
@@ -57,6 +61,41 @@ public sealed class ClienteCatSerial : IControlRig
         return SerialPort.GetPortNames();
     }
 
+    /// <summary>
+    /// Crea el puerto serie con los ajustes indicados, sin abrirlo.
+    /// </summary>
+    /// <param name="configuracion">Ajustes del puerto.</param>
+    /// <returns>El puerto configurado.</returns>
+    /// <remarks>
+    /// Con control de flujo por RTS (CTS/RTS) .NET no permite fijar <c>RtsEnable</c> (lanza <see cref="InvalidOperationException"/>):
+    /// la linea la gobierna el propio control de flujo, asi que en ese caso solo se fija DTR.
+    /// </remarks>
+    public static SerialPort CrearPuertoSerie(ConfiguracionPuertoSerie configuracion)
+    {
+        ArgumentNullException.ThrowIfNull(configuracion);
+
+        SerialPort puerto = new()
+        {
+            PortName = configuracion.PuertoSerie,
+            BaudRate = configuracion.VelocidadBaudios,
+            DataBits = configuracion.BitsDeDatos,
+            Parity = configuracion.Paridad,
+            StopBits = configuracion.BitsDeParada,
+            DtrEnable = configuracion.DtrEnable,
+            ReadTimeout = configuracion.TimeoutLecturaMs,
+            WriteTimeout = configuracion.TimeoutEscrituraMs
+        };
+
+        bool flujoPorRts = configuracion.ControlFlujo is Handshake.RequestToSend or Handshake.RequestToSendXOnXOff;
+        if (!flujoPorRts)
+        {
+            puerto.RtsEnable = configuracion.RtsEnable;
+        }
+
+        puerto.Handshake = configuracion.ControlFlujo;
+        return puerto;
+    }
+
     /// <inheritdoc />
     /// <remarks>
     /// Los parámetros host y puerto se ignoran en esta implementación.
@@ -71,18 +110,7 @@ public sealed class ClienteCatSerial : IControlRig
 
         await DesconectarAsync(ct).ConfigureAwait(false);
 
-        _puertoSerie = new SerialPort
-        {
-            PortName = _configuracion.PuertoSerie,
-            BaudRate = _configuracion.VelocidadBaudios,
-            DataBits = _configuracion.BitsDeDatos,
-            Parity = _configuracion.Paridad,
-            StopBits = _configuracion.BitsDeParada,
-            RtsEnable = _configuracion.RtsEnable,
-            DtrEnable = _configuracion.DtrEnable,
-            ReadTimeout = _configuracion.TimeoutLecturaMs,
-            WriteTimeout = _configuracion.TimeoutEscrituraMs
-        };
+        _puertoSerie = CrearPuertoSerie(_configuracion);
 
         await Task.Run(() => _puertoSerie.Open(), ct).ConfigureAwait(false);
 
@@ -93,10 +121,17 @@ public sealed class ClienteCatSerial : IControlRig
             _protocolo = await AutoDetectarProtocoloAsync(ct).ConfigureAwait(false);
         }
 
-        if (_protocolo is not null)
+        if (_protocolo is null)
         {
-            ModeloRadio = $"{_protocolo.NombreFabricante} (CAT Serial)";
+            // Antes (log del 2026-04-11) la conexion "terminaba bien" con el puerto abierto pero sin protocolo:
+            // EstaConectado era true, ObtenerEstadoAsync fallaba con un mensaje engañoso y el polling se cerraba en silencio.
+            string puertoFallido = _configuracion.PuertoSerie;
+            await DesconectarAsync(ct).ConfigureAwait(false);
+            throw new InvalidOperationException(
+                $"No se detecto ningun radio CAT en {puertoFallido}. Compruebe el puerto, la velocidad y el modelo.");
         }
+
+        ModeloRadio = $"{_protocolo.NombreFabricante} (CAT Serial)";
 
         _ctsPolling = new CancellationTokenSource();
         _tareaPolling = EjecutarPollingAsync(_ctsPolling.Token);
@@ -289,6 +324,24 @@ public sealed class ClienteCatSerial : IControlRig
         }
     }
 
+    private void NotificarIntercambio(byte[] comando, string respuesta, bool esError)
+    {
+        EventHandler<IntercambioCat>? manejador = IntercambioRealizado;
+        if (manejador is null)
+        {
+            return;
+        }
+
+        try
+        {
+            manejador(this, new IntercambioCat(DateTimeOffset.UtcNow, "CAT", Convert.ToHexString(comando), respuesta, esError));
+        }
+        catch (Exception)
+        {
+            // Un suscriptor defectuoso del diagnostico no debe romper el control del radio.
+        }
+    }
+
     /// <summary>
     /// Envía un comando y lee la respuesta del tamaño esperado, protegido por semáforo.
     /// </summary>
@@ -328,6 +381,7 @@ public sealed class ClienteCatSerial : IControlRig
 
                 if (leidos == 0)
                 {
+                    NotificarIntercambio(comando, $"(sin respuesta: {bytesLeidos} de {tamanoRespuesta} bytes)", true);
                     throw new TimeoutException(
                         $"Timeout leyendo respuesta del radio: se esperaban {tamanoRespuesta} bytes, se recibieron {bytesLeidos}.");
                 }
@@ -335,6 +389,7 @@ public sealed class ClienteCatSerial : IControlRig
                 bytesLeidos += leidos;
             }
 
+            NotificarIntercambio(comando, Convert.ToHexString(buffer), false);
             return buffer;
         }
         finally
@@ -389,39 +444,10 @@ public sealed class ClienteCatSerial : IControlRig
     /// </summary>
     /// <param name="ct">Token de cancelación.</param>
     /// <returns>El protocolo detectado, o null si no se pudo detectar.</returns>
-    private async Task<IProtocoloCat?> AutoDetectarProtocoloAsync(CancellationToken ct)
+    private Task<IProtocoloCat?> AutoDetectarProtocoloAsync(CancellationToken ct)
     {
-        IProtocoloCat[] protocolosAProbrar = new IProtocoloCat[]
-        {
-            new ProtocoloYaesu(),
-            new ProtocoloKenwood(),
-            new ProtocoloIcom(0x94) // IC-7300 como default
-        };
-
-        foreach (IProtocoloCat protocolo in protocolosAProbrar)
-        {
-            try
-            {
-                byte[] comando = protocolo.ComandoLeerFrecuencia();
-                byte[] respuesta = await EnviarYLeerAsync(comando, protocolo.TamanoRespuestaFrecuencia, ct).ConfigureAwait(false);
-                long frecuencia = protocolo.ParsearFrecuencia(respuesta);
-
-                if (frecuencia > 0)
-                {
-                    return protocolo;
-                }
-            }
-            catch (TimeoutException)
-            {
-                // Este protocolo no respondió, probar el siguiente.
-            }
-            catch (InvalidOperationException)
-            {
-                // Respuesta inválida para este protocolo, probar el siguiente.
-            }
-        }
-
-        return null;
+        // La logica vive en DetectorProtocoloCat (misma de antes) para poder probarla sin puerto serie.
+        return DetectorProtocoloCat.DetectarAsync(EnviarYLeerAsync, ct);
     }
 
     /// <summary>

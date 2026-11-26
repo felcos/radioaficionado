@@ -1,0 +1,258 @@
+/* RadioAficionado - Calidad de decodificadores.
+   Todos los colores salen de los tokens del tema (--tema-*). El estado nunca depende solo del color:
+   cada estado lleva texto y borde, y las series de las graficas se distinguen tambien por el trazo. */
+
+.panel-calidad {
+    color: var(--tema-texto);
+}
+
+.cal-ayuda {
+    margin-bottom: 8px;
+    color: var(--tema-texto-tenue);
+}
+
+.cal-ayuda summary {
+    cursor: pointer;
+    color: var(--tema-texto);
+}
+
+.cal-mensaje {
+    display: block;
+    margin: 6px 0;
+    padding: 6px 10px;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 4px;
+    background: var(--tema-fondo-elevado);
+}
+
+.cal-mensaje[data-tipo="error"] {
+    border-color: var(--tema-error);
+    border-left-width: 4px;
+}
+
+.cal-mensaje[data-tipo="ok"] {
+    border-color: var(--tema-correcto);
+    border-left-width: 4px;
+}
+
+.cal-seccion {
+    margin: 14px 0;
+    padding: 10px 12px;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 6px;
+    background: var(--tema-fondo-elevado);
+}
+
+.cal-seccion h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+}
+
+.cal-nota {
+    margin: 4px 0;
+    color: var(--tema-texto-tenue);
+    font-size: 0.9rem;
+}
+
+.cal-formulario {
+    display: grid;
+    grid-template-columns: minmax(180px, 280px) minmax(160px, 1fr);
+    gap: 6px 12px;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.cal-formulario label {
+    color: var(--tema-texto);
+}
+
+.cal-formulario .cal-casilla,
+.cal-formulario .cal-botones,
+.cal-formulario > p,
+.cal-formulario > button {
+    grid-column: 1 / -1;
+}
+
+.cal-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.cal-lista {
+    margin: 4px 0 8px;
+    padding-left: 0;
+    list-style: none;
+}
+
+.cal-lista li {
+    margin: 3px 0;
+    padding: 4px 8px;
+    border: 1px solid var(--tema-aviso);
+    border-left-width: 4px;
+    border-radius: 4px;
+    background: var(--tema-fondo);
+    color: var(--tema-texto);
+}
+
+.cal-lista li::before {
+    content: "\2139\FE0F  ";
+}
+
+.cal-tabla-contenedor {
+    overflow-x: auto;
+}
+
+.cal-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0;
+    color: var(--tema-texto);
+}
+
+.cal-tabla caption {
+    text-align: left;
+    font-weight: 600;
+    padding: 2px 0;
+}
+
+.cal-tabla th,
+.cal-tabla td {
+    border: 1px solid var(--tema-borde-suave);
+    padding: 3px 8px;
+    text-align: left;
+}
+
+.cal-tabla th {
+    background: var(--tema-fondo-hundido);
+}
+
+.cal-tabla .n {
+    text-align: right;
+}
+
+.cal-tabla tr:focus-within,
+.cal-tabla tr:hover {
+    background: var(--tema-fondo-hover);
+}
+
+.cal-estado {
+    display: inline-block;
+    padding: 0 6px;
+    border: 1px solid var(--tema-borde);
+    border-radius: 10px;
+    font-size: 0.85rem;
+}
+
+.cal-estado[data-estado="medido"]::before {
+    content: "\2713 ";
+}
+
+.cal-estado[data-estado="no_disponible"]::before,
+.cal-estado[data-estado="solo_simbolos"]::before,
+.cal-estado[data-estado="sin_referencia"]::before {
+    content: "\26A0 ";
+}
+
+.cal-estado[data-estado="no_disponible"],
+.cal-estado[data-estado="solo_simbolos"],
+.cal-estado[data-estado="sin_referencia"] {
+    border-color: var(--tema-aviso);
+}
+
+.cal-zona {
+    margin: 8px 0;
+    padding: 18px;
+    border: 2px dashed var(--tema-borde);
+    border-radius: 6px;
+    text-align: center;
+    color: var(--tema-texto-tenue);
+    cursor: pointer;
+}
+
+.cal-zona:focus,
+.cal-zona[data-sobre="1"] {
+    outline: 2px solid var(--tema-acento);
+    border-color: var(--tema-acento);
+    color: var(--tema-texto);
+}
+
+#cal-progreso {
+    width: 100%;
+    margin: 6px 0;
+}
+
+.cal-grafica {
+    max-width: 100%;
+    height: auto;
+    background: var(--tema-fondo);
+    border: 1px solid var(--tema-borde-suave);
+}
+
+.cal-grafica .eje {
+    stroke: var(--tema-borde);
+}
+
+.cal-grafica text {
+    fill: var(--tema-texto);
+    font-size: 11px;
+}
+
+.cal-grafica .serie {
+    fill: none;
+    stroke-width: 2;
+}
+
+.cal-grafica .serie-1 { stroke: var(--tema-dato-1); }
+.cal-grafica .serie-2 { stroke: var(--tema-dato-2); stroke-dasharray: 6 3; }
+.cal-grafica .serie-3 { stroke: var(--tema-dato-3); stroke-dasharray: 2 3; }
+.cal-grafica .serie-4 { stroke: var(--tema-dato-4); stroke-dasharray: 8 3 2 3; }
+
+.cal-grafica .leyenda-1 { fill: var(--tema-dato-1); }
+.cal-grafica .leyenda-2 { fill: var(--tema-dato-2); }
+.cal-grafica .leyenda-3 { fill: var(--tema-dato-3); }
+.cal-grafica .leyenda-4 { fill: var(--tema-dato-4); }
+
+.cal-espectro {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: 120px;
+    background: var(--tema-fondo);
+    border: 1px solid var(--tema-borde-suave);
+}
+
+.cal-espectro polyline {
+    fill: none;
+    stroke: var(--tema-dato-1);
+    stroke-width: 1.5;
+}
+
+.cal-detalle-linea {
+    margin: 2px 0;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.85rem;
+}
+
+.cal-detalle-linea[data-tipo="perdido"]::before {
+    content: "\2716 ";
+    color: var(--tema-error);
+}
+
+.cal-detalle-linea[data-tipo="extra"]::before {
+    content: "\2795 ";
+    color: var(--tema-aviso);
+}
+
+@media (max-width: 640px) {
+    .cal-formulario {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cal-zona {
+        transition: none;
+    }
+}

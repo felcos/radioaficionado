@@ -1,0 +1,60 @@
+@using RadioAficionado.Dominio.Confirmaciones
+@using RadioAficionado.Web.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RecursoConfirmacionesWeb> LConf
+@model IReadOnlyList<RegistroConfirmacion>
+
+<div class="card bg-ra-tarjeta border-ra-borde" id="confirmaciones-contacto">
+    <div class="card-header bg-transparent border-ra-borde">
+        <h2 class="h5 text-ra-acento mb-0">@LConf["Conf_Titulo"]</h2>
+    </div>
+    <div class="card-body">
+        <p class="text-ra-suave small">@LConf["Conf_Ayuda"]</p>
+        @if (Model.Count == 0)
+        {
+            <p class="mb-0 text-ra-suave" role="status">@LConf["Conf_Vacio"]</p>
+        }
+        else
+        {
+            <table class="table table-sm mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">@LConf["Conf_Servicio"]</th>
+                        <th scope="col">@LConf["Conf_Estado"]</th>
+                        <th scope="col">@LConf["Conf_Fecha"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (RegistroConfirmacion r in Model)
+                    {
+                        string clase = r.Estado switch
+                        {
+                            EstadoConfirmacion.Confirmado => "bg-success",
+                            EstadoConfirmacion.Enviado => "bg-info text-dark",
+                            EstadoConfirmacion.Rechazado => "bg-danger",
+                            _ => "bg-secondary"
+                        };
+                        string simbolo = r.Estado switch
+                        {
+                            EstadoConfirmacion.Confirmado => "✔",
+                            EstadoConfirmacion.Enviado => "➜",
+                            EstadoConfirmacion.Rechazado => "✖",
+                            _ => "○"
+                        };
+                        DateTimeOffset? fecha = r.Estado == EstadoConfirmacion.Confirmado ? r.FechaConfirmacion : r.FechaEnvio;
+                        <tr>
+                            <td>@LConf["Conf_Servicio_" + r.Servicio]</td>
+                            <td>
+                                <span class="badge @clase"><span aria-hidden="true">@simbolo</span> @LConf["Conf_Estado_" + r.Estado]</span>
+                                @if (r.Estado == EstadoConfirmacion.Rechazado && !string.IsNullOrWhiteSpace(r.Motivo))
+                                {
+                                    <div class="small text-ra-suave">@LConf["Conf_Motivo", r.Motivo]</div>
+                                }
+                            </td>
+                            <td>@(fecha.HasValue ? fecha.Value.ToString("g", System.Globalization.CultureInfo.CurrentCulture) : string.Empty)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

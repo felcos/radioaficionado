@@ -1,5 +1,7 @@
 using Microsoft.Extensions.Logging;
+using RadioAficionado.Dominio.Correo;
 using RadioAficionado.Dominio.Interfaces;
+using RadioAficionado.Dominio.Plataforma;
 
 namespace RadioAficionado.Infraestructura.Backup;
 
@@ -9,18 +11,24 @@ namespace RadioAficionado.Infraestructura.Backup;
 /// Ruta: %APPDATA%/RadioAficionado/backups/ (Windows)
 ///       ~/.config/RadioAficionado/backups/ (Linux/Mac)
 /// </summary>
-public sealed class ServicioBackup : IServicioBackup
+public sealed partial class ServicioBackup : IServicioBackup, IRestauradorBackup
 {
     private readonly string _carpetaBackups;
     private readonly string _carpetaDatos;
     private readonly ILogger<ServicioBackup> _logger;
+    private readonly IReadOnlyList<IFuenteBackup> _fuentes;
+    private readonly IRegistroAuditoriaConfig? _auditoria;
 
     /// <summary>
     /// Crea una nueva instancia del servicio de backup.
     /// </summary>
     /// <param name="logger">Logger para registrar operaciones.</param>
-    public ServicioBackup(ILogger<ServicioBackup> logger)
+    /// <param name="fuentes">Fuentes adicionales opt-in para la copia (por ejemplo el buzon de correo de radio).</param>
+    /// <param name="auditoria">Registro de cambios de configuracion (opcional).</param>
+    public ServicioBackup(ILogger<ServicioBackup> logger, IEnumerable<IFuenteBackup>? fuentes = null, IRegistroAuditoriaConfig? auditoria = null)
     {
+        _auditoria = auditoria;
+        _fuentes = fuentes?.ToList() ?? [];
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
         string carpetaApp = Path.Combine(
@@ -36,8 +44,12 @@ public sealed class ServicioBackup : IServicioBackup
     /// <param name="carpetaDatos">Carpeta donde estan los archivos originales.</param>
     /// <param name="carpetaBackups">Carpeta destino de los backups.</param>
     /// <param name="logger">Logger.</param>
-    public ServicioBackup(string carpetaDatos, string carpetaBackups, ILogger<ServicioBackup> logger)
+    /// <param name="fuentes">Fuentes adicionales opt-in para la copia.</param>
+    /// <param name="auditoria">Registro de cambios de configuracion (opcional).</param>
+    public ServicioBackup(string carpetaDatos, string carpetaBackups, ILogger<ServicioBackup> logger, IEnumerable<IFuenteBackup>? fuentes = null, IRegistroAuditoriaConfig? auditoria = null)
     {
+        _auditoria = auditoria;
+        _fuentes = fuentes?.ToList() ?? [];
         if (string.IsNullOrWhiteSpace(carpetaDatos))
         {
             throw new ArgumentException("La carpeta de datos no puede ser nula ni vacia.", nameof(carpetaDatos));
@@ -92,6 +104,29 @@ public sealed class ServicioBackup : IServicioBackup
                 }
             }
 
+            // Fuentes adicionales opt-in (por ejemplo el buzon de correo de radio): una que falle no tumba la copia principal.
+            List<string> avisosFuentes = [];
+            foreach (IFuenteBackup fuente in _fuentes)
+            {
+                ct.ThrowIfCancellationRequested();
+                try
+                {
+                    if (!fuente.Habilitada())
+                    {
+                        continue;
+                    }
+
+                    (int ficheros, IReadOnlyList<string> avisos) = await fuente.CopiarAsync(Path.Combine(carpetaDestino, fuente.Nombre), ct).ConfigureAwait(false);
+                    archivosCopiados += ficheros;
+                    avisosFuentes.AddRange(avisos);
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    _logger.LogWarning(ex, "La fuente de copia {Fuente} fallo y se omite.", fuente.Nombre);
+                    avisosFuentes.Add(fuente.Nombre + ": error");
+                }
+            }
+
             if (archivosCopiados == 0)
             {
                 _logger.LogWarning("No se encontraron archivos para backup en {Carpeta}.", _carpetaDatos);
@@ -100,8 +135,9 @@ public sealed class ServicioBackup : IServicioBackup
                 return new ResultadoBackup(false, string.Empty, "No se encontraron archivos para respaldar.");
             }
 
+            EscribirManifiestoCopia(carpetaDestino);
             _logger.LogInformation("Backup creado exitosamente en {Carpeta} ({Archivos} archivos).", carpetaDestino, archivosCopiados);
-            return new ResultadoBackup(true, carpetaDestino, $"Backup creado: {archivosCopiados} archivo(s) respaldados.");
+            return new ResultadoBackup(true, carpetaDestino, $"Backup creado: {archivosCopiados} archivo(s) respaldados." + (avisosFuentes.Count > 0 ? " [" + string.Join(", ", avisosFuentes) + "]" : string.Empty));
         }
         catch (OperationCanceledException)
         {

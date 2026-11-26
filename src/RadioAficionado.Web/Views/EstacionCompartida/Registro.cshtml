@@ -1,0 +1,48 @@
+@model RegistroVm
+@using RadioAficionado.Dominio.Estaciones
+@{
+    ViewData["Title"] = L["Est_Registro_Titulo"].Value;
+    string Nombre(string? usuario) => usuario is null ? L["Est_Registro_Anonimo"].Value : Model.Indicativos.TryGetValue(usuario, out string? ind) && !string.IsNullOrWhiteSpace(ind) ? ind : usuario;
+    string Radio(EntradaRegistroEstacion r)
+    {
+        string frecuencia = r.FrecuenciaHz is null ? string.Empty : (r.FrecuenciaHz.Value / 1000.0).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " kHz";
+        string potencia = r.PotenciaW is null ? string.Empty : r.PotenciaW.Value.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + " W";
+        return string.Join(" ", new[] { r.Banda, r.Modo, frecuencia, potencia }.Where(x => !string.IsNullOrWhiteSpace(x)));
+    }
+}
+<link rel="stylesheet" href="~/css/estacionCompartida.css" asp-append-version="true" />
+<div class="container est-panel">
+    <h1 class="h3 text-ra-acento mb-3">@L["Est_Registro_Titulo"]</h1>
+    <p class="text-ra-suave">@(Model.EsPropietario ? L["Est_Registro_IntroPropietario"] : L["Est_Registro_IntroMiembro"])</p>
+    <a class="btn btn-outline-secondary btn-sm mb-3" asp-action="ExportarRegistro" asp-route-propietarioId="@Model.PropietarioId">@L["Est_Registro_ExportarCsv"]</a>
+    @if (Model.Entradas.Count == 0)
+    {
+        <div class="est-vacio" role="status">@L["Est_Registro_Vacio"]</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm table-dark est-tabla-registro">
+                <thead>
+                    <tr>
+                        <th>@L["Est_Registro_ColFecha"]</th>
+                        <th>@L["Est_Registro_ColPersona"]</th>
+                        <th>@L["Est_Registro_ColEvento"]</th>
+                        <th>@L["Est_Registro_ColRadio"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (EntradaRegistroEstacion r in Model.Entradas)
+                    {
+                        <tr>
+                            <td class="text-nowrap">@r.Fecha.UtcDateTime.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                            <td>@Nombre(r.UsuarioId)</td>
+                            <td>@TextosEstacion.Evento(L, r.Tipo)</td>
+                            <td class="small">@Radio(r)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

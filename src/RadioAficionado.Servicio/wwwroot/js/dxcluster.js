@@ -153,12 +153,12 @@ const DxCluster = (function () {
                 tr.style.color = spot.colorIndicativo;
             }
             tr.innerHTML =
-                '<td>' + (spot.hora || '') + '</td>' +
-                '<td><strong>' + (spot.indicativoDx || '') + '</strong></td>' +
-                '<td>' + (spot.frecuencia || '') + '</td>' +
-                '<td>' + (spot.indicativoSpotter || '') + '</td>' +
-                '<td>' + (spot.comentario || '') + '</td>' +
-                '<td>' + (spot.dxcc || '') + '</td>';
+                '<td>' + escaparTexto(spot.hora) + '</td>' +
+                '<td><strong>' + escaparTexto(spot.indicativoDx) + '</strong></td>' +
+                '<td>' + escaparTexto(spot.frecuencia) + '</td>' +
+                '<td>' + escaparTexto(spot.indicativoSpotter) + '</td>' +
+                '<td>' + escaparTexto(spot.comentario) + '</td>' +
+                '<td>' + escaparTexto(spot.dxcc) + '</td>';
 
             // Click para sintonizar
             tr.style.cursor = 'pointer';
@@ -193,6 +193,13 @@ const DxCluster = (function () {
         }
     }
 
+    /** Escapa texto externo antes de insertarlo como HTML (anti-XSS, auditoria C1). */
+    function escaparTexto(valor) {
+        return String(valor === null || valor === undefined ? '' : valor)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
     function mostrarAlerta(nombreRegla, mensaje, dx, frecuenciaHz, conSonido) {
         // Crear toast de alerta
         const contenedor = document.getElementById('dxcluster-alertas') || crearContenedorAlertas();
@@ -201,10 +208,10 @@ const DxCluster = (function () {
         toast.innerHTML =
             '<div class="dxcluster-alerta-titulo">' +
             '<span class="dxcluster-alerta-icono">&#9888;</span> ' +
-            '<strong>' + nombreRegla + '</strong>' +
+            '<strong>' + escaparTexto(nombreRegla) + '</strong>' +
             '<button class="dxcluster-alerta-cerrar" title="Cerrar">&times;</button>' +
             '</div>' +
-            '<div class="dxcluster-alerta-mensaje">' + mensaje + '</div>';
+            '<div class="dxcluster-alerta-mensaje">' + escaparTexto(mensaje) + '</div>';
 
         toast.querySelector('.dxcluster-alerta-cerrar').addEventListener('click', function () {
             toast.remove();

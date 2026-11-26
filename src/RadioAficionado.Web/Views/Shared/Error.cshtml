@@ -1,16 +1,16 @@
 @model ErrorViewModel
 @{
-    ViewData["Title"] = "Error";
+    ViewData["Title"] = L["Shared_Error_Error"].Value;
 }
 
 <div class="text-center py-5">
-    <h1 class="text-danger">Error</h1>
-    <h2 class="text-ra-suave">Ocurrió un error al procesar tu solicitud.</h2>
+    <h1 class="text-danger">@L["Shared_Error_Error"]</h1>
+    <h2 class="text-ra-suave">@L["Shared_Error_OcurrioUnErrorAlProcesar"]</h2>
 
     @if (Model.ShowRequestId)
     {
         <p class="mt-3">
-            <strong>ID de solicitud:</strong> <code>@Model.RequestId</code>
+            <strong>@L["Shared_Error_IdDeSolicitud"]</strong> <code>@Model.RequestId</code>
         </p>
     }
 </div>

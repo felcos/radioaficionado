@@ -1,19 +1,20 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:txt="using:RadioAficionado.Escritorio.ViewModels"
              xmlns:vm="using:RadioAficionado.Escritorio.ViewModels"
              xmlns:contests="using:RadioAficionado.Dominio.Contests"
              x:Class="RadioAficionado.Escritorio.Vistas.PanelContest"
              x:DataType="vm:PanelContestViewModel">
 
-    <Border Background="#16213e" CornerRadius="4" Padding="8">
+    <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="4" Padding="8">
         <DockPanel>
             <!-- Barra superior: selector de contest y botones -->
-            <Border DockPanel.Dock="Top" Background="#0f3460" CornerRadius="4" Padding="8" Margin="0,0,0,6">
+            <Border DockPanel.Dock="Top" Background="{DynamicResource TemaFondoHundido}" CornerRadius="4" Padding="8" Margin="0,0,0,6">
                 <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
-                    <TextBlock Grid.Column="0" Text="Contest:" Foreground="#aaaaaa"
+                    <TextBlock Grid.Column="0" Text="{Binding [Esc_Contest], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}"
                                VerticalAlignment="Center" Margin="0,0,8,0" />
 
-                    <ComboBox Grid.Column="1"
+                    <ComboBox AutomationProperties.Name="{Binding [Esc_Acc_Contest], Source={x:Static txt:TextosEscritorio.Instancia}}" Grid.Column="1"
                               ItemsSource="{Binding ContestsDisponibles}"
                               SelectedItem="{Binding ContestSeleccionado}"
                               MinWidth="300"
@@ -26,30 +27,30 @@
                     </ComboBox>
 
                     <Button Grid.Column="2"
-                            Content="Iniciar"
+                            Content="{Binding [Esc_Iniciar], Source={x:Static txt:TextosEscritorio.Instancia}}"
                             Command="{Binding IniciarContestCommand}"
-                            Background="#27ae60"
-                            Foreground="White"
+                            Background="{DynamicResource TemaCorrecto}"
+                            Foreground="{DynamicResource TemaSobreCorrecto}"
                             FontWeight="Bold"
                             Padding="16,6"
                             Margin="8,0,0,0"
                             VerticalAlignment="Center" />
 
                     <Button Grid.Column="3"
-                            Content="Finalizar"
+                            Content="{Binding [Esc_Finalizar], Source={x:Static txt:TextosEscritorio.Instancia}}"
                             Command="{Binding FinalizarContestCommand}"
-                            Background="#e94560"
-                            Foreground="White"
+                            Background="{DynamicResource TemaAcento}"
+                            Foreground="{DynamicResource TemaSobreAcento}"
                             FontWeight="Bold"
                             Padding="16,6"
                             Margin="8,0,0,0"
                             VerticalAlignment="Center" />
 
                     <Button Grid.Column="4"
-                            Content="Exportar Cabrillo"
+                            Content="{Binding [Esc_ExportarCabrillo], Source={x:Static txt:TextosEscritorio.Instancia}}"
                             Command="{Binding ExportarCabrilloCommand}"
-                            Background="#533483"
-                            Foreground="White"
+                            Background="{DynamicResource TemaAcentoHover}"
+                            Foreground="{DynamicResource TemaSobreAcento}"
                             FontWeight="Bold"
                             Padding="16,6"
                             Margin="8,0,0,0"
@@ -58,11 +59,11 @@
             </Border>
 
             <!-- Panel de puntuación en vivo -->
-            <Border DockPanel.Dock="Top" Background="#0f3460" CornerRadius="4" Padding="12" Margin="0,0,0,6">
+            <Border DockPanel.Dock="Top" Background="{DynamicResource TemaFondoHundido}" CornerRadius="4" Padding="12" Margin="0,0,0,6">
                 <StackPanel>
                     <!-- Nombre del contest activo -->
                     <TextBlock Text="{Binding NombreContestActivo}"
-                               Foreground="#e94560"
+                               Foreground="{DynamicResource TemaAcento}"
                                FontSize="16"
                                FontWeight="Bold"
                                Margin="0,0,0,8" />
@@ -71,46 +72,46 @@
                     <Grid ColumnDefinitions="*,*,*,*,*">
                         <!-- QSOs Válidos -->
                         <StackPanel Grid.Column="0" HorizontalAlignment="Center">
-                            <TextBlock Text="QSOs" Foreground="#aaaaaa" FontSize="11"
+                            <TextBlock Text="{Binding [Esc_QSOs], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontSize="11"
                                        HorizontalAlignment="Center" />
                             <TextBlock Text="{Binding QsosValidos}"
-                                       Foreground="White" FontSize="28" FontWeight="Bold"
+                                       Foreground="{DynamicResource TemaTexto}" FontSize="28" FontWeight="Bold"
                                        FontFamily="Consolas" HorizontalAlignment="Center" />
                         </StackPanel>
 
                         <!-- Puntos -->
                         <StackPanel Grid.Column="1" HorizontalAlignment="Center">
-                            <TextBlock Text="Puntos" Foreground="#aaaaaa" FontSize="11"
+                            <TextBlock Text="{Binding [Esc_Puntos], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontSize="11"
                                        HorizontalAlignment="Center" />
                             <TextBlock Text="{Binding Puntos}"
-                                       Foreground="White" FontSize="28" FontWeight="Bold"
+                                       Foreground="{DynamicResource TemaTexto}" FontSize="28" FontWeight="Bold"
                                        FontFamily="Consolas" HorizontalAlignment="Center" />
                         </StackPanel>
 
                         <!-- Multiplicadores -->
                         <StackPanel Grid.Column="2" HorizontalAlignment="Center">
-                            <TextBlock Text="Mults" Foreground="#aaaaaa" FontSize="11"
+                            <TextBlock Text="{Binding [Esc_Mults], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontSize="11"
                                        HorizontalAlignment="Center" />
                             <TextBlock Text="{Binding Multiplicadores}"
-                                       Foreground="White" FontSize="28" FontWeight="Bold"
+                                       Foreground="{DynamicResource TemaTexto}" FontSize="28" FontWeight="Bold"
                                        FontFamily="Consolas" HorizontalAlignment="Center" />
                         </StackPanel>
 
                         <!-- Puntuación Final -->
                         <StackPanel Grid.Column="3" HorizontalAlignment="Center">
-                            <TextBlock Text="Score" Foreground="#aaaaaa" FontSize="11"
+                            <TextBlock Text="{Binding [Esc_Score], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontSize="11"
                                        HorizontalAlignment="Center" />
                             <TextBlock Text="{Binding PuntuacionFinal, StringFormat={}{0:N0}}"
-                                       Foreground="#e94560" FontSize="28" FontWeight="Bold"
+                                       Foreground="{DynamicResource TemaAcento}" FontSize="28" FontWeight="Bold"
                                        FontFamily="Consolas" HorizontalAlignment="Center" />
                         </StackPanel>
 
                         <!-- Tasa QSOs/hora -->
                         <StackPanel Grid.Column="4" HorizontalAlignment="Center">
-                            <TextBlock Text="Rate/h" Foreground="#aaaaaa" FontSize="11"
+                            <TextBlock Text="{Binding [Esc_RateH], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontSize="11"
                                        HorizontalAlignment="Center" />
                             <TextBlock Text="{Binding TasaQsosPorHora, StringFormat={}{0:F1}}"
-                                       Foreground="#27ae60" FontSize="28" FontWeight="Bold"
+                                       Foreground="{DynamicResource TemaCorrecto}" FontSize="28" FontWeight="Bold"
                                        FontFamily="Consolas" HorizontalAlignment="Center" />
                         </StackPanel>
                     </Grid>
@@ -118,13 +119,13 @@
                     <!-- Estadísticas secundarias -->
                     <StackPanel Orientation="Horizontal" Spacing="20" Margin="0,6,0,0"
                                 HorizontalAlignment="Center">
-                        <TextBlock Foreground="#888888" FontSize="11">
-                            <Run Text="Duplicados: " />
-                            <Run Text="{Binding QsosDuplicados}" Foreground="#f39c12" />
+                        <TextBlock Foreground="{DynamicResource TemaTextoTenue}" FontSize="11">
+                            <Run Text="{Binding [Esc_Duplicados], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+                            <Run Text="{Binding QsosDuplicados}" Foreground="{DynamicResource TemaAviso}" />
                         </TextBlock>
-                        <TextBlock Foreground="#888888" FontSize="11">
-                            <Run Text="Inválidos: " />
-                            <Run Text="{Binding QsosInvalidos}" Foreground="#e74c3c" />
+                        <TextBlock Foreground="{DynamicResource TemaTextoTenue}" FontSize="11">
+                            <Run Text="{Binding [Esc_Invalidos], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+                            <Run Text="{Binding QsosInvalidos}" Foreground="{DynamicResource TemaError}" />
                         </TextBlock>
                     </StackPanel>
                 </StackPanel>
@@ -132,22 +133,22 @@
 
             <!-- Barra de estado -->
             <Border DockPanel.Dock="Bottom" Padding="8,4" Margin="0,6,0,0">
-                <TextBlock Text="{Binding MensajeEstado}" Foreground="#888888" FontSize="11" />
+                <TextBlock Text="{Binding MensajeEstado}" Foreground="{DynamicResource TemaTextoTenue}" FontSize="11" />
             </Border>
 
             <!-- Lista de QSOs del contest -->
-            <Border Background="#1a1a2e" CornerRadius="4" Padding="4">
+            <Border Background="{DynamicResource TemaFondo}" CornerRadius="4" Padding="4">
                 <DockPanel>
                     <!-- Cabecera de la tabla -->
-                    <Border DockPanel.Dock="Top" Background="#0f3460" CornerRadius="4,4,0,0" Padding="8,6">
+                    <Border DockPanel.Dock="Top" Background="{DynamicResource TemaFondoHundido}" CornerRadius="4,4,0,0" Padding="8,6">
                         <Grid ColumnDefinitions="70,120,80,60,60,60,60">
-                            <TextBlock Grid.Column="0" Text="Hora" Foreground="#aaaaaa" FontWeight="Bold" FontSize="11" />
-                            <TextBlock Grid.Column="1" Text="Indicativo" Foreground="#aaaaaa" FontWeight="Bold" FontSize="11" />
-                            <TextBlock Grid.Column="2" Text="Banda" Foreground="#aaaaaa" FontWeight="Bold" FontSize="11" />
-                            <TextBlock Grid.Column="3" Text="Modo" Foreground="#aaaaaa" FontWeight="Bold" FontSize="11" />
-                            <TextBlock Grid.Column="4" Text="TX" Foreground="#aaaaaa" FontWeight="Bold" FontSize="11" />
-                            <TextBlock Grid.Column="5" Text="RX" Foreground="#aaaaaa" FontWeight="Bold" FontSize="11" />
-                            <TextBlock Grid.Column="6" Text="Pts" Foreground="#aaaaaa" FontWeight="Bold" FontSize="11" />
+                            <TextBlock Grid.Column="0" Text="{Binding [Esc_Hora], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontWeight="Bold" FontSize="11" />
+                            <TextBlock Grid.Column="1" Text="{Binding [Esc_Indicativo_2], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontWeight="Bold" FontSize="11" />
+                            <TextBlock Grid.Column="2" Text="{Binding [Esc_Banda], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontWeight="Bold" FontSize="11" />
+                            <TextBlock Grid.Column="3" Text="{Binding [Esc_Modo], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontWeight="Bold" FontSize="11" />
+                            <TextBlock Grid.Column="4" Text="TX" Foreground="{DynamicResource TemaTextoTenue}" FontWeight="Bold" FontSize="11" />
+                            <TextBlock Grid.Column="5" Text="RX" Foreground="{DynamicResource TemaTextoTenue}" FontWeight="Bold" FontSize="11" />
+                            <TextBlock Grid.Column="6" Text="{Binding [Esc_Pts], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" FontWeight="Bold" FontSize="11" />
                         </Grid>
                     </Border>
 
@@ -157,19 +158,19 @@
                             <DataTemplate x:DataType="vm:QsoContestVm">
                                 <Grid ColumnDefinitions="70,120,80,60,60,60,60">
                                     <TextBlock Grid.Column="0" Text="{Binding Hora}"
-                                               Foreground="#888888" FontFamily="Consolas" FontSize="11" />
+                                               Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="11" />
                                     <TextBlock Grid.Column="1" Text="{Binding Indicativo}"
-                                               Foreground="#e94560" FontWeight="Bold" FontFamily="Consolas" FontSize="11" />
+                                               Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontFamily="Consolas" FontSize="11" />
                                     <TextBlock Grid.Column="2" Text="{Binding Banda}"
-                                               Foreground="#aaaaaa" FontFamily="Consolas" FontSize="11" />
+                                               Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="11" />
                                     <TextBlock Grid.Column="3" Text="{Binding Modo}"
-                                               Foreground="#aaaaaa" FontFamily="Consolas" FontSize="11" />
+                                               Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="11" />
                                     <TextBlock Grid.Column="4" Text="{Binding SenalEnviada}"
-                                               Foreground="#aaaaaa" FontFamily="Consolas" FontSize="11" />
+                                               Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="11" />
                                     <TextBlock Grid.Column="5" Text="{Binding SenalRecibida}"
-                                               Foreground="#aaaaaa" FontFamily="Consolas" FontSize="11" />
+                                               Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas" FontSize="11" />
                                     <TextBlock Grid.Column="6" Text="{Binding Puntos}"
-                                               Foreground="#27ae60" FontWeight="Bold" FontFamily="Consolas" FontSize="11" />
+                                               Foreground="{DynamicResource TemaCorrecto}" FontWeight="Bold" FontFamily="Consolas" FontSize="11" />
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>

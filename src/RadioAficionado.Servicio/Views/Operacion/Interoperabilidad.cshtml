@@ -1,0 +1,302 @@
+@{
+    ViewData["Title"] = L["Titulo_Interop"].Value;
+    ViewData["Seccion"] = "Interop";
+}
+
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@L["Titulo_Interop"]</h2>
+    </div>
+    <div class="pagina-panel-body panel-interop" id="int-raiz">
+        <partial name="~/Views/Paneles/_IntTextos.cshtml" />
+
+        <details class="int-ayuda">
+            <summary>@L["Int_I_Ayuda_Titulo"]</summary>
+            <p>@L["Int_I_Ayuda_Texto"]</p>
+        </details>
+
+        <div>
+            <span id="int-conexion" class="int-conexion ra-estado ra-estado--aviso" role="status" aria-live="polite">@L["Int_Conexion_Reconectando"]</span>
+            <span id="int-mensaje" class="int-mensaje ra-estado ra-estado--info" role="status" aria-live="polite" hidden></span>
+        </div>
+
+        <div id="int-estado-carga" class="int-estado" role="status">@L["Int_Cargando"]</div>
+        <div id="int-estado-error" class="int-estado int-estado-error" role="alert" hidden>
+            <span id="int-estado-error-texto"></span>
+            <button type="button" class="btn btn-sm btn-outline-light" id="int-estado-reintentar">@L["Int_Reintentar"]</button>
+        </div>
+
+        <!-- Estado y monitor -->
+        <details class="int-seccion" open>
+            <summary>@L["Int_I_Estado_Titulo"]</summary>
+            <div class="int-seccion-cuerpo">
+                <ul class="int-diag-lista" id="int-diagnosticos"></ul>
+                <div class="int-contadores" id="int-contadores"></div>
+                <h4>@L["Int_I_Clientes"]</h4>
+                <ul class="int-diag-lista" id="int-clientes"></ul>
+                <h4>@L["Int_I_Monitor_Titulo"]</h4>
+                <div class="int-toolbar">
+                    <button type="button" class="btn btn-sm btn-outline-light" id="int-monitor-pausar">@L["Int_I_Monitor_Pausar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="int-monitor-copiar">@L["Int_I_Monitor_Copiar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="int-monitor-limpiar">@L["Int_Btn_Limpiar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="int-udp-probar">@L["Int_Btn_Probar"]</button>
+                </div>
+                <div id="int-probar-resultado" hidden>
+                    <h4>@L["Int_I_Probar_Titulo"]</h4>
+                    <ul class="int-diag-lista" id="int-probar-lista"></ul>
+                </div>
+                <div class="int-monitor" id="int-monitor" role="log" aria-live="off" tabindex="0"></div>
+                <div class="int-estado" id="int-monitor-vacio" role="status">@L["Int_I_Monitor_Vacio"]</div>
+            </div>
+        </details>
+
+        <!-- UDP de WSJT-X -->
+        <details class="int-seccion">
+            <summary>@L["Int_I_Udp_Titulo"]</summary>
+            <div class="int-seccion-cuerpo">
+                <p class="int-ayuda">@L["Int_I_Udp_Ayuda"]</p>
+                <div class="int-fila"><label><input type="checkbox" id="udp-emisor" /> @L["Int_I_Emisor_Activo"]</label></div>
+                <div class="int-fila">
+                    <label for="udp-destinos">@L["Int_I_Destinos"]</label>
+                    <textarea id="udp-destinos" class="form-control form-control-sm" rows="3" maxlength="400"></textarea>
+                </div>
+                <div class="int-fila"><label><input type="checkbox" id="udp-multicast" /> @L["Int_I_Multicast"]</label></div>
+                <div class="int-fila">
+                    <label for="udp-grupo">@L["Int_I_GrupoMulticast"]</label>
+                    <input type="text" id="udp-grupo" class="form-control form-control-sm" maxlength="40" />
+                </div>
+                <div class="int-fila">
+                    <label for="udp-esquema">@L["Int_I_Esquema"]</label>
+                    <select id="udp-esquema" class="form-select form-select-sm"><option value="2">2</option><option value="3">3</option></select>
+                </div>
+                <div class="int-fila"><label><input type="checkbox" id="udp-ordenes-locales" /> @L["Int_I_OrdenesLocales"]</label></div>
+                <div class="int-fila"><label><input type="checkbox" id="udp-ordenes-red" /> @L["Int_I_OrdenesRed"]</label></div>
+                <div class="int-fila"><label><input type="checkbox" id="udp-demo" /> @L["Int_I_EmisionDemo"]</label></div>
+                <div class="int-fila"><label><input type="checkbox" id="udp-receptor" /> @L["Int_I_Receptor_Activo"]</label></div>
+                <div class="int-fila">
+                    <label for="udp-puerto">@L["Int_I_PuertoReceptor"]</label>
+                    <input type="number" id="udp-puerto" class="form-control form-control-sm" min="1024" max="65535" />
+                </div>
+                <div class="int-fila"><label><input type="checkbox" id="udp-red" /> @L["Int_I_EscucharRed"]</label></div>
+                <p id="udp-aviso-red" class="int-nota" hidden>@L["Int_I_AvisoRed"]</p>
+                <div class="int-fila"><label><input type="checkbox" id="udp-receptor-multicast" /> @L["Int_I_ReceptorMulticast"]</label></div>
+                <div class="int-fila">
+                    <label for="udp-limite">@L["Int_I_LimiteDatagramas"]</label>
+                    <input type="number" id="udp-limite" class="form-control form-control-sm" min="1" max="10000" />
+                </div>
+                <div class="int-fila">
+                    <label for="udp-bytes">@L["Int_I_LimiteBytes"]</label>
+                    <input type="number" id="udp-bytes" class="form-control form-control-sm" min="64" max="65507" />
+                </div>
+                <div class="int-fila">
+                    <label for="udp-tolerancia">@L["Int_I_ToleranciaDup"]</label>
+                    <input type="number" id="udp-tolerancia" class="form-control form-control-sm" min="0" max="120" />
+                </div>
+                <div class="int-fila"><label><input type="checkbox" id="udp-guardar-contactos" /> @L["Int_I_GuardarContactos"]</label></div>
+                <button type="button" class="btn btn-sm btn-primary" id="udp-guardar">@L["Int_Btn_Guardar"]</button>
+            </div>
+        </details>
+
+        <!-- Roster y mapa -->
+        <details class="int-seccion">
+            <summary>@L["Titulo_Roster"] / @L["Titulo_MapaVivo"]</summary>
+            <div class="int-seccion-cuerpo">
+                <div class="int-fila">
+                    <label for="ros-caducidad">@L["Int_Caducidad"]</label>
+                    <input type="number" id="ros-caducidad" class="form-control form-control-sm" min="1" max="120" />
+                </div>
+                <h4>@L["Int_Alertas_Titulo"]</h4>
+                <div class="int-fila"><label><input type="checkbox" id="ros-alertas" /> @L["Int_Alertas_Titulo"]</label></div>
+                <div class="int-fila"><label><input type="checkbox" id="ros-sonido" /> @L["Int_Alertas_Sonido"]</label></div>
+                <div class="int-fila">
+                    <label for="ros-maximo">@L["Int_Alertas_Maximo"]</label>
+                    <input type="number" id="ros-maximo" class="form-control form-control-sm" min="1" max="60" />
+                </div>
+                <div class="int-fila">
+                    <label for="ros-repeticion">@L["Int_Alertas_Repeticion"]</label>
+                    <input type="number" id="ros-repeticion" class="form-control form-control-sm" min="0" max="120" />
+                </div>
+                <fieldset class="int-fila" id="ros-categorias">
+                    <legend class="visually-hidden-int">@L["Int_Alertas_Categorias"]</legend>
+                    <label>@L["Int_Alertas_Categorias"]</label>
+                    @foreach (string categoria in new[] { "EntidadNueva", "EntidadNuevaEnBanda", "EntidadNuevaEnModo", "ZonaCqNueva", "CuadriculaNueva", "CuadriculaNuevaEnBanda", "ContinenteNuevo" })
+                    {
+                        <label><input type="checkbox" data-ros-categoria="@categoria" /> @L["Int_Cat_" + categoria]</label>
+                    }
+                </fieldset>
+                <h4>@L["Titulo_MapaVivo"]</h4>
+                <div class="int-fila">
+                    <label for="map-edad">@L["Int_Mapa_EdadMax"]</label>
+                    <input type="number" id="map-edad" class="form-control form-control-sm" min="1" max="240" />
+                </div>
+                <div class="int-fila">
+                    <label for="map-color">@L["Int_Mapa_ColorPor"]</label>
+                    <select id="map-color" class="form-select form-select-sm">
+                        <option value="necesidad">@L["Int_Mapa_PorNecesidad"]</option>
+                        <option value="banda">@L["Int_Mapa_PorBanda"]</option>
+                    </select>
+                </div>
+                <div class="int-fila"><label><input type="checkbox" id="map-trayectos" /> @L["Int_Mapa_Trayectos"]</label></div>
+                <div class="int-fila"><label><input type="checkbox" id="map-gris" /> @L["Int_Mapa_LineaGris"]</label></div>
+                <div class="int-fila"><label><input type="checkbox" id="map-teselas" /> @L["Int_Mapa_Teselas"]</label></div>
+                <button type="button" class="btn btn-sm btn-primary" id="ros-guardar">@L["Int_Btn_Guardar"]</button>
+            </div>
+        </details>
+
+        <!-- Grabar y reproducir -->
+        <details class="int-seccion">
+            <summary>@L["Int_I_Grab_Titulo"]</summary>
+            <div class="int-seccion-cuerpo">
+                <p class="int-ayuda">@L["Int_I_Grab_Ayuda"]</p>
+                <div class="int-fila">
+                    <label for="grab-nombre">@L["Int_I_Grab_Nombre"]</label>
+                    <input type="text" id="grab-nombre" class="form-control form-control-sm" maxlength="60" />
+                    <button type="button" class="btn btn-sm btn-outline-light" id="grab-iniciar">@L["Int_I_Grab_Iniciar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="grab-detener">@L["Int_I_Grab_Detener"]</button>
+                </div>
+                <p id="grab-estado" class="int-ayuda" role="status" aria-live="polite"></p>
+                <div class="int-fila">
+                    <label for="grab-fichero">@L["Int_I_Grab_Reproducir"]</label>
+                    <select id="grab-fichero" class="form-select form-select-sm"></select>
+                    <label for="grab-velocidad">@L["Int_I_Grab_Velocidad"]</label>
+                    <input type="number" id="grab-velocidad" class="form-control form-control-sm" min="0.1" max="100" step="0.1" value="1" />
+                    <button type="button" class="btn btn-sm btn-outline-light" id="grab-reproducir">@L["Int_I_Grab_Reproducir"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="grab-detener-repro">@L["Int_I_Grab_Detener"]</button>
+                </div>
+                <div class="int-estado" id="grab-vacio" role="status" hidden>@L["Int_I_Grab_Vacio"]</div>
+            </div>
+        </details>
+
+        <!-- N1MM+ -->
+        <details class="int-seccion">
+            <summary>@L["Int_I_N1mm_Titulo"]</summary>
+            <div class="int-seccion-cuerpo">
+                <p class="int-ayuda">@L["Int_I_N1mm_Ayuda"]</p>
+                <div class="int-fila"><label><input type="checkbox" id="n1-emision" /> @L["Int_I_N1mm_Emision"]</label></div>
+                <div class="int-fila">
+                    <label for="n1-destino">@L["Int_I_N1mm_Destino"]</label>
+                    <input type="text" id="n1-destino" class="form-control form-control-sm" maxlength="60" />
+                </div>
+                <div class="int-fila"><label><input type="checkbox" id="n1-recepcion" /> @L["Int_I_N1mm_Recepcion"]</label></div>
+                <div class="int-fila">
+                    <label for="n1-puerto">@L["Int_I_N1mm_Puerto"]</label>
+                    <input type="number" id="n1-puerto" class="form-control form-control-sm" min="1024" max="65535" />
+                </div>
+                <div class="int-fila"><label><input type="checkbox" id="n1-red" /> @L["Int_I_N1mm_EscucharRed"]</label></div>
+                <button type="button" class="btn btn-sm btn-primary" id="n1-guardar">@L["Int_Btn_Guardar"]</button>
+            </div>
+        </details>
+
+        <!-- Wavelog -->
+        <details class="int-seccion">
+            <summary>@L["Int_I_Wl_Titulo"]</summary>
+            <div class="int-seccion-cuerpo">
+                <p class="int-ayuda">@L["Int_I_Wl_Ayuda"]</p>
+                <div class="int-fila">
+                    <label for="wl-url">@L["Int_I_Wl_Url"]</label>
+                    <input type="text" id="wl-url" class="form-control form-control-sm" maxlength="200" autocomplete="off" />
+                </div>
+                <div class="int-fila">
+                    <label for="wl-clave">@L["Int_I_Wl_Clave"]</label>
+                    <input type="password" id="wl-clave" class="form-control form-control-sm" maxlength="200" autocomplete="new-password" />
+                    <button type="button" class="btn btn-sm btn-outline-light" id="wl-guardar-cred">@L["Int_I_Wl_GuardarCred"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="wl-eliminar-cred">@L["Int_I_Wl_EliminarCred"]</button>
+                </div>
+                <p class="int-ayuda" id="wl-cred-estado"></p>
+                <div class="int-fila"><label><input type="checkbox" id="wl-activo" /> @L["Int_I_Wl_Activo"]</label></div>
+                <div class="int-fila"><label><input type="checkbox" id="wl-auto" /> @L["Int_I_Wl_Auto"]</label></div>
+                <div class="int-fila">
+                    <label for="wl-perfil">@L["Int_I_Wl_Perfil"]</label>
+                    <input type="text" id="wl-perfil" class="form-control form-control-sm" maxlength="20" />
+                </div>
+                <div class="int-fila">
+                    <label for="wl-lote">@L["Int_I_Wl_Lote"]</label>
+                    <input type="number" id="wl-lote" class="form-control form-control-sm" min="1" max="500" />
+                </div>
+                <button type="button" class="btn btn-sm btn-primary" id="wl-guardar">@L["Int_Btn_Guardar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="wl-probar">@L["Int_I_Wl_Probar"]</button>
+                <div class="int-contadores" id="wl-contadores"></div>
+                <p class="int-ayuda" id="wl-ultimo" role="status" aria-live="polite"></p>
+                <div class="int-fila">
+                    <button type="button" class="btn btn-sm btn-outline-light" id="wl-subir">@L["Int_I_Wl_Subir"]</button>
+                </div>
+                <div class="int-fila">
+                    <label for="wl-desde">@L["Int_I_Wl_Desde"]</label>
+                    <input type="date" id="wl-desde" class="form-control form-control-sm" />
+                    <label for="wl-hasta">@L["Int_I_Wl_Hasta"]</label>
+                    <input type="date" id="wl-hasta" class="form-control form-control-sm" />
+                    <label><input type="checkbox" id="wl-forzar" /> @L["Int_I_Wl_Forzar"]</label>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="wl-reenviar">@L["Int_I_Wl_Reenviar"]</button>
+                </div>
+            </div>
+        </details>
+
+        <!-- ADIF -->
+        <details class="int-seccion">
+            <summary>@L["Int_I_Adif_Titulo"]</summary>
+            <div class="int-seccion-cuerpo">
+                <p class="int-ayuda">@L["Int_I_Adif_Ayuda"]</p>
+                <p class="int-ayuda" id="adif-version"></p>
+                <div class="int-fila">
+                    <label for="adif-perfil">@L["Int_I_Adif_Perfil"]</label>
+                    <select id="adif-perfil" class="form-select form-select-sm">
+                        <option value="generico">@L["Operacion_Interoperabilidad_GenericoGeneric"]</option>
+                        <option value="wsjtx">WSJT-X / JTDX / MSHV</option>
+                        <option value="log4om">@L["Operacion_Interoperabilidad_Log4om"]</option>
+                        <option value="n1mm">@L["Int_I_N1mm_Titulo"]</option>
+                    </select>
+                </div>
+                <div class="int-fila">
+                    <label for="adif-carpeta">@L["Int_I_Adif_Carpeta"]</label>
+                    <input type="text" id="adif-carpeta" class="form-control form-control-sm" maxlength="260" />
+                </div>
+                <div class="int-fila"><label><input type="checkbox" id="adif-vigilancia" /> @L["Int_I_Adif_Vigilancia"]</label></div>
+                <div class="int-fila">
+                    <label for="adif-tolerancia">@L["Int_I_Adif_Tolerancia"]</label>
+                    <input type="number" id="adif-tolerancia" class="form-control form-control-sm" min="0" max="120" />
+                </div>
+                <button type="button" class="btn btn-sm btn-primary" id="adif-guardar">@L["Int_Btn_Guardar"]</button>
+                <div class="int-fila">
+                    <label for="adif-archivo">@L["Int_I_Adif_Importar"]</label>
+                    <input type="file" id="adif-archivo" class="form-control form-control-sm" accept=".adi,.adif" />
+                    <button type="button" class="btn btn-sm btn-outline-light" id="adif-importar">@L["Int_I_Adif_Importar"]</button>
+                </div>
+                <p class="int-ayuda" id="adif-resumen" role="status" aria-live="polite"></p>
+                <ul class="int-diag-lista" id="adif-detalles"></ul>
+                <div class="int-fila">
+                    <label for="adif-desde">@L["Int_I_Wl_Desde"]</label>
+                    <input type="date" id="adif-desde" class="form-control form-control-sm" />
+                    <label for="adif-hasta">@L["Int_I_Wl_Hasta"]</label>
+                    <input type="date" id="adif-hasta" class="form-control form-control-sm" />
+                    <button type="button" class="btn btn-sm btn-outline-light" id="adif-exportar">@L["Int_I_Adif_Exportar"]</button>
+                </div>
+                <h4>@L["Int_I_Adif_Resumenes"]</h4>
+                <ul class="int-diag-lista" id="adif-carpeta-resumenes"></ul>
+            </div>
+        </details>
+
+        <!-- Prefijos -->
+        <details class="int-seccion">
+            <summary>@L["Int_I_Pref_Titulo"]</summary>
+            <div class="int-seccion-cuerpo">
+                <p class="int-ayuda">@L["Int_I_Pref_Ayuda"]</p>
+                <p class="int-ayuda" id="pref-estado" role="status"></p>
+                <div class="int-fila">
+                    <label for="pref-ruta">@L["Int_I_Pref_Ruta"]</label>
+                    <input type="text" id="pref-ruta" class="form-control form-control-sm" maxlength="260" />
+                    <button type="button" class="btn btn-sm btn-outline-light" id="pref-cargar">@L["Int_I_Pref_Cargar"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="pref-restablecer">@L["Int_I_Pref_Restablecer"]</button>
+                </div>
+            </div>
+        </details>
+    </div>
+</div>
+
+@section Estilos {
+    <link rel="stylesheet" href="~/css/interoperabilidad.css" />
+}
+
+@section Scripts {
+    <script src="~/js/interopComun.js"></script>
+    <script src="~/js/interoperabilidad.js"></script>
+}

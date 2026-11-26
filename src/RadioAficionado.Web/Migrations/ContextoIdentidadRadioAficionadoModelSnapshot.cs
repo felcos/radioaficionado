@@ -223,6 +223,100 @@ namespace RadioAficionado.Web.Migrations
                         });
                 });
 
+            modelBuilder.Entity("RadioAficionado.Dominio.Entidades.DispositivoMovil", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<DateTime>("CaducaEn")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("caduca_en");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("creado_en")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<string>("HashRenovacion")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("hash_renovacion");
+
+                    b.Property<string>("HashRenovacionAnterior")
+                        .HasColumnType("text")
+                        .HasColumnName("hash_renovacion_anterior");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("nombre");
+
+                    b.Property<string>("Plataforma")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("plataforma");
+
+                    b.Property<bool>("PrimerUsoAvisado")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("primer_uso_avisado");
+
+                    b.Property<DateTime?>("RevocadoEn")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("revocado_en");
+
+                    b.Property<DateTime?>("RotadoEn")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("rotado_en");
+
+                    b.Property<string>("SelloSeguridad")
+                        .HasColumnType("text")
+                        .HasColumnName("sello_seguridad");
+
+                    b.Property<string>("TokenPushCifrado")
+                        .HasColumnType("text")
+                        .HasColumnName("token_push_cifrado");
+
+                    b.Property<DateTime?>("UltimoUso")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("ultimo_uso");
+
+                    b.Property<string>("UsuarioId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("usuario_id");
+
+                    b.Property<string>("VersionApp")
+                        .HasColumnType("text")
+                        .HasColumnName("version_app");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("HashRenovacion")
+                        .IsUnique()
+                        .HasDatabaseName("ux_dispositivos_movil_hash_renovacion");
+
+                    b.HasIndex("HashRenovacionAnterior")
+                        .IsUnique()
+                        .HasDatabaseName("ux_dispositivos_movil_hash_renovacion_anterior")
+                        .HasFilter("hash_renovacion_anterior IS NOT NULL");
+
+                    b.HasIndex("UsuarioId")
+                        .HasDatabaseName("ix_dispositivos_movil_usuario_id");
+
+                    b.ToTable("dispositivos_movil", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_dispositivos_movil_nombre", "char_length(nombre) BETWEEN 1 AND 60");
+
+                            t.HasCheckConstraint("ck_dispositivos_movil_plataforma", "plataforma IN ('android', 'ios')");
+                        });
+                });
+
             modelBuilder.Entity("RadioAficionado.Dominio.Entidades.HiloForo", b =>
                 {
                     b.Property<Guid>("Id")
@@ -428,6 +522,471 @@ namespace RadioAficionado.Web.Migrations
                         });
                 });
 
+            modelBuilder.Entity("RadioAficionado.Dominio.Estaciones.EntradaRegistroEstacion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<string>("ActorHuella")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("actor_huella");
+
+                    b.Property<string>("Banda")
+                        .HasColumnType("text")
+                        .HasColumnName("banda");
+
+                    b.Property<string>("Detalle")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("detalle");
+
+                    b.Property<int?>("DuracionS")
+                        .HasColumnType("integer")
+                        .HasColumnName("duracion_s");
+
+                    b.Property<Guid>("EstacionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("estacion_id");
+
+                    b.Property<DateTimeOffset>("Fecha")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("fecha");
+
+                    b.Property<long?>("FrecuenciaHz")
+                        .HasColumnType("bigint")
+                        .HasColumnName("frecuencia_hz");
+
+                    b.Property<string>("Hash")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("hash");
+
+                    b.Property<string>("HashPrevio")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("hash_previo");
+
+                    b.Property<string>("Modo")
+                        .HasColumnType("text")
+                        .HasColumnName("modo");
+
+                    b.Property<decimal?>("PotenciaW")
+                        .HasColumnType("numeric")
+                        .HasColumnName("potencia_w");
+
+                    b.Property<long>("Secuencia")
+                        .HasColumnType("bigint")
+                        .HasColumnName("secuencia");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("tipo");
+
+                    b.Property<string>("UsuarioId")
+                        .HasColumnType("text")
+                        .HasColumnName("usuario_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EstacionId", "Fecha")
+                        .HasDatabaseName("ix_registro_actividad_estacion_estacion_fecha");
+
+                    b.HasIndex("EstacionId", "Secuencia")
+                        .IsUnique()
+                        .HasDatabaseName("ux_registro_actividad_estacion_estacion_secuencia");
+
+                    b.HasIndex("UsuarioId", "Fecha")
+                        .HasDatabaseName("ix_registro_actividad_estacion_usuario_fecha");
+
+                    b.ToTable("registro_actividad_estacion", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_registro_actividad_estacion_tipo", "tipo IN ('EstacionHabilitada', 'EstacionDeshabilitada', 'AvisoLegalAceptado', 'ModoEstrictoCambiado', 'CorteGeneral', 'CorteLevantado', 'InvitacionCreada', 'InvitacionRevocada', 'InvitacionUsada', 'InvitacionRechazada', 'MiembroAlta', 'MiembroAprobado', 'MiembroSuspendido', 'MiembroReanudado', 'MiembroRevocado', 'MiembroRolCambiado', 'AprobacionRechazadaRemota', 'SesionEntrada', 'SesionSalida', 'TurnoPedido', 'TurnoConcedido', 'TurnoTerminado', 'TurnoSuspendido', 'TransmisionInicio', 'TransmisionFin', 'OrdenAceptada', 'OrdenDenegada', 'Expulsion', 'ProteccionSwr', 'CuotaAviso', 'CuotaAgotada', 'IdentificacionRecordada', 'ReservaCreada', 'ReservaCancelada', 'RegistroAnonimizado', 'LicenciaCaducada', 'PropietarioTomaRadio', 'LicenciaComprobada')");
+                        });
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Estaciones.EstacionCompartida", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<bool>("CorteActivo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("corte_activo");
+
+                    b.Property<DateTimeOffset>("CreadaEn")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("creada_en");
+
+                    b.Property<bool>("Habilitada")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("habilitada");
+
+                    b.Property<int>("InactividadMaximaSegundos")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(60)
+                        .HasColumnName("inactividad_maxima_segundos");
+
+                    b.Property<int>("MaxOyentesAudio")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(3)
+                        .HasColumnName("max_oyentes_audio");
+
+                    b.Property<bool>("ModoEstricto")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("modo_estricto");
+
+                    b.Property<bool>("PermiteSinLicenciaComprobada")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("permite_sin_licencia_comprobada");
+
+                    b.Property<string>("PropietarioId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("propietario_id");
+
+                    b.Property<string>("ReglasDeLaCasa")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("reglas_de_la_casa");
+
+                    b.Property<int>("RetencionDias")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(365)
+                        .HasColumnName("retencion_dias");
+
+                    b.Property<DateTimeOffset?>("TextoLegalAceptadoEn")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("texto_legal_aceptado_en");
+
+                    b.Property<string>("TextoLegalVersion")
+                        .HasColumnType("text")
+                        .HasColumnName("texto_legal_version");
+
+                    b.Property<int>("TurnoMaximoSegundos")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(600)
+                        .HasColumnName("turno_maximo_segundos");
+
+                    b.Property<double>("UmbralSwr")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("double precision")
+                        .HasDefaultValue(3.0)
+                        .HasColumnName("umbral_swr");
+
+                    b.Property<string>("ZonaHoraria")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("zona_horaria");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PropietarioId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_estaciones_compartidas_propietario_id");
+
+                    b.ToTable("estaciones_compartidas", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_estaciones_compartidas_max_oyentes_audio", "max_oyentes_audio >= 0 AND max_oyentes_audio <= 20");
+                        });
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Estaciones.InvitacionEstacion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<DateTimeOffset>("CaducaEn")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("caduca_en");
+
+                    b.Property<DateTimeOffset>("CreadaEn")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("creada_en");
+
+                    b.Property<bool>("Emergencia")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("emergencia");
+
+                    b.Property<Guid>("EstacionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("estacion_id");
+
+                    b.Property<string>("Etiqueta")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("etiqueta");
+
+                    b.Property<string>("HashCodigo")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("hash_codigo");
+
+                    b.Property<string>("LimitesJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("limites");
+
+                    b.Property<string>("LimitesSdrJson")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("limites_sdr");
+
+                    b.Property<string>("MensajeBienvenida")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("mensaje_bienvenida");
+
+                    b.Property<Guid?>("PlantillaId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("plantilla_id");
+
+                    b.Property<string>("Prefijo")
+                        .IsRequired()
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)")
+                        .HasColumnName("prefijo");
+
+                    b.Property<bool>("Revocada")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("revocada");
+
+                    b.Property<string>("Rol")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("rol");
+
+                    b.Property<string>("Salt")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("salt");
+
+                    b.Property<int>("UsosMaximos")
+                        .HasColumnType("integer")
+                        .HasColumnName("usos_maximos");
+
+                    b.Property<int>("UsosRealizados")
+                        .HasColumnType("integer")
+                        .HasColumnName("usos_realizados");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EstacionId")
+                        .HasDatabaseName("ix_invitaciones_estacion_estacion_id");
+
+                    b.HasIndex("Prefijo")
+                        .HasDatabaseName("ix_invitaciones_estacion_prefijo");
+
+                    b.ToTable("invitaciones_estacion", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_invitaciones_estacion_rol", "rol IN ('Operador', 'Invitado', 'SoloEscucha', 'Personalizado')");
+
+                            t.HasCheckConstraint("ck_invitaciones_estacion_usos", "usos_realizados <= usos_maximos AND usos_maximos >= 1 AND usos_realizados >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Estaciones.MiembroEstacion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<DateTimeOffset>("AltaEn")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("alta_en");
+
+                    b.Property<DateTimeOffset?>("CaducaEn")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("caduca_en");
+
+                    b.Property<Guid>("EstacionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("estacion_id");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("estado");
+
+                    b.Property<string>("Indicativo")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("indicativo");
+
+                    b.Property<Guid?>("InvitacionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("invitacion_id");
+
+                    b.Property<DateOnly?>("LicenciaCaducaEn")
+                        .HasColumnType("date")
+                        .HasColumnName("licencia_caduca_en");
+
+                    b.Property<DateTimeOffset?>("LicenciaComprobadaEn")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("licencia_comprobada_en");
+
+                    b.Property<string>("LimitesJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("limites");
+
+                    b.Property<string>("NivelLicenciaDeclarado")
+                        .HasColumnType("text")
+                        .HasColumnName("nivel_licencia_declarado");
+
+                    b.Property<string>("PaisDeclarado")
+                        .HasColumnType("text")
+                        .HasColumnName("pais_declarado");
+
+                    b.Property<Guid?>("PlantillaId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("plantilla_id");
+
+                    b.Property<DateTimeOffset?>("ReglasAceptadasEn")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("reglas_aceptadas_en");
+
+                    b.Property<DateTimeOffset?>("RevocadoEn")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("revocado_en");
+
+                    b.Property<string>("Rol")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("rol");
+
+                    b.Property<string>("TextoLegalVersion")
+                        .HasColumnType("text")
+                        .HasColumnName("texto_legal_version");
+
+                    b.Property<string>("UsuarioId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("usuario_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlantillaId");
+
+                    b.HasIndex("UsuarioId")
+                        .HasDatabaseName("ix_miembros_estacion_usuario_id");
+
+                    b.HasIndex("EstacionId", "UsuarioId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_miembros_estacion_estacion_usuario");
+
+                    b.ToTable("miembros_estacion", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_miembros_estacion_estado", "estado IN ('Pendiente', 'Activo', 'Suspendido', 'Revocado', 'Caducado')");
+
+                            t.HasCheckConstraint("ck_miembros_estacion_nivel_licencia", "nivel_licencia_declarado IS NULL OR nivel_licencia_declarado IN ('Basico', 'Intermedio', 'Avanzado')");
+
+                            t.HasCheckConstraint("ck_miembros_estacion_rol", "rol IN ('Operador', 'Invitado', 'SoloEscucha', 'Personalizado')");
+                        });
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Estaciones.PlantillaRol", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<Guid>("EstacionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("estacion_id");
+
+                    b.Property<string>("LimitesJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("limites");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("nombre");
+
+                    b.Property<string>("PermisosJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("permisos");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EstacionId")
+                        .HasDatabaseName("ix_plantillas_rol_estacion_id");
+
+                    b.ToTable("plantillas_rol", (string)null);
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Estaciones.ReservaEstacion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<Guid>("EstacionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("estacion_id");
+
+                    b.Property<DateTimeOffset>("Fin")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("fin");
+
+                    b.Property<DateTimeOffset>("Inicio")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("inicio");
+
+                    b.Property<string>("UsuarioId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("usuario_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.HasIndex("EstacionId", "Inicio")
+                        .HasDatabaseName("ix_reservas_estacion_estacion_inicio");
+
+                    b.ToTable("reservas_estacion", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_reservas_estacion_fin", "fin > inicio");
+                        });
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -490,6 +1049,17 @@ namespace RadioAficionado.Web.Migrations
                     b.Navigation("Usuario");
                 });
 
+            modelBuilder.Entity("RadioAficionado.Dominio.Entidades.DispositivoMovil", b =>
+                {
+                    b.HasOne("RadioAficionado.Dominio.Entidades.UsuarioRadio", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
+                });
+
             modelBuilder.Entity("RadioAficionado.Dominio.Entidades.HiloForo", b =>
                 {
                     b.HasOne("RadioAficionado.Dominio.Entidades.UsuarioRadio", "Autor")
@@ -518,6 +1088,77 @@ namespace RadioAficionado.Web.Migrations
                     b.Navigation("Autor");
 
                     b.Navigation("Hilo");
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Estaciones.EntradaRegistroEstacion", b =>
+                {
+                    b.HasOne("RadioAficionado.Dominio.Estaciones.EstacionCompartida", null)
+                        .WithMany()
+                        .HasForeignKey("EstacionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Estaciones.EstacionCompartida", b =>
+                {
+                    b.HasOne("RadioAficionado.Dominio.Entidades.UsuarioRadio", null)
+                        .WithMany()
+                        .HasForeignKey("PropietarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Estaciones.InvitacionEstacion", b =>
+                {
+                    b.HasOne("RadioAficionado.Dominio.Estaciones.EstacionCompartida", null)
+                        .WithMany()
+                        .HasForeignKey("EstacionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Estaciones.MiembroEstacion", b =>
+                {
+                    b.HasOne("RadioAficionado.Dominio.Estaciones.EstacionCompartida", null)
+                        .WithMany()
+                        .HasForeignKey("EstacionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RadioAficionado.Dominio.Estaciones.PlantillaRol", null)
+                        .WithMany()
+                        .HasForeignKey("PlantillaId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("RadioAficionado.Dominio.Entidades.UsuarioRadio", null)
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Estaciones.PlantillaRol", b =>
+                {
+                    b.HasOne("RadioAficionado.Dominio.Estaciones.EstacionCompartida", null)
+                        .WithMany()
+                        .HasForeignKey("EstacionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Estaciones.ReservaEstacion", b =>
+                {
+                    b.HasOne("RadioAficionado.Dominio.Estaciones.EstacionCompartida", null)
+                        .WithMany()
+                        .HasForeignKey("EstacionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RadioAficionado.Dominio.Entidades.UsuarioRadio", null)
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("RadioAficionado.Dominio.Entidades.HiloForo", b =>

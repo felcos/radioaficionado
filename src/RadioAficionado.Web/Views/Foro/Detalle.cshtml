@@ -7,7 +7,7 @@
 <nav aria-label="breadcrumb" class="mb-3">
     <ol class="breadcrumb">
         <li class="breadcrumb-item">
-            <a asp-controller="Foro" asp-action="Index" class="text-ra-acento text-decoration-none">Foro</a>
+            <a asp-controller="Foro" asp-action="Index" class="text-ra-acento text-decoration-none">@L["Foro_CrearHilo_Foro"]</a>
         </li>
         <li class="breadcrumb-item active text-ra-suave" aria-current="page">@Model.Titulo</li>
     </ol>
@@ -21,7 +21,7 @@
             <span class="badge bg-ra-modo">@ObtenerNombreCategoria(Model.Categoria)</span>
             @if (Model.Cerrado)
             {
-                <span class="badge bg-secondary ms-1">Cerrado</span>
+                <span class="badge bg-secondary ms-1">@L["Foro_Detalle_Cerrado"]</span>
             }
         </div>
     </div>
@@ -33,7 +33,7 @@
             </div>
             <div class="flex-grow-1">
                 <div class="mb-2">
-                    <small class="text-ra-suave">@Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm") UTC</small>
+                    <small class="text-ra-suave">@Model.FechaCreacion.ToString("g", System.Globalization.CultureInfo.CurrentCulture) UTC</small>
                 </div>
                 <div class="text-ra-texto" style="white-space: pre-wrap;">@Model.Contenido</div>
             </div>
@@ -44,7 +44,7 @@
 <!-- Respuestas -->
 @if (Model.Respuestas.Count > 0)
 {
-    <h2 class="h5 mb-3 text-ra-suave">Respuestas (@Model.TotalRespuestas)</h2>
+    <h2 class="h5 mb-3 text-ra-suave">@L["Foro_Detalle_RespuestasTotal", Model.TotalRespuestas]</h2>
 
     @foreach (RespuestaViewModel respuesta in Model.Respuestas)
     {
@@ -57,10 +57,10 @@
                     </div>
                     <div class="flex-grow-1">
                         <div class="mb-2">
-                            <small class="text-ra-suave">@respuesta.FechaCreacion.ToString("dd/MM/yyyy HH:mm") UTC</small>
+                            <small class="text-ra-suave">@respuesta.FechaCreacion.ToString("g", System.Globalization.CultureInfo.CurrentCulture) UTC</small>
                             @if (respuesta.FechaEdicion.HasValue)
                             {
-                                <small class="text-ra-suave ms-2">(editado @respuesta.FechaEdicion.Value.ToString("dd/MM/yyyy HH:mm") UTC)</small>
+                                <small class="text-ra-suave ms-2">@L["Foro_Detalle_Editado", respuesta.FechaEdicion!.Value.ToString("g", System.Globalization.CultureInfo.CurrentCulture)]</small>
                             }
                         </div>
                         <div style="white-space: pre-wrap;">@respuesta.Contenido</div>
@@ -73,14 +73,14 @@
     <!-- Paginación de respuestas -->
     @if (Model.TotalPaginas > 1)
     {
-        <nav aria-label="Paginación de respuestas">
+        <nav aria-label="@L["Foro_Detalle_PaginacionDeRespuestas"]">
             <ul class="pagination justify-content-center">
                 <li class="page-item @(Model.PaginaActual == 1 ? "disabled" : "")">
                     <a class="page-link bg-ra-tarjeta border-ra-borde text-ra-acento"
                        asp-action="Detalle"
                        asp-route-id="@Model.Id"
                        asp-route-pagina="@(Model.PaginaActual - 1)">
-                        Anterior
+                        @L["Foro_Detalle_Anterior"]
                     </a>
                 </li>
                 @for (int i = 1; i <= Model.TotalPaginas; i++)
@@ -99,7 +99,7 @@
                        asp-action="Detalle"
                        asp-route-id="@Model.Id"
                        asp-route-pagina="@(Model.PaginaActual + 1)">
-                        Siguiente
+                        @L["Foro_Detalle_Siguiente"]
                     </a>
                 </li>
             </ul>
@@ -112,7 +112,7 @@
 {
     <div class="card bg-ra-tarjeta border-ra-borde mt-4">
         <div class="card-header bg-ra-tarjeta border-ra-borde">
-            <h3 class="h5 mb-0">Responder</h3>
+            <h3 class="h5 mb-0">@L["Foro_Detalle_Responder"]</h3>
         </div>
         <div class="card-body">
             @if (TempData["Error"] is string errorMsg)
@@ -123,9 +123,9 @@
                 <input type="hidden" name="HiloId" value="@Model.Id" />
                 <div class="mb-3">
                     <textarea name="Contenido" class="form-control bg-ra-input text-ra-acento border-ra-borde" rows="5"
-                              placeholder="Escribe tu respuesta..." required minlength="5"></textarea>
+                              placeholder="@L["Foro_Detalle_EscribeTuRespuesta"]" required minlength="5"></textarea>
                 </div>
-                <button type="submit" class="btn btn-ra-acento">Publicar respuesta</button>
+                <button type="submit" class="btn btn-ra-acento">@L["Foro_Detalle_PublicarRespuesta"]</button>
             </form>
         </div>
     </div>
@@ -133,28 +133,28 @@
 else if (!User.Identity?.IsAuthenticated == true)
 {
     <div class="card bg-ra-tarjeta border-ra-borde mt-4 p-4 text-center">
-        <p class="text-ra-suave mb-2">Inicia sesión para responder a este hilo.</p>
-        <a asp-controller="Cuenta" asp-action="IniciarSesion" class="btn btn-outline-ra-acento">Iniciar sesión</a>
+        <p class="text-ra-suave mb-2">@L["Foro_Detalle_IniciaSesionParaResponderA"]</p>
+        <a asp-controller="Cuenta" asp-action="IniciarSesion" class="btn btn-outline-ra-acento">@L["Cuenta_IniciarSesion_IniciarSesion"]</a>
     </div>
 }
 else if (Model.Cerrado)
 {
     <div class="card bg-ra-tarjeta border-ra-borde mt-4 p-4 text-center">
-        <p class="text-ra-suave mb-0">Este hilo está cerrado y no acepta nuevas respuestas.</p>
+        <p class="text-ra-suave mb-0">@L["Foro_Detalle_EsteHiloEstaCerradoY"]</p>
     </div>
 }
 
 @functions {
-    static string ObtenerNombreCategoria(RadioAficionado.Dominio.Entidades.CategoriaForo categoria)
+    string ObtenerNombreCategoria(RadioAficionado.Dominio.Entidades.CategoriaForo categoria)
     {
         return categoria switch
         {
-            RadioAficionado.Dominio.Entidades.CategoriaForo.General => "General",
-            RadioAficionado.Dominio.Entidades.CategoriaForo.Tecnico => "Técnico",
+            RadioAficionado.Dominio.Entidades.CategoriaForo.General => L["Foro_CrearHilo_General"].Value,
+            RadioAficionado.Dominio.Entidades.CategoriaForo.Tecnico => L["Foro_CrearHilo_Tecnico"].Value,
             RadioAficionado.Dominio.Entidades.CategoriaForo.DX => "DX",
-            RadioAficionado.Dominio.Entidades.CategoriaForo.Contests => "Contests",
-            RadioAficionado.Dominio.Entidades.CategoriaForo.Activaciones => "Activaciones",
-            RadioAficionado.Dominio.Entidades.CategoriaForo.Compraventa => "Compraventa",
+            RadioAficionado.Dominio.Entidades.CategoriaForo.Contests => L["Foro_CrearHilo_Contests"].Value,
+            RadioAficionado.Dominio.Entidades.CategoriaForo.Activaciones => L["Foro_CrearHilo_Activaciones"].Value,
+            RadioAficionado.Dominio.Entidades.CategoriaForo.Compraventa => L["Foro_CrearHilo_Compraventa"].Value,
             _ => categoria.ToString()
         };
     }

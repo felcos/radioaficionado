@@ -1,16 +1,22 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Platform;
+using Avalonia.Threading;
 using Avalonia.Markup.Xaml;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 using Serilog;
 using RadioAficionado.Aplicacion;
 using RadioAficionado.Infraestructura;
 using RadioAficionado.Infraestructura.Persistencia;
 using RadioAficionado.Infraestructura.Sqlite;
+using RadioAficionado.Mobile.Remoto;
 using RadioAficionado.Mobile.ViewModels;
 using RadioAficionado.Mobile.Vistas;
+using RadioAficionado.Compartido.Temas;
+using RadioAficionado.Interfaz.Temas;
 
 namespace RadioAficionado.Mobile;
 
@@ -26,6 +32,13 @@ public class App : Application
     /// Contenedor de servicios de la aplicación móvil.
     /// </summary>
     public static ServiceProvider? Servicios { get; private set; }
+
+    /// <summary>
+    /// Registro de los servicios propios de la plataforma (almacen seguro, biometria, vibracion, pantalla encendida, push). Los heads
+    /// de Android e iOS lo asignan antes de arrancar la app; sin el se usan versiones sin funcionalidad (sin almacen seguro la app
+    /// no guarda la sesion).
+    /// </summary>
+    public static Action<IServiceCollection>? RegistrarPlataforma { get; set; }
 
     /// <summary>
     /// Inicializa los recursos XAML de la aplicación.
@@ -53,12 +66,75 @@ public class App : Application
 
         AplicarMigraciones(Servicios);
 
+        // Tema inicial: se aplica el de por defecto (o el del sistema si pide contraste) de forma sincrona,
+        // antes de crear la ventana, para que ningun {DynamicResource Tema*} quede sin valor. Despues se carga
+        // la preferencia guardada (asincrono) y se cambia en caliente si es distinta.
+        IServicioTemas servicioTemas = Servicios.GetRequiredService<IServicioTemas>();
+        servicioTemas.ReevaluarSistema();
+
+        VentanaPrincipalMobile vista = new();
         if (ApplicationLifetime is ISingleViewApplicationLifetime vistaUnica)
         {
-            vistaUnica.MainView = new VentanaPrincipalMobile();
+            vistaUnica.MainView = vista;
         }
 
+        IniciarControlRemoto(vista);
+
+        _ = InicializarTemasAsync(servicioTemas);
+
         base.OnFrameworkInitializationCompleted();
+    }
+
+    /// <summary>
+    /// Arranca el control remoto (recupera la sesion guardada) y enlaza el ciclo de vida: al pasar a segundo plano se libera el PTT
+    /// ANTES de suspenderse y se dejan de recibir espectro y decodificaciones.
+    /// </summary>
+    /// <param name="vista">Vista principal.</param>
+    private void IniciarControlRemoto(VentanaPrincipalMobile vista)
+    {
+        if (vista.DataContext is not VentanaPrincipalMobileViewModel viewModel)
+        {
+            return;
+        }
+
+        IActivatableLifetime? ciclo = TryGetFeature(typeof(IActivatableLifetime)) as IActivatableLifetime;
+        if (ciclo is not null)
+        {
+            ciclo.Deactivated += (_, _) => _ = EjecutarSeguroAsync(viewModel.AlPasarASegundoPlanoAsync);
+            ciclo.Activated += (_, _) => _ = EjecutarSeguroAsync(viewModel.AlVolverAPrimerPlanoAsync);
+        }
+
+        _ = EjecutarSeguroAsync(viewModel.InicializarAsync);
+    }
+
+    private static async Task EjecutarSeguroAsync(Func<Task> accion)
+    {
+        try
+        {
+            await accion().ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "Fallo en el control remoto ({Tipo})", ex.GetType().Name);
+        }
+    }
+
+    /// <summary>
+    /// Carga la preferencia de tema guardada, la aplica en caliente y vigila los cambios de modo
+    /// oscuro o contraste del sistema. Un fallo no impide arrancar (degradacion elegante, Art. 19).
+    /// </summary>
+    /// <param name="servicioTemas">Servicio de temas.</param>
+    private static async Task InicializarTemasAsync(IServicioTemas servicioTemas)
+    {
+        try
+        {
+            await servicioTemas.InicializarAsync();
+            DetectorPreferenciasSistemaAvalonia.Suscribir(servicioTemas.ReevaluarSistema);
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "No se pudo cargar la preferencia de tema; se mantiene el tema por defecto.");
+        }
     }
 
     /// <summary>
@@ -100,11 +176,58 @@ public class App : Application
         servicios.AgregarCapaDeAplicacion();
         servicios.AgregarCapaDeInfraestructura();
         servicios.AgregarSqlite();
+        servicios.AgregarTemasAvalonia();
+
+        // Control remoto (PRP movil-control-remoto): primero lo que aporte la plataforma, despues los valores por defecto.
+        RegistrarPlataforma?.Invoke(servicios);
+        servicios.TryAddSingleton(TimeProvider.System);
+        servicios.TryAddSingleton<IAlmacenSeguroCredencial, AlmacenSeguroNoDisponible>();
+        servicios.TryAddSingleton<IConfirmacionBiometrica, ConfirmacionBiometricaNoDisponible>();
+        servicios.TryAddSingleton<IVibracion, VibracionNula>();
+        servicios.TryAddSingleton<IPantallaEncendida, PantallaEncendidaNula>();
+        servicios.TryAddSingleton<IRegistroPushMovil, RegistroPushMovilNulo>();
+        servicios.TryAddSingleton<IAlmacenLocal>(_ => new AlmacenLocalArchivo());
+        servicios.TryAddSingleton<IHiloUi, HiloUiAvalonia>();
+        servicios.TryAddSingleton<IFabricaConexionHub, FabricaConexionHubSignalR>();
+        servicios.AddSingleton<TextosMovil>();
+        servicios.AddSingleton<ServicioAjustesMovil>();
+        servicios.AddSingleton<ServicioConsumoDatos>();
+        servicios.AddSingleton<ServicioAlertasMovil>();
+        servicios.AddSingleton<RegistroTransmisionesLocal>();
+        servicios.AddSingleton<IServicioSesion>(p => new ServicioSesionMovil(
+            new HttpClient(), p.GetRequiredService<IAlmacenSeguroCredencial>(), p.GetRequiredService<ILogger<ServicioSesionMovil>>(), p.GetRequiredService<TimeProvider>()));
+        servicios.AddSingleton<ClienteRelayMovil>();
+        servicios.AddSingleton<RadioSimulada>();
+        servicios.AddSingleton(p => new ConmutadorRelay(p.GetRequiredService<ClienteRelayMovil>(), p.GetRequiredService<RadioSimulada>()));
+        servicios.AddSingleton<IClienteRelay>(p => p.GetRequiredService<ConmutadorRelay>());
+        servicios.AddSingleton<PantallaConexionMobileViewModel>();
+        servicios.AddSingleton<PanelRadioMobileViewModel>();
+        servicios.AddSingleton<PanelWaterfallMobileViewModel>();
+        servicios.AddSingleton<PanelDecodificacionesMobileViewModel>();
+        servicios.AddSingleton<AjustesMobileViewModel>();
+        servicios.AddSingleton<RemotosMovil>();
 
         // ViewModels móviles
         servicios.AddTransient<VentanaPrincipalMobileViewModel>();
         servicios.AddTransient<PanelLogbookMobileViewModel>();
         servicios.AddTransient<PanelMapaMobileViewModel>();
         servicios.AddTransient<PanelPropagacionMobileViewModel>();
+    }
+}
+
+/// <summary>Ejecuta las acciones en el hilo de la interfaz de Avalonia (inmediato si ya se esta en el).</summary>
+public sealed class HiloUiAvalonia : IHiloUi
+{
+    /// <inheritdoc />
+    public void Publicar(Action accion)
+    {
+        if (Dispatcher.UIThread.CheckAccess())
+        {
+            accion();
+        }
+        else
+        {
+            Dispatcher.UIThread.Post(accion);
+        }
     }
 }

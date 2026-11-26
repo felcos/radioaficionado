@@ -1,0 +1,54 @@
+{
+  "premios": [
+    {
+      "id": "iota",
+      "nombre": "IOTA (Islands On The Air)",
+      "version": 1,
+      "verificada": false,
+      "urlReglas": "https://www.iota-world.org/",
+      "elemento": "iota",
+      "umbrales": [100, 200, 300, 400, 500, 600, 700, 750],
+      "anioNatural": false
+    },
+    {
+      "id": "wpx",
+      "nombre": "CQ WPX (prefijos distintos)",
+      "version": 1,
+      "verificada": false,
+      "urlReglas": "https://www.cqwpx.com/",
+      "elemento": "wpx",
+      "umbrales": [300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200],
+      "anioNatural": false
+    },
+    {
+      "id": "marathon",
+      "nombre": "CQ DX Marathon (entidades y zonas del ano)",
+      "version": 1,
+      "verificada": false,
+      "urlReglas": "https://www.cqdx.com/",
+      "elemento": "marathon",
+      "umbrales": [],
+      "anioNatural": true
+    },
+    {
+      "id": "pota_cazador",
+      "nombre": "POTA cazador (parques trabajados)",
+      "version": 1,
+      "verificada": false,
+      "urlReglas": "https://parksontheair.com/",
+      "elemento": "pota",
+      "umbrales": [10, 25, 50, 100, 200, 300, 500],
+      "anioNatural": false
+    },
+    {
+      "id": "sota_cazador",
+      "nombre": "SOTA cazador (cumbres trabajadas)",
+      "version": 1,
+      "verificada": false,
+      "urlReglas": "https://www.sota.org.uk/",
+      "elemento": "sota",
+      "umbrales": [10, 25, 50, 100, 250, 500, 1000],
+      "anioNatural": false
+    }
+  ]
+}

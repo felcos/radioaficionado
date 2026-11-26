@@ -14,4 +14,18 @@ public partial class PanelSatelites : UserControl
     {
         InitializeComponent();
     }
+
+    /// <inheritdoc />
+    protected override void OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        (DataContext as ViewModels.PanelSatelitesViewModel)?.IniciarSondeo();
+    }
+
+    /// <inheritdoc />
+    protected override void OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs e)
+    {
+        (DataContext as ViewModels.PanelSatelitesViewModel)?.DetenerSondeo();
+        base.OnDetachedFromVisualTree(e);
+    }
 }

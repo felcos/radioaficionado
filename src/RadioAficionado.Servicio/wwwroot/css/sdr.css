@@ -1,0 +1,180 @@
+/* SDR: espectro, waterfall, receptores virtuales, grabacion y comparticion.
+   Todos los colores salen de los tokens del tema (--tema-*). El estado nunca depende solo del color: lleva texto o icono. */
+.panel-sdr {
+    color: var(--tema-texto);
+}
+
+.sdr-ayuda,
+.sdr-nota {
+    color: var(--tema-texto-tenue);
+}
+
+.sdr-mensaje {
+    margin-bottom: 0.75rem;
+}
+
+.sdr-seccion {
+    margin-bottom: 1.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 6px;
+    background: var(--tema-fondo-elevado);
+}
+
+.sdr-seccion h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+}
+
+.sdr-formulario {
+    display: grid;
+    grid-template-columns: minmax(10rem, 16rem) minmax(8rem, 1fr);
+    gap: 0.35rem 0.75rem;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.sdr-formulario[hidden],
+.sdr-formulario label[hidden],
+.sdr-formulario input[hidden] {
+    display: none;
+}
+
+.sdr-botones {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.sdr-casilla {
+    grid-column: 1 / -1;
+}
+
+.sdr-vacio {
+    padding: 0.75rem;
+    border: 1px dashed var(--tema-borde);
+    border-radius: 6px;
+    background: var(--tema-fondo-hundido);
+}
+
+.sdr-lectura {
+    font-family: var(--bs-font-monospace, monospace);
+    min-height: 1.4em;
+}
+
+.sdr-lienzos {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sdr-canvas-espectro,
+.sdr-canvas-waterfall {
+    width: 100%;
+    border: 1px solid var(--tema-borde);
+    background: var(--tema-fondo-hundido);
+    border-radius: 4px;
+}
+
+.sdr-canvas-espectro {
+    cursor: crosshair;
+}
+
+.sdr-canvas-espectro:focus-visible {
+    outline: 3px solid var(--tema-acento);
+    outline-offset: 2px;
+}
+
+.sdr-receptores {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.sdr-rx {
+    padding: 0.6rem;
+    border: 1px solid var(--tema-borde);
+    border-left: 4px solid var(--tema-acento);
+    border-radius: 6px;
+    background: var(--tema-fondo);
+}
+
+.sdr-rx[data-activo="true"] {
+    border-color: var(--tema-acento);
+    box-shadow: 0 0 0 2px var(--tema-acento);
+}
+
+.sdr-rx[data-silenciado="true"] {
+    border-left-style: dashed;
+}
+
+.sdr-rx h4 {
+    font-size: 0.95rem;
+    margin: 0 0 0.4rem;
+}
+
+.sdr-rx label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--tema-texto-tenue);
+    margin-top: 0.3rem;
+}
+
+.sdr-rx .sdr-casilla {
+    color: var(--tema-texto);
+}
+
+.sdr-nivel {
+    display: block;
+    height: 0.6rem;
+    margin: 0.3rem 0;
+    border: 1px solid var(--tema-borde);
+    background: var(--tema-fondo-hundido);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.sdr-nivel > span {
+    display: block;
+    height: 100%;
+    background: var(--tema-acento);
+}
+
+.sdr-lista {
+    list-style: none;
+    margin: 0.5rem 0;
+    padding: 0;
+}
+
+.sdr-lista li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid var(--tema-borde-suave);
+}
+
+.ra-estado--aviso {
+    border-left: 4px solid var(--tema-aviso);
+    padding: 0.4rem 0.6rem;
+}
+
+.ra-estado--error {
+    border-left: 4px solid var(--tema-error);
+    padding: 0.4rem 0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sdr-nivel > span {
+        transition: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .sdr-formulario {
+        grid-template-columns: 1fr;
+    }
+}

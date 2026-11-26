@@ -250,7 +250,7 @@ const Herramientas = (function () {
             const coordB = gridACoordenadas(inputGridB.value);
 
             if (!coordA || !coordB) {
-                divResultado.innerHTML = '<span class="error-texto">Grid locator no valido. Usa formato de 4 o 6 caracteres (ej: IN80 o IN80dk).</span>';
+                divResultado.innerHTML = '<span class="error-texto">' + RA.i18n.t('js.herr.gridLocatorInvalido') + '</span>';
                 return;
             }
 
@@ -260,11 +260,11 @@ const Herramientas = (function () {
             const azimutBA = calcularAzimut(coordB.lat, coordB.lng, coordA.lat, coordA.lng);
 
             divResultado.innerHTML =
-                '<div class="resultado-fila"><strong>Distancia:</strong> ' + distanciaKm.toFixed(1) + ' km / ' + distanciaMillas.toFixed(1) + ' mi</div>' +
-                '<div class="resultado-fila"><strong>Azimut A&rarr;B:</strong> ' + azimutAB.toFixed(1) + '&deg;</div>' +
-                '<div class="resultado-fila"><strong>Azimut B&rarr;A:</strong> ' + azimutBA.toFixed(1) + '&deg;</div>' +
-                '<div class="resultado-fila"><strong>Coordenadas A:</strong> ' + coordA.lat.toFixed(4) + ', ' + coordA.lng.toFixed(4) + '</div>' +
-                '<div class="resultado-fila"><strong>Coordenadas B:</strong> ' + coordB.lat.toFixed(4) + ', ' + coordB.lng.toFixed(4) + '</div>';
+                '<div class="resultado-fila"><strong>' + RA.i18n.t('js.herr.distancia') + ':</strong> ' + distanciaKm.toFixed(1) + ' km / ' + distanciaMillas.toFixed(1) + ' mi</div>' +
+                '<div class="resultado-fila"><strong>' + RA.i18n.t('js.herr.azimutAB') + ':</strong> ' + azimutAB.toFixed(1) + '&deg;</div>' +
+                '<div class="resultado-fila"><strong>' + RA.i18n.t('js.herr.azimutBA') + ':</strong> ' + azimutBA.toFixed(1) + '&deg;</div>' +
+                '<div class="resultado-fila"><strong>' + RA.i18n.t('js.herr.coordenadasA') + ':</strong> ' + coordA.lat.toFixed(4) + ', ' + coordA.lng.toFixed(4) + '</div>' +
+                '<div class="resultado-fila"><strong>' + RA.i18n.t('js.herr.coordenadasB') + ':</strong> ' + coordB.lat.toFixed(4) + ', ' + coordB.lng.toFixed(4) + '</div>';
         });
     }
 
@@ -286,11 +286,11 @@ const Herramientas = (function () {
             btnGridACoord.addEventListener('click', function () {
                 const coord = gridACoordenadas(inputGrid.value);
                 if (!coord) {
-                    resultadoGrid.innerHTML = '<span class="error-texto">Grid no valido.</span>';
+                    resultadoGrid.innerHTML = '<span class="error-texto">' + RA.i18n.t('js.herr.gridInvalido') + '</span>';
                     return;
                 }
                 resultadoGrid.innerHTML =
-                    '<strong>Latitud:</strong> ' + coord.lat.toFixed(6) + '&deg; / <strong>Longitud:</strong> ' + coord.lng.toFixed(6) + '&deg;';
+                    '<strong>' + RA.i18n.t('js.herr.latitud') + ':</strong> ' + coord.lat.toFixed(6) + '&deg; / <strong>' + RA.i18n.t('js.herr.longitud') + ':</strong> ' + coord.lng.toFixed(6) + '&deg;';
             });
         }
 
@@ -299,11 +299,11 @@ const Herramientas = (function () {
                 const lat = parseFloat(inputLat.value);
                 const lng = parseFloat(inputLng.value);
                 if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
-                    resultadoCoord.innerHTML = '<span class="error-texto">Coordenadas no validas (lat: -90 a 90, lng: -180 a 180).</span>';
+                    resultadoCoord.innerHTML = '<span class="error-texto">' + RA.i18n.t('js.herr.coordenadasInvalidas') + '</span>';
                     return;
                 }
                 const grid = coordenadasAGrid(lat, lng);
-                resultadoCoord.innerHTML = '<strong>Grid Maidenhead:</strong> ' + grid;
+                resultadoCoord.innerHTML = '<strong>' + RA.i18n.t('js.herr.gridMaidenhead') + ':</strong> ' + grid;
             });
         }
 
@@ -311,7 +311,7 @@ const Herramientas = (function () {
             btnMiUbicacion.addEventListener('click', function () {
                 if (!navigator.geolocation) {
                     if (resultadoCoord) {
-                        resultadoCoord.innerHTML = '<span class="error-texto">Geolocalizacion no disponible en este navegador.</span>';
+                        resultadoCoord.innerHTML = '<span class="error-texto">' + RA.i18n.t('js.herr.geoNoDisponible') + '</span>';
                     }
                     return;
                 }
@@ -323,12 +323,12 @@ const Herramientas = (function () {
                         if (inputLng) inputLng.value = lng.toFixed(6);
                         const grid = coordenadasAGrid(lat, lng);
                         if (resultadoCoord) {
-                            resultadoCoord.innerHTML = '<strong>Grid Maidenhead:</strong> ' + grid;
+                            resultadoCoord.innerHTML = '<strong>' + RA.i18n.t('js.herr.gridMaidenhead') + ':</strong> ' + grid;
                         }
                     },
                     function (error) {
                         if (resultadoCoord) {
-                            resultadoCoord.innerHTML = '<span class="error-texto">Error al obtener ubicacion: ' + error.message + '</span>';
+                            resultadoCoord.innerHTML = '<span class="error-texto">' + RA.i18n.t('js.herr.errorUbicacion', { error: error.message }) + '</span>';
                         }
                     }
                 );

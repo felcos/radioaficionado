@@ -20,6 +20,15 @@ public class UtilidadesController(ILogger<UtilidadesController> logger) : Contro
     }
 
     /// <summary>
+    /// Calculadoras de antena y linea de transmision (dipolo, vertical, yagi, balun, perdidas, ROE y complementarias).
+    /// </summary>
+    public IActionResult Calculadoras()
+    {
+        _logger.LogDebug("Accediendo a Utilidades/Calculadoras");
+        return View();
+    }
+
+    /// <summary>
     /// Tabla del espectro radioelectrico completo (0 Hz a THz).
     /// </summary>
     public IActionResult Espectro()

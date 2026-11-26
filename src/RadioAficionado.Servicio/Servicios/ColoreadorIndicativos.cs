@@ -1,5 +1,6 @@
 using RadioAficionado.Dominio.Dxcc;
 using RadioAficionado.Dominio.Interfaces;
+using RadioAficionado.Dominio.Interoperabilidad;
 using RadioAficionado.Dominio.ObjetosDeValor;
 
 namespace RadioAficionado.Servicio.Servicios;
@@ -18,6 +19,7 @@ public sealed class ColoreadorIndicativos
 {
     private readonly IRepositorioQso _repositorioQso;
     private readonly string _miIndicativo;
+    private readonly IEvaluadorNecesidades? _evaluador;
 
     /// <summary>Color para mensajes CQ.</summary>
     public const string ColorCq = "#ff4444";
@@ -50,6 +52,19 @@ public sealed class ColoreadorIndicativos
     }
 
     /// <summary>
+    /// Crea el coloreador alimentado por el evaluador de necesidades: las entidades nuevas, nuevas en la banda y
+    /// trabajadas sin confirmar se colorean segun el logbook en lugar de devolver siempre el color de CQ.
+    /// </summary>
+    /// <param name="repositorioQso">Repositorio de contactos.</param>
+    /// <param name="miIndicativo">Indicativo propio.</param>
+    /// <param name="evaluador">Evaluador de necesidades.</param>
+    public ColoreadorIndicativos(IRepositorioQso repositorioQso, string miIndicativo, IEvaluadorNecesidades evaluador)
+        : this(repositorioQso, miIndicativo)
+    {
+        _evaluador = evaluador ?? throw new ArgumentNullException(nameof(evaluador));
+    }
+
+    /// <summary>
     /// Determina el color para un mensaje decodificado.
     /// </summary>
     /// <param name="texto">Texto completo del mensaje.</param>
@@ -73,6 +88,32 @@ public sealed class ColoreadorIndicativos
         // CQ
         if (texto.StartsWith("CQ ", StringComparison.OrdinalIgnoreCase))
         {
+            if (_evaluador is not null && !string.IsNullOrWhiteSpace(indicativoEmisor))
+            {
+                NecesidadIndicativo necesidad = _evaluador.Evaluar(indicativoEmisor, null, ParsearBanda(banda), null);
+                if (necesidad.Tiene(CategoriaNecesidad.EntidadNueva))
+                {
+                    return ColorNuevoDxcc;
+                }
+
+                if (necesidad.Tiene(CategoriaNecesidad.EntidadNuevaEnBanda))
+                {
+                    return ColorNuevoBanda;
+                }
+
+                if (necesidad.Tiene(CategoriaNecesidad.YaConfirmado))
+                {
+                    return ColorTrabajado;
+                }
+
+                if (necesidad.Tiene(CategoriaNecesidad.YaTrabajado))
+                {
+                    return ColorSinConfirmar;
+                }
+
+                return ColorCq;
+            }
+
             if (!string.IsNullOrWhiteSpace(indicativoEmisor))
             {
                 // Verificar si es un DXCC nuevo
@@ -99,5 +140,16 @@ public sealed class ColoreadorIndicativos
         }
 
         return ColorPorDefecto;
+    }
+
+    private static BandaRadio? ParsearBanda(string? banda)
+    {
+        if (string.IsNullOrWhiteSpace(banda))
+        {
+            return null;
+        }
+
+        string nombre = "Banda" + banda.Trim().Replace('.', '_');
+        return Enum.TryParse(nombre, ignoreCase: true, out BandaRadio resultado) && Enum.IsDefined(resultado) ? resultado : null;
     }
 }

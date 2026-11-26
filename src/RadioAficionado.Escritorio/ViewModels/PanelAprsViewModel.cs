@@ -354,6 +354,18 @@ public partial class PanelAprsViewModel : ViewModelBase, IDisposable
     }
 
     /// <summary>
+    /// Texto del origen para la lista: indicativo con su variante (<c>EA4ABC-9</c>) y, si lo oyo un TNC, la marca <c>[RF]</c> (por radio).
+    /// </summary>
+    /// <param name="paquete">Paquete del dominio.</param>
+    /// <returns>Texto del origen.</returns>
+    public static string FormatearOrigen(PaqueteAprs paquete)
+    {
+        ArgumentNullException.ThrowIfNull(paquete);
+        string origen = paquete.Ssid is null or 0 ? paquete.Origen.Valor : paquete.Origen.Valor + "-" + paquete.Ssid.Value;
+        return paquete.Fuente == FuentePaquete.Radio ? origen + " [RF]" : origen;
+    }
+
+    /// <summary>
     /// Convierte un PaqueteAprs del dominio a un PaqueteAprsVm para la vista.
     /// </summary>
     /// <param name="paquete">Paquete del dominio.</param>
@@ -363,7 +375,7 @@ public partial class PanelAprsViewModel : ViewModelBase, IDisposable
         return new PaqueteAprsVm
         {
             Hora = paquete.Timestamp.ToString("HH:mm:ss"),
-            Origen = paquete.Origen.Valor,
+            Origen = FormatearOrigen(paquete),
             Tipo = ObtenerNombreTipo(paquete.TipoPaquete),
             Contenido = paquete.Contenido,
             Ruta = string.Join(",", paquete.Ruta)

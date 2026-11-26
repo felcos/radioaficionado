@@ -6,6 +6,7 @@ on:
     branches: [main, develop, 'feature/**']
   pull_request:
     branches: [main, develop]
+  workflow_dispatch:
 
 jobs:
   compilar-y-testear:
@@ -34,8 +35,8 @@ jobs:
       - name: Instalar .NET 10
         uses: actions/setup-dotnet@v4
         with:
+          # .NET 10 es estable: ya no se pide la calidad 'preview' (saneamiento-tecnico, Fase 1)
           dotnet-version: '10.0.x'
-          dotnet-quality: 'preview'
 
       - name: Restaurar dependencias
         run: dotnet restore RadioAficionado.slnx
@@ -43,10 +44,28 @@ jobs:
       - name: Compilar
         run: dotnet build RadioAficionado.slnx --no-restore -c Release
 
+      # Puerta de vulnerabilidades: falla ante cualquier paquete de severidad alta o critica sin excepcion vigente en
+      # docs/seguridad/excepciones-vulnerabilidades.json (una excepcion vencida vuelve a fallar) y nombra el paquete.
+      - name: Vulnerabilidades de dependencias
+        run: python3 scripts/comprobar_vulnerabilidades.py --solucion RadioAficionado.slnx
+
+      # Inventario de paquetes (SBOM sencillo) por ejecucion, util para auditorias de licencias y vulnerabilidades.
+      - name: Inventario de paquetes (SBOM)
+        run: dotnet list RadioAficionado.slnx package --include-transitive --format json > inventario-paquetes.json
+
+      - name: Guardar inventario de paquetes
+        uses: actions/upload-artifact@v4
+        with:
+          name: inventario-paquetes
+          path: inventario-paquetes.json
+
       - name: Ejecutar tests
         run: dotnet test RadioAficionado.slnx --no-build -c Release --logger "trx;LogFileName=resultados.trx" --results-directory ./resultados-tests
         env:
           ConnectionStrings__DefaultConnection: Host=localhost;Port=5432;Database=radioaficionado_test;Username=radio_test;Password=test_password
+          # Activa las pruebas de la categoria Postgres (Infraestructura.Tests/Postgres): esquema real, fechas, restricciones y rendimiento.
+          # Sin esta variable (equipos locales) esas pruebas se saltan sin fallar. Crean un esquema temporal propio y lo borran.
+          RADIOAFICIONADO_PG_PRUEBAS: Host=localhost;Port=5432;Database=radioaficionado_test;Username=radio_test;Password=test_password
 
       - name: Publicar resultados de tests
         uses: dorny/test-reporter@v1
@@ -77,3 +96,28 @@ jobs:
           tags: radioaficionado:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # prp-pruebas-hardware-real: comprobacion minima de que Mobile.iOS construye para el simulador (sin firma).
+  # Solo se lanza a mano (workflow_dispatch); no forma parte de la compuerta, no despliega nada y no ejecuta pruebas con hardware.
+  ios-simulador:
+    name: Compilar Mobile.iOS para el simulador (manual)
+    runs-on: macos-latest
+    if: github.event_name == 'workflow_dispatch'
+    continue-on-error: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Instalar el workload de iOS
+        run: dotnet workload install ios
+
+      - name: Compilar sin firma para el simulador
+        run: >
+          dotnet build src/RadioAficionado.Mobile.iOS -f net10.0-ios -c Debug
+          -p:RuntimeIdentifier=iossimulator-arm64 -p:CodesignKey= -p:EnableCodeSigning=false

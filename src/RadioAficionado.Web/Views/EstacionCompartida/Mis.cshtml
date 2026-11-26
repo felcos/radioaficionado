@@ -1,0 +1,52 @@
+@model IReadOnlyList<FilaMisEstacionesVm>
+@using RadioAficionado.Dominio.Estaciones
+@using RadioAficionado.Aplicacion.Estaciones
+@{
+    ViewData["Title"] = L["Est_Mis_Titulo"].Value;
+    string? error = TempData["Error"]?.ToString();
+    string? exito = TempData["Exito"]?.ToString();
+}
+<link rel="stylesheet" href="~/css/estacionCompartida.css" asp-append-version="true" />
+<div class="container est-panel">
+    <h1 class="h3 text-ra-acento mb-3">@L["Est_Mis_Titulo"]</h1>
+    <p class="text-ra-suave">@L["Est_Mis_Intro"]</p>
+    @if (!string.IsNullOrWhiteSpace(error)) { <div class="alert alert-danger" role="alert">@error</div> }
+    @if (!string.IsNullOrWhiteSpace(exito)) { <div class="alert alert-success" role="alert">@exito</div> }
+
+    @if (Model.Count == 0)
+    {
+        <div class="est-vacio" role="status">
+            <p class="mb-1">@L["Est_Mis_Vacio"]</p>
+            <p class="small text-ra-suave mb-0">@L["Est_Mis_VacioAyuda"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (FilaMisEstacionesVm f in Model)
+            {
+                <div class="col-md-6">
+                    <div class="card bg-ra-tarjeta border-ra-borde h-100">
+                        <div class="card-body">
+                            <h2 class="h5 text-light">@f.IndicativoPropietario</h2>
+                            <p class="mb-1">
+                                <span class="est-pastilla">@TextosEstacion.Rol(L, f.Autorizacion.Rol)</span>
+                                <span class="est-pastilla @(f.Autorizacion.Estado == EstadoMiembro.Activo ? "est-estado-ok" : "est-estado-aviso")">@TextosEstacion.Estado(L, f.Autorizacion.Estado)</span>
+                                @if (!f.Autorizacion.EstacionDisponible)
+                                {
+                                    <span class="est-pastilla est-estado-error">@L["Est_Operar_NoDisponible"]</span>
+                                }
+                            </p>
+                            @if (f.Autorizacion.Estado == EstadoMiembro.Pendiente)
+                            {
+                                <p class="small text-ra-suave">@L["Est_Mis_PendienteAyuda"]</p>
+                            }
+                            <a class="btn btn-ra-acento btn-sm" asp-action="Operar" asp-route-propietarioId="@f.Autorizacion.PropietarioId">@L["Est_Mis_Abrir"]</a>
+                            <a class="btn btn-outline-secondary btn-sm" asp-action="Registro" asp-route-propietarioId="@f.Autorizacion.PropietarioId">@L["Est_Mis_MiActividad"]</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,40 @@
+@model bool
+@inject IStringLocalizer<RecursoApariencia> LAp
+@{
+    // Recorrido inicial saltable (PRP sistema-temas-ux, Fase 6). El modelo indica si ya se completo o se salto.
+    // Un solo bloque JSON seguro (System.Text.Json escapa los caracteres peligrosos) con los pasos y los textos de los componentes comunes.
+    const int PasosDelRecorrido = 4;
+    List<object> pasos = new();
+    for (int i = 1; i <= PasosDelRecorrido; i++)
+    {
+        pasos.Add(new { titulo = LAp["Rec_Titulo_" + i].Value, texto = LAp["Rec_Texto_" + i].Value });
+    }
+
+    string jsonRecorrido = System.Text.Json.JsonSerializer.Serialize(new
+    {
+        pendiente = !Model,
+        etiqueta = LAp["Rec_Etiqueta"].Value,
+        siguiente = LAp["Rec_Siguiente"].Value,
+        anterior = LAp["Rec_Anterior"].Value,
+        saltar = LAp["Rec_Saltar"].Value,
+        terminar = LAp["Rec_Terminar"].Value,
+        progreso = LAp["Rec_Progreso"].Value,
+        pasos
+    });
+    string jsonComponentes = System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, string>
+    {
+        ["vacioTitulo"] = LAp["Apa_Comp_VacioTitulo"].Value,
+        ["vacioMensaje"] = LAp["Apa_Comp_VacioMensaje"].Value,
+        ["cargando"] = LAp["Apa_Comp_Cargando"].Value,
+        ["errorTitulo"] = LAp["Apa_Comp_ErrorTitulo"].Value,
+        ["errorMensaje"] = LAp["Apa_Comp_ErrorMensaje"].Value,
+        ["reintentar"] = LAp["Apa_Comp_Reintentar"].Value,
+        ["vistaPreviaEtiqueta"] = LAp["Apa_Comp_VistaPreviaEtiqueta"].Value,
+        ["vistaPreviaMensaje"] = LAp["Apa_Comp_VistaPreviaMensaje"].Value,
+        ["vistaPreviaConfirmar"] = LAp["Apa_Comp_VistaPreviaConfirmar"].Value,
+        ["vistaPreviaDeshacer"] = LAp["Apa_Comp_VistaPreviaDeshacer"].Value
+    });
+}
+<script id="ra-textos-componentes" type="application/json">@Html.Raw(jsonComponentes)</script>
+<script id="ra-textos-recorrido" type="application/json">@Html.Raw(jsonRecorrido)</script>
+<script src="~/js/recorrido.js"></script>

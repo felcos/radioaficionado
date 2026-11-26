@@ -4,11 +4,14 @@
 # ===================================================================
 
 # Etapa 1: Compilar
-FROM mcr.microsoft.com/dotnet/sdk:10.0-preview AS build
+# Imagenes estables de .NET 10 con digest fijo (PRP saneamiento-tecnico, Fase 1). Digest obtenido el 2026-11-24 del indice multiarquitectura
+# de mcr.microsoft.com (Dependabot propone las actualizaciones). Para renovarlo: docker buildx imagetools inspect mcr.microsoft.com/dotnet/sdk:10.0
+FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d AS build
 WORKDIR /src
 
 # Copiar archivos de proyecto para aprovechar cache de capas en restore
 COPY RadioAficionado.slnx .
+COPY Directory.Build.props .
 COPY src/RadioAficionado.Dominio/RadioAficionado.Dominio.csproj src/RadioAficionado.Dominio/
 COPY src/RadioAficionado.Aplicacion/RadioAficionado.Aplicacion.csproj src/RadioAficionado.Aplicacion/
 COPY src/RadioAficionado.Compartido/RadioAficionado.Compartido.csproj src/RadioAficionado.Compartido/
@@ -35,7 +38,7 @@ RUN dotnet publish src/RadioAficionado.Servicio/RadioAficionado.Servicio.csproj 
     -c Release -o /app/publish --no-restore
 
 # Etapa 2: Imagen final ligera
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-preview AS final
+FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:aac50ceef10391e78a899e3d2ccd00bbafa2dcb56ccf4586cbccf00edb84fc21 AS final
 WORKDIR /app
 EXPOSE 5200
 

@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Plat_Act_Avisar" xml:space="preserve"><value>Notify only</value></data>
+  <data name="Plat_Act_Beta" xml:space="preserve"><value>Beta</value></data>
+  <data name="Plat_Act_Canal" xml:space="preserve"><value>Channel</value></data>
+  <data name="Plat_Act_Clave" xml:space="preserve"><value>Public key to verify the signature (base64)</value></data>
+  <data name="Plat_Act_Comprobar" xml:space="preserve"><value>Check now</value></data>
+  <data name="Plat_Act_Desactivado" xml:space="preserve"><value>Off</value></data>
+  <data name="Plat_Act_Descargar" xml:space="preserve"><value>Notify and download (always install with your consent)</value></data>
+  <data name="Plat_Act_Estable" xml:space="preserve"><value>Stable</value></data>
+  <data name="Plat_Act_Estado_Desactivada" xml:space="preserve"><value>Checking is off or the server or key is missing.</value></data>
+  <data name="Plat_Act_Estado_Disponible" xml:space="preserve"><value>A new version is available.</value></data>
+  <data name="Plat_Act_Estado_Rechazada" xml:space="preserve"><value>The manifest is not authentic and is ignored.</value></data>
+  <data name="Plat_Act_Estado_SinConexion" xml:space="preserve"><value>Offline: the check is skipped.</value></data>
+  <data name="Plat_Act_Estado_SinNovedades" xml:space="preserve"><value>You have the latest version.</value></data>
+  <data name="Plat_Act_Modo" xml:space="preserve"><value>Updates</value></data>
+  <data name="Plat_Act_Url" xml:space="preserve"><value>HTTPS server or local updates folder</value></data>
+  <data name="Plat_Ajustes_Ayuda" xml:space="preserve"><value>Local interface protection, automatic backups and updates.</value></data>
+  <data name="Plat_Ajustes_Guardar" xml:space="preserve"><value>Save settings</value></data>
+  <data name="Plat_Ajustes_Titulo" xml:space="preserve"><value>Platform settings</value></data>
+  <data name="Plat_Area_accesibilidad" xml:space="preserve"><value>Accessibility and shortcuts</value></data>
+  <data name="Plat_Area_alertas" xml:space="preserve"><value>Alerts</value></data>
+  <data name="Plat_Area_configuracion" xml:space="preserve"><value>Settings</value></data>
+  <data name="Plat_Area_extensiones" xml:space="preserve"><value>Extensions</value></data>
+  <data name="Plat_Area_herramientas" xml:space="preserve"><value>Tools and templates</value></data>
+  <data name="Plat_Area_perfiles" xml:space="preserve"><value>Profiles and memories</value></data>
+  <data name="Plat_Area_plataforma" xml:space="preserve"><value>Platform settings</value></data>
+  <data name="Plat_Area_servicios" xml:space="preserve"><value>Online services (settings)</value></data>
+  <data name="Plat_Aud_Ayuda" xml:space="preserve"><value>Imports, restores, permissions and credentials, with date and origin.</value></data>
+  <data name="Plat_Aud_Titulo" xml:space="preserve"><value>Settings change log</value></data>
+  <data name="Plat_Cod_ConCredenciales" xml:space="preserve"><value>The address cannot contain a user and password.</value></data>
+  <data name="Plat_Cod_UrlFormato" xml:space="preserve"><value>The address is not a valid http or https URL.</value></data>
+  <data name="Plat_Cod_NoLocal" xml:space="preserve"><value>Only local or private-network addresses are allowed, not public ones.</value></data>
+  <data name="Plat_Cod_NoResuelve" xml:space="preserve"><value>The address name could not be resolved.</value></data>
+  <data name="Plat_Cod_area_desconocida" xml:space="preserve"><value>Unknown area ignored:</value></data>
+  <data name="Plat_Cod_base_datos_requiere_confirmacion" xml:space="preserve"><value>Restoring databases requires checking the box and closing the application.</value></data>
+  <data name="Plat_Cod_bases_de_datos" xml:space="preserve"><value>databases</value></data>
+  <data name="Plat_Cod_canal_distinto" xml:space="preserve"><value>The manifest is from another channel.</value></data>
+  <data name="Plat_Cod_claves_y_credenciales" xml:space="preserve"><value>keys and credentials</value></data>
+  <data name="Plat_Cod_comando_invalido" xml:space="preserve"><value>Invalid command.</value></data>
+  <data name="Plat_Cod_copia_danada" xml:space="preserve"><value>The backup is damaged and was not restored.</value></data>
+  <data name="Plat_Cod_copia_no_encontrada" xml:space="preserve"><value>Backup not found.</value></data>
+  <data name="Plat_Cod_copia_previa_en_conflicto" xml:space="preserve"><value>The pre-restore backup could not be created; try again.</value></data>
+  <data name="Plat_Cod_demasiado_grande" xml:space="preserve"><value>The file is too large (200 MB maximum).</value></data>
+  <data name="Plat_Cod_destino_invalido" xml:space="preserve"><value>Invalid destination.</value></data>
+  <data name="Plat_Cod_detectada" xml:space="preserve"><value>detected</value></data>
+  <data name="Plat_Cod_en_curso" xml:space="preserve"><value>Another operation is in progress.</value></data>
+  <data name="Plat_Cod_error" xml:space="preserve"><value>Error.</value></data>
+  <data name="Plat_Cod_escritura_permitida" xml:space="preserve"><value>writable</value></data>
+  <data name="Plat_Cod_esquema_posterior" xml:space="preserve"><value>The package is from a newer version: only what is recognized is imported.</value></data>
+  <data name="Plat_Cod_excluido" xml:space="preserve"><value>Excluded from the package:</value></data>
+  <data name="Plat_Cod_fichero_ignorado" xml:space="preserve"><value>Disallowed file ignored:</value></data>
+  <data name="Plat_Cod_fichero_no_existe" xml:space="preserve"><value>The referenced file does not exist:</value></data>
+  <data name="Plat_Cod_fichero_no_valido" xml:space="preserve"><value>Invalid file:</value></data>
+  <data name="Plat_Cod_firma_invalida" xml:space="preserve"><value>The signature is not valid.</value></data>
+  <data name="Plat_Cod_formato" xml:space="preserve"><value>The file is not a valid package.</value></data>
+  <data name="Plat_Cod_frase_incorrecta" xml:space="preserve"><value>The passphrase is wrong; nothing was changed.</value></data>
+  <data name="Plat_Cod_frase_paso" xml:space="preserve"><value>Passphrase missing (at least 8 characters).</value></data>
+  <data name="Plat_Cod_id_invalido" xml:space="preserve"><value>Invalid identifier.</value></data>
+  <data name="Plat_Cod_integridad" xml:space="preserve"><value>The package is altered or damaged (checksums do not match).</value></data>
+  <data name="Plat_Cod_manifiesto_ilegible" xml:space="preserve"><value>extension.json is not readable.</value></data>
+  <data name="Plat_Cod_manifiesto_no_encontrado" xml:space="preserve"><value>There is no extension.json in the folder.</value></data>
+  <data name="Plat_Cod_nada_que_restaurar" xml:space="preserve"><value>Nothing to restore.</value></data>
+  <data name="Plat_Cod_no_autorizado" xml:space="preserve"><value>Not authorized.</value></data>
+  <data name="Plat_Cod_no_detectada" xml:space="preserve"><value>not detected</value></data>
+  <data name="Plat_Cod_no_encontrado" xml:space="preserve"><value>Not found.</value></data>
+  <data name="Plat_Cod_nombre_invalido" xml:space="preserve"><value>Invalid name.</value></data>
+  <data name="Plat_Cod_ok" xml:space="preserve"><value>OK.</value></data>
+  <data name="Plat_Cod_operacion_en_curso" xml:space="preserve"><value>Another operation is in progress.</value></data>
+  <data name="Plat_Cod_origen_es_destino" xml:space="preserve"><value>The folder is already the install folder.</value></data>
+  <data name="Plat_Cod_paquete_no_autentico" xml:space="preserve"><value>Package not authentic: it was not installed.</value></data>
+  <data name="Plat_Cod_permiso_desconocido" xml:space="preserve"><value>Unknown permission:</value></data>
+  <data name="Plat_Cod_permiso_insuficiente" xml:space="preserve"><value>Insufficient permission.</value></data>
+  <data name="Plat_Cod_permiso_no_pedido" xml:space="preserve"><value>Permission the extension does not ask for:</value></data>
+  <data name="Plat_Cod_permisos_ausentes" xml:space="preserve"><value>Permissions missing from the manifest.</value></data>
+  <data name="Plat_Cod_revertido" xml:space="preserve"><value>It failed midway and the previous state was restored.</value></data>
+  <data name="Plat_Cod_ruta_insegura" xml:space="preserve"><value>Unsafe path:</value></data>
+  <data name="Plat_Cod_secretos_omitidos" xml:space="preserve"><value>The package has secrets and they were not imported (passphrase missing).</value></data>
+  <data name="Plat_Cod_sin_cambios" xml:space="preserve"><value>Nothing to change.</value></data>
+  <data name="Plat_Cod_sin_clave_publica" xml:space="preserve"><value>Public key missing.</value></data>
+  <data name="Plat_Cod_sin_consentimiento" xml:space="preserve"><value>Your consent is required.</value></data>
+  <data name="Plat_Cod_sin_contribuciones" xml:space="preserve"><value>The data extension contributes nothing.</value></data>
+  <data name="Plat_Cod_sin_permiso_de_escritura" xml:space="preserve"><value>no write permission</value></data>
+  <data name="Plat_Cod_sin_registros" xml:space="preserve"><value>No logs were found.</value></data>
+  <data name="Plat_Cod_sin_servidor" xml:space="preserve"><value>No updates server available.</value></data>
+  <data name="Plat_Cod_suma_invalida" xml:space="preserve"><value>The checksum does not match.</value></data>
+  <data name="Plat_Cod_tipo_contribucion_invalido" xml:space="preserve"><value>Invalid contribution type:</value></data>
+  <data name="Plat_Cod_tipo_invalido" xml:space="preserve"><value>Invalid type.</value></data>
+  <data name="Plat_Cod_version_invalida" xml:space="preserve"><value>Invalid version.</value></data>
+  <data name="Plat_Copias_Auto" xml:space="preserve"><value>Create periodic automatic backups</value></data>
+  <data name="Plat_Copias_Ayuda" xml:space="preserve"><value>Each backup carries checksums to verify its integrity. Restoring first creates a backup of the current state.</value></data>
+  <data name="Plat_Copias_Crear" xml:space="preserve"><value>Create backup now</value></data>
+  <data name="Plat_Copias_Diarias" xml:space="preserve"><value>Daily</value></data>
+  <data name="Plat_Copias_Frecuencia" xml:space="preserve"><value>Every (hours)</value></data>
+  <data name="Plat_Copias_IncluirBd" xml:space="preserve"><value>Include databases when restoring (close the application first)</value></data>
+  <data name="Plat_Copias_Mensuales" xml:space="preserve"><value>Monthly</value></data>
+  <data name="Plat_Copias_RestaurarConfig" xml:space="preserve"><value>Restore settings only</value></data>
+  <data name="Plat_Copias_RestaurarTodo" xml:space="preserve"><value>Restore everything</value></data>
+  <data name="Plat_Copias_Semanales" xml:space="preserve"><value>Weekly</value></data>
+  <data name="Plat_Copias_Titulo" xml:space="preserve"><value>Backups</value></data>
+  <data name="Plat_Copias_Verificar" xml:space="preserve"><value>Verify</value></data>
+  <data name="Plat_Cred_Ayuda" xml:space="preserve"><value>Any program using the local interface needs a credential with limited permissions. The full value is shown only when it is created.</value></data>
+  <data name="Plat_Cred_Crear" xml:space="preserve"><value>Create credential</value></data>
+  <data name="Plat_Cred_Nombre" xml:space="preserve"><value>Name</value></data>
+  <data name="Plat_Cred_Permisos" xml:space="preserve"><value>Permissions</value></data>
+  <data name="Plat_Cred_Revocar" xml:space="preserve"><value>Revoke</value></data>
+  <data name="Plat_Cred_Titulo" xml:space="preserve"><value>Credentials for external programs</value></data>
+  <data name="Plat_Diag_Ayuda" xml:space="preserve"><value>The diagnostics package contains logs, versions and settings without secrets or private data. Preview what it contains and what is hidden first.</value></data>
+  <data name="Plat_Diag_Crear" xml:space="preserve"><value>Create diagnostics package</value></data>
+  <data name="Plat_Diag_Previsualizar" xml:space="preserve"><value>Preview contents and what is hidden</value></data>
+  <data name="Plat_Diag_Titulo" xml:space="preserve"><value>Diagnostics and system health</value></data>
+  <data name="Plat_DocApi" xml:space="preserve"><value>Local interface documentation (works offline)</value></data>
+  <data name="Plat_Estado_Modificado" xml:space="preserve"><value>changed</value></data>
+  <data name="Plat_Estado_Nuevo" xml:space="preserve"><value>new</value></data>
+  <data name="Plat_Estado_Salud_aviso" xml:space="preserve"><value>Warning</value></data>
+  <data name="Plat_Estado_Salud_error" xml:space="preserve"><value>Error</value></data>
+  <data name="Plat_Estado_Salud_ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Plat_Estado_SinCambios" xml:space="preserve"><value>unchanged</value></data>
+  <data name="Plat_Ext_Ayuda" xml:space="preserve"><value>Data extensions (themes, languages, templates, tables) and external-process extensions, with permissions you grant. Extension code is never run inside the application.</value></data>
+  <data name="Plat_Ext_Carpeta" xml:space="preserve"><value>Extension folder</value></data>
+  <data name="Plat_Ext_Desinstalar" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="Plat_Ext_Examinar" xml:space="preserve"><value>Inspect</value></data>
+  <data name="Plat_Ext_Instalar" xml:space="preserve"><value>Install with the checked permissions</value></data>
+  <data name="Plat_Ext_PermisosPedidos" xml:space="preserve"><value>Permissions the extension asks for</value></data>
+  <data name="Plat_Ext_Titulo" xml:space="preserve"><value>Extensions</value></data>
+  <data name="Plat_Intro" xml:space="preserve"><value>Backups, export and import of settings, credentials for external programs, diagnostics, extensions, updates, telemetry and webhooks. Anything that goes to the network is off until you turn it on.</value></data>
+  <data name="Plat_Js_ActDisponible" xml:space="preserve"><value>Version {0} available. {1}</value></data>
+  <data name="Plat_Js_Activa" xml:space="preserve"><value>active</value></data>
+  <data name="Plat_Js_Activo" xml:space="preserve"><value>active</value></data>
+  <data name="Plat_Js_AjustesGuardados" xml:space="preserve"><value>Settings saved.</value></data>
+  <data name="Plat_Js_Aviso" xml:space="preserve"><value>Notice: {0}</value></data>
+  <data name="Plat_Js_CarpetaDatos" xml:space="preserve"><value>Data folder: {0} {1}</value></data>
+  <data name="Plat_Js_ConSecretos" xml:space="preserve"><value>with encrypted secrets</value></data>
+  <data name="Plat_Js_ConSumas" xml:space="preserve"><value>with checksums</value></data>
+  <data name="Plat_Js_ConfirmarBorrarTel" xml:space="preserve"><value>Delete pending reports and the installation identifier?</value></data>
+  <data name="Plat_Js_ConfirmarDesinstalar" xml:space="preserve"><value>The extension, its data and its credentials will be removed. Continue?</value></data>
+  <data name="Plat_Js_ConfirmarImportar" xml:space="preserve"><value>A backup of the current state will be created and the package imported. If anything fails it is rolled back. Continue?</value></data>
+  <data name="Plat_Js_ConfirmarRestaurar" xml:space="preserve"><value>A backup of the current state will be created and then this backup will be restored. Continue?</value></data>
+  <data name="Plat_Js_CopiaCreada" xml:space="preserve"><value>Backup created and verified.</value></data>
+  <data name="Plat_Js_CopiaDanada" xml:space="preserve"><value>The backup is damaged: {0}</value></data>
+  <data name="Plat_Js_CopiaFila" xml:space="preserve"><value>{0}: {1} file(s), {2}</value></data>
+  <data name="Plat_Js_CopiaIntegra" xml:space="preserve"><value>Backup intact: {0} file(s) checked.</value></data>
+  <data name="Plat_Js_CredFila" xml:space="preserve"><value>{0} ({1}): {2} - {3}</value></data>
+  <data name="Plat_Js_CredRevocada" xml:space="preserve"><value>Credential revoked.</value></data>
+  <data name="Plat_Js_CredValor" xml:space="preserve"><value>Credential created. Copy it now, it will not be shown again: {0}</value></data>
+  <data name="Plat_Js_DiagCreado" xml:space="preserve"><value>Diagnostics package created.</value></data>
+  <data name="Plat_Js_DiagFila" xml:space="preserve"><value>{0}: {1} bytes, {2} value(s) hidden</value></data>
+  <data name="Plat_Js_Error" xml:space="preserve"><value>Error {0}: {1}</value></data>
+  <data name="Plat_Js_ErrorRed" xml:space="preserve"><value>Could not reach the service.</value></data>
+  <data name="Plat_Js_Exportado" xml:space="preserve"><value>Package exported.</value></data>
+  <data name="Plat_Js_ExtDesinstalada" xml:space="preserve"><value>Extension uninstalled.</value></data>
+  <data name="Plat_Js_ExtFila" xml:space="preserve"><value>{0} {1} ({2}): permissions {3}</value></data>
+  <data name="Plat_Js_ExtInstalada" xml:space="preserve"><value>Extension installed.</value></data>
+  <data name="Plat_Js_ExtInstaladaCred" xml:space="preserve"><value>Extension installed. Credential for the external program (copy it now): {0}</value></data>
+  <data name="Plat_Js_ExtPide" xml:space="preserve"><value>{0} {1}. {2}</value></data>
+  <data name="Plat_Js_FraseCorta" xml:space="preserve"><value>The passphrase needs at least 8 characters.</value></data>
+  <data name="Plat_Js_Importado" xml:space="preserve"><value>Imported {0} file(s). Restart the application to apply everything.</value></data>
+  <data name="Plat_Js_InformeFila" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Plat_Js_InformesEnviados" xml:space="preserve"><value>Reports sent: {0}</value></data>
+  <data name="Plat_Js_NoDisponible" xml:space="preserve"><value>(not available: drive disconnected?)</value></data>
+  <data name="Plat_Js_NombreObligatorio" xml:space="preserve"><value>Enter a name for the credential.</value></data>
+  <data name="Plat_Js_PaqueteDe" xml:space="preserve"><value>Package from version {0}, {1}</value></data>
+  <data name="Plat_Js_Pausado" xml:space="preserve"><value>paused after failures</value></data>
+  <data name="Plat_Js_PrevisualizacionLista" xml:space="preserve"><value>{0} recognized file(s). Review the list before importing.</value></data>
+  <data name="Plat_Js_Restaurada" xml:space="preserve"><value>Restored {0} file(s). Restart the application for it to take effect.</value></data>
+  <data name="Plat_Js_Revocada" xml:space="preserve"><value>revoked</value></data>
+  <data name="Plat_Js_SinCambios" xml:space="preserve"><value>No changes recorded yet.</value></data>
+  <data name="Plat_Js_SinCopias" xml:space="preserve"><value>There are no backups yet.</value></data>
+  <data name="Plat_Js_SinFichero" xml:space="preserve"><value>Choose a package first.</value></data>
+  <data name="Plat_Js_SinPermisos" xml:space="preserve"><value>none</value></data>
+  <data name="Plat_Js_SinSecretos" xml:space="preserve"><value>without secrets</value></data>
+  <data name="Plat_Js_SinSumas" xml:space="preserve"><value>no checksums (old backup)</value></data>
+  <data name="Plat_Js_TelActivada" xml:space="preserve"><value>Reports turned on.</value></data>
+  <data name="Plat_Js_TelBorrada" xml:space="preserve"><value>Everything deleted.</value></data>
+  <data name="Plat_Js_TelDesactivada" xml:space="preserve"><value>Reports turned off; pending items and the identifier were deleted.</value></data>
+  <data name="Plat_Js_WebhookFila" xml:space="preserve"><value>{0}: {1} ({2})</value></data>
+  <data name="Plat_Js_WebhookQuitado" xml:space="preserve"><value>Destination removed.</value></data>
+  <data name="Plat_Js_WebhookSecreto" xml:space="preserve"><value>Destination added. Signing secret (copy it now): {0}</value></data>
+  <data name="Plat_Paquete_Areas" xml:space="preserve"><value>What to include</value></data>
+  <data name="Plat_Paquete_Ayuda" xml:space="preserve"><value>A single file with your settings, profiles, shortcuts and extensions to move to another computer. The logbook is exported separately as ADIF.</value></data>
+  <data name="Plat_Paquete_Exportar" xml:space="preserve"><value>Export</value></data>
+  <data name="Plat_Paquete_Fichero" xml:space="preserve"><value>Package to import</value></data>
+  <data name="Plat_Paquete_Frase" xml:space="preserve"><value>Passphrase (at least 8 characters)</value></data>
+  <data name="Plat_Paquete_FraseImportar" xml:space="preserve"><value>Package passphrase (if it has secrets)</value></data>
+  <data name="Plat_Paquete_Importar" xml:space="preserve"><value>Import</value></data>
+  <data name="Plat_Paquete_Previsualizar" xml:space="preserve"><value>Preview changes</value></data>
+  <data name="Plat_Paquete_Secretos" xml:space="preserve"><value>Include secrets (passwords and keys)</value></data>
+  <data name="Plat_Paquete_SecretosAyuda" xml:space="preserve"><value>None is included by default. If you include them they are encrypted with the passphrase and cannot be imported without it.</value></data>
+  <data name="Plat_Paquete_Titulo" xml:space="preserve"><value>Export and import settings</value></data>
+  <data name="Plat_Paquete_VistaPrevia" xml:space="preserve"><value>Import preview</value></data>
+  <data name="Plat_Perm_config" xml:space="preserve"><value>Settings: change settings, backups and credentials</value></data>
+  <data name="Plat_Perm_control" xml:space="preserve"><value>Control: operate the radio and other equipment (can transmit)</value></data>
+  <data name="Plat_Perm_escritura-log" xml:space="preserve"><value>Logbook writing: add or edit contacts</value></data>
+  <data name="Plat_Perm_lectura" xml:space="preserve"><value>Read: view status, contacts and data</value></data>
+  <data name="Plat_Salud_Titulo" xml:space="preserve"><value>System health</value></data>
+  <data name="Plat_Seg_Apagado" xml:space="preserve"><value>Do not require (not recommended)</value></data>
+  <data name="Plat_Seg_Avisar" xml:space="preserve"><value>Only warn in the log</value></data>
+  <data name="Plat_Seg_Exigir" xml:space="preserve"><value>Require (recommended)</value></data>
+  <data name="Plat_Seg_Modo" xml:space="preserve"><value>Credential for external programs</value></data>
+  <data name="Plat_Tel_Activar" xml:space="preserve"><value>Turn on crash reports</value></data>
+  <data name="Plat_Tel_Ayuda" xml:space="preserve"><value>Off by default. They only carry the error type, the trace without paths and the version. You see the exact content before sending and only what you approve is sent.</value></data>
+  <data name="Plat_Tel_Borrar" xml:space="preserve"><value>Delete everything stored</value></data>
+  <data name="Plat_Tel_Contenido" xml:space="preserve"><value>Exact report content</value></data>
+  <data name="Plat_Tel_Destino" xml:space="preserve"><value>Your own destination (nothing is sent without one)</value></data>
+  <data name="Plat_Tel_Enviar" xml:space="preserve"><value>Approve and send</value></data>
+  <data name="Plat_Tel_Guardar" xml:space="preserve"><value>Save</value></data>
+  <data name="Plat_Tel_Pendientes" xml:space="preserve"><value>Pending reports</value></data>
+  <data name="Plat_Tel_Titulo" xml:space="preserve"><value>Anonymous crash reports</value></data>
+  <data name="Plat_Tel_Ver" xml:space="preserve"><value>View content</value></data>
+  <data name="Plat_Titulo" xml:space="preserve"><value>Platform: backups, settings and local access</value></data>
+  <data name="Plat_Wh_Anadir" xml:space="preserve"><value>Add destination</value></data>
+  <data name="Plat_Wh_Ayuda" xml:space="preserve"><value>Notifies an address on your local network when a contact is saved. The message is signed with HMAC-SHA256. Public Internet addresses are not allowed.</value></data>
+  <data name="Plat_Wh_Quitar" xml:space="preserve"><value>Remove</value></data>
+  <data name="Plat_Wh_Titulo" xml:space="preserve"><value>Webhooks</value></data>
+  <data name="Plat_Wh_Url" xml:space="preserve"><value>Destination address</value></data>
+</root>

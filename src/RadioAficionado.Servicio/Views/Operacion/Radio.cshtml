@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = L["Titulo_Radio"].Value;
+}
+
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@L["Titulo_Radio"]</h2>
+    </div>
+    <div class="pagina-panel-body">
+        <partial name="~/Views/Paneles/_RigTextos.cshtml" />
+        <div id="rig-raiz" aria-live="polite"></div>
+    </div>
+</div>
+
+@section Estilos {
+    <link rel="stylesheet" href="~/css/radioConfig.css" />
+}
+
+@section Scripts {
+    <script src="~/js/radioConfigUi.js"></script>
+    <script src="~/js/radioLocal.js"></script>
+}

@@ -11,7 +11,7 @@
     // Se actualizará si hay QSOs con localizador propio.
     const UBICACION_OPERADOR_DEFECTO = [40.4168, -3.7038];
     const ZOOM_INICIAL = 3;
-    const COLOR_LINEA = '#e6a817';
+    let capasLinea = [];
     const URL_DATOS = '/Logbook/MapaDatos';
 
     const elementoMapa = document.getElementById('mapa-contactos');
@@ -32,8 +32,14 @@
     // Tiles de OpenStreetMap (gratuito, sin API key).
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-        maxZoom: 19
+        maxZoom: 19,
+        className: 'ra-teselas-tema'
     }).addTo(mapa);
+
+    // Cambio de tema en caliente: las lineas toman el color de aviso del tema nuevo.
+    RaTemas.alCambiar(function () {
+        capasLinea.forEach(function (linea) { linea.setStyle({ color: RaTemas.paleta().aviso }); });
+    });
 
     /**
      * Crea el contenido HTML del popup para un marcador.
@@ -84,7 +90,7 @@
             const contactos = await respuesta.json();
 
             if (!contactos || contactos.length === 0) {
-                elementoInfo.textContent = 'No hay contactos con localizador para mostrar en el mapa.';
+                elementoInfo.textContent = RA.i18n.t('js.mapa.sinContactos');
                 return;
             }
 
@@ -103,15 +109,15 @@
                 marcadores.push(marcador);
 
                 // Dibujar línea desde el operador al contacto.
-                L.polyline(
+                capasLinea.push(L.polyline(
                     [UBICACION_OPERADOR_DEFECTO, posicion],
                     {
-                        color: COLOR_LINEA,
+                        color: RaTemas.paleta().aviso,
                         weight: 1,
                         opacity: 0.4,
                         dashArray: '5, 10'
                     }
-                ).addTo(mapa);
+                ).addTo(mapa));
             });
 
             // Ajustar la vista para mostrar todos los marcadores.
@@ -124,24 +130,20 @@
             // Marcador especial para la ubicación del operador.
             const iconoOperador = L.divIcon({
                 className: 'marcador-operador',
-                html: '<div style="background:#e6a817;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 6px rgba(230,168,23,0.7);"></div>',
+                html: '<div style="background:var(--tema-aviso);width:12px;height:12px;border-radius:50%;border:2px solid var(--tema-fondo-elevado);box-shadow:0 0 6px color-mix(in srgb, var(--tema-aviso) 70%, transparent);"></div>',
                 iconSize: [12, 12],
                 iconAnchor: [6, 6]
             });
 
             L.marker(UBICACION_OPERADOR_DEFECTO, { icon: iconoOperador })
-                .bindPopup('<strong style="color:#e6a817;">Mi estación</strong>')
+                .bindPopup('<strong style="color:var(--tema-aviso);">' + RA.i18n.t('js.mapa.miEstacion') + '</strong>')
                 .addTo(mapa);
 
-            elementoInfo.textContent = contactos.length + ' contacto' +
-                (contactos.length !== 1 ? 's' : '') +
-                ' con localizador mostrado' +
-                (contactos.length !== 1 ? 's' : '') +
-                ' en el mapa.';
+            elementoInfo.textContent = RA.i18n.plural('js.mapa.contactosMostrados', contactos.length);
 
         } catch (error) {
             console.error('Error cargando contactos del mapa:', error);
-            elementoInfo.textContent = 'Error al cargar los contactos. Intenta recargar la página.';
+            elementoInfo.textContent = RA.i18n.t('js.mapa.errorContactos');
         }
     }
 

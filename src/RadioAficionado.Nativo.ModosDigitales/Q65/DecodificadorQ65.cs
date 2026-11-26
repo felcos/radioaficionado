@@ -12,8 +12,15 @@ namespace RadioAficionado.Nativo.ModosDigitales.Q65;
 ///    para los 65 tonos posibles. El espaciado de tonos depende del submodo.
 /// 4. Q65 soporta senales muy debiles (hasta -28 dB SNR en modo E).
 /// </summary>
-public sealed class DecodificadorQ65 : IDecodificadorDigital
+public sealed class DecodificadorQ65 : IDecodificadorDigital, RadioAficionado.Dominio.Calidad.IDecodificadorAutodescrito
 {
+    /// <summary>Solo detecta simbolos: no entrega mensajes con texto (Q65).</summary>
+    public RadioAficionado.Dominio.Calidad.CapacidadDecodificacion Capacidad => RadioAficionado.Dominio.Calidad.CapacidadDecodificacion.SoloSimbolos;
+
+    /// <summary>Motivo de la capacidad limitada.</summary>
+    public string? MotivoCapacidad => "decodifica_solo_simbolos";
+
+
     private readonly ConfiguracionQ65 _configuracion;
     private readonly object _lockBuffer = new();
     private readonly object _lockEstado = new();

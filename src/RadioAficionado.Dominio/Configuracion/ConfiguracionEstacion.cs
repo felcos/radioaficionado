@@ -28,4 +28,10 @@ public sealed class ConfiguracionEstacion
 
     /// <summary>Notas libres sobre la estacion (equipo, antenas, QTH, etc.).</summary>
     public string NotasEstacion { get; set; } = string.Empty;
+
+    /// <summary>Latitud exacta de la estacion en grados (opcional; si falta se usa el localizador).</summary>
+    public double? LatitudEstacion { get; set; }
+
+    /// <summary>Longitud exacta de la estacion en grados (opcional; si falta se usa el localizador).</summary>
+    public double? LongitudEstacion { get; set; }
 }

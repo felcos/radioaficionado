@@ -37,7 +37,9 @@ public enum TipoMensajeWsjtx : uint
     /// <summary>Switch Configuration — cambiar configuracion (recibido).</summary>
     SwitchConfiguration = 14,
     /// <summary>Configure — configuracion actual.</summary>
-    Configure = 15
+    Configure = 15,
+    /// <summary>Annotation Info — orden de clasificacion para el modo Fox (recibido).</summary>
+    AnnotationInfo = 16
 }
 
 /// <summary>
@@ -48,8 +50,20 @@ public static class ProtocoloWsjtx
     /// <summary>Magic number: 0xADBCCBDA.</summary>
     public const uint Magic = 0xADBCCBDA;
 
-    /// <summary>Version del esquema.</summary>
+    /// <summary>Version del esquema por defecto de los serializadores (2: la mas compatible; ver NetworkMessage.hpp).</summary>
     public const uint SchemaVersion = 2;
+
+    /// <summary>Esquema mas bajo que se acepta.</summary>
+    public const uint EsquemaMinimo = 2;
+
+    /// <summary>Esquema mas alto que se acepta y se ofrece (3 = Qt 5.4; verificado en NetworkMessage.hpp).</summary>
+    public const uint EsquemaMaximo = 3;
+
+    /// <summary>Longitud maxima de un campo de texto aceptado en la entrada.</summary>
+    public const int LongitudMaximaTexto = 512;
+
+    /// <summary>Longitud maxima del texto ADIF aceptado en la entrada.</summary>
+    public const int LongitudMaximaAdif = 2048;
 
     /// <summary>Puerto UDP por defecto.</summary>
     public const int PuertoDefecto = 2237;
@@ -95,7 +109,8 @@ public sealed record MensajeStatus(
     byte SpecialOperationMode,
     uint FrequencyTolerance,
     uint TRPeriod,
-    string ConfigurationName);
+    string ConfigurationName,
+    string TxMessage = "");
 
 /// <summary>
 /// Mensaje Decode del protocolo WSJT-X.
@@ -130,4 +145,87 @@ public sealed record MensajeQsoLogged(
     DateTime DateTimeOn,
     string OperatorCall,
     string MyCall,
-    string MyGrid);
+    string MyGrid,
+    string ExchangeSent = "",
+    string ExchangeReceived = "",
+    string PropagationMode = "");
+
+/// <summary>Mensaje Clear. Window solo se envia de servidor a cliente (0 actividad de banda, 1 frecuencia de RX, 2 ambas).</summary>
+public sealed record MensajeClear(string Id, byte Window = 0);
+
+/// <summary>Mensaje Reply: iniciar un QSO respondiendo a una decodificacion previa.</summary>
+public sealed record MensajeReply(
+    string Id,
+    uint TimeMs,
+    int Snr,
+    double DeltaTime,
+    uint DeltaFrequency,
+    string Mode,
+    string Message,
+    bool LowConfidence,
+    byte Modifiers);
+
+/// <summary>Mensaje Close.</summary>
+public sealed record MensajeClose(string Id);
+
+/// <summary>Mensaje Replay.</summary>
+public sealed record MensajeReplay(string Id);
+
+/// <summary>Mensaje HaltTx.</summary>
+public sealed record MensajeHaltTx(string Id, bool AutoTxOnly);
+
+/// <summary>Mensaje FreeText.</summary>
+public sealed record MensajeFreeText(string Id, string Text, bool Send);
+
+/// <summary>Mensaje WSPRDecode.</summary>
+public sealed record MensajeWsprDecode(
+    string Id,
+    bool New,
+    uint TimeMs,
+    int Snr,
+    double DeltaTime,
+    ulong FrequencyHz,
+    int Drift,
+    string Callsign,
+    string Grid,
+    int PowerDbm,
+    bool OffAir);
+
+/// <summary>Mensaje Location.</summary>
+public sealed record MensajeLocation(string Id, string Location);
+
+/// <summary>Mensaje LoggedADIF.</summary>
+public sealed record MensajeLoggedAdif(string Id, string Adif);
+
+/// <summary>Color Qt (QColor) simplificado: invalido o RGB de 8 bits.</summary>
+/// <param name="Valido">False si el cliente envio un color invalido (cancela el resaltado).</param>
+/// <param name="Rojo">Componente roja (0 a 255).</param>
+/// <param name="Verde">Componente verde (0 a 255).</param>
+/// <param name="Azul">Componente azul (0 a 255).</param>
+public sealed record ColorQt(bool Valido, byte Rojo, byte Verde, byte Azul)
+{
+    /// <summary>Color invalido.</summary>
+    public static ColorQt Invalido { get; } = new(false, 0, 0, 0);
+}
+
+/// <summary>Mensaje HighlightCallsign.</summary>
+public sealed record MensajeHighlightCallsign(string Id, string Callsign, ColorQt Fondo, ColorQt Texto, bool HighlightLast);
+
+/// <summary>Mensaje SwitchConfiguration.</summary>
+public sealed record MensajeSwitchConfiguration(string Id, string ConfigurationName);
+
+/// <summary>Mensaje Configure.</summary>
+public sealed record MensajeConfigure(
+    string Id,
+    string Mode,
+    uint FrequencyTolerance,
+    string SubMode,
+    bool FastMode,
+    uint TrPeriod,
+    uint RxDf,
+    string DxCall,
+    string DxGrid,
+    bool GenerateMessages);
+
+/// <summary>Mensaje AnnotationInfo.</summary>
+public sealed record MensajeAnnotationInfo(string Id, string DxCall, bool SortOrderProvided, uint SortOrder);

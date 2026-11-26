@@ -38,6 +38,28 @@ public static class MapeadorQsoDto
     }
 
     /// <summary>
+    /// Convierte un QSO a su DTO publico: igual que <see cref="ADto(Qso)"/> pero SIN <c>Notas</c> (datos personales del operador).
+    /// </summary>
+    /// <param name="qso">La entidad Qso a convertir.</param>
+    /// <returns>DTO sin notas.</returns>
+    public static QsoDto ADtoPublico(this Qso qso)
+    {
+        QsoDto dto = qso.ADto();
+        dto.Notas = null;
+        return dto;
+    }
+
+    /// <summary>
+    /// Convierte una lista de QSO a DTOs publicos (sin <c>Notas</c>).
+    /// </summary>
+    /// <param name="qsos">QSO a convertir.</param>
+    /// <returns>Lista de DTOs publicos.</returns>
+    public static IReadOnlyList<QsoDto> ADtosPublicos(this IEnumerable<Qso> qsos)
+    {
+        return qsos.Select(q => q.ADtoPublico()).ToList().AsReadOnly();
+    }
+
+    /// <summary>
     /// Convierte un QsoDto de la API a una entidad Qso del dominio.
     /// </summary>
     /// <param name="dto">El DTO recibido del cliente.</param>

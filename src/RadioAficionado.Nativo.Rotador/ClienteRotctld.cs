@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Net.Sockets;
 using System.Text;
 using RadioAficionado.Dominio.Interfaces;
+using RadioAficionado.Dominio.Satelites;
 
 namespace RadioAficionado.Nativo.Rotador;
 
@@ -9,7 +10,7 @@ namespace RadioAficionado.Nativo.Rotador;
 /// Cliente TCP para el demonio rotctld (Hamlib).
 /// Implementa el protocolo de texto de rotctld para controlar rotadores de antena.
 /// </summary>
-public sealed class ClienteRotctld : IControlRotador
+public sealed class ClienteRotctld : IControlRotador, IControlRotadorExtendido
 {
     private readonly ConfiguracionRotador _configuracion;
     private readonly SemaphoreSlim _semaforoTcp = new(1, 1);
@@ -103,7 +104,44 @@ public sealed class ClienteRotctld : IControlRotador
         VerificarConexion();
 
         string respuesta = await EnviarComandoAsync("p\n", 2, ct).ConfigureAwait(false);
-        return ParsearPosicion(respuesta);
+        ObjetivoRotor objetivo = ParsearObjetivo(respuesta);
+        double azimut = ((objetivo.Azimut % 360.0) + 360.0) % 360.0;
+        double elevacion = Math.Clamp(objetivo.Elevacion > 90.0 ? 180.0 - objetivo.Elevacion : objetivo.Elevacion, 0.0, 90.0);
+        return new PosicionRotador(azimut, elevacion);
+    }
+
+    /// <inheritdoc />
+    public async Task<ObjetivoRotor> ObtenerObjetivoActualAsync(CancellationToken ct = default)
+    {
+        VerificarConexion();
+
+        string respuesta = await EnviarComandoAsync("p\n", 2, ct).ConfigureAwait(false);
+        return ParsearObjetivo(respuesta);
+    }
+
+    /// <inheritdoc />
+    public async Task MoverAObjetivoAsync(ObjetivoRotor objetivo, CancellationToken ct = default)
+    {
+        VerificarConexion();
+        if (double.IsNaN(objetivo.Azimut) || double.IsNaN(objetivo.Elevacion)
+            || objetivo.Azimut < 0.0 || objetivo.Azimut > 450.0 || objetivo.Elevacion < 0.0 || objetivo.Elevacion > 180.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(objetivo), "El objetivo del rotor esta fuera del recorrido admitido (azimut 0 a 450, elevacion 0 a 180).");
+        }
+
+        string comando = $"P {objetivo.Azimut.ToString("F1", CultureInfo.InvariantCulture)} {objetivo.Elevacion.ToString("F1", CultureInfo.InvariantCulture)}\n";
+        string respuesta = await EnviarComandoAsync(comando, 1, ct).ConfigureAwait(false);
+        VerificarRespuestaRprt(respuesta);
+    }
+
+    /// <inheritdoc />
+    public async Task<bool> DetenerConfirmadoAsync(CancellationToken ct = default)
+    {
+        await DetenerAsync(ct).ConfigureAwait(false);
+        ObjetivoRotor primera = await ObtenerObjetivoActualAsync(ct).ConfigureAwait(false);
+        await Task.Delay(150, ct).ConfigureAwait(false);
+        ObjetivoRotor segunda = await ObtenerObjetivoActualAsync(ct).ConfigureAwait(false);
+        return Math.Abs(primera.Azimut - segunda.Azimut) < 0.3 && Math.Abs(primera.Elevacion - segunda.Elevacion) < 0.3;
     }
 
     /// <inheritdoc />
@@ -203,13 +241,16 @@ public sealed class ClienteRotctld : IControlRotador
                 StringBuilder informacion = new();
                 // Leer líneas de respuesta. rotctld devuelve varias líneas de info.
                 // Usamos un timeout corto para no bloquear si hay pocas líneas.
-                using CancellationTokenSource ctsLectura = CancellationTokenSource.CreateLinkedTokenSource(ct);
-                ctsLectura.CancelAfter(_configuracion.TimeoutMs);
+                // El comando de informacion de rotctld no siempre termina con RPRT: se lee con un tiempo corto por linea
+                // (400 ms como maximo) para no retrasar la conexion el tiempo de espera completo de los comandos.
+                int esperaLinea = Math.Min(_configuracion.TimeoutMs, 400);
 
                 try
                 {
                     while (true)
                     {
+                        using CancellationTokenSource ctsLectura = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                        ctsLectura.CancelAfter(esperaLinea);
                         string? linea = await _lector!.ReadLineAsync(ctsLectura.Token).ConfigureAwait(false);
                         if (linea is null)
                         {
@@ -326,6 +367,24 @@ public sealed class ClienteRotctld : IControlRotador
         }
 
         return new PosicionRotador(azimut, elevacion);
+    }
+
+    /// <summary>
+    /// Parsea la respuesta del comando 'p' sin limitar el rango (rotores de recorrido extendido o con flip).
+    /// </summary>
+    /// <param name="respuesta">Respuesta cruda con dos valores separados por salto de linea.</param>
+    /// <returns>Posicion como objetivo.</returns>
+    private static ObjetivoRotor ParsearObjetivo(string respuesta)
+    {
+        string[] partes = respuesta.Split('\n');
+        if (partes.Length < 2
+            || !double.TryParse(partes[0].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out double azimut)
+            || !double.TryParse(partes[1].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out double elevacion))
+        {
+            throw new FormatException($"Respuesta de posición inesperada de rotctld: '{respuesta}'");
+        }
+
+        return new ObjetivoRotor(azimut, elevacion);
     }
 
     /// <summary>

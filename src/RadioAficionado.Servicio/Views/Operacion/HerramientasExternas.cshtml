@@ -1,0 +1,127 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Servicio.Resources.RecursoHerramientasExtra> LX
+@{
+    ViewData["Title"] = LX["HX_Titulo_Externas"].Value;
+    ViewData["Seccion"] = "HerramientasExternas";
+}
+
+<div class="pagina-panel">
+    <div class="pagina-panel-header">
+        <h2>@LX["HX_Titulo_Externas"]</h2>
+    </div>
+    <div class="pagina-panel-body panel-hx" id="hx-raiz">
+        <partial name="~/Views/Paneles/_HxTextos.cshtml" />
+
+        <details class="hx-ayuda">
+            <summary>@LX["HX_Ext_Ayuda_Titulo"]</summary>
+            <p>@LX["HX_Ext_Ayuda_Texto"]</p>
+        </details>
+
+        <div id="hx-mensaje" class="ra-estado ra-estado--info hx-mensaje" role="status" aria-live="polite" hidden></div>
+        <p id="hx-cargando" class="ra-estado ra-estado--info" role="status">@LX["HX_Cargando"]</p>
+
+        <section class="hx-seccion" aria-labelledby="hx-h-sat">
+            <h3 id="hx-h-sat">@LX["HX_Ext_Sec_SatDump"]</h3>
+            <p id="hx-sat-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite"></p>
+            <p class="hx-nota">@LX["HX_Ext_Sat_Instalar"]</p>
+            <div class="hx-formulario">
+                <label for="hx-sat-ruta">@LX["HX_Ext_Ruta"]</label>
+                <input type="text" id="hx-sat-ruta" class="form-control form-control-sm" autocomplete="off" />
+                <span>@LX["HX_Ext_Licencia"]</span>
+                <p id="hx-sat-licencia" class="hx-nota"></p>
+                <label class="hx-casilla" for="hx-sat-acepto">
+                    <input type="checkbox" id="hx-sat-acepto" />
+                    <span>@LX["HX_Ext_AceptoLicencia"]</span>
+                </label>
+            </div>
+            <div class="hx-botones">
+                <button type="button" class="btn btn-sm btn-primary" id="hx-sat-guardar">@LX["HX_Guardar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="hx-sat-reactivar" hidden>@LX["HX_Ext_Reactivar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="hx-sat-limpiar">@LX["HX_Ext_Sat_Limpiar"]</button>
+            </div>
+
+            <div class="hx-formulario">
+                <label for="hx-sat-satelite">@LX["HX_Ext_Sat_Satelite"]</label>
+                <select id="hx-sat-satelite" class="form-select form-select-sm"></select>
+                <label for="hx-sat-perfil">@LX["HX_Ext_Sat_Perfil"]</label>
+                <select id="hx-sat-perfil" class="form-select form-select-sm"></select>
+            </div>
+            <div class="hx-botones">
+                <button type="button" class="btn btn-sm btn-outline-light" id="hx-sat-preparar">@LX["HX_Ext_Sat_Preparar"]</button>
+                <button type="button" class="btn btn-sm btn-primary" id="hx-sat-lanzar">@LX["HX_Ext_Sat_Lanzar"]</button>
+            </div>
+            <div id="hx-sat-plan" hidden>
+                <h4 id="hx-h-sat-plan">@LX["HX_Ext_Sat_Plan"]</h4>
+                <table class="hx-tabla" aria-labelledby="hx-h-sat-plan"><tbody id="hx-sat-plan-filas"></tbody></table>
+                <p class="hx-nota">@LX["HX_Ext_Sat_Argumentos"]</p>
+                <pre id="hx-sat-argumentos" class="hx-codigo"></pre>
+            </div>
+
+            <h4>@LX["HX_Ext_Sat_Sesiones"]</h4>
+            <p id="hx-sat-vacio" class="hx-nota">@LX["HX_Ext_Sat_SesionesVacio"]</p>
+            <ul id="hx-sat-sesiones" class="hx-lista"></ul>
+            <div id="hx-sat-detalle" hidden>
+                <h4>@LX["HX_Ext_Sat_Galeria"]</h4>
+                <p id="hx-sat-sin-imagenes" class="hx-nota">@LX["HX_Ext_Sat_SinImagenes"]</p>
+                <div id="hx-sat-galeria" class="hx-galeria"></div>
+                <h4>@LX["HX_Ext_Sat_Salida"]</h4>
+                <pre id="hx-sat-salida" class="hx-codigo"></pre>
+            </div>
+        </section>
+
+        <section class="hx-seccion" aria-labelledby="hx-h-nec">
+            <h3 id="hx-h-nec">@LX["HX_Ext_Sec_Nec"]</h3>
+            <p id="hx-nec-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite"></p>
+            <p class="hx-nota">@LX["HX_Ext_Nec_Instalar"]</p>
+            <div class="hx-formulario">
+                <label for="hx-nec-ruta">@LX["HX_Ext_Ruta"]</label>
+                <input type="text" id="hx-nec-ruta" class="form-control form-control-sm" autocomplete="off" />
+                <span>@LX["HX_Ext_Licencia"]</span>
+                <p id="hx-nec-licencia" class="hx-nota"></p>
+                <label class="hx-casilla" for="hx-nec-acepto">
+                    <input type="checkbox" id="hx-nec-acepto" />
+                    <span>@LX["HX_Ext_AceptoLicencia"]</span>
+                </label>
+            </div>
+            <div class="hx-botones">
+                <button type="button" class="btn btn-sm btn-primary" id="hx-nec-guardar">@LX["HX_Guardar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-light" id="hx-nec-reactivar" hidden>@LX["HX_Ext_Reactivar"]</button>
+            </div>
+            <div class="hx-formulario">
+                <label for="hx-nec-tipo">@LX["HX_Ext_Nec_Tipo"]</label>
+                <select id="hx-nec-tipo" class="form-select form-select-sm">
+                    <option value="dipolo">@LX["HX_T_dipolo"]</option>
+                    <option value="vertical">@LX["HX_T_vertical"]</option>
+                    <option value="yagi">@LX["HX_T_yagi"]</option>
+                </select>
+                <label for="hx-nec-frecuencia">@LX["HX_Calc_Frecuencia"]</label>
+                <input type="text" id="hx-nec-frecuencia" class="form-control form-control-sm" inputmode="decimal" value="7.1" />
+                <label for="hx-nec-elementos">@LX["HX_F_elementos"]</label>
+                <input type="text" id="hx-nec-elementos" class="form-control form-control-sm" inputmode="numeric" value="3" />
+                <label for="hx-nec-altura">@LX["HX_Ext_Nec_Altura"]</label>
+                <input type="text" id="hx-nec-altura" class="form-control form-control-sm" inputmode="decimal" value="10" />
+                <label for="hx-nec-radio">@LX["HX_Ext_Nec_Radio"]</label>
+                <input type="text" id="hx-nec-radio" class="form-control form-control-sm" inputmode="decimal" value="1" />
+            </div>
+            <div class="hx-botones">
+                <button type="button" class="btn btn-sm btn-primary" id="hx-nec-simular">@LX["HX_Ext_Nec_Simular"]</button>
+            </div>
+            <p id="hx-nec-progreso" class="ra-estado ra-estado--info" role="status" hidden>@LX["HX_Ext_Nec_Simulando"]</p>
+            <p id="hx-nec-error" class="ra-estado ra-estado--error" role="alert" hidden></p>
+            <table class="hx-tabla" id="hx-nec-resultado" aria-label="@LX["HX_Ext_Nec_Simular"]" hidden><tbody id="hx-nec-filas"></tbody></table>
+        </section>
+
+        <section class="hx-seccion" aria-labelledby="hx-h-echo">
+            <h3 id="hx-h-echo">@LX["HX_Ext_Sec_EchoLink"]</h3>
+            <p>@LX["HX_Ext_Echo_Texto"]</p>
+        </section>
+    </div>
+</div>
+
+@section Estilos {
+    <link rel="stylesheet" href="~/css/herramientasExtra.css" />
+}
+
+@section Scripts {
+    <script src="~/js/hxComun.js"></script>
+    <script src="~/js/herramientasExternas.js"></script>
+}

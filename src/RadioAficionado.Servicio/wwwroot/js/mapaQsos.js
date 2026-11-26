@@ -10,25 +10,52 @@ const MapaQsos = (function () {
     let capaGrids = null;
     let qthPropio = [40.4168, -3.7038]; // Madrid por defecto, configurable
 
-    // Colores por banda
-    const coloresBanda = {
-        'Banda160m': '#8b5cf6',
-        'Banda80m': '#6366f1',
-        'Banda60m': '#3b82f6',
-        'Banda40m': '#06b6d4',
-        'Banda30m': '#14b8a6',
-        'Banda20m': '#22c55e',
-        'Banda17m': '#84cc16',
-        'Banda15m': '#eab308',
-        'Banda12m': '#f97316',
-        'Banda10m': '#ef4444',
-        'Banda6m': '#ec4899',
-        'Banda2m': '#f43f5e'
+    let capaTeselas = null;
+    let marcadorQth = null;
+    let ultimosQsos = [];
+
+    // Indice (0-7) de la serie de la paleta de datos del tema que colorea cada banda.
+    // Los colores NO se escriben aqui: salen de RaTemas.paleta() y cambian con el tema.
+    const indiceSerieBanda = {
+        'Banda160m': 4,
+        'Banda80m': 1,
+        'Banda60m': 5,
+        'Banda40m': 6,
+        'Banda30m': 7,
+        'Banda20m': 0,
+        'Banda17m': 2,
+        'Banda15m': 3,
+        'Banda12m': 4,
+        'Banda10m': 5,
+        'Banda6m': 6,
+        'Banda2m': 7
     };
+
+    function colorDeBanda(banda) {
+        const paleta = RaTemas.paleta();
+        const indice = indiceSerieBanda[banda];
+        return indice === undefined ? paleta.textoTenue : paleta.series[indice];
+    }
+
+    // Teselas: variante clara u oscura del mismo proveedor segun el tema.
+    function urlTeselas() {
+        const variante = RaTemas.esquema() === 'oscuro' ? 'dark_all' : 'light_all';
+        return 'https://{s}.basemaps.cartocdn.com/' + variante + '/{z}/{x}/{y}{r}.png';
+    }
+
+    function alCambiarTema() {
+        if (capaTeselas) { capaTeselas.setUrl(urlTeselas()); }
+        if (marcadorQth) {
+            const colorQth = RaTemas.paleta().error;
+            marcadorQth.setStyle({ fillColor: colorQth, color: colorQth });
+        }
+        dibujarQsos(ultimosQsos);
+    }
 
     function init() {
         // Inicializar mapa
         inicializarMapa();
+        RaTemas.alCambiar(alCambiarTema);
         // Cargar QSOs
         cargarQsos();
         // Configurar filtros
@@ -48,7 +75,7 @@ const MapaQsos = (function () {
             zoomControl: true
         });
 
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        capaTeselas = L.tileLayer(urlTeselas(), {
             attribution: '&copy; OSM &copy; CARTO',
             subdomains: 'abcd',
             maxZoom: 19
@@ -59,10 +86,11 @@ const MapaQsos = (function () {
         capaGrids = L.layerGroup(); // No añadir por defecto
 
         // Marcador QTH propio
-        L.circleMarker(qthPropio, {
+        const colorQth = RaTemas.paleta().error;
+        marcadorQth = L.circleMarker(qthPropio, {
             radius: 6,
-            fillColor: '#ff0000',
-            color: '#ff0000',
+            fillColor: colorQth,
+            color: colorQth,
             weight: 2,
             opacity: 1,
             fillOpacity: 0.8
@@ -74,7 +102,8 @@ const MapaQsos = (function () {
         fetch('/api/logbook?porPagina=200')
             .then(function (resp) { return resp.json(); })
             .then(function (datos) {
-                dibujarQsos(datos.qsos || []);
+                ultimosQsos = datos.qsos || [];
+                dibujarQsos(ultimosQsos);
                 actualizarEstadisticas(datos.qsos || []);
             })
             .catch(function (err) {
@@ -100,7 +129,7 @@ const MapaQsos = (function () {
             const coordContacto = gridACoordenadas(qso.grid);
             if (!coordContacto) { continue; }
 
-            const color = coloresBanda[qso.banda] || '#8b949e';
+            const color = colorDeBanda(qso.banda);
 
             // Línea great circle con Leaflet.Geodesic
             const linea = new L.Geodesic([qthPropio, coordContacto], {
@@ -124,11 +153,11 @@ const MapaQsos = (function () {
             const distanciaKm = calcularDistancia(qthPropio[0], qthPropio[1], coordContacto[0], coordContacto[1]);
             marcador.bindPopup(
                 '<strong>' + (qso.indicativo || '') + '</strong><br>' +
-                'Banda: ' + (qso.banda || '') + '<br>' +
-                'Modo: ' + (qso.modo || '') + '<br>' +
-                'Grid: ' + (qso.grid || '') + '<br>' +
-                'Distancia: ' + Math.round(distanciaKm) + ' km<br>' +
-                'Fecha: ' + (qso.fechaHora || '')
+                RA.i18n.t('js.mapaqso.banda', { valor: (qso.banda || '') }) + '<br>' +
+                RA.i18n.t('js.mapaqso.modo', { valor: (qso.modo || '') }) + '<br>' +
+                RA.i18n.t('js.mapaqso.grid', { valor: (qso.grid || '') }) + '<br>' +
+                RA.i18n.t('js.mapaqso.distancia', { valor: Math.round(distanciaKm) }) + '<br>' +
+                RA.i18n.t('js.mapaqso.fecha', { valor: (qso.fechaHora || '') })
             );
             marcador.addTo(capaMarcadores);
 
