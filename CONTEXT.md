@@ -192,3 +192,11 @@ Las capas **Dominio** y **Aplicacion** son compartidas entre escritorio, mobile 
 - **SDR hardware testing**: probar con dispositivos RTL-SDR reales
 - **Mobile testing**: probar en emuladores Android/iOS
 - **Fix test IA**: ajustar umbral en SfiAlto_BandaAlta_ProbabilidadAlta
+
+## Calidad de decodificadores (2026-11-25, PRP `prp-calidad-decodificadores`)
+- `RadioAficionado.Benchmark` (consola) y la pantalla "Calidad" del Servicio miden los decodificadores contra el historial real de WSJT-X, `jt9` reejecutado y material sintetico con verdad conocida. Estado real: los decodificadores propios de FT8 y FT4 no decodifican sin `ft8_lib` y los de JT65, JT9, Q65, WSPR y FT2 solo detectan simbolos; el motor externo de WSJT-X (proceso aparte, GPL-3.0, opcional) es hoy la unica via de decodificar FT8 con texto. Ver ADR-017, `docs/specs/decodificadores.md` y `DEUDA.md`.
+
+## Packet y APRS por radio (2026-11-25, PRP `prp-packet-kiss-direwolf`)
+- TNC por KISS (TCP o serie) y AGW (`Nativo.Packet`), APRS por radio unificado con el de Internet (`ClienteAprsRf`, `ConcentradorAprs`), Mic-E, meteorologia, telemetria, mensajes con confirmacion y reintentos, baliza con ambiguedad, digipeater e iGate opcionales, Direwolf opcional como proceso aparte, monitor y registro rotativo y reproduccion de capturas. Pantalla "Packet y APRS" en el Servicio (`/es/Operacion/Packet`).
+- **Todo lo que transmite arranca desactivado** y solo pasa por `IControladorTransmision` (aviso legal, plan de bandas, PTT por `ICoordinadorPtt`, reserva, limite por minuto, registro auditado). Decision: ADR-018. Spec: `docs/specs/packet-aprs.md`.
+- Verificado solo con TNC, servidor APRS-IS y proceso simulados; lo que exige hardware o programas reales esta en `PENDIENTES.md` y `DEUDA.md`.

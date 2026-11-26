@@ -1,0 +1,2 @@
+# Puntos de acceso /api/* que ya estaban sin documentar al crear la regla (PRP plataforma-accesibilidad, Fase 2).
+# Formato: METODO /ruta. Solo puede bajar: documenta la accion (<summary>) y quita la linea.

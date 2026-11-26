@@ -1,0 +1,274 @@
+[
+  {
+    "nombre": "251101_000000.wav",
+    "sha256": "BD28CEAD5A67FBA38C34DD7564348AC2EE62D68FFCBE55859E46D936C16D793E",
+    "snrDb": -22,
+    "densidad": 1,
+    "senales": [
+      {
+        "texto": "PA3DS K8VX RR73",
+        "frecuenciaHz": 1883,
+        "deltaTiempo": -0.1,
+        "snrDb": -22
+      }
+    ]
+  },
+  {
+    "nombre": "251101_000015.wav",
+    "sha256": "19223B89FFC12B90E508ABF1F1504B17AAE3C1A0CF56AA31BBF5212EFC23ED72",
+    "snrDb": -22,
+    "densidad": 1,
+    "senales": [
+      {
+        "texto": "OK3Y PY6M R+02",
+        "frecuenciaHz": 2007,
+        "deltaTiempo": 0.8,
+        "snrDb": -22
+      }
+    ]
+  },
+  {
+    "nombre": "251101_000030.wav",
+    "sha256": "8259594F8AD8F9D8C2673008EC208BCEE618A030060334FC3F43D6CAAD9393D8",
+    "snrDb": -20,
+    "densidad": 1,
+    "senales": [
+      {
+        "texto": "JA1LB K2F +02",
+        "frecuenciaHz": 1342,
+        "deltaTiempo": 0.1,
+        "snrDb": -20
+      }
+    ]
+  },
+  {
+    "nombre": "251101_000045.wav",
+    "sha256": "D35DF512F933462E0BD8443C18B654222A27EDF3DD5BA8A117B7B948E47CC39B",
+    "snrDb": -20,
+    "densidad": 1,
+    "senales": [
+      {
+        "texto": "EA9HQL JA1VJV R-05",
+        "frecuenciaHz": 1761,
+        "deltaTiempo": -0.2,
+        "snrDb": -20
+      }
+    ]
+  },
+  {
+    "nombre": "251101_000100.wav",
+    "sha256": "F14E5FF9D837739379061F4F7C014A4D1976B703A80271CB4426930B73A74F4E",
+    "snrDb": -18,
+    "densidad": 1,
+    "senales": [
+      {
+        "texto": "N8Q F5QCK RR73",
+        "frecuenciaHz": 2064,
+        "deltaTiempo": -0,
+        "snrDb": -18
+      }
+    ]
+  },
+  {
+    "nombre": "251101_000115.wav",
+    "sha256": "E60B6DC0E25BE7B5A4227D7150A8A519CDBE25B7CDA641EDF8D3E2A4B9894A1D",
+    "snrDb": -18,
+    "densidad": 1,
+    "senales": [
+      {
+        "texto": "JA2O HB9H MO53",
+        "frecuenciaHz": 1400,
+        "deltaTiempo": -0.2,
+        "snrDb": -18
+      }
+    ]
+  },
+  {
+    "nombre": "251101_000130.wav",
+    "sha256": "4BDD4AA110D0F250ABEE02F1DD7A53A2A43B9AA67D9395F6DC116EDE61BB83CF",
+    "snrDb": -16,
+    "densidad": 1,
+    "senales": [
+      {
+        "texto": "JA1D F1W RR73",
+        "frecuenciaHz": 2188,
+        "deltaTiempo": 0.2,
+        "snrDb": -16
+      }
+    ]
+  },
+  {
+    "nombre": "251101_000145.wav",
+    "sha256": "7360DD89DDB9488D29A5C7E81016369CB24366350F00A6CB0C3F471D3B5C6AAA",
+    "snrDb": -16,
+    "densidad": 1,
+    "senales": [
+      {
+        "texto": "N3KJS DL5T RR73",
+        "frecuenciaHz": 267,
+        "deltaTiempo": 0.6,
+        "snrDb": -16
+      }
+    ]
+  },
+  {
+    "nombre": "251101_000200.wav",
+    "sha256": "B5121883C2D6B0B6861D6A8D294767285D388E0A6F5156F59521C0B985FCD509",
+    "snrDb": -14,
+    "densidad": 1,
+    "senales": [
+      {
+        "texto": "LU6Q ON1XQ 73",
+        "frecuenciaHz": 1280,
+        "deltaTiempo": 0.2,
+        "snrDb": -14
+      }
+    ]
+  },
+  {
+    "nombre": "251101_000215.wav",
+    "sha256": "904FB0890EA9F3DED511EA92560B185C161B775B14107344E94EF9B720F48C37",
+    "snrDb": -14,
+    "densidad": 1,
+    "senales": [
+      {
+        "texto": "OK1CAA HB9K -09",
+        "frecuenciaHz": 2845,
+        "deltaTiempo": 0.1,
+        "snrDb": -14
+      }
+    ]
+  },
+  {
+    "nombre": "251101_000230.wav",
+    "sha256": "67CC520AD089799BC92A8826052C1E4570F0BF974523DD6E5EA19FD230069B18",
+    "snrDb": -12,
+    "densidad": 1,
+    "senales": [
+      {
+        "texto": "VE5E LU4AY R-19",
+        "frecuenciaHz": 1705,
+        "deltaTiempo": 0.5,
+        "snrDb": -12
+      }
+    ]
+  },
+  {
+    "nombre": "251101_000245.wav",
+    "sha256": "15FFE475A43CEF9557FEABD1826F0B7E794D902193CCF28ACBFD7F81B1E07B04",
+    "snrDb": -12,
+    "densidad": 1,
+    "senales": [
+      {
+        "texto": "G7M ON2UUB RR73",
+        "frecuenciaHz": 1289,
+        "deltaTiempo": 0.6,
+        "snrDb": -12
+      }
+    ]
+  },
+  {
+    "nombre": "251101_000300.wav",
+    "sha256": "9A84E9526AAD8C059C9060A4C22D81897F0EA78857950FFE9B1870A22049ECA6",
+    "snrDb": -10,
+    "densidad": 1,
+    "senales": [
+      {
+        "texto": "LU4CS OK8DRG R-04",
+        "frecuenciaHz": 1521,
+        "deltaTiempo": 1,
+        "snrDb": -10
+      }
+    ]
+  },
+  {
+    "nombre": "251101_000315.wav",
+    "sha256": "2A571960B804F941BD787CE4ABC3CC3B6797779C2D41FF4897EE5CEEC1C1F9D0",
+    "snrDb": -10,
+    "densidad": 1,
+    "senales": [
+      {
+        "texto": "CQ VE6E KN98",
+        "frecuenciaHz": 1042,
+        "deltaTiempo": 0.3,
+        "snrDb": -10
+      }
+    ]
+  },
+  {
+    "nombre": "251105_000000.wav",
+    "sha256": "498BFD527547918B1085A4842548547B5214EBCFE0EE26432DA8FD08FD273347",
+    "snrDb": -14,
+    "densidad": 5,
+    "senales": [
+      {
+        "texto": "W2QG PA0VT IA19",
+        "frecuenciaHz": 382,
+        "deltaTiempo": -0.1,
+        "snrDb": -14
+      },
+      {
+        "texto": "UA6GR PY2LZF DQ32",
+        "frecuenciaHz": 987,
+        "deltaTiempo": -0,
+        "snrDb": -14
+      },
+      {
+        "texto": "CQ SM2GLA BI10",
+        "frecuenciaHz": 864,
+        "deltaTiempo": 0.5,
+        "snrDb": -14
+      },
+      {
+        "texto": "UA4OM VE9BN HO56",
+        "frecuenciaHz": 926,
+        "deltaTiempo": 0.7,
+        "snrDb": -14
+      },
+      {
+        "texto": "CQ I1CB NO42",
+        "frecuenciaHz": 1584,
+        "deltaTiempo": 0,
+        "snrDb": -14
+      }
+    ]
+  },
+  {
+    "nombre": "251105_000015.wav",
+    "sha256": "4B87649E493858952762352AD719E8F378B102E7DCD9AB4E69028552B72031A5",
+    "snrDb": -14,
+    "densidad": 5,
+    "senales": [
+      {
+        "texto": "OK2WIS N3WB -03",
+        "frecuenciaHz": 989,
+        "deltaTiempo": 0,
+        "snrDb": -14
+      },
+      {
+        "texto": "W5LY DL2IRB R-01",
+        "frecuenciaHz": 2187,
+        "deltaTiempo": 0,
+        "snrDb": -14
+      },
+      {
+        "texto": "CQ VK5TGF OD58",
+        "frecuenciaHz": 2669,
+        "deltaTiempo": -0.2,
+        "snrDb": -14
+      },
+      {
+        "texto": "K4W SP2VRA NP72",
+        "frecuenciaHz": 1343,
+        "deltaTiempo": 0.5,
+        "snrDb": -14
+      },
+      {
+        "texto": "JA4U UA5RI -15",
+        "frecuenciaHz": 1106,
+        "deltaTiempo": 0.3,
+        "snrDb": -14
+      }
+    ]
+  }
+]

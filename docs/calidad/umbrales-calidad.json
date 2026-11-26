@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "umbrales": [
+    {
+      "clave": "FT8|externo|real|historial",
+      "recuperacionMinima": 0.9262,
+      "extrasMaximos": null
+    },
+    {
+      "clave": "FT8|externo|sintetico|sintetica",
+      "recuperacionMinima": 0.6412,
+      "extrasMaximos": null
+    }
+  ],
+  "casosDorados": []
+}

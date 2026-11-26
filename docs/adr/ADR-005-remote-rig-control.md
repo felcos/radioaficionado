@@ -1,7 +1,7 @@
 # ADR-005: Remote Rig Control - Arquitectura de Control Remoto de Radio
 
 **Fecha:** 2026-05-16
-**Estado:** Propuesto
+**Estado:** Aceptado y vigente (implementado; actualizado el 2026-11-24 por el PRP `control-rig-hamlib`: ver ADR-009 y ADR-010)
 
 ## Contexto
 

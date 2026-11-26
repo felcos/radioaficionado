@@ -36,3 +36,7 @@ Mantener dos proyectos de presentación separados sobre el mismo núcleo Clean A
 - (+) El relay remoto (ADR-005) conecta ambas sin exponer el hardware.
 - (-) Algunos DTOs de transporte se duplican entre `Servicio/Dtos` y `Compartido/Contratos`; deben consolidarse en `Compartido` como única fuente de verdad (ver DEUDA.md / auditoría 2026-06-12).
 - (-) Dos pipelines de configuración y despliegue.
+
+## Actualizacion 2026-11-26 (PRP `prp-plataforma-accesibilidad`, ADR-032)
+
+- La separacion no cambia: el Servicio local sigue sin cuenta de usuario ni Identity. Lo que cambia es **como se identifica un programa externo ante la interfaz local `/api/*`**: ahora exige una credencial local con permisos (`lectura`, `escritura-log`, `control`, `config`), revocable y de valor no guardado; la propia interfaz del navegador pasa por `Sec-Fetch-Site: same-origin` y el Escritorio usa la credencial de sesion local automatica. Ver ADR-032.

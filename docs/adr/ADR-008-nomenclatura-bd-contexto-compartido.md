@@ -64,3 +64,8 @@ Aceptar PascalCase en Postgres como excepción documentada porque la config es c
 - Hasta decidir, las tablas de QSOs/Activaciones en Postgres siguen en PascalCase (deuda registrada en DEUDA.md).
 - El índice `autor_id` NO necesita acción (ya existe).
 - Ninguna BD (escritorio ni servidor) se toca sin la aprobación explícita del usuario (Art. 5 + "preparar y revisar").
+
+## Actualizacion 2026-11-24 (PRP `saneamiento-tecnico`, ADR-012)
+
+- Las fechas de `qsos` y `activaciones` pasan a `timestamptz` **solo en PostgreSQL** (condicionado por proveedor dentro de la configuracion compartida; SQLite conserva el texto ISO). La conversion en produccion esta **preparada y NO ejecutada** (`docs/migraciones/postgres-fechas-timestamptz.md`).
+- La linea base de migraciones EF de PostgreSQL ya existe en `Infraestructura.Postgres/Migraciones` (ver ADR-012); el punto 1 de "Pendiente" queda resuelto en codigo y diferido en produccion.

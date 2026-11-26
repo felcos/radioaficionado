@@ -38,3 +38,6 @@ Cuando una capacidad requiera P/Invoke, I/O de hardware o `unsafe`, y tenga una 
 
 ## Nota de auditoría (2026-06-12)
 `RadioAficionado.Web` referencia `Nativo.ModosDigitales` sin necesitarlo (solo usa enums de modos, ya presentes en Dominio). Eliminar esa referencia para respetar este ADR. Ver DEUDA.md.
+
+## Actualizacion 2026-11-24 (PRP `saneamiento-tecnico`)
+RESUELTO: `RadioAficionado.Web` ya no referencia `Nativo.ModosDigitales` (se retiraron la referencia de proyecto y la llamada a `AgregarModosDigitales()`; la Web compila y sus pruebas pasan). Una prueba de arquitectura (`ArquitecturaDeDependenciasTests`) comprueba que la Web no referencia ningun `Nativo.*`. El codigo de registro de modos digitales no se borro.
