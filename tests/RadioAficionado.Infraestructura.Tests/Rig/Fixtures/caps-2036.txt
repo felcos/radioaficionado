@@ -1,0 +1,29 @@
+Caps dump for model: 2036
+Model name:	6xxx
+Mfg name:	FlexRadio
+Hamlib version:	Hamlib 4.6.1 2025-01-21T09:43:13Z SHA=cb77f3 64-bit
+Backend version:	20240829.0
+Backend copyright:	LGPL
+Backend status:	Stable
+Rig type:	Other Receiver Transmitter Transceiver 
+PTT type:	None
+DCD type:	None
+Port type:	Network link
+Write delay: 0ms, timeout 700ms, 13 retry
+Post write delay: 20ms
+Has targetable VFO: Y
+Targetable features: FREQ MODE
+Has async data support: N
+Get level: RFPOWER(0.000000..0.000000/0.000000) KEYSPD(5..60/1) SLOPE_LOW(10..1000/50) SLOPE_HIGH(1000..5000/10) 
+Can set Frequency:	Y
+Can get Frequency:	Y
+Can set Mode:	Y
+Can get Mode:	Y
+Can set VFO:	Y
+Can get VFO:	Y
+Can set PTT:	Y
+Can get PTT:	Y
+Can set Split Freq:	E
+Can get Split Freq:	E
+Can set Split VFO:	Y
+Can get Split VFO:	Y

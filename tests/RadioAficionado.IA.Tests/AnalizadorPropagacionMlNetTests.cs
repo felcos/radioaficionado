@@ -13,9 +13,70 @@ public sealed class AnalizadorPropagacionMlNetTests
 {
     private readonly AnalizadorPropagacionMlNet _analizador;
 
+    /// <summary>Reloj fijo: el mediodia UTC de un dia de junio (la hora y el mes son caracteristicas del modelo).</summary>
+    private sealed class RelojFijo : TimeProvider
+    {
+        private readonly DateTimeOffset _ahora;
+
+        public RelojFijo(DateTimeOffset ahora)
+        {
+            _ahora = ahora;
+        }
+
+        public override DateTimeOffset GetUtcNow() => _ahora;
+    }
+
+    private static readonly TimeProvider _mediodia = new RelojFijo(new DateTimeOffset(2026, 6, 15, 12, 0, 0, TimeSpan.Zero));
+
     public AnalizadorPropagacionMlNetTests()
     {
-        _analizador = new AnalizadorPropagacionMlNet();
+        _analizador = new AnalizadorPropagacionMlNet(_mediodia);
+    }
+
+    [Fact]
+    public async Task EntrenarDosVeces_ConLosMismosDatosYElMismoReloj_DaLasMismasPredicciones()
+    {
+        // Arrange
+        IndicesSolares indices = new(Sfi: 200, Kp: 1, Ap: 5, NumeroManchasSolares: 150, FechaActualizacion: new DateTime(2026, 6, 15, 0, 0, 0, DateTimeKind.Utc));
+        AnalizadorPropagacionMlNet primero = new(_mediodia);
+        AnalizadorPropagacionMlNet segundo = new(_mediodia);
+
+        // Act
+        PrediccionPropagacionIa a = await primero.PredecirAsync(indices, BandaRadio.Banda10m);
+        PrediccionPropagacionIa b = await segundo.PredecirAsync(indices, BandaRadio.Banda10m);
+
+        // Assert
+        b.ProbabilidadApertura.Should().Be(a.ProbabilidadApertura);
+    }
+
+    /// <summary>Criterio del PRP saneamiento-tecnico: 100 ejecuciones consecutivas sin ningun fallo (cada una reentrena el modelo).</summary>
+    public static IEnumerable<object[]> CienEjecuciones() => Enumerable.Range(1, 100).Select(i => new object[] { i });
+
+    [Theory]
+    [MemberData(nameof(CienEjecuciones))]
+    [Trait("Category", "Estabilidad")]
+    public async Task SfiAlto_BandaAlta_ProbabilidadAlta_CienEjecucionesSeguidas(int ejecucion)
+    {
+        // Arrange
+        ejecucion.Should().BePositive();
+        IndicesSolares indices = new(Sfi: 200, Kp: 1, Ap: 5, NumeroManchasSolares: 150, FechaActualizacion: new DateTime(2026, 6, 15, 0, 0, 0, DateTimeKind.Utc));
+        AnalizadorPropagacionMlNet analizador = new(_mediodia);
+
+        // Act
+        PrediccionPropagacionIa resultado = await analizador.PredecirAsync(indices, BandaRadio.Banda10m);
+
+        // Assert
+        resultado.ProbabilidadApertura.Should().BeGreaterThan(0.3);
+    }
+
+    [Fact]
+    public void Constructor_ConRelojNulo_LanzaExcepcion()
+    {
+        // Arrange & Act
+        Action accion = () => new AnalizadorPropagacionMlNet(null!);
+
+        // Assert
+        accion.Should().Throw<ArgumentNullException>();
     }
 
     [Fact]

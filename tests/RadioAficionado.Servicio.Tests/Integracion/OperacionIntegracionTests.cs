@@ -64,8 +64,23 @@ public sealed class OperacionIntegracionTests : IClassFixture<WebApplicationFact
                 services.RemoveAll<IControlRotador>();
                 services.AddSingleton(new Mock<IControlRotador>().Object);
 
+                // El catalogo de satelites descarga TLE de la red: se sustituye por un doble para que la prueba no dependa de la conexion
+                // (antes /api/satelites agotaba 1 m 40 s con la red lenta o bloqueada).
+                Mock<IServicioSatelites> satelites = new();
+                satelites.Setup(x => x.ObtenerSatelitesAsync(It.IsAny<CancellationToken>()))
+                    .ReturnsAsync(Array.Empty<RadioAficionado.Dominio.Satelites.SateliteAmateur>());
+                services.RemoveAll<IServicioSatelites>();
+                services.AddSingleton(satelites.Object);
+
                 // Eliminar el HostedService que abre un socket UDP
                 services.RemoveAll<IHostedService>();
+
+                // Configuracion en una carpeta temporal: con el archivo real de %APPDATA% un idioma guardado distinto de "es" (por otra
+                // prueba en paralelo) hacia que /Operacion/Logbook respondiera 302 hacia /en/... (causa raiz del test intermitente).
+                services.RemoveAll<IServicioConfiguracion>();
+                services.AddSingleton<IServicioConfiguracion>(new RadioAficionado.Infraestructura.Configuracion.ServicioConfiguracionJson(
+                    Path.Combine(Path.GetTempPath(), "ra-operacion-" + Guid.NewGuid().ToString("N"), "configuracion.json"),
+                    Microsoft.Extensions.Logging.Abstractions.NullLogger<RadioAficionado.Infraestructura.Configuracion.ServicioConfiguracionJson>.Instance));
             });
         }).CreateClient(new WebApplicationFactoryClientOptions
         {

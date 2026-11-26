@@ -89,7 +89,7 @@ public class GeneradorAdifTests
         string adif = GeneradorAdif.Generar(Array.Empty<RegistroAdif>());
 
         // Assert
-        adif.Should().Contain("<ADIF_VER:5>3.1.4");
+        adif.Should().Contain("<ADIF_VER:5>3.1.6");
     }
 
     [Fact]

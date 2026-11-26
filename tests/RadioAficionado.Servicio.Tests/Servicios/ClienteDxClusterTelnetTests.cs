@@ -140,4 +140,29 @@ public sealed class ClienteDxClusterTelnetTests
         resultado!.Comentario.Should().Contain("FT8");
         resultado.Comentario.Should().Contain("CQ DX");
     }
+
+    [Fact]
+    public void ParsearLineaSpot_ComentarioConHtml_LoDejaSinMarcado()
+    {
+        // Arrange
+        string linea = "DX de EA4ABC:  14076.0 JA1XYZ    <img src=x onerror=window.__xss=1> 1845Z";
+
+        // Act
+        SpotDxDto? resultado = _cliente.ParsearLineaSpot(linea);
+
+        resultado.Should().NotBeNull();
+        resultado!.Comentario.Should().NotContainAny("<", ">", "\"", "&");
+    }
+
+    [Fact]
+    public void SanearTextoExterno_TextoLargo_LimitaLaLongitud()
+    {
+        // Arrange
+        string largo = new('a', 500);
+
+        // Act
+        string resultado = ClienteDxClusterTelnet.SanearTextoExterno(largo, 64);
+
+        resultado.Should().HaveLength(64);
+    }
 }

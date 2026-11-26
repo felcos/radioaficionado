@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\RadioAficionado.Infraestructura\RadioAficionado.Infraestructura.csproj" />
     <ProjectReference Include="..\..\src\RadioAficionado.Infraestructura.Sqlite\RadioAficionado.Infraestructura.Sqlite.csproj" />
+    <ProjectReference Include="..\..\src\RadioAficionado.Infraestructura.Postgres\RadioAficionado.Infraestructura.Postgres.csproj" />
     <ProjectReference Include="..\..\src\RadioAficionado.Dominio\RadioAficionado.Dominio.csproj" />
     <ProjectReference Include="..\..\src\RadioAficionado.Aplicacion\RadioAficionado.Aplicacion.csproj" />
     <ProjectReference Include="..\..\src\RadioAficionado.Compartido\RadioAficionado.Compartido.csproj" />
@@ -30,7 +31,13 @@
     <ProjectReference Include="..\..\src\RadioAficionado.Nativo.Audio\RadioAficionado.Nativo.Audio.csproj" />
     <ProjectReference Include="..\..\src\RadioAficionado.Nativo.Rotador\RadioAficionado.Nativo.Rotador.csproj" />
     <ProjectReference Include="..\..\src\RadioAficionado.Nativo.Rig\RadioAficionado.Nativo.Rig.csproj" />
+    <ProjectReference Include="..\..\src\RadioAficionado.Nativo.Packet\RadioAficionado.Nativo.Packet.csproj" />
     <ProjectReference Include="..\..\src\RadioAficionado.Mobile\RadioAficionado.Mobile.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Capturas reales de Hamlib 4.6.1 (rigctl -l y rigctl -m N -u) usadas por las pruebas del catalogo -->
+    <None Include="Rig\Fixtures\**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

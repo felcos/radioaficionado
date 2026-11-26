@@ -24,6 +24,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Doble de rigctld compartido con las pruebas de Infraestructura (un unico fichero fuente) -->
+    <Compile Include="..\RadioAficionado.Infraestructura.Tests\Rig\Dobles\ServidorRigctldFalso.cs" Link="Dobles\ServidorRigctldFalso.cs" />
+    <Compile Include="..\RadioAficionado.Infraestructura.Tests\Rig\Dobles\ControlRigFalso.cs" Link="Dobles\ControlRigFalso.cs" />
+    <Compile Include="..\RadioAficionado.Infraestructura.Tests\Rig\Ptt\DoblesPtt.cs" Link="Dobles\DoblesPtt.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
 
