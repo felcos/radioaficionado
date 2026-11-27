@@ -880,3 +880,8 @@
 - **Asumido (i18n, 2026-11-27):** el ingles pulido de `TextosMasMovil`, `TextosPaneles` y `RecursoParidadWeb.en.resx` y el ingles nuevo de `Esc_Msg_*` y de las claves `logbook.*`/`mapa.*`/`prop.*` de Movil (lo redacta Claude). Se mantiene la grafia britanica (licence, recognised) que ya usaba el proyecto. **Comprobar:** leerlo con un hablante nativo. **Si no:** corregir el valor, las claves no cambian.
 - **Propuesta (Art. 5, NO ejecutada):** el espanol de Movil esta sin tildes ("Mas", "Estacion"); acentuarlo toca muchos textos y tests (ver DEUDA).
 
+
+## Despliegue pendiente (2026-11-27)
+- La rama `feature/plataforma-completa` (commit 6cdee41) esta subida, pero la web de produccion sigue en la version del despliegue anterior (marca ETER, demo, cuenta, paginas de paridad). Falta desplegar lo posterior: CSP con nonce y cabeceras, reenvio de cabeceras (`Proxy:Confiables`), limitador por usuario, registro con limite, origen del hub, DXCC renumerado, i18n de bandas, endpoints moviles.
+- Motivo: el usuario esta en VPN y el SSH al servidor no conecta. Procedimiento: `dotnet publish src/RadioAficionado.Web -c Release -r linux-arm64 --self-contained`, copia previa en `~/backups`, conservar `appsettings.Production.json`.
+- Tras desplegar, comprobar: cabecera `Content-Security-Policy` con nonce, que los scripts en linea lleven nonce, que los mapas carguen bajo la CSP y que nginx envie `X-Forwarded-For` desde 127.0.0.1 (si no, anadir su IP a `Proxy:Confiables`).
