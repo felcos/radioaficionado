@@ -433,7 +433,7 @@ public class LogbookPrivadoController(
             FechaHora = qso.FechaHoraInicio,
             Frecuencia = qso.Frecuencia.ToString(),
             Modo = qso.Modo.ToString(),
-            Banda = banda?.ObtenerNombre()
+            Banda = Servicios.Idiomas.EtiquetasRadioWeb.Banda(banda)
         };
     }
 
@@ -454,7 +454,7 @@ public class LogbookPrivadoController(
             FechaHoraInicio = qso.FechaHoraInicio,
             FechaHoraFin = qso.FechaHoraFin,
             Frecuencia = qso.Frecuencia.ToString(),
-            Banda = banda?.ObtenerNombre(),
+            Banda = Servicios.Idiomas.EtiquetasRadioWeb.Banda(banda),
             Modo = qso.Modo.ToString(),
             SenalEnviada = qso.SenalEnviada,
             SenalRecibida = qso.SenalRecibida,

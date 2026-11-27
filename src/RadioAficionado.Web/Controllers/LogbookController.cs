@@ -148,7 +148,7 @@ public class LogbookController(
                     Longitud = coordenadas.Longitud,
                     Indicativo = q.IndicativoContacto.Valor,
                     Fecha = q.FechaHoraInicio.ToString("yyyy-MM-dd HH:mm UTC"),
-                    Banda = banda?.ObtenerNombre(),
+                    Banda = Servicios.Idiomas.EtiquetasRadioWeb.Banda(banda),
                     Modo = q.Modo.ToString(),
                     Localizador = q.LocalizadorContacto!.Value.Valor
                 };
@@ -213,7 +213,7 @@ public class LogbookController(
             FechaHora = qso.FechaHoraInicio,
             Frecuencia = qso.Frecuencia.ToString(),
             Modo = qso.Modo.ToString(),
-            Banda = banda?.ObtenerNombre()
+            Banda = Servicios.Idiomas.EtiquetasRadioWeb.Banda(banda)
         };
     }
 
@@ -234,7 +234,7 @@ public class LogbookController(
             FechaHoraInicio = qso.FechaHoraInicio,
             FechaHoraFin = qso.FechaHoraFin,
             Frecuencia = qso.Frecuencia.ToString(),
-            Banda = banda?.ObtenerNombre(),
+            Banda = Servicios.Idiomas.EtiquetasRadioWeb.Banda(banda),
             Modo = qso.Modo.ToString(),
             SenalEnviada = qso.SenalEnviada,
             SenalRecibida = qso.SenalRecibida,

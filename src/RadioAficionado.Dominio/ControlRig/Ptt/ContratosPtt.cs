@@ -277,7 +277,10 @@ public enum TipoAvisoPtt
     ArranqueFallido = 3,
 
     /// <summary>Se activo o desactivo el modo bloqueo.</summary>
-    Bloqueo = 4
+    Bloqueo = 4,
+
+    /// <summary>La orden de soltar el PTT no se pudo confirmar: el radio puede seguir transmitiendo y se reintenta hasta confirmarlo.</summary>
+    LiberacionPendiente = 5
 }
 
 /// <summary>

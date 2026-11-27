@@ -63,6 +63,8 @@ try
     // Localizacion (PRP i18n-web): recursos RecursoWeb.*.resx con respaldo al espanol; sin ResourcesPath (ver RecursoWeb).
     builder.Services.AgregarLocalizacionWeb(builder.Environment.IsDevelopment(), builder.Configuration);
     builder.Services.AddControllersWithViews().AgregarLocalizacionDeVistas();
+    // M4: IP real del cliente detras de nginx, solo si la peticion viene de un proxy conocido (por defecto loopback; Proxy:Confiables).
+    builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>(opciones => ProxiesReenviados.Configurar(opciones, builder.Configuration));
     builder.Services.AddSignalR(opciones =>
     {
         // Deteccion de conexiones muertas mas rapida que el valor por defecto; el PTT del movil se libera ademas por latido propio (2 s).
@@ -192,13 +194,16 @@ try
         app.UseHsts();
     }
 
+    app.UseForwardedHeaders();
+    app.UseMiddleware<CabecerasSeguridadMiddleware>();
     app.UseHttpsRedirection();
     app.UseStaticFiles();
-    app.UseMiddleware<RateLimitingMiddleware>();
     app.UseRouting();
     app.UsarLocalizacionWeb();
     app.UseCors("PermitirEscritorio");
     app.UseAuthentication();
+    // M4: el limitador va tras la autenticacion (limita por usuario; antes siempre veia un anonimo) y antes de la autorizacion (cuenta tambien los 401).
+    app.UseMiddleware<RateLimitingMiddleware>();
     app.UseAuthorization();
 
     // Correlation ID: adjunta el identificador de traza de cada request a los logs (Art. 17)

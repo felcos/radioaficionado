@@ -65,10 +65,14 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
     private bool _hayPegado;
     private EstadoArranquePtt _estadoArranque = EstadoArranquePtt.Listo;
     private bool _liberacionPendiente;
+    private Task _ultimaLiberacionDelAnterior = Task.CompletedTask;
     private MotivoLiberacionPtt _motivoPendiente = MotivoLiberacionPtt.Solicitada;
 
     /// <inheritdoc />
     public event EventHandler<LiberacionPtt>? PttLiberado;
+
+    /// <inheritdoc />
+    public event EventHandler<ConcesionPtt>? PttConcedido;
 
     /// <inheritdoc />
     public event EventHandler<AvisoPtt>? AvisoEmitido;
@@ -134,6 +138,7 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
         string? anterior;
         long inicio;
         IControlRig? previo;
+        bool habiaPendiente;
         // Wait sincrono inevitable: ICoordinadorPtt.Vincular es sincrono (ver DEUDA.md). La seccion es breve; solo espera si hay
         // una orden de radio en curso (acotada por TiempoOrdenRadio).
         _candado.Wait();
@@ -147,6 +152,7 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
             _exigeLatido = false;
             _hayPegado = false;
             // El radio anterior ya no esta bajo nuestro control: no se puede reintentar sobre el nuevo.
+            habiaPendiente = _liberacionPendiente;
             Volatile.Write(ref _liberacionPendiente, false);
         }
         finally
@@ -164,10 +170,43 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
             control.EstadoCambiado += AlCambiarEstadoDelRadio;
         }
 
+        if (anterior is not null || habiaPendiente)
+        {
+            // Un cambio de perfil puede ser el mismo radio fisico con otra instancia de control: el anterior se suelta de verdad
+            // (mejor esfuerzo, fuera del candado y sin bloquear al llamante, que es sincrono).
+            if (previo is not null && !ReferenceEquals(previo, control))
+            {
+                _ultimaLiberacionDelAnterior = SoltarControlAnteriorAsync(previo);
+            }
+        }
+
         if (anterior is not null)
         {
             _logger?.LogWarning("El radio cambio con {Cliente} transmitiendo: se descarta el titular del PTT.", anterior);
             Avisar(new LiberacionPtt(anterior, MotivoLiberacionPtt.RadioDesconectado, _reloj.GetElapsedTime(inicio)));
+        }
+    }
+
+    /// <summary>
+    /// Tarea de la ultima orden de soltar enviada al control que se desvinculo con el PTT activo o pendiente (completada si no hubo ninguna).
+    /// Solo para pruebas y diagnostico.
+    /// </summary>
+    public Task LiberacionDelRadioAnterior => _ultimaLiberacionDelAnterior;
+
+    private async Task SoltarControlAnteriorAsync(IControlRig previo)
+    {
+        try
+        {
+            bool soltado = await EnviarLiberacionAsync(previo).ConfigureAwait(false);
+            if (!soltado)
+            {
+                _logger?.LogError("No se pudo soltar el PTT del radio anterior al cambiar de radio: compruebe que no sigue transmitiendo.");
+                EmitirAviso(new AvisoPtt(TipoAvisoPtt.LiberacionPendiente, string.Empty, null, "radio anterior"));
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger?.LogWarning(ex, "Error al soltar el PTT del radio anterior.");
         }
     }
 
@@ -250,8 +289,7 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
                 if (!soltado)
                 {
                     // El radio puede estar transmitiendo: se reintenta desde el vigilante.
-                    Volatile.Write(ref _liberacionPendiente, true);
-                    _motivoPendiente = MotivoLiberacionPtt.Solicitada;
+                    MarcarLiberacionPendiente(MotivoLiberacionPtt.Solicitada, clienteId);
                     if (cancelacionDelLlamante)
                     {
                         // Con la orden en vuelo se asume que llego: se fija titular y limite de 180 s para que el vigilante actue.
@@ -289,6 +327,9 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
         {
             _candado.Release();
         }
+
+        // El PTT se concedio de verdad: se avisa fuera del candado (los suscriptores, p. ej. la cuota de un tercero, empiezan a contar aqui).
+        AvisarConcesion(new ConcesionPtt(clienteId));
 
         // El retardo previo se espera fuera del candado: soltar el PTT no debe quedar bloqueado por el.
         await EsperarAsync(retardo, ct).ConfigureAwait(false);
@@ -550,8 +591,7 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
 
         if (!ordenOk)
         {
-            Volatile.Write(ref _liberacionPendiente, true);
-            _motivoPendiente = motivo;
+            MarcarLiberacionPendiente(motivo, titular ?? string.Empty);
             _logger?.LogError("No se pudo confirmar la liberacion del PTT (motivo {Motivo}): queda pendiente y se reintenta.", motivo);
             return new RespuestaPtt(ResultadoPtt.Error, titular, "No se pudo confirmar la liberacion del PTT.");
         }
@@ -559,6 +599,19 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
         Volatile.Write(ref _liberacionPendiente, false);
         CompletarLiberacion(motivo);
         return new RespuestaPtt(ResultadoPtt.Hecho, null, string.Empty);
+    }
+
+    // Debe llamarse con el candado tomado. Marca la liberacion como pendiente y avisa a la interfaz solo en la transicion
+    // (el vigilante reintenta cada segundo: no se repite el aviso en cada tick).
+    private void MarcarLiberacionPendiente(MotivoLiberacionPtt motivo, string cliente)
+    {
+        bool yaEstaba = _liberacionPendiente;
+        Volatile.Write(ref _liberacionPendiente, true);
+        _motivoPendiente = motivo;
+        if (!yaEstaba)
+        {
+            EmitirAviso(new AvisoPtt(TipoAvisoPtt.LiberacionPendiente, cliente, null, motivo.ToString()));
+        }
     }
 
     // Debe llamarse con el candado tomado. Borra el titular (confirmada la liberacion), lo anota y avisa.
@@ -634,6 +687,18 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
         catch (Exception ex)
         {
             _logger?.LogWarning(ex, "Un suscriptor de PttLiberado fallo.");
+        }
+    }
+
+    private void AvisarConcesion(ConcesionPtt concesion)
+    {
+        try
+        {
+            PttConcedido?.Invoke(this, concesion);
+        }
+        catch (Exception ex)
+        {
+            _logger?.LogWarning(ex, "Un suscriptor de PttConcedido fallo.");
         }
     }
 

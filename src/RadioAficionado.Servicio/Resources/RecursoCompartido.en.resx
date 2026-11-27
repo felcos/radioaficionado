@@ -1310,6 +1310,7 @@
   <data name="Rig_Ptt_Aviso_Pegado" xml:space="preserve"><value>The radio was transmitting without being asked (stuck PTT): release was forced.</value></data>
   <data name="Rig_Ptt_Aviso_Arranque" xml:space="preserve"><value>The safety release of PTT at start-up failed: nothing will transmit until confirmed.</value></data>
   <data name="Rig_Ptt_Aviso_Bloqueo" xml:space="preserve"><value>The PTT lock mode has changed.</value></data>
+  <data name="Rig_Ptt_Aviso_LiberacionPendiente" xml:space="preserve"><value>The radio did not confirm the PTT release order: it may still be transmitting. It is retried every second and no new PTT is granted until confirmed. Check the radio.</value></data>
   <data name="Rig_Ptt_Sec_Historial" xml:space="preserve"><value>Transmission history</value></data>
   <data name="Rig_Ptt_Historial_Ayuda" xml:space="preserve"><value>Latest transmissions with their method and the reason they ended. It is only stored on this computer and holds no access data.</value></data>
   <data name="Rig_Ptt_Historial_Vacio" xml:space="preserve"><value>There are no recorded transmissions yet.</value></data>

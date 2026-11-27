@@ -134,6 +134,22 @@ public sealed class GrabacionYServiciosTests : IDisposable
     }
 
     [Theory]
+    [InlineData(false, true, "127.0.0.1")]
+    [InlineData(false, false, "127.0.0.1")]
+    [InlineData(true, true, "0.0.0.0")]
+    public void Receptor_DireccionDeEscucha_SoloEsTodaLaRedConEscucharEnRed(bool escucharEnRed, bool multicast, string esperada)
+    {
+        // Arrange
+        RadioAficionado.Dominio.Configuracion.ConfiguracionUdpWsjtx config = new() { EscucharEnRed = escucharEnRed, ReceptorMulticast = multicast };
+
+        // Act
+        System.Net.IPAddress direccion = ReceptorUdpWsjtx.DireccionDeEscucha(config);
+
+        // Assert
+        direccion.ToString().Should().Be(esperada);
+    }
+
+    [Theory]
     [InlineData("")]
     [InlineData("basura sin formato")]
     [InlineData("{\"formato\":\"otro\",\"version\":1}")]

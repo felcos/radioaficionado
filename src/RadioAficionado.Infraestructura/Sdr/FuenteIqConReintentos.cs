@@ -22,8 +22,10 @@ public abstract class FuenteIqConReintentos : IFuenteIq
     private readonly TimeSpan _esperaInicial;
     private readonly TimeSpan _esperaMaxima;
     private readonly List<TimeSpan> _esperas = new();
+    private readonly object _cerrojoCiclo = new();
     private CancellationTokenSource? _cancelacion;
     private Task? _tarea;
+    private long _erroresDeSuscriptores;
     private long _secuencia;
     private volatile bool _sesionConDatos;
     private double _frecuenciaHz;
@@ -58,6 +60,9 @@ public abstract class FuenteIqConReintentos : IFuenteIq
             }
         }
     }
+
+    /// <summary>Veces que un suscriptor de <see cref="BloqueRecibido"/> lanzo una excepcion (se aisla: no corta la lectura ni a los demas suscriptores).</summary>
+    public long ErroresDeSuscriptores => Interlocked.Read(ref _erroresDeSuscriptores);
 
     /// <inheritdoc />
     public event Action<BloqueIq>? BloqueRecibido;
@@ -122,31 +127,63 @@ public abstract class FuenteIqConReintentos : IFuenteIq
     protected void EmitirBloque(ReadOnlyMemory<float> datos)
     {
         MarcarActiva();
-        BloqueRecibido?.Invoke(new BloqueIq(datos, _frecuenciaHz, _tasaHz, _secuencia++, DateTimeOffset.UtcNow));
+        Action<BloqueIq>? manejadores = BloqueRecibido;
+        if (manejadores is null)
+        {
+            _secuencia++;
+            return;
+        }
+
+        BloqueIq bloque = new(datos, _frecuenciaHz, _tasaHz, _secuencia++, DateTimeOffset.UtcNow);
+        foreach (Delegate manejador in manejadores.GetInvocationList())
+        {
+            try
+            {
+                ((Action<BloqueIq>)manejador)(bloque);
+            }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            {
+                // Un suscriptor roto no debe matar el bucle de lectura (la fuente quedaria en Activa sin entregar nada) ni privar a los demas.
+                Interlocked.Increment(ref _erroresDeSuscriptores);
+                UltimoMotivo = $"Un suscriptor de la fuente fallo ({ex.GetType().Name}).";
+            }
+        }
     }
 
     /// <inheritdoc />
     public Task IniciarAsync(CancellationToken ct = default)
     {
-        if (_tarea is not null)
+        CancellationToken token;
+        lock (_cerrojoCiclo)
         {
-            return Task.CompletedTask;
+            // Dos IniciarAsync seguidos no deben arrancar dos bucles.
+            if (_tarea is not null)
+            {
+                return Task.CompletedTask;
+            }
+
+            _cancelacion = new CancellationTokenSource();
+            token = _cancelacion.Token;
+            _tarea = Task.Run(() => BucleAsync(token), token);
         }
 
-        _cancelacion = new CancellationTokenSource();
-        CancellationToken token = _cancelacion.Token;
         Cambiar(EstadoFuenteIq.Conectando, null);
-        _tarea = Task.Run(() => BucleAsync(token), token);
         return Task.CompletedTask;
     }
 
     /// <inheritdoc />
     public async Task DetenerAsync(CancellationToken ct = default)
     {
-        CancellationTokenSource? cancelacion = _cancelacion;
-        Task? tarea = _tarea;
-        _cancelacion = null;
-        _tarea = null;
+        CancellationTokenSource? cancelacion;
+        Task? tarea;
+        lock (_cerrojoCiclo)
+        {
+            cancelacion = _cancelacion;
+            tarea = _tarea;
+            _cancelacion = null;
+            _tarea = null;
+        }
+
         if (cancelacion is not null)
         {
             await cancelacion.CancelAsync().ConfigureAwait(false);
@@ -205,8 +242,10 @@ public abstract class FuenteIqConReintentos : IFuenteIq
                 Cambiar(EstadoFuenteIq.Error, ex.Message);
                 return;
             }
-            catch (Exception ex) when (ex is IOException or System.Net.Sockets.SocketException or System.Net.WebSockets.WebSocketException or InvalidDataException or TimeoutException or ObjectDisposedException or InvalidOperationException or OperationCanceledException)
+            catch (Exception ex) when (ex is not OutOfMemoryException)
             {
+                // Cualquier otro fallo de la sesion (IO, socket, protocolo, formato, NullReference, argumento...) se reintenta: nunca mata el bucle
+                // dejando la fuente en un estado que ya no cambia.
                 motivo = ex.Message;
             }
 

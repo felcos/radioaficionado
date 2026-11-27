@@ -171,6 +171,28 @@ public sealed class AplicacionCliTests : IDisposable
     }
 
     [Fact]
+    public async Task UrlRemota_NoEnviaElTokenDeSesionLocal()
+    {
+        File.WriteAllText(Path.Combine(_carpeta, "sesion-local.token"), "ra_sesion_local_valor");
+        _manejador.Responder("GET", "/api/plataforma/copias", HttpStatusCode.OK, "[]");
+
+        await EjecutarAsync("copia", "listar", "--url", "http://servidor-ajeno:5200");
+
+        _manejador.Peticiones.Should().OnlyContain(p => string.IsNullOrEmpty(p.Autorizacion));
+    }
+
+    [Fact]
+    public async Task UrlRemota_ConFlagExplicito_SiEnviaElTokenDeSesionLocal()
+    {
+        File.WriteAllText(Path.Combine(_carpeta, "sesion-local.token"), "ra_sesion_local_valor");
+        _manejador.Responder("GET", "/api/plataforma/copias", HttpStatusCode.OK, "[]");
+
+        await EjecutarAsync("copia", "listar", "--url", "http://servidor-ajeno:5200", "--enviar-sesion-local");
+
+        _manejador.Peticiones.Should().ContainSingle().Which.Autorizacion.Should().Be("Bearer ra_sesion_local_valor");
+    }
+
+    [Fact]
     public async Task CredencialDelEntorno_SeEnvia()
     {
         _entorno["RADIOAFICIONADO_CREDENCIAL"] = "ra_del_entorno";

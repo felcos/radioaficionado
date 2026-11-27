@@ -145,6 +145,27 @@ public sealed class RelaySdrInvitadosTests
     }
 
     [Fact]
+    public async Task Unirse_AOtroPropietario_AvisaDeLaSalidaAlAnterior()
+    {
+        // Arrange
+        Mock<IClienteHubTunel> otroServicio = new();
+        Mock<IHubClients<IClienteHubTunel>> clientes = new();
+        clientes.Setup(c => c.Client("svc-dueno")).Returns(_servicio.Object);
+        clientes.Setup(c => c.Client("svc-otro")).Returns(otroServicio.Object);
+        _contextoTunel.SetupGet(c => c.Clients).Returns(clientes.Object);
+        _registro.Registrar("otro", "svc-otro");
+        HubRelaySdr hub = CrearHub("nav-1");
+        await hub.Unirse("dueno", "token-a");
+
+        // Act
+        await hub.Unirse("otro", "token-b");
+
+        // Assert
+        _servicio.Verify(s => s.SalirSdr("nav-1"), Times.Once);
+        otroServicio.Verify(s => s.UnirseSdr(It.Is<UnirseSdrDto>(u => u.IdConexion == "nav-1" && u.Token == "token-b")), Times.Once);
+    }
+
+    [Fact]
     public async Task Salir_AvisaAlServicioYOlvidaLaConexion()
     {
         // Arrange

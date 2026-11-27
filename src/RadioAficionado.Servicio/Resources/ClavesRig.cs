@@ -274,6 +274,7 @@ public static class ClavesRig
         "Rig_Ptt_Aviso_Pegado",
         "Rig_Ptt_Aviso_Arranque",
         "Rig_Ptt_Aviso_Bloqueo",
+        "Rig_Ptt_Aviso_LiberacionPendiente",
         "Rig_Ptt_Sec_Historial",
         "Rig_Ptt_Historial_Ayuda",
         "Rig_Ptt_Historial_Vacio",

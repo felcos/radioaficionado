@@ -149,6 +149,13 @@ public class HubRelaySdr(
             return;
         }
 
+        // Una conexion escucha a un solo propietario: si ya estaba con otro, se avisa a su estacion de que sale (auditoria M5).
+        string? anterior = _invitados.PropietarioDe(Context.ConnectionId);
+        if (anterior is not null && !string.Equals(anterior, propietarioId, StringComparison.Ordinal))
+        {
+            await AvisarSalidaAsync();
+        }
+
         _invitados.Registrar(Context.ConnectionId, propietarioId);
         await _hubTunel.Clients.Client(destino).UnirseSdr(new UnirseSdrDto(Context.ConnectionId, token, bajaTasa));
     }

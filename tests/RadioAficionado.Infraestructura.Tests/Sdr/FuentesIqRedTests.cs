@@ -553,4 +553,18 @@ public sealed class FuentesIqRedTests
         l.Stop();
         return p;
     }
+
+    [Fact]
+    public void Hpsdr_OrigenEsElRadio_SoloAceptaLaDireccionConfigurada()
+    {
+        // Arrange
+        FuenteIqHpsdr fuente = new(new IPEndPoint(IPAddress.Parse("192.168.1.20"), 1024));
+
+        // Act
+        bool propio = fuente.OrigenEsElRadio(new IPEndPoint(IPAddress.Parse("192.168.1.20"), 40000));
+        bool ajeno = fuente.OrigenEsElRadio(new IPEndPoint(IPAddress.Parse("192.168.1.99"), 1024));
+
+        // Assert
+        (propio, ajeno).Should().Be((true, false));
+    }
 }

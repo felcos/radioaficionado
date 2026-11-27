@@ -1,3 +1,4 @@
+using RadioAficionado.Compartido.Idiomas;
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -281,7 +282,7 @@ public partial class PanelDxccViewModel : ViewModelBase
         try
         {
             EstaCargando = true;
-            MensajeEstado = "Cargando datos DXCC...";
+            MensajeEstado = TextosEscritorio.Instancia["Esc_Msg_DxccCargando"];
 
             IReadOnlyList<Qso> qsos = await _repositorioQso.ObtenerTodosAsync(ct);
             IReadOnlyList<EntidadDxcc> entidadesActivas = CatalogoDxcc.ObtenerActivas();
@@ -295,7 +296,7 @@ public partial class PanelDxccViewModel : ViewModelBase
             Dictionary<int, List<string>> bandasPorEntidad = new();
             foreach (KeyValuePair<BandaRadio, HashSet<int>> kvp in porBanda)
             {
-                string nombreBanda = kvp.Key.ObtenerNombre();
+                string nombreBanda = NombresRadio.Banda(kvp.Key.ToString(), TextosEscritorio.Instancia.Idioma);
                 foreach (int numeroDxcc in kvp.Value)
                 {
                     if (!bandasPorEntidad.ContainsKey(numeroDxcc))
@@ -352,7 +353,7 @@ public partial class PanelDxccViewModel : ViewModelBase
             // Aplicar filtros
             AplicarFiltros();
 
-            MensajeEstado = $"Datos cargados: {TotalTrabajadas}/{TotalEntidades} trabajadas";
+            MensajeEstado = TextosEscritorio.Instancia.Formatear("Esc_Msg_DxccCargado", TotalTrabajadas, TotalEntidades);
             _logger.LogInformation("Panel DXCC cargado: {Trabajadas}/{Total} trabajadas, {Confirmadas} confirmadas",
                 TotalTrabajadas, TotalEntidades, TotalConfirmadas);
         }
@@ -363,7 +364,7 @@ public partial class PanelDxccViewModel : ViewModelBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error al cargar datos DXCC");
-            MensajeEstado = $"Error al cargar datos: {ex.Message}";
+            MensajeEstado = TextosEscritorio.Instancia.Formatear("Esc_Msg_DxccError", ex.Message);
         }
         finally
         {
@@ -463,7 +464,7 @@ public partial class PanelDxccViewModel : ViewModelBase
 
             ResumenesPorBanda.Add(new ResumenBandaVm
             {
-                NombreBanda = banda.ObtenerNombre(),
+                NombreBanda = NombresRadio.Banda(banda.ToString(), TextosEscritorio.Instancia.Idioma),
                 EntidadesTrabajadas = cantidad
             });
         }

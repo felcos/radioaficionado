@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
+using RadioAficionado.Compartido.Idiomas;
 using RadioAficionado.Dominio.Entidades;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Dominio.ObjetosDeValor;
@@ -108,7 +109,7 @@ public partial class PanelMapaMobileViewModel : ViewModelBase
     private async Task CargarEstadisticasAsync()
     {
         EstaCargando = true;
-        TextoEstado = "Cargando estadísticas...";
+        TextoEstado = Textos["mapa.estado.cargando"];
 
         try
         {
@@ -133,7 +134,7 @@ public partial class PanelMapaMobileViewModel : ViewModelBase
                 BandaRadio? banda = qso.Frecuencia.ObtenerBanda();
                 if (banda.HasValue)
                 {
-                    bandasUnicas.Add(banda.Value.ObtenerNombre());
+                    bandasUnicas.Add(banda.Value.ObtenerNombre()); // clave de conteo, no se muestra
                 }
 
                 modosUnicos.Add(qso.Modo.ObtenerNombreAdif());
@@ -162,7 +163,7 @@ public partial class PanelMapaMobileViewModel : ViewModelBase
             {
                 EstadisticasPorContinente.Add(new EstadisticaContinenteVm
                 {
-                    Continente = entrada.Key,
+                    Continente = NombreContinente(entrada.Key),
                     CantidadQsos = entrada.Value.Qsos,
                     PrefijosUnicos = entrada.Value.Prefijos.Count,
                     Color = colores[indiceColor % colores.Length]
@@ -170,13 +171,13 @@ public partial class PanelMapaMobileViewModel : ViewModelBase
                 indiceColor++;
             }
 
-            TextoEstado = $"Estadísticas cargadas: {TotalQsos} QSOs, {TotalDxcc} DXCC.";
+            TextoEstado = Textos.Formato("mapa.estado.cargado", TotalQsos, TotalDxcc);
             _logger.LogInformation("Estadísticas de mapa móvil cargadas: {TotalQsos} QSOs, {TotalDxcc} DXCC.",
                 TotalQsos, TotalDxcc);
         }
         catch (Exception ex)
         {
-            TextoEstado = $"Error al cargar estadísticas: {ex.Message}";
+            TextoEstado = Textos.Formato("mapa.error.cargar", ex.Message);
             _logger.LogError(ex, "Error al cargar estadísticas del mapa móvil.");
         }
         finally
@@ -216,11 +217,21 @@ public partial class PanelMapaMobileViewModel : ViewModelBase
     /// Clasifica un prefijo en un continente aproximado basándose en las primeras letras.
     /// Esta es una clasificación simplificada; para mayor precisión se usaría la tabla DXCC completa.
     /// </summary>
+    private string NombreContinente(string codigo) => codigo switch
+    {
+        "?" => Textos["mapa.continente.desconocido"],
+        "*" => Textos["mapa.continente.otros"],
+        _ => NombresRadio.Continente(codigo, Textos.Idioma)
+    };
+
+    /// <summary>
+    /// Devuelve el código de continente (AF, AS, EU, NA, OC, SA), "?" si no hay prefijo o "*" si no se reconoce.
+    /// </summary>
     private static string ClasificarContinente(string prefijo)
     {
         if (string.IsNullOrWhiteSpace(prefijo))
         {
-            return "Desconocido";
+            return "?";
         }
 
         string prefijoUpper = prefijo.ToUpperInvariant();
@@ -239,14 +250,14 @@ public partial class PanelMapaMobileViewModel : ViewModelBase
             prefijoUpper.StartsWith("9A") || prefijoUpper.StartsWith("S5") ||
             prefijoUpper.StartsWith("LA") || prefijoUpper.StartsWith("OZ"))
         {
-            return "Europa";
+            return "EU";
         }
 
         if (prefijoUpper.StartsWith("W") || prefijoUpper.StartsWith("K") ||
             prefijoUpper.StartsWith("N") || prefijoUpper.StartsWith("VE") ||
             prefijoUpper.StartsWith("XE"))
         {
-            return "América del Norte";
+            return "NA";
         }
 
         if (prefijoUpper.StartsWith("LU") || prefijoUpper.StartsWith("PY") ||
@@ -254,7 +265,7 @@ public partial class PanelMapaMobileViewModel : ViewModelBase
             prefijoUpper.StartsWith("HC") || prefijoUpper.StartsWith("OA") ||
             prefijoUpper.StartsWith("HK") || prefijoUpper.StartsWith("YV"))
         {
-            return "América del Sur";
+            return "SA";
         }
 
         if (prefijoUpper.StartsWith("JA") || prefijoUpper.StartsWith("J") ||
@@ -262,21 +273,21 @@ public partial class PanelMapaMobileViewModel : ViewModelBase
             prefijoUpper.StartsWith("VU") || prefijoUpper.StartsWith("HS") ||
             prefijoUpper.StartsWith("9V") || prefijoUpper.StartsWith("DU"))
         {
-            return "Asia";
+            return "AS";
         }
 
         if (prefijoUpper.StartsWith("VK") || prefijoUpper.StartsWith("ZL"))
         {
-            return "Oceanía";
+            return "OC";
         }
 
         if (prefijoUpper.StartsWith("5") || prefijoUpper.StartsWith("7") ||
             prefijoUpper.StartsWith("ET") || prefijoUpper.StartsWith("ZS") ||
             prefijoUpper.StartsWith("SU") || prefijoUpper.StartsWith("CN"))
         {
-            return "África";
+            return "AF";
         }
 
-        return "Otros";
+        return "*";
     }
 }

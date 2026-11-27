@@ -38,7 +38,7 @@
     <link rel="preload" href="~/lib/fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="~/lib/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Arranque de temas: aplica el tema ANTES del primer pintado (sin parpadeo). Origen unico: Compartido. -->
-    <script>@Html.Raw(RecursosTemas.ScriptArranque)</script>
+    <script nonce="@(Context.Items[RadioAficionado.Compartido.Seguridad.PoliticaCabecerasSeguridad.ClaveNonce])">@Html.Raw(RecursosTemas.ScriptArranque)</script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="/temas/temas.css?v=@versionTemas" />
     <link rel="stylesheet" href="~/css/marca.css" asp-append-version="true" />
@@ -247,7 +247,7 @@
         ["vistaPreviaDeshacer"] = LTemWeb["Tem_Comp_VistaPreviaDeshacer"].Value
     }))</script>
     <script src="/temas/ra-temas.js?v=@RecursosTemas.VersionScriptTemas"></script>
-    <script>
+    <script nonce="@(Context.Items[RadioAficionado.Compartido.Seguridad.PoliticaCabecerasSeguridad.ClaveNonce])">
         'use strict';
         // Sin sesion: solo cookie. Con sesion: ademas se guarda en la cuenta (usuarios.preferencias_ui).
         RaTemas.iniciar({ urlGuardar: @Html.Raw(autenticado ? "'/api/preferencias-ui'" : "null"), metodo: 'PUT', usarCookie: true });

@@ -543,6 +543,12 @@ public sealed class ConfiguracionEmergencias
     /// <summary>Fallos seguidos de un canal tras los que se pausa.</summary>
     public int FallosParaPausar { get; set; } = 5;
 
+    /// <summary>
+    /// Tiempo maximo (segundos) que un mensaje puede estar en "enviando" sin que el canal lo confirme ni lo de por fallido; pasado ese tiempo
+    /// pasa a "fallido" con aviso para que el operador decida (no se reenvia solo: pudo haber salido). Por defecto 1800 (30 min).
+    /// </summary>
+    public int TiempoMaximoEnviandoSegundos { get; set; } = 1800;
+
     /// <summary>Acceso desde otros dispositivos de la red local (desactivado por defecto).</summary>
     public bool AccesoRedLocalActivo { get; set; }
 
@@ -554,6 +560,12 @@ public sealed class ConfiguracionEmergencias
 
     /// <summary>Minutos de bloqueo del origen.</summary>
     public int BloqueoPinMinutos { get; set; } = 5;
+
+    /// <summary>Rechazar el acceso por PIN desde fuera del propio equipo cuando la conexion no esta cifrada (HTTPS). Por defecto no: se avisa en cabecera y registro (M11).</summary>
+    public bool ExigirHttpsParaPin { get; set; }
+
+    /// <summary>Ligar el token de sesion de un dispositivo a la direccion IP desde la que entro (desactivar si la red cambia la IP por NAT o DHCP). Por defecto si (M11).</summary>
+    public bool LigarTokenAIp { get; set; } = true;
 
     /// <summary>Proponer los check-ins como contactos del logbook (desactivado por defecto).</summary>
     public bool CheckInsEnLogbook { get; set; }

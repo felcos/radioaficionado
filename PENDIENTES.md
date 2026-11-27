@@ -5,6 +5,17 @@
 > Formato: `[ ] PRP / fase — Que se asumio — Como comprobarlo — Si no es cierto`
 > Creado: 2026-11-23
 
+## Auditoria de seguridad MEDIUM (2026-11-27)
+- [ ] **CSP y nonces (M7)** — Se asume que ninguna vista del Servicio ni de la Web usa un script en linea ejecutable sin `nonce` ni un `on*=` (revisado por busqueda en `.cshtml`; la Web tiene prueba que lo comprueba en la pagina de registro). *Comprobar:* abrir cada pantalla en Servicio y Web con la consola del navegador y buscar "Refused to execute inline script". *Si no:* anadir `nonce` al script (o moverlo a un `.js`).
+- [ ] **Mapas bajo CSP (M7)** — Se asume que las teselas de CARTO (Servicio) y OpenStreetMap (Web) cargan con `img-src` ampliado. *Comprobar:* abrir los mapas. *Si no:* anadir el origen en `CabecerasSeguridadMiddleware.OrigenesImagen`.
+- [ ] **Proxy inverso (M4)** — Se asume que nginx envia `X-Forwarded-For` y llega desde 127.0.0.1. *Comprobar:* ver en los registros de la Web la IP real de un cliente. *Si no:* anadir la IP del proxy a `Proxy:Confiables` en `appsettings.Production.json` (no tocado por este cambio).
+- [ ] **ACL en Windows (M8)** — Se asume que dejar los secretos solo para el usuario actual no rompe el servicio si corre como otra cuenta (SYSTEM sin acceso). *Comprobar:* arrancar el Servicio como servicio de Windows. *Si no:* ejecutarlo con el mismo usuario que creo los ficheros.
+
+- [ ] **Correo / Pat (M2)** — Se asume que el usuario confirma la huella del ejecutable en la pantalla de correo antes de la primera sesion; sin confirmar, `ProbarAsync` y las sesiones devuelven `huella_cambiada`. *Comprobar:* con Pat real, confirmar la huella y lanzar una sesion. *Si no:* mostrar la huella en el asistente de configuracion.
+- [ ] **CLI (M9)** — Se asume aceptable que con `--url` remota la CLI no envie el token local sin `--enviar-sesion-local`. *Comprobar:* `ra --url http://otro:5200 estado`.
+- [ ] **Emergencias (M10, M11)** — Se asume que un tablet con PIN ya no confirma envio real ni procesa la cola (403 `solo_local`) y que el token queda ligado a su IP. *Comprobar:* usar el tablet con DHCP cambiante. *Si no:* poner `LigarTokenAIp=false`.
+- [ ] **UDP (M12)** — Se asume que WSJT-X multicast solo se necesita con `EscucharEnRed`. *Comprobar:* recibir decodificaciones por multicast con el ajuste activado.
+
 ## API movil de la Web (2026-11-26)
 
 - [ ] **Movil / estacion compartida** — Se asume que al unirse el movil acepta la version vigente del aviso legal con un solo booleano (`aceptaAvisoLegal`) y que la Web fija `AvisosLegales.VersionActual`. *Comprobar:* la pantalla de union de la app muestra el aviso antes de enviar. *Si no:* anadir la version al DTO.
@@ -32,6 +43,13 @@
 - [ ] **Correo / cuarentena** — Se asume que guardar los `.b2f` ilegibles sin cifrar en `<datos>/correo/ilegibles` (carpeta privada) es aceptable. *Comprobar:* que la carpeta se crea con permisos restringidos en Windows y Linux. *Si no:* cifrarlos con `IProtectorDatosLocales`.
 - [ ] **Webhooks** — Se asume 4 destinos a la vez y 30 s maximos por destino (con reintentos). *Si no:* ajustar `concurrenciaMaxima` y `tiempoMaximoPorDestino` en `ConfiguracionPlataformaServicio`.
 - [ ] **Estacion compartida / cuota** — Se asume que una anotacion de transmision en vivo mayor de 210 s es huerfana y se descarta. *Si no:* subir `DuracionMaximaTransmisionViva` (debe ser mayor que el limite del coordinador, 180 s).
+
+## Auditoria de codigo 2026-11-27 — M-1, M-5, M-4, M-7, M-8
+
+- [ ] **PTT / cambio de radio** — Se asume que al `Vincular` otro radio con titular o liberacion pendiente, enviar `PTT 0` al control anterior (mejor esfuerzo, sin bloquear) es correcto aunque sea el mismo radio fisico con otra instancia. *Comprobar:* con radio real, cambiar de perfil en TX y ver que el radio vuelve a RX. *Si no:* limitar la orden al caso de otro dispositivo.
+- [ ] **Estacion compartida / cuota** — Se asume que la cuota de un tercero empieza a contar con `PttConcedido` (evento del coordinador) y que `web:` es el unico prefijo de tercero. *Comprobar:* con dos clientes, que el segundo (`OcupadoPorOtro`) no consume cuota. *Si no:* revisar `GuardiaTerceros.AlConcederseElPtt`.
+- [ ] **Emergencias / Enviando** — Se asume 30 min (`TiempoMaximoEnviandoSegundos` = 1800) como tiempo maximo de un mensaje en `Enviando` antes de pasar a `Fallido` para revision (Winlink por RF puede tardar). *Si no:* ajustar el valor (60 a 86 400 s); aun no esta en la pantalla de configuracion.
+- [ ] **Fuentes IQ / TCI** — Se asume 8 MiB como maximo de mensaje WebSocket TCI. *Comprobar:* con un servidor TCI real a 384 kHz. *Si no:* subir `FuenteIqTci.MaximoMensajeBytes`.
 
 ## Auditoria de seguridad 2026-11-26 (H1, H4, H5)
 
@@ -857,3 +875,8 @@
 - **Pendiente de dispositivo:** lector de QR (camara) y modo sin conexion real de emergencias (avion, recuperar red) no se probaron en un telefono.
 
 - **Asumido (rediseno ETER del Servicio):** el aspecto de la barra lateral de marca (isotipo, insignia, hojas `marca.css` y `diseno.css`) es correcto en todos los temas y anchos. **Comprobar:** abrir `http://localhost:5200` en azul claro, oscuro, alto contraste, Eter y sala nocturna, con la barra colapsada y expandida y en movil. **Si no:** ajustar `wwwroot/css/diseno.css` (solo tokens).
+
+- **Asumido (catalogo DXCC, 2026-11-27):** los numeros de entidad de `CatalogoDxcc` son los de la enumeracion DXCC de ADIF 3.1.4 (adif.org), leida a traves de una herramienta de resumen web, no de la lista de arrl.org. **Comprobar:** contrastar una muestra (por ejemplo Suiza 287, Suecia 284, Croacia 497, Kuwait 348, Kirguistan 135, Panama 88) con https://www.arrl.org/dxcc-list. **Si no:** corregir el numero en `CatalogoDxcc.cs` (el test de unicidad protege contra repetidos). Las entidades historicas Yugoslavia, Alemania Federal, URSS y Turquia Europea llevan numero interno 901-904 por no tener codigo en esa lista.
+- **Asumido (i18n, 2026-11-27):** el ingles pulido de `TextosMasMovil`, `TextosPaneles` y `RecursoParidadWeb.en.resx` y el ingles nuevo de `Esc_Msg_*` y de las claves `logbook.*`/`mapa.*`/`prop.*` de Movil (lo redacta Claude). Se mantiene la grafia britanica (licence, recognised) que ya usaba el proyecto. **Comprobar:** leerlo con un hablante nativo. **Si no:** corregir el valor, las claves no cambian.
+- **Propuesta (Art. 5, NO ejecutada):** el espanol de Movil esta sin tildes ("Mas", "Estacion"); acentuarlo toca muchos textos y tests (ver DEUDA).
+

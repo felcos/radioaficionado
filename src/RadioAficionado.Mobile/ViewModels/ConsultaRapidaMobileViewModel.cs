@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using RadioAficionado.Aplicacion.ServiciosLinea;
 using RadioAficionado.Compartido.Contratos;
+using RadioAficionado.Compartido.Idiomas;
 using RadioAficionado.Dominio.Configuracion;
 using RadioAficionado.Dominio.Entidades;
 using RadioAficionado.Dominio.Interfaces;
@@ -142,7 +143,7 @@ public partial class ConsultaRapidaMobileViewModel : ViewModelBase
             {
                 Previos.Add(new ContactoPrevioItem(
                     q.FechaHoraInicio.UtcDateTime.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture),
-                    NombreBanda(q),
+                    Etiqueta(NombreBanda(q)),
                     q.Modo.ObtenerNombreAdif(),
                     q.SenalEnviada + "/" + q.SenalRecibida));
             }
@@ -170,7 +171,7 @@ public partial class ConsultaRapidaMobileViewModel : ViewModelBase
         try
         {
             BandaRadio? banda = Frecuencia.DesdeHz(e.FrecuenciaHz).ObtenerBanda();
-            return banda.HasValue ? banda.Value.ObtenerNombre() : string.Create(CultureInfo.InvariantCulture, $"{e.FrecuenciaHz / 1_000_000.0:F3}");
+            return banda.HasValue ? banda.Value.ToString() : string.Create(CultureInfo.InvariantCulture, $"{e.FrecuenciaHz / 1_000_000.0:F3}");
         }
         catch (ArgumentException)
         {
@@ -178,10 +179,13 @@ public partial class ConsultaRapidaMobileViewModel : ViewModelBase
         }
     }
 
+    /// <summary>Nombre de la banda en el idioma actual a partir de su clave interna (nombre del enum, "20m" o una frecuencia).</summary>
+    private string Etiqueta(string claveBanda) => NombresRadio.Banda(claveBanda, Textos.Idioma);
+
     private static string NombreBanda(Qso q)
     {
         BandaRadio? banda = q.Frecuencia.ObtenerBanda();
-        return banda.HasValue ? banda.Value.ObtenerNombre() : string.Create(CultureInfo.InvariantCulture, $"{q.Frecuencia.MHz:F3}");
+        return banda.HasValue ? banda.Value.ToString() : string.Create(CultureInfo.InvariantCulture, $"{q.Frecuencia.MHz:F3}");
     }
 
     private string ConstruirResumen()
@@ -191,7 +195,7 @@ public partial class ConsultaRapidaMobileViewModel : ViewModelBase
             return Textos["consulta.nuevo"];
         }
 
-        string bandas = string.Join(" ", _previos.Select(NombreBanda).Distinct().OrderBy(b => b, StringComparer.Ordinal));
+        string bandas = string.Join(" ", _previos.Select(NombreBanda).Distinct().OrderBy(b => b, StringComparer.Ordinal).Select(Etiqueta));
         return Textos.Formato("consulta.trabajado", _previos.Count, bandas);
     }
 
@@ -217,8 +221,8 @@ public partial class ConsultaRapidaMobileViewModel : ViewModelBase
         bool yaEnBandaModo = _previos.Any(q => q.Modo == modo && NombreBanda(q) == banda);
         bool yaEnBanda = _previos.Any(q => NombreBanda(q) == banda);
         BandaActualTexto = yaEnBandaModo
-            ? Textos.Formato("consulta.yaEnBandaModo", banda, modo.ObtenerNombreAdif())
-            : yaEnBanda ? Textos.Formato("consulta.nuevoModo", banda, modo.ObtenerNombreAdif()) : Textos.Formato("consulta.nuevaBanda", banda);
+            ? Textos.Formato("consulta.yaEnBandaModo", Etiqueta(banda), modo.ObtenerNombreAdif())
+            : yaEnBanda ? Textos.Formato("consulta.nuevoModo", Etiqueta(banda), modo.ObtenerNombreAdif()) : Textos.Formato("consulta.nuevaBanda", Etiqueta(banda));
     }
 
     /// <summary>Registra el contacto consultado con la frecuencia y el modo de la radio en vivo.</summary>

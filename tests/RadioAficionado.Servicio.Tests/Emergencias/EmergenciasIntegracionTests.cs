@@ -394,6 +394,20 @@ public sealed class EmergenciasIntegracionTests : IClassFixture<WebApplicationFa
         entrar.Should().Be(HttpStatusCode.Forbidden);
     }
 
+    [Theory]
+    [InlineData("/api/plataforma/ajustes")]
+    [InlineData("/es/Operacion")]
+    [InlineData("/api/rig/estado")]
+    public async Task RedLocal_Desactivada_LasRutasAjenasAEmergenciasDeUnClienteRemotoDevuelven403(string ruta)
+    {
+        // Act (M3: ni siquiera con Host y Sec-Fetch-Site de apariencia local)
+        (HttpStatusCode codigo, JsonElement cuerpo, _, _) = await EnviarAsync(HttpMethod.Get, ruta, ipRemota: IpRemota);
+
+        // Assert
+        codigo.Should().Be(HttpStatusCode.Forbidden);
+        cuerpo.GetProperty("codigoMensaje").GetString().Should().Be("acceso_red_desactivado");
+    }
+
     [Fact]
     public async Task RedLocal_Activada_SinSesionDePin_LaApiDevuelve401YLaPaginaMuestraElFormulario()
     {
@@ -491,6 +505,9 @@ public sealed class EmergenciasIntegracionTests : IClassFixture<WebApplicationFa
     [InlineData("POST", "/api/emergencias/clave/exportar")]
     [InlineData("POST", "/api/emergencias/importar")]
     [InlineData("POST", "/api/emergencias/formularios")]
+    [InlineData("POST", "/api/emergencias/mensajes/6f1c2b1e-0000-4000-8000-000000000001/confirmar-envio-real")]
+    [InlineData("POST", "/api/emergencias/cola/procesar")]
+    [InlineData("POST", "/api/emergencias/canales/aprs/reanudar")]
     public async Task RedLocal_ConPinValido_LaAdministracionDeEmergenciasSoloSeHaceDesdeElPropioEquipo(string metodo, string ruta)
     {
         // Arrange

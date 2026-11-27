@@ -674,6 +674,8 @@ public sealed class PoliticaEstacionLocal
             byte[] existente = File.ReadAllBytes(ruta);
             if (existente.Length >= 32)
             {
+                // M8: una clave creada por una version anterior se endurece al cargarla.
+                RadioAficionado.Compartido.Seguridad.ArchivoSecreto.Restringir(ruta);
                 return existente;
             }
         }
@@ -685,7 +687,7 @@ public sealed class PoliticaEstacionLocal
         }
 
         byte[] clave = RandomNumberGenerator.GetBytes(32);
-        File.WriteAllBytes(ruta, clave);
+        RadioAficionado.Compartido.Seguridad.ArchivoSecreto.Escribir(ruta, clave);
         return clave;
     }
 }

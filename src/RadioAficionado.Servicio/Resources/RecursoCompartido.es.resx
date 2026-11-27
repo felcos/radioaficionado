@@ -1310,6 +1310,7 @@
   <data name="Rig_Ptt_Aviso_Pegado" xml:space="preserve"><value>La radio transmitía sin que se pidiera (PTT pegado): se ha forzado la liberación.</value></data>
   <data name="Rig_Ptt_Aviso_Arranque" xml:space="preserve"><value>Falló la liberación de seguridad del PTT al arrancar: no se transmitirá hasta confirmarlo.</value></data>
   <data name="Rig_Ptt_Aviso_Bloqueo" xml:space="preserve"><value>Ha cambiado el modo bloqueo del PTT.</value></data>
+  <data name="Rig_Ptt_Aviso_LiberacionPendiente" xml:space="preserve"><value>El radio no ha confirmado la orden de soltar el PTT: puede seguir transmitiendo. Se reintenta cada segundo y no se concede otro PTT hasta confirmarla. Comprueba el radio.</value></data>
   <data name="Rig_Ptt_Sec_Historial" xml:space="preserve"><value>Historial de transmisiones</value></data>
   <data name="Rig_Ptt_Historial_Ayuda" xml:space="preserve"><value>Últimas transmisiones con su método y la causa por la que terminaron. Solo se guarda en este equipo y no incluye datos de acceso.</value></data>
   <data name="Rig_Ptt_Historial_Vacio" xml:space="preserve"><value>Todavía no hay transmisiones registradas.</value></data>

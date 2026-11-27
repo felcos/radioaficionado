@@ -175,7 +175,7 @@ public partial class ConfiguracionViewModel : ViewModelBase
             TextosConfirmaciones.Instancia.EstablecerIdioma(value.Codigo);
             TextosRig.Instancia.EstablecerIdioma(value.Codigo);
             TextosEscritorio.Instancia.EstablecerIdioma(value.Codigo);
-            MensajeEstado = $"Idioma: {value.Nombre}. Los paneles ya abiertos se actualizan al reiniciar la aplicación.";
+            MensajeEstado = TextosEscritorio.Instancia.Formatear("Esc_Msg_Idioma", value.Nombre);
         }
     }
 
@@ -312,11 +312,11 @@ public partial class ConfiguracionViewModel : ViewModelBase
         try
         {
             await _servicioTemas!.CambiarTemaAsync(id);
-            MensajeEstado = $"Tema aplicado: {OpcionesTema.FirstOrDefault(o => o.Id == id)?.Nombre ?? id}.";
+            MensajeEstado = TextosEscritorio.Instancia.Formatear("Esc_Msg_TemaAplicado", OpcionesTema.FirstOrDefault(o => o.Id == id)?.Nombre ?? id);
         }
         catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException)
         {
-            MensajeEstado = "No se pudo aplicar o guardar el tema: " + ex.Message;
+            MensajeEstado = TextosEscritorio.Instancia.Formatear("Esc_Msg_TemaError", ex.Message);
         }
     }
 
@@ -339,7 +339,7 @@ public partial class ConfiguracionViewModel : ViewModelBase
     {
         ConfiguracionCompleta config = ConstruirConfiguracion();
         await _servicioConfiguracion.GuardarAsync(config);
-        MensajeEstado = "Configuración guardada correctamente.";
+        MensajeEstado = TextosEscritorio.Instancia["Esc_Msg_ConfigGuardada"];
         GuardadoExitoso = true;
     }
 
@@ -351,7 +351,7 @@ public partial class ConfiguracionViewModel : ViewModelBase
     {
         ConfiguracionCompleta config = await _servicioConfiguracion.CargarAsync();
         AplicarDesdeConfiguracion(config);
-        MensajeEstado = "Cambios descartados.";
+        MensajeEstado = TextosEscritorio.Instancia["Esc_Msg_CambiosDescartados"];
     }
 
     /// <summary>

@@ -259,6 +259,31 @@ public sealed class TextosMovil : ObservableObject
         T("prop.predicciones", "Predicciones por Banda", "Band forecasts");
         T("prop.hora", "Hora:", "Time:");
         T("prop.regiones", "Regiones:", "Regions:");
+        T("logbook.pagina", "Página {0} de {1}", "Page {0} of {1}");
+        T("logbook.error.cargar", "Error al cargar QSOs: {0}", "Could not load QSOs: {0}");
+        T("logbook.error.indicativo", "El indicativo es obligatorio.", "The callsign is required.");
+        T("logbook.error.frecuencia", "La frecuencia debe ser un número válido en MHz.", "The frequency must be a valid number in MHz.");
+        T("logbook.error.modo", "Modo no reconocido: {0}", "Unrecognised mode: {0}");
+        T("logbook.error.crear", "Error al crear QSO: {0}", "Could not create the QSO: {0}");
+        T("logbook.registrado", "QSO con {0} registrado.", "QSO with {0} logged.");
+        T("mapa.estado.espera", "Esperando carga de datos...", "Waiting for data...");
+        T("mapa.estado.cargando", "Cargando estadísticas...", "Loading statistics...");
+        T("mapa.estado.cargado", "Estadísticas cargadas: {0} QSOs, {1} DXCC.", "Statistics loaded: {0} QSOs, {1} DXCC.");
+        T("mapa.error.cargar", "Error al cargar estadísticas: {0}", "Could not load statistics: {0}");
+        T("mapa.continente.desconocido", "Desconocido", "Unknown");
+        T("mapa.continente.otros", "Otros", "Other");
+        T("prop.sinDatos", "Sin datos", "No data");
+        T("prop.estado.espera", "Esperando datos de propagación...", "Waiting for propagation data...");
+        T("prop.estado.consultandoIndices", "Consultando índices solares...", "Fetching solar indices...");
+        T("prop.estado.indices", "Índices actualizados — SFI: {0}, Kp: {1}", "Indices updated — SFI: {0}, Kp: {1}");
+        T("prop.error.indices", "Error al obtener índices: {0}", "Could not get the indices: {0}");
+        T("prop.estado.calculando", "Calculando predicciones de propagación...", "Calculating propagation forecasts...");
+        T("prop.estado.predicciones", "Predicciones actualizadas — {0} bandas evaluadas", "Forecasts updated — {0} bands evaluated");
+        T("prop.error.predicciones", "Error al calcular predicciones: {0}", "Could not calculate the forecasts: {0}");
+        T("prop.geo.perturbado", "Perturbado", "Disturbed");
+        T("prop.geo.excelente", "Excelente", "Excellent");
+        T("prop.geo.bajo", "Bajo", "Low");
+        T("prop.geo.estable", "Estable", "Stable");
 
         TextosMasMovil.Agregar(d);
 

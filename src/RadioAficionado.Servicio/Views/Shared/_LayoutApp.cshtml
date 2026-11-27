@@ -70,7 +70,7 @@
         <meta name="ra-token-local" content="@TokenSesionLocal.Token" />
     }
     <!-- Arranque de temas: aplica el tema ANTES del primer pintado (sin parpadeo). Origen unico: Compartido. -->
-    <script>@Html.Raw(RecursosTemas.ScriptArranque)</script>
+    <script nonce="@(Context.Items[RadioAficionado.Compartido.Seguridad.PoliticaCabecerasSeguridad.ClaveNonce])">@Html.Raw(RecursosTemas.ScriptArranque)</script>
     <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
     <link rel="stylesheet" href="/temas/temas.css?v=@versionTemas" />
     <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
@@ -359,7 +359,7 @@
        rompian el script). Sustituido por el diccionario seguro de /i18n/{cultura}.js. Se conserva comentado hasta
        que el usuario apruebe su borrado (PENDIENTES.md).
     <!-- i18n para JavaScript -->
-    <script>
+    <script nonce="@(Context.Items[RadioAficionado.Compartido.Seguridad.PoliticaCabecerasSeguridad.ClaveNonce])">
         'use strict';
         window.i18n = {
             cultura: '@culturaActual',
@@ -409,12 +409,12 @@
     <!-- Temas: cambio en caliente, persistencia en la configuracion local y paleta de datos -->
     <script src="/temas/ra-temas.js?v=@RecursosTemas.VersionScriptTemas"></script>
     <script src="~/js/demoAviso.js"></script>
-    <script>
+    <script nonce="@(Context.Items[RadioAficionado.Compartido.Seguridad.PoliticaCabecerasSeguridad.ClaveNonce])">
         'use strict';
         RaTemas.iniciar({ urlGuardar: '/api/configuracion/preferencias', metodo: 'POST', usarCookie: false });
     </script>
     <!-- Sidebar toggle -->
-    <script>
+    <script nonce="@(Context.Items[RadioAficionado.Compartido.Seguridad.PoliticaCabecerasSeguridad.ClaveNonce])">
         'use strict';
         (function () {
             const sidebar = document.getElementById('sidebar');
@@ -474,7 +474,7 @@
         })();
     </script>
     <!-- Busqueda global -->
-    <script>
+    <script nonce="@(Context.Items[RadioAficionado.Compartido.Seguridad.PoliticaCabecerasSeguridad.ClaveNonce])">
         'use strict';
         (function () {
             const input = document.getElementById('busqueda-global');

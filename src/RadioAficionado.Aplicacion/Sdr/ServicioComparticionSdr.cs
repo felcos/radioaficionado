@@ -147,9 +147,24 @@ public sealed class ServicioComparticionSdr
         InvitacionSdr invitacion = validacion.Invitacion;
         lock (_bloqueo)
         {
-            int tope = Math.Min(_maximoOyentesGlobal, invitacion.Limites.MaximoOyentes);
-            if (_sesiones.Count >= tope)
+            // Una sesion por conexion (M5): volver a unirse con la misma conexion sustituye a la anterior, no suma plazas.
+            DateTimeOffset ahoraUnion = _reloj.GetUtcNow();
+            if (!ComprobarRitmoDeUniones(idConexion, ahoraUnion))
             {
+                Auditar("rechazo", invitacion.Id, "Demasiadas uniones desde la misma conexion.");
+                return (new ResultadoComparticionSdr(429, "Demasiados intentos de unirse."), null);
+            }
+
+            foreach (Sesion previa in _sesiones.Values.Where(x => string.Equals(x.IdConexion, idConexion, StringComparison.Ordinal)).ToList())
+            {
+                Cerrar(previa, "Sustituida por una nueva union de la misma conexion.");
+            }
+
+            // El tope de la invitacion se compara con SUS sesiones; el global, con el total.
+            int propias = _sesiones.Values.Count(x => x.IdInvitacion == invitacion.Id);
+            if (_sesiones.Count >= _maximoOyentesGlobal || propias >= invitacion.Limites.MaximoOyentes)
+            {
+                int tope = Math.Min(_maximoOyentesGlobal, invitacion.Limites.MaximoOyentes);
                 Auditar("rechazo", invitacion.Id, "Limite de oyentes alcanzado.");
                 return (new ResultadoComparticionSdr(409, $"Limite de oyentes alcanzado ({tope})."), null);
             }
@@ -168,6 +183,40 @@ public sealed class ServicioComparticionSdr
             Auditar("union", invitacion.Id, $"Sesion {Corto(sesion.Id)} conectada.");
             return (new ResultadoComparticionSdr(200, "Conectado."), Convertir(sesion));
         }
+    }
+
+    private const int MaximoUnionesPorConexionYMinuto = 10;
+    private readonly Dictionary<string, Queue<DateTimeOffset>> _unionesPorConexion = new(StringComparer.Ordinal);
+
+    /// <summary>Limita las uniones por conexion y minuto. Se llama bajo <c>_bloqueo</c>.</summary>
+    private bool ComprobarRitmoDeUniones(string idConexion, DateTimeOffset ahora)
+    {
+        if (_unionesPorConexion.Count > 1000)
+        {
+            foreach (string clave in _unionesPorConexion.Where(kv => kv.Value.Count == 0 || ahora - kv.Value.Peek() >= TimeSpan.FromMinutes(1)).Select(kv => kv.Key).ToList())
+            {
+                _unionesPorConexion.Remove(clave);
+            }
+        }
+
+        if (!_unionesPorConexion.TryGetValue(idConexion, out Queue<DateTimeOffset>? cola))
+        {
+            cola = new Queue<DateTimeOffset>();
+            _unionesPorConexion[idConexion] = cola;
+        }
+
+        while (cola.Count > 0 && ahora - cola.Peek() >= TimeSpan.FromMinutes(1))
+        {
+            cola.Dequeue();
+        }
+
+        if (cola.Count >= MaximoUnionesPorConexionYMinuto)
+        {
+            return false;
+        }
+
+        cola.Enqueue(ahora);
+        return true;
     }
 
     /// <summary>Ejecuta un comando de un invitado sobre su propio receptor virtual.</summary>

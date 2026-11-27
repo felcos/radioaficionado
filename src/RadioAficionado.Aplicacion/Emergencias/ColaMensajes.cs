@@ -45,6 +45,9 @@ public sealed class ColaMensajes
     private readonly object _cerrojo = new();
     private readonly Dictionary<string, (int Fallos, bool Pausado)> _circuitos = new(StringComparer.Ordinal);
     private readonly SemaphoreSlim _pasada = new(1, 1);
+    private readonly Dictionary<string, long> _reanudadoEn = new(StringComparer.Ordinal);
+    private long _secuenciaReanudaciones;
+    private long _secuenciaAlIniciarPasada;
     private readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, AceptacionSinPersistir> _aceptacionesSinPersistir = new();
 
     /// <summary>Un mensaje que un canal real YA acepto pero cuyo registro en la base de datos no se pudo completar (se reintenta, nunca se reenvia).</summary>
@@ -119,6 +122,11 @@ public sealed class ColaMensajes
         await _pasada.WaitAsync(ct).ConfigureAwait(false);
         try
         {
+            lock (_cerrojo)
+            {
+                _secuenciaAlIniciarPasada = _secuenciaReanudaciones;
+            }
+
             int enviados = 0;
             int entregados = 0;
             int fallos = 0;
@@ -212,6 +220,20 @@ public sealed class ColaMensajes
             throw new ErrorEmergenciasException("canal_no_manual", "Solo se confirma a mano la entrega por un canal manual.", canalId);
         }
 
+        // Serializado con la pasada de la cola: sin esto, una pasada que ya cargo el mensaje pisaba el "Entregado" puesto a mano.
+        await _pasada.WaitAsync(ct).ConfigureAwait(false);
+        try
+        {
+            await ConfirmarManualSerializadoAsync(mensajeId, canalId, ct).ConfigureAwait(false);
+        }
+        finally
+        {
+            _pasada.Release();
+        }
+    }
+
+    private async Task ConfirmarManualSerializadoAsync(Guid mensajeId, string canalId, CancellationToken ct)
+    {
         MensajeEmergencia mensaje = await _repositorio.ObtenerMensajeAsync(mensajeId, ct).ConfigureAwait(false)
             ?? throw new ErrorEmergenciasException("no_encontrado", "Mensaje no encontrado.");
         if (mensaje.Direccion != DireccionMensaje.Saliente || mensaje.Estado is not (EstadoMensajeEmergencia.Pendiente or EstadoMensajeEmergencia.Enviando or EstadoMensajeEmergencia.Fallido))
@@ -252,6 +274,20 @@ public sealed class ColaMensajes
     /// <returns>Tarea.</returns>
     public async Task ReintentarAsync(Guid mensajeId, CancellationToken ct = default)
     {
+        // Serializado con la pasada de la cola (ver ConfirmarManualAsync).
+        await _pasada.WaitAsync(ct).ConfigureAwait(false);
+        try
+        {
+            await ReintentarSerializadoAsync(mensajeId, ct).ConfigureAwait(false);
+        }
+        finally
+        {
+            _pasada.Release();
+        }
+    }
+
+    private async Task ReintentarSerializadoAsync(Guid mensajeId, CancellationToken ct)
+    {
         MensajeEmergencia mensaje = await _repositorio.ObtenerMensajeAsync(mensajeId, ct).ConfigureAwait(false)
             ?? throw new ErrorEmergenciasException("no_encontrado", "Mensaje no encontrado.");
         if (mensaje.Direccion != DireccionMensaje.Saliente || mensaje.Estado != EstadoMensajeEmergencia.Fallido)
@@ -273,6 +309,8 @@ public sealed class ColaMensajes
         lock (_cerrojo)
         {
             _circuitos[canalId] = (0, false);
+            // Si hay una pasada en curso, sus fallos anteriores a esta orden no deben volver a pausar el canal (actualizacion perdida).
+            _reanudadoEn[canalId] = ++_secuenciaReanudaciones;
         }
 
         Avisar(new AvisoCola("canal", null, canalId, "canal_reanudado"));
@@ -311,7 +349,7 @@ public sealed class ColaMensajes
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             _logger?.LogWarning("El canal {Canal} no pudo confirmar una entrega ({Tipo}).", canal.Id, ex.GetType().Name);
-            return (false, false);
+            return await CaducarSiLlevaDemasiadoEnviandoAsync(mensaje, canal.Id, config, ct).ConfigureAwait(false);
         }
 
         switch (estado)
@@ -334,8 +372,23 @@ public sealed class ColaMensajes
                 await RegistrarFalloAsync(mensaje, canal.Id, estado == EstadoEntregaCanal.Fallido ? "entrega_fallida" : "referencia_desconocida", entregas, config, pausados, ct).ConfigureAwait(false);
                 return (false, true);
             default:
-                return (false, false);
+                return await CaducarSiLlevaDemasiadoEnviandoAsync(mensaje, canal.Id, config, ct).ConfigureAwait(false);
         }
+    }
+
+    /// <summary>
+    /// Un mensaje que lleva mas del tiempo maximo en "enviando" sin que el canal lo resuelva pasa a Fallido con aviso (no se reenvia solo: pudo haber salido).
+    /// </summary>
+    private async Task<(bool Entregado, bool Fallo)> CaducarSiLlevaDemasiadoEnviandoAsync(MensajeEmergencia mensaje, string canalId, ConfiguracionEmergencias config, CancellationToken ct)
+    {
+        TimeSpan maximo = TimeSpan.FromSeconds(Math.Max(1, config.TiempoMaximoEnviandoSegundos));
+        if (_reloj.GetUtcNow() - mensaje.Actualizado < maximo)
+        {
+            return (false, false);
+        }
+
+        await MarcarParaRevisionAsync(mensaje, canalId, "enviando_caducado", ct).ConfigureAwait(false);
+        return (false, true);
     }
 
     private async Task<(bool Aceptado, bool Fallo)> EnviarPendienteAsync(Guid id, List<ICanalDeEnvio> candidatos, ConfiguracionEmergencias config, List<string> pausados, CancellationToken ct)
@@ -500,6 +553,12 @@ public sealed class ColaMensajes
         bool pausar = false;
         lock (_cerrojo)
         {
+            if (_reanudadoEn.TryGetValue(canalId, out long reanudado) && reanudado > _secuenciaAlIniciarPasada)
+            {
+                // El operador reanudo el canal despues de empezar esta pasada: este fallo ya no cuenta para el circuito.
+                return;
+            }
+
             (int fallos, bool pausado) = _circuitos.TryGetValue(canalId, out (int Fallos, bool Pausado) c) ? c : (0, false);
             fallos++;
             if (!pausado && fallos >= config.FallosParaPausar)

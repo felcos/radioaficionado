@@ -231,7 +231,7 @@ public sealed class EmergenciasApiController : ControllerBase, IActionFilter
         cifrarContenido = c.CifrarContenido, retencionDias = c.RetencionDias, incidentePredeterminado = c.IncidentePredeterminado, canalesActivos = c.CanalesActivos,
         ordenCanalesAutomaticos = c.OrdenCanalesAutomaticos, destinosWinlink = c.DestinosWinlink, destinoAprs = c.DestinoAprs, autoguardadoSegundos = c.AutoguardadoSegundos,
         reintentoBaseSegundos = c.ReintentoBaseSegundos, reintentoMaximoSegundos = c.ReintentoMaximoSegundos, maximoReintentos = c.MaximoReintentos, fallosParaPausar = c.FallosParaPausar,
-        accesoRedLocalActivo = c.AccesoRedLocalActivo, caducidadPinHoras = c.CaducidadPinHoras, intentosPinMaximos = c.IntentosPinMaximos, bloqueoPinMinutos = c.BloqueoPinMinutos,
+        accesoRedLocalActivo = c.AccesoRedLocalActivo, caducidadPinHoras = c.CaducidadPinHoras, intentosPinMaximos = c.IntentosPinMaximos, bloqueoPinMinutos = c.BloqueoPinMinutos, exigirHttpsParaPin = c.ExigirHttpsParaPin, ligarTokenAIp = c.LigarTokenAIp,
         checkInsEnLogbook = c.CheckInsEnLogbook, incluirEnBackup = c.IncluirEnBackup, mantenerPantallaEncendida = c.MantenerPantallaEncendida,
         suspenderTareasSecundarias = c.SuspenderTareasSecundarias, temaModoEmergencia = c.TemaModoEmergencia
     };
@@ -601,6 +601,7 @@ public sealed class EmergenciasApiController : ControllerBase, IActionFilter
     /// <param name="dto">Canal.</param>
     /// <param name="ct">Cancelacion.</param>
     /// <returns>204.</returns>
+    [SoloLocalEmergencias]
     [HttpPost("mensajes/{id:guid}/confirmar-envio-real")]
     public async Task<IActionResult> ConfirmarEnvioReal(Guid id, [FromBody] CanalEmergenciaDto dto, CancellationToken ct)
     {
@@ -618,6 +619,7 @@ public sealed class EmergenciasApiController : ControllerBase, IActionFilter
     /// <summary>Hace una pasada de la cola ahora.</summary>
     /// <param name="ct">Cancelacion.</param>
     /// <returns>Resumen.</returns>
+    [SoloLocalEmergencias]
     [HttpPost("cola/procesar")]
     public async Task<IActionResult> ProcesarCola(CancellationToken ct)
     {
@@ -628,6 +630,7 @@ public sealed class EmergenciasApiController : ControllerBase, IActionFilter
     /// <summary>Reanuda un canal pausado.</summary>
     /// <param name="canal">Canal.</param>
     /// <returns>204.</returns>
+    [SoloLocalEmergencias]
     [HttpPost("canales/{canal}/reanudar")]
     public IActionResult ReanudarCanal(string canal)
     {
@@ -871,6 +874,19 @@ public sealed class EmergenciasApiController : ControllerBase, IActionFilter
         }
 
         string origen = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "local";
+        bool sinCifrar = !Request.IsHttps && !AccesoEmergenciasMiddleware.EsLocal(HttpContext);
+        if (sinCifrar)
+        {
+            // M11: el PIN y la cookie viajan en claro por la red local.
+            Response.Headers["X-Aviso-Sin-Cifrar"] = "El PIN viaja sin cifrar por la red local; usa HTTPS si es posible.";
+            if (_configuracion.Actual.ExigirHttpsParaPin)
+            {
+                return Respuesta(403, "https_requerido", "El acceso por PIN exige HTTPS");
+            }
+
+            _logger.LogWarning("Acceso por PIN desde la red sin cifrar (HTTP).");
+        }
+
         ResultadoAccesoPin r = await _pin.ValidarAsync(dto.Pin ?? string.Empty, origen, ct).ConfigureAwait(false);
         if (r.Estado == EstadoAccesoPin.Bloqueado)
         {
@@ -884,7 +900,7 @@ public sealed class EmergenciasApiController : ControllerBase, IActionFilter
             return Respuesta(401, "pin_invalido", "PIN no valido o caducado");
         }
 
-        string token = await _pin.EmitirTokenAsync(r.DispositivoId.Value, ct).ConfigureAwait(false);
+        string token = await _pin.EmitirTokenAsync(r.DispositivoId.Value, ct, origen).ConfigureAwait(false);
         Response.Cookies.Append(AccesoEmergenciasMiddleware.NombreCookie, token, new CookieOptions { HttpOnly = true, SameSite = SameSiteMode.Strict, Secure = Request.IsHttps, Path = "/", IsEssential = true });
         return NoContent();
     }

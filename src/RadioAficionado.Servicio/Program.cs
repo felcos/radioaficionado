@@ -249,6 +249,7 @@ try
     // ------------------------------------------------------------------
     // Seguridad local: rechaza Host y Origin ajenos (reasignacion de DNS y secuestro de WebSocket desde otras paginas). Debe ir primero.
     // Acceso a emergencias desde la red local con PIN (lista cerrada de rutas): va antes de la proteccion local, que respeta su validacion.
+    app.UseMiddleware<RadioAficionado.Servicio.Seguridad.CabecerasSeguridadMiddleware>();
     app.UseMiddleware<RadioAficionado.Servicio.Emergencias.AccesoEmergenciasMiddleware>();
     app.UseMiddleware<RadioAficionado.Servicio.Seguridad.ProteccionLocalMiddleware>();
     // Credencial local con permisos para programas externos y proteccion de escrituras frente a paginas ajenas (solo /api/*; PRP plataforma-accesibilidad)

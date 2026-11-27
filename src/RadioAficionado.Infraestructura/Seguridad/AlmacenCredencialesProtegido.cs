@@ -206,10 +206,9 @@ public sealed class AlmacenCredencialesProtegido : IAlmacenCredenciales, IDispos
 
     private async Task EscribirAsync(Dictionary<string, string> datos, CancellationToken ct)
     {
-        string temporal = _rutaFichero + ".tmp";
         string json = JsonSerializer.Serialize(datos);
-        await File.WriteAllTextAsync(temporal, json, ct).ConfigureAwait(false);
-        File.Move(temporal, _rutaFichero, overwrite: true);
+        // M8: escritura atomica con permisos solo del usuario desde la creacion.
+        await Task.Run(() => RadioAficionado.Compartido.Seguridad.ArchivoSecreto.EscribirTexto(_rutaFichero, json), ct).ConfigureAwait(false);
     }
 
     private static void RestringirPermisos(string carpeta)

@@ -195,6 +195,43 @@ public sealed class GuardiaTerceros : IGuardiaTerceros
         _propietario = propietario ?? throw new ArgumentNullException(nameof(propietario));
         _reloj = reloj ?? TimeProvider.System;
         _logger = logger;
+        _coordinador.PttConcedido += AlConcederseElPtt;
+    }
+
+    /// <summary>
+    /// El coordinador concedio el PTT de verdad: si es un tercero, empieza a consumir su cuota de transmision y se anota el inicio.
+    /// </summary>
+    /// <param name="remitente">Coordinador.</param>
+    /// <param name="concesion">Cliente al que se concedio.</param>
+    public void AlConcederseElPtt(object? remitente, ConcesionPtt concesion)
+    {
+        if (!concesion.Cliente.StartsWith(PrefijoClientePtt, StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        string actor = concesion.Cliente[PrefijoClientePtt.Length..];
+        if (string.IsNullOrWhiteSpace(actor)
+            || string.Equals(actor, _propietario(), StringComparison.Ordinal)
+            || string.Equals(actor, _politica.Politica?.PropietarioId, StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        _contadores.IniciarTransmision(actor);
+        _ = AnotarInicioSinFallarAsync(actor);
+    }
+
+    private async Task AnotarInicioSinFallarAsync(string actor)
+    {
+        try
+        {
+            await AnotarAsync(TipoEventoEstacion.TransmisionInicio, actor, _estadoRadio(), null, _reloj.GetUtcNow()).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            _logger?.LogWarning(ex, "No se pudo anotar el inicio de la transmision de {Actor}.", actor);
+        }
     }
 
     /// <summary>Gestor de pares WebRTC (opcional): al expulsar, cortar o perder el tunel se cierra el audio de las personas afectadas.</summary>
@@ -676,8 +713,8 @@ public sealed class GuardiaTerceros : IGuardiaTerceros
             return await RechazarAsync(comando, actor, accion, 429, "cuota_agotada", "cuota agotada", ahora, radio).ConfigureAwait(false);
         }
 
-        _contadores.IniciarTransmision(actor);
-        await AnotarAsync(TipoEventoEstacion.TransmisionInicio, actor, radio, null, ahora: ahora).ConfigureAwait(false);
+        // El contador de cuota y el registro de inicio de transmision NO se activan aqui: la orden solo esta aceptada, el PTT aun puede
+        // denegarse (OcupadoPorOtro, SinRadio, Bloqueado, Error). Se activan en AlConcederseElPtt, cuando el coordinador lo concede de verdad.
         return await AceptarAsync(saneado, actor, accion, ahora, radio, null, null, null, registrar: false).ConfigureAwait(false);
     }
 
@@ -799,7 +836,9 @@ public sealed class GuardiaTerceros : IGuardiaTerceros
     /// <summary>Identidad del PTT de una persona ante el coordinador (la fija la estacion, no la web).</summary>
     /// <param name="actorId">Persona.</param>
     /// <returns>Identificador de cliente de PTT.</returns>
-    public static string ClientePtt(string actorId) => "web:" + actorId;
+    public static string ClientePtt(string actorId) => PrefijoClientePtt + actorId;
+
+    private const string PrefijoClientePtt = "web:";
 
     private static string Codigo(MotivoDenegacion motivo) => motivo switch
     {

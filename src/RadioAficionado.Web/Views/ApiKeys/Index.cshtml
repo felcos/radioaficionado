@@ -27,7 +27,7 @@
                       style="background-color: var(--tema-fondo); color: var(--tema-aviso); font-size: 0.95rem; word-break: break-all;">
                     @claveGenerada
                 </code>
-                <button type="button" class="btn btn-outline-warning btn-sm" onclick="copiarClave()">
+                <button type="button" class="btn btn-outline-warning btn-sm" id="btnCopiarClave">
                     @L["ApiKeys_Index_Copiar"]
                 </button>
             </div>
@@ -120,7 +120,7 @@
                                         @if (clave.Activa)
                                         {
                                             <form asp-action="Desactivar" method="post" class="d-inline"
-                                                  onsubmit="return confirm('¿Desactivar esta clave? Los servicios que la usen dejaran de funcionar.');">
+                                                  data-confirmar="¿Desactivar esta clave? Los servicios que la usen dejaran de funcionar.">
                                                 @Html.AntiForgeryToken()
                                                 <input type="hidden" name="id" value="@clave.Id" />
                                                 <button type="submit" class="btn btn-outline-danger btn-sm">
@@ -140,7 +140,7 @@
 </div>
 
 @section Scripts {
-    <script>
+    <script nonce="@(Context.Items[RadioAficionado.Compartido.Seguridad.PoliticaCabecerasSeguridad.ClaveNonce])">
         'use strict';
 
         function copiarClave() {
@@ -159,6 +159,11 @@
                     }, 2000);
                 }
             });
+        }
+
+        const botonCopiar = document.getElementById('btnCopiarClave');
+        if (botonCopiar) {
+            botonCopiar.addEventListener('click', copiarClave);
         }
     </script>
 }

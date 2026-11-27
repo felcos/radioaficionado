@@ -111,7 +111,8 @@ public sealed partial class TextosEscritorioTests
         HashSet<string> usadas = Vistas().SelectMany(r => ClaveUsada().Matches(File.ReadAllText(r)).Select(m => m.Groups[1].Value)).ToHashSet();
 
         // Act
-        List<string> huerfanas = TextosEscritorio.Claves.Where(k => !usadas.Contains(k)).ToList();
+        HashSet<string> usadasEnCodigo = ClavesMensajeEnViewModels();
+        List<string> huerfanas = TextosEscritorio.Claves.Where(k => !usadas.Contains(k) && !(k.StartsWith("Esc_Msg_", StringComparison.Ordinal) && usadasEnCodigo.Contains(k))).ToList();
 
         // Assert
         huerfanas.Should().BeEmpty("las claves sin uso se quedan sin traducir y sin mantener");
@@ -196,5 +197,36 @@ public sealed partial class TextosEscritorioTests
 
         // Assert
         resultado.Should().Be("Guardar");
+    }
+
+    private static HashSet<string> ClavesMensajeEnViewModels()
+    {
+        string carpeta = Path.Combine(Raiz(), "src", "RadioAficionado.Escritorio", "ViewModels");
+        return Directory.EnumerateFiles(carpeta, "*.cs")
+            .SelectMany(r => Regex.Matches(File.ReadAllText(r), "\"(Esc_Msg_[A-Za-z0-9_]+)\"").Select(m => m.Groups[1].Value))
+            .ToHashSet();
+    }
+
+    [Fact]
+    public void MensajesDeViewModels_ClavesUsadasEnElCodigo_ExistenEnEspanolEIngles()
+    {
+        // Act
+        List<string> faltan = ClavesMensajeEnViewModels()
+            .Where(k => TextosEscritorio.De(k, "es") is null || TextosEscritorio.De(k, "en") is null)
+            .ToList();
+
+        // Assert
+        ClavesMensajeEnViewModels().Should().HaveCountGreaterThan(20);
+        faltan.Should().BeEmpty("los mensajes de los ViewModels salen de TextosEscritorio y no pueden mostrar la clave tecnica");
+    }
+
+    [Fact]
+    public void MensajeDeViewModel_EnIngles_LlevaLosMarcadoresDeSusArgumentos()
+    {
+        // Act
+        string? ingles = TextosEscritorio.De("Esc_Msg_DxccCargado", "en");
+
+        // Assert
+        ingles.Should().Be("Data loaded: {0}/{1} worked");
     }
 }

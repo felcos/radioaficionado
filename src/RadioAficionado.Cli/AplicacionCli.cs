@@ -156,7 +156,7 @@ public sealed class AplicacionCli
         string idioma = TextosCli.ElegirIdioma(a.Valor("idioma"), _entorno("RADIOAFICIONADO_IDIOMA"), _idiomaSistema);
         bool json = a.Tiene("json");
         string baseUrl = (a.Valor("url") ?? _entorno("RADIOAFICIONADO_URL") ?? "http://localhost:5200").TrimEnd('/');
-        Contexto c = new(a, idioma, json, baseUrl, ResolverCredencial(a));
+        Contexto c = new(a, idioma, json, baseUrl, ResolverCredencial(a, baseUrl));
 
         if (a.Posicionales.Count == 0 || a.Tiene("ayuda") || a.Tiene("help") || a.Posicionales[0].Equals("ayuda", StringComparison.OrdinalIgnoreCase) || a.Posicionales[0] == "help")
         {
@@ -531,12 +531,19 @@ public sealed class AplicacionCli
 
     // ------------------------------------------------------------------ utilidades
 
-    private string? ResolverCredencial(ArgumentosCli a)
+    private string? ResolverCredencial(ArgumentosCli a, string baseUrl)
     {
         string? explicita = a.Valor("credencial") ?? _entorno("RADIOAFICIONADO_CREDENCIAL");
         if (!string.IsNullOrWhiteSpace(explicita))
         {
             return explicita.Trim();
+        }
+
+        // M9: el token de sesion local (permisos totales) solo se adjunta a un Servicio en este equipo (loopback), salvo confirmacion expresa.
+        bool esLoopback = Uri.TryCreate(baseUrl, UriKind.Absolute, out Uri? uri) && uri.IsLoopback;
+        if (!esLoopback && !a.Tiene("enviar-sesion-local"))
+        {
+            return null;
         }
 
         string datos = a.Valor("datos") ?? _entorno("RADIOAFICIONADO_DATOS") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RadioAficionado");

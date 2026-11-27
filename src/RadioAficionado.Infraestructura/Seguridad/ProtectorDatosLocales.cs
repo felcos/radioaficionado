@@ -199,7 +199,7 @@ public sealed class ProtectorDatosLocales : IProtectorDatosLocales, IDisposable
 
             lock (_cerrojo)
             {
-                File.WriteAllBytes(_rutaClave, _protectorClave.Protect(clave));
+                RadioAficionado.Compartido.Seguridad.ArchivoSecreto.Escribir(_rutaClave, _protectorClave.Protect(clave));
                 _clave = clave;
                 _cargada = true;
             }
@@ -263,7 +263,7 @@ public sealed class ProtectorDatosLocales : IProtectorDatosLocales, IDisposable
         }
 
         byte[] nueva = RandomNumberGenerator.GetBytes(32);
-        File.WriteAllBytes(_rutaClave, _protectorClave.Protect(nueva));
+        RadioAficionado.Compartido.Seguridad.ArchivoSecreto.Escribir(_rutaClave, _protectorClave.Protect(nueva));
         _clave = nueva;
         _cargada = true;
     }

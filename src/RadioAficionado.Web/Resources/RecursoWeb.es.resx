@@ -629,6 +629,7 @@
   <data name="Val_ValorNoValidoSolo" xml:space="preserve"><value>El valor '{0}' no es válido.</value></data>
   <data name="Val_ValorObligatorio" xml:space="preserve"><value>Es necesario introducir un valor.</value></data>
   <data name="Ya existe un usuario con ese correo electrónico." xml:space="preserve"><value>Ya existe un usuario con ese correo electrónico.</value></data>
+  <data name="Se han creado demasiadas cuentas desde esta conexion. Prueba de nuevo mas tarde." xml:space="preserve"><value>Se han creado demasiadas cuentas desde esta conexion. Prueba de nuevo mas tarde.</value></data>
   <data name="Ya existe un usuario con ese indicativo." xml:space="preserve"><value>Ya existe un usuario con ese indicativo.</value></data>
   <data name="ControlRemoto_Index_SeguimientoTitulo" xml:space="preserve"><value>Seguimiento de satélites</value></data>
   <data name="ControlRemoto_Index_SeguimientoParar" xml:space="preserve"><value>Parada de emergencia</value></data>

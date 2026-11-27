@@ -244,7 +244,14 @@ public sealed class ServicioCalidadTests : IDisposable
         // Act
         bool primera = s.IniciarMedicion(solicitud, out _);
         bool segunda = s.IniciarMedicion(solicitud, out string? error);
-        await Task.Delay(100);
+
+        // El progreso llega desde el pool de hilos: se espera con tope a que se refleje en vez de un retardo fijo (inestable bajo carga).
+        DateTime limite = DateTime.UtcNow.AddSeconds(10);
+        while (s.Medicion.Hecho != 3 && DateTime.UtcNow < limite)
+        {
+            await Task.Delay(20);
+        }
+
         EstadoMedicion enCurso = s.Medicion;
         bool cancelada = s.CancelarMedicion();
         await s.EsperarMedicionAsync();

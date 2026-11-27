@@ -78,6 +78,7 @@ public sealed class RepositorioConfiguracionEmergencias : IConfiguracionEmergenc
         c.ReintentoMaximoSegundos = Math.Clamp(c.ReintentoMaximoSegundos, c.ReintentoBaseSegundos, 86_400);
         c.MaximoReintentos = Math.Clamp(c.MaximoReintentos, 1, 100);
         c.FallosParaPausar = Math.Clamp(c.FallosParaPausar, 1, 50);
+        c.TiempoMaximoEnviandoSegundos = Math.Clamp(c.TiempoMaximoEnviandoSegundos, 60, 86_400);
         c.CaducidadPinHoras = Math.Clamp(c.CaducidadPinHoras, 1, 24 * 30);
         c.IntentosPinMaximos = Math.Clamp(c.IntentosPinMaximos, 1, 20);
         c.BloqueoPinMinutos = Math.Clamp(c.BloqueoPinMinutos, 1, 24 * 60);

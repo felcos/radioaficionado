@@ -235,4 +235,21 @@ public class EstadisticasDxccTests
         // Assert
         accion.Should().Throw<ArgumentNullException>();
     }
+
+    [Fact]
+    public void EntidadesTrabajadas_SuizaYSuecia_CuentanComoDos()
+    {
+        // Arrange: antes del arreglo del catálogo compartían el número 284 y se contaban como una sola
+        List<Qso> qsos = new()
+        {
+            CrearQso("HB9ABC", 14.074, ModoOperacion.FT8),
+            CrearQso("SM5ABC", 14.074, ModoOperacion.FT8),
+        };
+
+        // Act
+        HashSet<int> trabajadas = _estadisticas.EntidadesTrabajadas(qsos);
+
+        // Assert
+        trabajadas.Should().HaveCount(2);
+    }
 }

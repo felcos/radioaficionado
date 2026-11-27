@@ -120,6 +120,14 @@ public class HubRelayRig(
     /// </summary>
     public override async Task OnConnectedAsync()
     {
+        // M14: un navegador de otro origen no puede abrir el hub con la cookie del usuario.
+        if (!ComprobadorOrigenHub.Permitido(Context.Features?.Get<Microsoft.AspNetCore.Http.Connections.Features.IHttpContextFeature>()?.HttpContext))
+        {
+            _logger.LogWarning("Conexion a HubRelayRig rechazada: origen no permitido.");
+            Context.Abort();
+            return;
+        }
+
         string? usuarioId = Context.User?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
         if (!string.IsNullOrWhiteSpace(usuarioId))

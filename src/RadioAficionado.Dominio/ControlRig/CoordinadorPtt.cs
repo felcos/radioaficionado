@@ -105,6 +105,12 @@ public sealed record RespuestaPtt(ResultadoPtt Resultado, string? Titular, strin
 public sealed record LiberacionPtt(string Cliente, MotivoLiberacionPtt Motivo, TimeSpan Duracion);
 
 /// <summary>
+/// Aviso de que el PTT se concedio de verdad (el radio acepto la orden de transmitir).
+/// </summary>
+/// <param name="Cliente">Cliente que pasa a ser titular.</param>
+public sealed record ConcesionPtt(string Cliente);
+
+/// <summary>
 /// Arbitro y vigilante de PTT: un unico titular a la vez, limite maximo de transmision continua (180 s) y liberacion
 /// automatica cuando el titular se desconecta o deja de dar senales de vida.
 /// </summary>
@@ -137,6 +143,17 @@ public interface ICoordinadorPtt
 
     /// <summary>Se dispara cada vez que el PTT se libera (por el titular o por el vigilante).</summary>
     event EventHandler<LiberacionPtt>? PttLiberado;
+
+    /// <summary>
+    /// Se dispara solo cuando el PTT se concede de verdad (resultado <see cref="ResultadoPtt.Hecho"/>: la orden llego al radio), nunca con
+    /// <c>OcupadoPorOtro</c>, <c>SinRadio</c>, <c>Bloqueado</c>, <c>Error</c> ni <c>YaEsTitular</c>. La estacion compartida lo usa para empezar
+    /// a contar la cuota de transmision de un tercero. Implementacion por defecto vacia para no romper a otros implementadores.
+    /// </summary>
+    event EventHandler<ConcesionPtt>? PttConcedido
+    {
+        add { }
+        remove { }
+    }
 
     /// <summary>
     /// Vincula el coordinador con el control del radio activo (null cuando no hay radio). Si habia un titular, se descarta.

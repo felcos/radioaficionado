@@ -399,7 +399,14 @@ public sealed class ArbitroTurnosEstacion : IArbitroTurnos
             {
                 await _liberarPtt(titular, ct).ConfigureAwait(false);
             }
-            catch (Exception ex) when (ex is not OperationCanceledException)
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+                // El llamante cancelo con el turno ya cerrado (titular a null): el turno terminado SE NOTIFICA igualmente (si no, nadie
+                // sabria que acabo ni se finalizaria su contador) y la orden de soltar se repite sin el token cancelado (el coordinador
+                // la acota con su propio limite).
+                await SoltarSinCancelacionAsync(titular, motivo).ConfigureAwait(false);
+            }
+            catch (Exception ex)
             {
                 // Si fallase la orden de soltar, el vigilante de PTT (180 s y latido) sigue siendo la red de seguridad.
                 _logger?.LogError(ex, "No se pudo soltar el PTT al terminar el turno ({Motivo})", motivo);
@@ -407,6 +414,18 @@ public sealed class ArbitroTurnosEstacion : IArbitroTurnos
         }
 
         salida.Add(new CambioTurno(titular, false, motivo, duracion));
+    }
+
+    private async Task SoltarSinCancelacionAsync(string titular, MotivoFinTurno motivo)
+    {
+        try
+        {
+            await _liberarPtt(titular, CancellationToken.None).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            _logger?.LogError(ex, "No se pudo soltar el PTT al terminar el turno tras una cancelacion ({Motivo})", motivo);
+        }
     }
 
     private async Task PromoverAsync(DateTimeOffset ahora, List<CambioTurno> salida)

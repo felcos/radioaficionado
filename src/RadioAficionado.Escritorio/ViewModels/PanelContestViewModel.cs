@@ -194,7 +194,7 @@ public partial class PanelContestViewModel : ViewModelBase
             _inicioContest = DateTimeOffset.UtcNow;
             ContestActivo = true;
             NombreContestActivo = _reglaActiva.Nombre;
-            MensajeEstado = $"Contest iniciado: {_reglaActiva.Nombre}";
+            MensajeEstado = TextosEscritorio.Instancia.Formatear("Esc_Msg_ContestIniciado", _reglaActiva.Nombre);
 
             _logger.LogInformation("Contest iniciado: {NombreContest} ({TipoContest})",
                 _reglaActiva.Nombre, _reglaActiva.Tipo);
@@ -204,7 +204,7 @@ public partial class PanelContestViewModel : ViewModelBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error al iniciar el contest {NombreContest}", ContestSeleccionado.Nombre);
-            MensajeEstado = $"Error al iniciar: {ex.Message}";
+            MensajeEstado = TextosEscritorio.Instancia.Formatear("Esc_Msg_ContestErrorIniciar", ex.Message);
         }
     }
 
@@ -215,7 +215,7 @@ public partial class PanelContestViewModel : ViewModelBase
     private Task FinalizarContestAsync()
     {
         ContestActivo = false;
-        MensajeEstado = $"Contest finalizado: {NombreContestActivo} — Puntuación: {PuntuacionFinal:N0}";
+        MensajeEstado = TextosEscritorio.Instancia.Formatear("Esc_Msg_ContestFinalizado", NombreContestActivo, PuntuacionFinal.ToString("N0", System.Globalization.CultureInfo.CurrentCulture));
 
         _logger.LogInformation("Contest finalizado: {NombreContest}. Puntuación final: {Puntuacion}",
             NombreContestActivo, PuntuacionFinal);
@@ -234,7 +234,7 @@ public partial class PanelContestViewModel : ViewModelBase
     {
         if (_reglaActiva is null && ContestSeleccionado is null)
         {
-            MensajeEstado = "Seleccione un contest antes de exportar.";
+            MensajeEstado = TextosEscritorio.Instancia["Esc_Msg_ContestElegir"];
             return;
         }
 
@@ -261,13 +261,13 @@ public partial class PanelContestViewModel : ViewModelBase
 
             await File.WriteAllTextAsync(rutaArchivo, contenidoCabrillo);
 
-            MensajeEstado = $"Cabrillo exportado: {rutaArchivo}";
+            MensajeEstado = TextosEscritorio.Instancia.Formatear("Esc_Msg_ContestExportado", rutaArchivo);
             _logger.LogInformation("Archivo Cabrillo exportado: {Ruta}", rutaArchivo);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error al exportar Cabrillo");
-            MensajeEstado = $"Error al exportar: {ex.Message}";
+            MensajeEstado = TextosEscritorio.Instancia.Formatear("Esc_Msg_ContestErrorExportar", ex.Message);
         }
     }
 

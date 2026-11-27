@@ -1,4 +1,5 @@
 using System.Buffers.Binary;
+using System.Diagnostics;
 using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
@@ -21,6 +22,12 @@ public sealed class FuenteIqTci : FuenteIqConReintentos
 {
     /// <summary>Tamano de la cabecera binaria de una trama TCI.</summary>
     public const int TamanoCabecera = 64;
+
+    /// <summary>
+    /// Tamano maximo de un mensaje WebSocket TCI (8 MiB, muy por encima de una trama real de IQ): un servidor roto u hostil que nunca marque
+    /// el fin del mensaje no puede agotar la memoria; al superarlo se corta la sesion y se reintenta.
+    /// </summary>
+    public const int MaximoMensajeBytes = 8 * 1024 * 1024;
 
     private readonly Uri _uri;
     private readonly int _receptor;
@@ -136,6 +143,11 @@ public sealed class FuenteIqTci : FuenteIqConReintentos
                         throw new IOException("El servidor TCI cerro la conexion.");
                     }
 
+                    if (mensaje.Length + r.Count > MaximoMensajeBytes)
+                    {
+                        throw new InvalidDataException($"El servidor TCI envia un mensaje de mas de {MaximoMensajeBytes / (1024 * 1024)} MiB: se descarta la conexion.");
+                    }
+
                     mensaje.Write(buffer, 0, r.Count);
                 }
                 while (!r.EndOfMessage);
@@ -240,7 +252,7 @@ public sealed class FuenteIqHpsdr : FuenteIqConReintentos
     private readonly int _muestrasPorBloque;
     private readonly TimeSpan _tiempoSinDatos;
     private UdpClient? _udp;
-    private uint _secuenciaControl;
+    private int _secuenciaControl;
     private double _tasaPedida;
 
     /// <summary>Crea la fuente.</summary>
@@ -329,6 +341,11 @@ public sealed class FuenteIqHpsdr : FuenteIqConReintentos
         return total;
     }
 
+    /// <summary>Indica si un datagrama viene de la direccion del radio configurado (M12: no se acepta IQ de otros equipos de la red).</summary>
+    /// <param name="origen">Origen del datagrama.</param>
+    /// <returns>Verdadero si la direccion coincide.</returns>
+    internal bool OrigenEsElRadio(IPEndPoint origen) => origen.Address.MapToIPv4().Equals(_radio.Address.MapToIPv4());
+
     /// <inheritdoc />
     protected override async Task SesionAsync(CancellationToken ct)
     {
@@ -345,7 +362,7 @@ public sealed class FuenteIqHpsdr : FuenteIqConReintentos
             await udp.SendAsync(inicio, _radio, ct).ConfigureAwait(false);
 
             List<float> acumulado = new(2 * _muestrasPorBloque * 2);
-            DateTime ultimoControl = DateTime.UtcNow;
+            long ultimoControl = Stopwatch.GetTimestamp();
             while (!ct.IsCancellationRequested)
             {
                 using CancellationTokenSource espera = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -360,6 +377,11 @@ public sealed class FuenteIqHpsdr : FuenteIqConReintentos
                     throw new TimeoutException($"El radio HPSDR {_radio} no envia datos desde hace {_tiempoSinDatos.TotalSeconds:F0} s. Compruebe que esta encendido y en la misma red.");
                 }
 
+                if (!OrigenEsElRadio(r.RemoteEndPoint))
+                {
+                    continue;
+                }
+
                 ExtraerMuestras(r.Buffer, acumulado);
                 if (acumulado.Count >= 2 * _muestrasPorBloque)
                 {
@@ -368,9 +390,10 @@ public sealed class FuenteIqHpsdr : FuenteIqConReintentos
                     EmitirBloque(bloque);
                 }
 
-                if (DateTime.UtcNow - ultimoControl > TimeSpan.FromSeconds(1))
+                // Reloj monotono: un salto del reloj del sistema no debe detener (ni disparar en rafaga) el refresco de control.
+                if (Stopwatch.GetElapsedTime(ultimoControl) > TimeSpan.FromSeconds(1))
                 {
-                    ultimoControl = DateTime.UtcNow;
+                    ultimoControl = Stopwatch.GetTimestamp();
                     await EnviarControlAsync(ct).ConfigureAwait(false);
                 }
             }
@@ -406,7 +429,7 @@ public sealed class FuenteIqHpsdr : FuenteIqConReintentos
             return;
         }
 
-        byte[] trama = ConstruirTramaControl(_secuenciaControl++, _tasaPedida, FrecuenciaCentralHz);
+        byte[] trama = ConstruirTramaControl(unchecked((uint)(Interlocked.Increment(ref _secuenciaControl) - 1)), _tasaPedida, FrecuenciaCentralHz);
         try
         {
             await udp.SendAsync(trama, _radio, ct).ConfigureAwait(false);

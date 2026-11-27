@@ -164,6 +164,7 @@ public static class ClavesEmergencias
         "Emg_Err_frase_invalida",
         "Emg_Err_frecuencia_invalida",
         "Emg_Err_generico",
+        "Emg_Err_https_requerido",
         "Emg_Err_identificador_invalido",
         "Emg_Err_indicativo_invalido",
         "Emg_Err_logbook_no_disponible",

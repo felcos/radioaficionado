@@ -156,6 +156,7 @@
   <data name="Emg_Entrega_Reinicio" xml:space="preserve"><value>retries reset</value></data>
   <data name="Emg_Entregas_Titulo" xml:space="preserve"><value>Delivery history</value></data>
   <data name="Emg_Err_acceso_red_desactivado" xml:space="preserve"><value>Network access is turned off.</value></data>
+  <data name="Emg_Err_https_requerido" xml:space="preserve"><value>PIN access requires an encrypted connection (HTTPS).</value></data>
   <data name="Emg_Err_aviso_no_aceptado" xml:space="preserve"><value>Accept the usage notice first.</value></data>
   <data name="Emg_Err_campos_invalidos" xml:space="preserve"><value>There are invalid fields:</value></data>
   <data name="Emg_Err_campos_obligatorios" xml:space="preserve"><value>Required fields are missing:</value></data>

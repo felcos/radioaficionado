@@ -33,7 +33,7 @@ const RadioConfigUi = (function () {
     const GUIAS_PTT = { linux_hid: 'Rig_Ptt_Guia_LinuxHid', macos_hid: 'Rig_Ptt_Guia_MacosHid', windows_hid: 'Rig_Ptt_Guia_WindowsHid' };
     const AVISOS_PTT = {
         LimiteProximo: 'Rig_Ptt_Aviso_Limite', DispositivoDesconectado: 'Rig_Ptt_Aviso_Desconectado', PttPegado: 'Rig_Ptt_Aviso_Pegado',
-        ArranqueFallido: 'Rig_Ptt_Aviso_Arranque', Bloqueo: 'Rig_Ptt_Aviso_Bloqueo'
+        ArranqueFallido: 'Rig_Ptt_Aviso_Arranque', Bloqueo: 'Rig_Ptt_Aviso_Bloqueo', LiberacionPendiente: 'Rig_Ptt_Aviso_LiberacionPendiente'
     };
     const PTT_BASE = {
         versionEsquema: 1, dispositivo: null, pinTarjeta: 3, chipGpio: null, lineaGpio: 0, polaridadInvertida: false,

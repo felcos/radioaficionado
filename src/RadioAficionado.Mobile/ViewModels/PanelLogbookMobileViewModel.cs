@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
+using RadioAficionado.Compartido.Idiomas;
 using RadioAficionado.Dominio.Configuracion;
 using RadioAficionado.Dominio.Entidades;
 using RadioAficionado.Dominio.Interfaces;
@@ -65,14 +66,15 @@ public partial class QsoMobileVm : ViewModelBase
     /// Crea un QsoMobileVm a partir de una entidad Qso del dominio.
     /// </summary>
     /// <param name="qso">Entidad QSO de origen.</param>
+    /// <param name="idioma">Idioma de los nombres de banda (es por defecto).</param>
     /// <returns>Instancia formateada para la lista móvil.</returns>
-    public static QsoMobileVm DesdeEntidad(Qso qso)
+    public static QsoMobileVm DesdeEntidad(Qso qso, string? idioma = null)
     {
         ArgumentNullException.ThrowIfNull(qso);
 
         BandaRadio? banda = qso.Frecuencia.ObtenerBanda();
         string nombreBanda = banda.HasValue
-            ? banda.Value.ObtenerNombre()
+            ? NombresRadio.Banda(banda.Value.ToString(), idioma)
             : $"{qso.Frecuencia.MHz:F3}";
 
         return new QsoMobileVm
@@ -198,7 +200,7 @@ public partial class PanelLogbookMobileViewModel : ViewModelBase
     /// <summary>
     /// Texto descriptivo de la paginación.
     /// </summary>
-    public string TextoPaginacion => $"Página {PaginaActual} de {TotalPaginas}";
+    public string TextoPaginacion => Textos.Formato("logbook.pagina", PaginaActual, TotalPaginas);
 
     /// <summary>
     /// Opciones de banda disponibles para el filtro.
@@ -255,7 +257,7 @@ public partial class PanelLogbookMobileViewModel : ViewModelBase
             Qsos.Clear();
             foreach (Qso qso in resultado.Elementos)
             {
-                Qsos.Add(QsoMobileVm.DesdeEntidad(qso));
+                Qsos.Add(QsoMobileVm.DesdeEntidad(qso, Textos.Idioma));
             }
 
             TotalQsos = resultado.TotalElementos;
@@ -274,7 +276,7 @@ public partial class PanelLogbookMobileViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            MensajeEstado = $"Error al cargar QSOs: {ex.Message}";
+            MensajeEstado = Textos.Formato("logbook.error.cargar", ex.Message);
             _logger.LogError(ex, "Error al cargar página del logbook móvil.");
         }
         finally
@@ -349,7 +351,7 @@ public partial class PanelLogbookMobileViewModel : ViewModelBase
     {
         if (string.IsNullOrWhiteSpace(NuevoIndicativo))
         {
-            MensajeEstado = "El indicativo es obligatorio.";
+            MensajeEstado = Textos["logbook.error.indicativo"];
             return;
         }
 
@@ -357,7 +359,7 @@ public partial class PanelLogbookMobileViewModel : ViewModelBase
             !double.TryParse(NuevaFrecuencia, System.Globalization.NumberStyles.Float,
                 System.Globalization.CultureInfo.InvariantCulture, out double frecuenciaMhz))
         {
-            MensajeEstado = "La frecuencia debe ser un número válido en MHz.";
+            MensajeEstado = Textos["logbook.error.frecuencia"];
             return;
         }
 
@@ -367,7 +369,7 @@ public partial class PanelLogbookMobileViewModel : ViewModelBase
 
             if (!ModoOperacionExtensiones.IntentarDesdeAdif(NuevoModo, out ModoOperacion modoOperacion))
             {
-                MensajeEstado = $"Modo no reconocido: {NuevoModo}";
+                MensajeEstado = Textos.Formato("logbook.error.modo", NuevoModo);
                 return;
             }
 
@@ -391,7 +393,7 @@ public partial class PanelLogbookMobileViewModel : ViewModelBase
 
             await _repositorioQso.AgregarAsync(nuevoQso, CancellationToken.None);
 
-            MensajeEstado = $"QSO con {NuevoIndicativo.Trim().ToUpperInvariant()} registrado.";
+            MensajeEstado = Textos.Formato("logbook.registrado", NuevoIndicativo.Trim().ToUpperInvariant());
             _logger.LogInformation("QSO manual creado desde mobile: {Indicativo} en {Frecuencia} MHz.",
                 NuevoIndicativo, frecuenciaMhz);
 
@@ -409,7 +411,7 @@ public partial class PanelLogbookMobileViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            MensajeEstado = $"Error al crear QSO: {ex.Message}";
+            MensajeEstado = Textos.Formato("logbook.error.crear", ex.Message);
             _logger.LogError(ex, "Error al crear QSO manual desde mobile.");
         }
         finally

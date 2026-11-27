@@ -63,7 +63,7 @@ public class OperacionController(
                     FechaHora = q.FechaHoraInicio,
                     Frecuencia = q.Frecuencia.ToString(),
                     Modo = q.Modo.ToString(),
-                    Banda = q.Frecuencia.ObtenerBanda()?.ObtenerNombre()
+                    Banda = Servicios.Idiomas.EtiquetasRadioWeb.Banda(q.Frecuencia.ObtenerBanda())
                 })
                 .ToList();
         }

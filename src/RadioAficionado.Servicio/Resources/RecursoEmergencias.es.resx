@@ -156,6 +156,7 @@
   <data name="Emg_Entrega_Reinicio" xml:space="preserve"><value>reintentos reiniciados</value></data>
   <data name="Emg_Entregas_Titulo" xml:space="preserve"><value>Historial de entrega</value></data>
   <data name="Emg_Err_acceso_red_desactivado" xml:space="preserve"><value>Acceso desde la red desactivado.</value></data>
+  <data name="Emg_Err_https_requerido" xml:space="preserve"><value>El acceso por PIN exige una conexion cifrada (HTTPS).</value></data>
   <data name="Emg_Err_aviso_no_aceptado" xml:space="preserve"><value>Acepte primero el aviso de uso.</value></data>
   <data name="Emg_Err_campos_invalidos" xml:space="preserve"><value>Hay campos no válidos:</value></data>
   <data name="Emg_Err_campos_obligatorios" xml:space="preserve"><value>Faltan campos obligatorios:</value></data>

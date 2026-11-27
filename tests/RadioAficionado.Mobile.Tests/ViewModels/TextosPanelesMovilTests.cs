@@ -2,7 +2,9 @@ using System.Text.RegularExpressions;
 using FluentAssertions;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
+using RadioAficionado.Dominio.Entidades;
 using RadioAficionado.Dominio.Interfaces;
+using RadioAficionado.Dominio.ObjetosDeValor;
 using RadioAficionado.Mobile.Remoto;
 using RadioAficionado.Mobile.ViewModels;
 
@@ -113,5 +115,102 @@ public sealed partial class TextosPanelesMovilTests
         logbook.Textos["logbook.buscar"].Should().Be("Search");
         mapa.Textos["mapa.bandas"].Should().Be("Bands");
         propagacion.Textos["prop.regiones"].Should().Be("Regions:");
+    }
+
+    [GeneratedRegex(@"\{(\d+)\}")]
+    private static partial Regex Marcador();
+
+    [GeneratedRegex(@"Textos(?:\.Formato)?\(?\[?""([A-Za-z0-9_.]+)""")]
+    private static partial Regex ClaveEnViewModel();
+
+    [Fact]
+    public void TextosMovil_TodasLasClaves_TienenEspanolEInglesConLosMismosMarcadores()
+    {
+        // Act
+        List<string> problemas = new();
+        foreach (string clave in TextosMovil.Claves)
+        {
+            string? es = TextosMovil.De(clave, "es");
+            string? en = TextosMovil.De(clave, "en");
+            if (string.IsNullOrWhiteSpace(es) || string.IsNullOrWhiteSpace(en))
+            {
+                problemas.Add(clave + " (vacia)");
+                continue;
+            }
+
+            string marcadoresEs = string.Join(",", Marcador().Matches(es).Select(m => m.Value).Distinct().OrderBy(x => x, StringComparer.Ordinal));
+            string marcadoresEn = string.Join(",", Marcador().Matches(en).Select(m => m.Value).Distinct().OrderBy(x => x, StringComparer.Ordinal));
+            if (marcadoresEs != marcadoresEn)
+            {
+                problemas.Add(clave + " (marcadores distintos)");
+            }
+        }
+
+        // Assert
+        problemas.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void ViewModels_ClavesDeTextosUsadas_ExistenEnEspanolEIngles()
+    {
+        // Arrange
+        string carpeta = Path.Combine(Raiz(), "src", "RadioAficionado.Mobile", "ViewModels");
+        List<string> faltantes = new();
+
+        // Act
+        foreach (string ruta in Directory.EnumerateFiles(carpeta, "*.cs"))
+        {
+            foreach (string clave in ClaveEnViewModel().Matches(File.ReadAllText(ruta)).Select(m => m.Groups[1].Value).Where(k => !k.EndsWith('.')).Distinct())
+            {
+                if (TextosMovil.De(clave, "es") is null || TextosMovil.De(clave, "en") is null)
+                {
+                    faltantes.Add(Path.GetFileName(ruta) + ":" + clave);
+                }
+            }
+        }
+
+        // Assert
+        faltantes.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void ViewModels_NoMuestranBandasConObtenerNombre_SiempreEnEspanol()
+    {
+        // Arrange: ObtenerNombre() devuelve siempre espanol; para mostrar se usa NombresRadio.Banda con el idioma actual.
+        string carpeta = Path.Combine(Raiz(), "src", "RadioAficionado.Mobile", "ViewModels");
+
+        // Act
+        List<string> usos = Directory.EnumerateFiles(carpeta, "*.cs")
+            .Where(r => File.ReadAllText(r).Contains("Value.ObtenerNombre()", StringComparison.Ordinal) && !File.ReadAllText(r).Contains("clave de conteo", StringComparison.Ordinal))
+            .Select(Path.GetFileName)
+            .Select(n => n!)
+            .ToList();
+
+        // Assert
+        usos.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void QsoMobileVm_DesdeEntidad_BandaSeMuestraEnElIdiomaPedido()
+    {
+        // Arrange
+        Qso qso = Qso.Crear(new Indicativo("EA4TST"), new Indicativo("W1AW"), DateTimeOffset.UtcNow, Frecuencia.DesdeMHz(14.074), ModoOperacion.FT8, "59");
+
+        // Act
+        QsoMobileVm espanol = QsoMobileVm.DesdeEntidad(qso);
+        QsoMobileVm ingles = QsoMobileVm.DesdeEntidad(qso, "en");
+
+        // Assert
+        (espanol.Banda, ingles.Banda).Should().Be(("20 metros", "20 meters"));
+    }
+
+    [Fact]
+    public void ServiciosLinea_BandaDe_RespetaElIdioma()
+    {
+        // Act
+        string ingles = PanelServiciosLineaMobileViewModel.BandaDe(7_100_000, "en");
+
+        // Assert
+        ingles.Should().Be("40 meters");
     }
 }

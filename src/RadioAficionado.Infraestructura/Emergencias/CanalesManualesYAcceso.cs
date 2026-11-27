@@ -215,7 +215,17 @@ public sealed class GestorPinDispositivos
     private readonly object _cerrojo = new();
     private readonly SemaphoreSlim _validacion = new(1, 1);
     private readonly Dictionary<string, (int Fallos, DateTimeOffset? Hasta)> _intentos = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, (Guid Dispositivo, DateTimeOffset Caduca)> _tokens = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, (Guid Dispositivo, DateTimeOffset Caduca, string Origen)> _tokens = new(StringComparer.Ordinal);
+    private readonly Queue<DateTimeOffset> _intentosGlobales = new();
+
+    /// <summary>Longitud maxima de un PIN aceptado antes de calcular ninguna huella.</summary>
+    public const int LongitudMaximaPin = 12;
+
+    /// <summary>Intentos de PIN (de cualquier origen) permitidos por minuto en total.</summary>
+    public const int IntentosGlobalesPorMinuto = 20;
+
+    private const int MaximoOrigenesRecordados = 1000;
+    private const int MaximoTokens = 500;
 
     /// <summary>Crea el gestor.</summary>
     /// <param name="repositorio">Repositorio.</param>
@@ -287,8 +297,30 @@ public sealed class GestorPinDispositivos
             }
         }
 
-        Guid? coincidente = null;
         string candidato = pin ?? string.Empty;
+        lock (_cerrojo)
+        {
+            // Limite GLOBAL de CPU de derivacion (M11): con muchas IP no se puede saturar el semaforo.
+            while (_intentosGlobales.Count > 0 && ahora - _intentosGlobales.Peek() >= TimeSpan.FromMinutes(1))
+            {
+                _intentosGlobales.Dequeue();
+            }
+
+            if (_intentosGlobales.Count >= IntentosGlobalesPorMinuto)
+            {
+                return new ResultadoAccesoPin(EstadoAccesoPin.Bloqueado, null, (int)Math.Max(1, 60 - (ahora - _intentosGlobales.Peek()).TotalSeconds));
+            }
+
+            _intentosGlobales.Enqueue(ahora);
+
+            // Un PIN fuera de longitud no puede ser valido: se rechaza sin calcular huellas.
+            if (candidato.Length < 6 || candidato.Length > LongitudMaximaPin)
+            {
+                return RegistrarFalloLocked(clave, ahora);
+            }
+        }
+
+        Guid? coincidente = null;
 
         // Una validacion cada vez: cada intento calcula una huella costosa por dispositivo activo y varios origenes a la vez podrian agotar la CPU.
         await _validacion.WaitAsync(ct).ConfigureAwait(false);
@@ -314,7 +346,6 @@ public sealed class GestorPinDispositivos
             _validacion.Release();
         }
 
-        ConfiguracionEmergencias config = _configuracion.Actual;
         lock (_cerrojo)
         {
             if (coincidente is not null)
@@ -323,32 +354,63 @@ public sealed class GestorPinDispositivos
                 return new ResultadoAccesoPin(EstadoAccesoPin.Correcto, coincidente, 0);
             }
 
-            (int fallos, DateTimeOffset? _) = _intentos.TryGetValue(clave, out (int Fallos, DateTimeOffset? Hasta) previo) ? previo : (0, null);
-            fallos++;
-            if (fallos >= Math.Max(1, config.IntentosPinMaximos))
-            {
-                DateTimeOffset hasta = ahora.AddMinutes(Math.Max(1, config.BloqueoPinMinutos));
-                _intentos[clave] = (fallos, hasta);
-                return new ResultadoAccesoPin(EstadoAccesoPin.Bloqueado, null, (int)Math.Ceiling((hasta - ahora).TotalSeconds));
-            }
-
-            _intentos[clave] = (fallos, null);
-            return new ResultadoAccesoPin(EstadoAccesoPin.Invalido, null, 0);
+            return RegistrarFalloLocked(clave, ahora);
         }
+    }
+
+    /// <summary>Registra un fallo de PIN para un origen. Se llama bajo <c>_cerrojo</c>.</summary>
+    private ResultadoAccesoPin RegistrarFalloLocked(string clave, DateTimeOffset ahora)
+    {
+        ConfiguracionEmergencias config = _configuracion.Actual;
+        if (_intentos.Count >= MaximoOrigenesRecordados && !_intentos.ContainsKey(clave))
+        {
+            foreach (string vieja in _intentos.Where(kv => kv.Value.Hasta is null || kv.Value.Hasta <= ahora).Select(kv => kv.Key).ToList())
+            {
+                _intentos.Remove(vieja);
+            }
+        }
+
+        (int fallos, DateTimeOffset? _) = _intentos.TryGetValue(clave, out (int Fallos, DateTimeOffset? Hasta) previo) ? previo : (0, null);
+        fallos++;
+        if (fallos >= Math.Max(1, config.IntentosPinMaximos))
+        {
+            DateTimeOffset hasta = ahora.AddMinutes(Math.Max(1, config.BloqueoPinMinutos));
+            _intentos[clave] = (fallos, hasta);
+            return new ResultadoAccesoPin(EstadoAccesoPin.Bloqueado, null, (int)Math.Ceiling((hasta - ahora).TotalSeconds));
+        }
+
+        _intentos[clave] = (fallos, null);
+        return new ResultadoAccesoPin(EstadoAccesoPin.Invalido, null, 0);
     }
 
     /// <summary>Emite un token de sesion para un dispositivo (caduca cuando caduca el dispositivo).</summary>
     /// <param name="dispositivoId">Dispositivo.</param>
     /// <param name="ct">Cancelacion.</param>
+    /// <param name="origen">Direccion desde la que entro (se liga el token a ella si la configuracion lo pide).</param>
     /// <returns>Token en claro (se entrega una vez al navegador).</returns>
-    public async Task<string> EmitirTokenAsync(Guid dispositivoId, CancellationToken ct = default)
+    public async Task<string> EmitirTokenAsync(Guid dispositivoId, CancellationToken ct = default, string? origen = null)
     {
         DispositivoAutorizado dispositivo = await _repositorio.ObtenerDispositivoAsync(dispositivoId, ct).ConfigureAwait(false)
             ?? throw new ErrorEmergenciasException("no_encontrado", "Dispositivo no encontrado.");
         string token = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)).Replace('+', '-').Replace('/', '_').TrimEnd('=');
         lock (_cerrojo)
         {
-            _tokens[HuellaToken(token)] = (dispositivo.Id, dispositivo.Caduca);
+            DateTimeOffset ahora = _reloj.GetUtcNow();
+            if (_tokens.Count >= MaximoTokens)
+            {
+                foreach (string caducado in _tokens.Where(t => t.Value.Caduca <= ahora).Select(t => t.Key).ToList())
+                {
+                    _tokens.Remove(caducado);
+                }
+
+                if (_tokens.Count >= MaximoTokens)
+                {
+                    string masAntiguo = _tokens.OrderBy(t => t.Value.Caduca).First().Key;
+                    _tokens.Remove(masAntiguo);
+                }
+            }
+
+            _tokens[HuellaToken(token)] = (dispositivo.Id, dispositivo.Caduca, _configuracion.Actual.LigarTokenAIp ? origen ?? string.Empty : string.Empty);
         }
 
         return token;
@@ -357,15 +419,16 @@ public sealed class GestorPinDispositivos
     /// <summary>Comprueba un token: debe existir, no haber caducado y su dispositivo no estar revocado.</summary>
     /// <param name="token">Token.</param>
     /// <param name="ct">Cancelacion.</param>
+    /// <param name="origen">Direccion desde la que llega la peticion (si el token esta ligado a una IP, debe coincidir).</param>
     /// <returns>Dispositivo o nulo.</returns>
-    public async Task<Guid?> ValidarTokenAsync(string? token, CancellationToken ct = default)
+    public async Task<Guid?> ValidarTokenAsync(string? token, CancellationToken ct = default, string? origen = null)
     {
         if (string.IsNullOrEmpty(token) || token.Length > 80)
         {
             return null;
         }
 
-        (Guid Dispositivo, DateTimeOffset Caduca) entrada;
+        (Guid Dispositivo, DateTimeOffset Caduca, string Origen) entrada;
         lock (_cerrojo)
         {
             if (!_tokens.TryGetValue(HuellaToken(token), out entrada))
@@ -375,6 +438,11 @@ public sealed class GestorPinDispositivos
         }
 
         if (entrada.Caduca <= _reloj.GetUtcNow())
+        {
+            return null;
+        }
+
+        if (!string.IsNullOrEmpty(entrada.Origen) && !string.Equals(entrada.Origen, origen, StringComparison.Ordinal))
         {
             return null;
         }

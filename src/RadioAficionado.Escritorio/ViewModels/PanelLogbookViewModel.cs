@@ -425,7 +425,7 @@ public partial class PanelLogbookViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            MensajeEstado = $"Error al cargar QSOs: {ex.Message}";
+            MensajeEstado = TextosEscritorio.Instancia.Formatear("Esc_Msg_LogCargarError", ex.Message);
             _logger.LogError(ex, "Error al cargar página del logbook.");
         }
         finally
@@ -504,7 +504,7 @@ public partial class PanelLogbookViewModel : ViewModelBase
             Window? ventana = ObtenerVentanaPrincipal();
             if (ventana is null)
             {
-                MensajeEstado = "No se pudo obtener la ventana para el diálogo de guardado.";
+                MensajeEstado = TextosEscritorio.Instancia["Esc_Msg_LogSinVentanaGuardar"];
                 return;
             }
 
@@ -538,12 +538,12 @@ public partial class PanelLogbookViewModel : ViewModelBase
             await using StreamWriter escritor = new StreamWriter(flujo, System.Text.Encoding.UTF8);
             await escritor.WriteAsync(contenidoAdif);
 
-            MensajeEstado = $"Exportados {registrosAdif.Count} QSOs a ADIF.";
+            MensajeEstado = TextosEscritorio.Instancia.Formatear("Esc_Msg_LogExportados", registrosAdif.Count);
             _logger.LogInformation("Exportados {Cantidad} QSOs a archivo ADIF.", registrosAdif.Count);
         }
         catch (Exception ex)
         {
-            MensajeEstado = $"Error al exportar: {ex.Message}";
+            MensajeEstado = TextosEscritorio.Instancia.Formatear("Esc_Msg_LogExportarError", ex.Message);
             _logger.LogError(ex, "Error al exportar archivo ADIF.");
         }
         finally
@@ -566,7 +566,7 @@ public partial class PanelLogbookViewModel : ViewModelBase
             Window? ventana = ObtenerVentanaPrincipal();
             if (ventana is null)
             {
-                MensajeEstado = "No se pudo obtener la ventana para el diálogo de apertura.";
+                MensajeEstado = TextosEscritorio.Instancia["Esc_Msg_LogSinVentanaAbrir"];
                 return;
             }
 
@@ -595,7 +595,7 @@ public partial class PanelLogbookViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            MensajeEstado = $"Error al importar: {ex.Message}";
+            MensajeEstado = TextosEscritorio.Instancia.Formatear("Esc_Msg_LogImportarError", ex.Message);
             _logger.LogError(ex, "Error al importar archivo ADIF.");
         }
         finally
@@ -632,7 +632,7 @@ public partial class PanelLogbookViewModel : ViewModelBase
             await _unidadDeTrabajo.GuardarCambiosAsync(ct);
         }
 
-        MensajeEstado = $"Importados {importados} QSOs. Descartados: {descartados}.";
+        MensajeEstado = TextosEscritorio.Instancia.Formatear("Esc_Msg_LogImportados", importados, descartados);
         if (resultadoParser.Advertencias.Count > 0)
         {
             MensajeEstado += $" Advertencias: {resultadoParser.Advertencias.Count}.";

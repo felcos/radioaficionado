@@ -271,6 +271,6 @@ public sealed class CuentaSeguridadIntegracionTests
 
     private static string StripToken(string html)
     {
-        return System.Text.RegularExpressions.Regex.Replace(html, "__RequestVerificationToken\" type=\"hidden\" value=\"[^\"]+\"|value=\"[^\"]{40,}\"", "T");
+        return System.Text.RegularExpressions.Regex.Replace(html, "__RequestVerificationToken\" type=\"hidden\" value=\"[^\"]+\"|value=\"[^\"]{40,}\"|nonce=\"[^\"]+\"", "T");
     }
 }

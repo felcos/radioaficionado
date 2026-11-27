@@ -1,5 +1,55 @@
 # Changelog — RadioAficionado
 
+## [Dominio/Mobile/Escritorio/Web] — 2026-11-27 — Catalogo DXCC con numeros oficiales e i18n restante
+
+### Corregido
+- `CatalogoDxcc`: renumerado entidad por entidad con la enumeracion "DXCC Entity Code" de ADIF 3.1.4 (fuente: adif.org/314, consultada 2026-11-27; replica la lista de la ARRL). Eran repetidos 088, 230, 284, 354, 404, 514 y ademas la mayoria de los numeros no coincidian con la ARRL. Numeros unicos; `Turquia Europea` eliminada; Yugoslavia, Alemania Federal historica y URSS con numero interno 901-903; Corea del Sur de continente SA a AS. `EstadisticasDxcc` y `/Estadisticas` dejan de contar de menos (Suiza y Suecia compartian el 284).
+- Test `ClaveEntidad_DistingueEntidadesConElMismoNumero...` ajustado: codificaba el error (exigia que Suiza y Suecia compartieran numero).
+
+### Anadido
+- Tests: `ObtenerTodas_NumerosDeEntidad_SonUnicos`, `ObtenerTodas_NumerosOficialesArrl_Coinciden`, `EntidadesTrabajadas_SuizaYSuecia_CuentanComoDos`; paridad de `TextosMovil` (es/en y marcadores), claves de los ViewModels de Movil, escaner de bandas con `ObtenerNombre()`, claves `Esc_Msg_*` de Escritorio.
+- Movil: mensajes de Logbook, Mapa y Propagacion y estado geomagnetico en `TextosMovil` (es/en); nombres de banda y de continente localizados (`NombresRadio`), tambien en consulta rapida y servicios en linea.
+- Escritorio: 25 mensajes de `Configuracion`, `EstadoSincronizacion`, `PanelDxcc`, `PanelContest` y `PanelLogbook` pasan a claves `Esc_Msg_*`; bandas de Dxcc y Propagacion localizadas.
+- Web: `EtiquetasRadioWeb` y bandas localizadas en Logbook, Logbook privado, Operacion y Operadores.
+
+### Cambiado
+- Ingles revisado por naturalidad en `TextosMasMovil`, `TextosPaneles` (Emergencias, Estacion, SDR, Lineas) y `RecursoParidadWeb.en.resx` (sin cambiar claves).
+
+## [Dominio/Servicio/Aplicacion/Infraestructura/Web JS] — 2026-11-27 — Auditoria de codigo: M-1 completo, aviso LiberacionPendiente, M-4, M-5, M-7 resto, M-8
+
+### Corregido
+- M-1: nuevo evento `ICoordinadorPtt.PttConcedido` (`ConcesionPtt`; implementacion por defecto vacia) que `CoordinadorPtt` dispara solo con `Hecho`; `GuardiaTerceros` ya no inicia el contador de cuota al aceptar la orden sino al conceder el PTT (`AlConcederseElPtt`). La mitigacion de 210 s queda como red de seguridad.
+- M-5: `CoordinadorPtt.Vincular` suelta el PTT del control anterior (mejor esfuerzo, fuera del candado) si habia titular o liberacion pendiente; avisa si tampoco se confirma.
+- M-4: `ArbitroTurnosEstacion.TerminarAsync` notifica siempre el turno terminado, tambien si el llamante cancela durante la liberacion (se repite la orden de soltar sin el token cancelado).
+- M-8: `ConfirmarManualAsync` y `ReintentarAsync` se serializan con la pasada de la cola; `ReanudarCanal` ya no pierde la actualizacion frente a una pasada en curso; tiempo maximo en `Enviando` (`TiempoMaximoEnviandoSegundos`, 1800 s) con paso a `Fallido` y aviso.
+- M-7: `FuenteIqConReintentos` aisla los suscriptores rotos, reintenta ante excepciones inesperadas y sincroniza el arranque/parada; TCI limita el mensaje WebSocket a 8 MiB; HPSDR usa `Interlocked` y reloj monotono.
+
+### Anadido
+- `TipoAvisoPtt.LiberacionPendiente` (aviso una vez por transicion), clave `Rig_Ptt_Aviso_LiberacionPendiente` es/en, `radioConfigUi.js` (Servicio y copia identica en Web) y `radioTextos.js`.
+- Tests: `RegresionesAuditoriaCodigoPttTests`, `RegresionesAuditoriaCodigoTests`, `ColaMensajesCarrerasTests`, `FuentesIqRobustezTests`.
+
+## [Servicio/Web/Compartido/Infraestructura] — 2026-11-27 — Auditoria de seguridad: MEDIUM M3, M4, M6, M7, M8, M13, M14
+
+### Corregido
+- M3: `AccesoEmergenciasMiddleware` con el acceso por red desactivado responde 403 a TODA peticion remota (antes dejaba pasar las rutas ajenas a emergencias).
+- M4: la Web usa `UseForwardedHeaders` (solo `X-Forwarded-For`, un salto) con proxies conocidos = loopback + `Proxy:Confiables`; el limitador va tras la autenticacion y limita por usuario (`u:`) o IP (`ip:`).
+- M6: `/api/correo`, `/api/emergencias`, `/api/estacion*`, `/api/servicios-linea`, `/api/confirmaciones` y `/api/demo` exigen `config` tambien para leer.
+- M7: `CabecerasSeguridadMiddleware` en Servicio y Web: CSP con nonce (scripts sin `unsafe-inline`), `frame-ancestors 'none'`, nosniff, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP. Scripts en linea con `nonce`; los 4 manejadores `on*` de la Web pasan a `data-confirmar` y `addEventListener`.
+- M8: `ArchivoSecreto` (Compartido) crea ficheros con 0600 (Linux) o ACL solo del usuario (Windows) desde el primer byte; usado en claves SDR y de estacion compartida, `sesion-local.token`, clave del protector local y almacen de credenciales.
+- M13: maximo 5 altas por IP y hora en `Cuenta/Registrar` (429) y claim `ra:indicativo_verificado=no` en cuentas nuevas (sin exigir correo para entrar).
+- M14: `HubRelayRig` valida `Origin` (`ComprobadorOrigenHub`).
+
+## [Servicio/Infraestructura/Cli] — 2026-11-27 — Auditoria de seguridad: MEDIUM M1, M2, M5, M9, M10, M11, M12
+
+### Corregido
+- M1: `CodecMensajeB2f.EsMidValido` (solo `[A-Za-z0-9_-]{1,12}`) en `Escribir` y `Leer`; `PasarelaPat` rechaza un `Mid` no valido y comprueba que el fichero queda dentro de `out/`.
+- M2: `PasarelaPat` recibe `huellaConfirmada` y no ejecuta nada (ni `pat version`) si no esta confirmada: causa `huella_cambiada`. Conectado en `ConfiguracionCorreoServicio`.
+- M5: `ServicioComparticionSdr.Unirse` deja una sesion por conexion, compara el tope de cada invitacion con SUS sesiones (y el global con el total) y limita 10 uniones por conexion y minuto.
+- M9: la CLI solo adjunta `sesion-local.token` si la URL es loopback; para otra, `--enviar-sesion-local` explicito (la credencial explicita no cambia).
+- M10: `confirmar-envio-real`, `cola/procesar` y `canales/{canal}/reanudar` pasan a `[SoloLocalEmergencias]`.
+- M11: PIN > 12 caracteres o < 6 se rechaza sin derivar; limite global de 20 intentos por minuto; purga y tope de `_intentos` y `_tokens`; token ligado a la IP (`LigarTokenAIp`, por defecto si); aviso `X-Aviso-Sin-Cifrar` y opcion `ExigirHttpsParaPin` (por defecto no).
+- M12: el receptor UDP escucha solo en loopback salvo `EscucharEnRed` (tambien en multicast); `FuenteIqHpsdr` descarta datagramas de una IP distinta del radio configurado.
+
 ## [Escritorio] — 2026-11-26 — Paneles ampliados del Servicio: SDR, formularios y red de emergencia, redactar correo y memorias
 
 ### Anadido

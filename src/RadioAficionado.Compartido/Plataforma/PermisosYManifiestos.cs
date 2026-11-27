@@ -46,7 +46,9 @@ public static class PoliticaPermisosApi
     private static readonly string[] _lecturasSensibles =
     [
         "/api/plataforma/credenciales", "/api/plataforma/exportar", "/api/plataforma/diagnostico", "/api/plataforma/extensiones", "/api/plataforma/telemetria", "/api/plataforma/webhooks",
-        "/api/plataforma/copias", "/api/plataforma/auditoria", "/api/plataforma/ajustes", "/api/plataforma/carpeta-datos", "/api/plataforma/actualizaciones"
+        "/api/plataforma/copias", "/api/plataforma/auditoria", "/api/plataforma/ajustes", "/api/plataforma/carpeta-datos", "/api/plataforma/actualizaciones",
+        // M6 (auditoria 2026-11-26): datos privados que una credencial de solo lectura no debe leer (buzon de Winlink, emergencias, estacion compartida...).
+        "/api/correo", "/api/emergencias", "/api/estacion", "/api/servicios-linea", "/api/confirmaciones", "/api/demo"
     ];
 
     /// <summary>Permiso necesario para una peticion.</summary>

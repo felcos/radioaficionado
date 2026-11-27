@@ -10,7 +10,7 @@ namespace RadioAficionado.Servicio.Emergencias;
 /// Acceso a emergencias desde otros dispositivos de la red local. Va ANTES de la proteccion local. Reglas:
 /// <list type="bullet">
 /// <item>Una peticion del propio equipo (conexion de loopback y sin cabeceras de reenvio) pasa sin cambios.</item>
-/// <item>Desde la red, con el acceso desactivado (por defecto), las rutas de emergencias responden 403 «Acceso desde la red desactivado»; el resto sigue como antes.</item>
+/// <item>Desde la red, con el acceso desactivado (por defecto), TODAS las rutas responden 403 «Acceso desde la red desactivado» (M3).</item>
 /// <item>Desde la red, con el acceso activado, solo se admite una lista CERRADA de rutas de emergencias (pagina, API, hub, estaticos de solo lectura) y solo con la
 /// sesion de un dispositivo autorizado por PIN. Cualquier otra ruta (control del radio, PTT, configuracion, buzon de Winlink...) responde 403 y se registra.</item>
 /// </list>
@@ -130,13 +130,14 @@ public sealed class AccesoEmergenciasMiddleware
         bool deEmergencias = EsRutaDeEmergencias(contexto.Request.Path);
         if (!Resolver() || !_configuracion!.Actual.AccesoRedLocalActivo)
         {
-            if (deEmergencias)
+            // M3 (auditoria 2026-11-26): con el acceso por red desactivado un cliente remoto no obtiene NADA, tampoco las rutas ajenas a
+            // emergencias: no se confia en Host ni en Sec-Fetch-Site, que un cliente que no es navegador controla.
+            if (!deEmergencias)
             {
-                await Rechazar(contexto, StatusCodes.Status403Forbidden, "acceso_red_desactivado", "Acceso desde la red desactivado").ConfigureAwait(false);
-                return;
+                _logger.LogWarning("Peticion remota rechazada con el acceso por red desactivado: {Ruta}", RegistroAuditoriaRemota.Limpiar(contexto.Request.Path.Value ?? string.Empty, 80));
             }
 
-            await _siguiente(contexto).ConfigureAwait(false);
+            await Rechazar(contexto, StatusCodes.Status403Forbidden, "acceso_red_desactivado", "Acceso desde la red desactivado").ConfigureAwait(false);
             return;
         }
 
@@ -163,7 +164,7 @@ public sealed class AccesoEmergenciasMiddleware
         }
 
         string? token = contexto.Request.Cookies[NombreCookie];
-        Guid? dispositivo = await _gestor!.ValidarTokenAsync(token, contexto.RequestAborted).ConfigureAwait(false);
+        Guid? dispositivo = await _gestor!.ValidarTokenAsync(token, contexto.RequestAborted, contexto.Connection.RemoteIpAddress?.ToString() ?? "local").ConfigureAwait(false);
         if (dispositivo is null)
         {
             bool esPagina = !ruta.StartsWith("/api/", StringComparison.OrdinalIgnoreCase) && !ruta.StartsWith("/hubs/", StringComparison.OrdinalIgnoreCase);

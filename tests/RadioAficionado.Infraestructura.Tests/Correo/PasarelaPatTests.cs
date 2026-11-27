@@ -98,7 +98,11 @@ public sealed class PasarelaPatTests : IDisposable
         }
     }
 
-    private PasarelaPat Crear(string? ruta = null) => new(() => ruta ?? _exe, _ejecutor, _codec, Path.Combine(_carpeta, "sesiones"), new VerificadorEjecutable(_ejecutor));
+    private PasarelaPat Crear(string? ruta = null, string? huella = "AUTO") => new(
+        () => ruta ?? _exe, _ejecutor, _codec, Path.Combine(_carpeta, "sesiones"), new VerificadorEjecutable(_ejecutor),
+        huellaConfirmada: () => huella == "AUTO" ? HuellaDe(ruta ?? _exe) : huella);
+
+    private static string? HuellaDe(string ruta) => File.Exists(ruta) ? Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(ruta))) : null;
 
     private SolicitudSesionPasarela Solicitud(int mensajes, TransporteCorreo transporte = TransporteCorreo.Internet, string? destino = null)
     {
@@ -335,6 +339,72 @@ public sealed class PasarelaPatTests : IDisposable
         // Assert
         causa.Should().Be(ResultadoPasarela.SinFallo);
         detalle.Should().Contain("Pat v0.0.0-prueba");
+    }
+
+    [Fact]
+    public async Task Probar_SinHuellaConfirmada_NoEjecutaNadaYDevuelveHuellaCambiada()
+    {
+        // Act
+        (string causa, string _) = await Crear(huella: null).ProbarAsync(CancellationToken.None);
+
+        // Assert
+        causa.Should().Be(CausasCorreo.HuellaCambiada);
+        _ejecutor.LlamadasArgumentos.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task Sesion_ConHuellaDistinta_SeRechazaConHuellaCambiadaYNoSeEjecuta()
+    {
+        // Act
+        ResultadoPasarela r = await Crear(huella: new string('A', 64)).EjecutarSesionAsync(Solicitud(1), null, CancellationToken.None);
+
+        // Assert
+        r.Causa.Should().Be(CausasCorreo.HuellaCambiada);
+        _ejecutor.LlamadasArgumentos.Should().BeEmpty();
+    }
+
+    [Theory]
+    [InlineData("..\\..\\x")]
+    [InlineData("C:\\Users\\x")]
+    [InlineData("\\\\h\\s\\a")]
+    [InlineData("../etc/pw")]
+    [InlineData("A.B")]
+    [InlineData("1234567890123")]
+    public void EsMidValido_ConRutasOCaracteresPeligrosos_Rechaza(string mid)
+    {
+        // Act
+        bool valido = CodecMensajeB2f.EsMidValido(mid);
+
+        // Assert
+        valido.Should().BeFalse();
+    }
+
+    [Fact]
+    public void Leer_ConMidDeRutaUnc_LanzaFormatException()
+    {
+        // Arrange
+        byte[] datos = System.Text.Encoding.Latin1.GetBytes("Mid: \\\\10.0.0.9\\s\r\nFrom: EA4ABC\r\nTo: EA4XYZ\r\nSubject: x\r\nBody: 1\r\n\r\nx\r\n");
+
+        // Act
+        Action accion = () => new CodecMensajeB2f().Leer(datos);
+
+        // Assert
+        accion.Should().Throw<FormatException>();
+    }
+
+    [Fact]
+    public async Task Sesion_ConMidMaliciosoEnLaSalida_SeRechazaSinEjecutar()
+    {
+        // Arrange
+        SolicitudSesionPasarela solicitud = Solicitud(1);
+        solicitud.Salida[0].Mid = "\\\\10.0.0.9\\s\\a";
+
+        // Act
+        ResultadoPasarela r = await Crear().EjecutarSesionAsync(solicitud, null, CancellationToken.None);
+
+        // Assert
+        r.Causa.Should().Be(CausasCorreo.ErrorPasarela);
+        _ejecutor.LlamadasArgumentos.Should().BeEmpty();
     }
 
     [Fact]

@@ -90,16 +90,20 @@ public sealed class RateLimitingMiddleware : IDisposable
 
     /// <summary>
     /// Obtiene la clave de identificacion del usuario para el rate limiting.
-    /// Usa el nombre de usuario si esta autenticado, o la IP remota si no.
+    /// Usa el usuario autenticado si existe (el middleware va tras la autenticacion) y la IP remota (ya corregida por UseForwardedHeaders) si no.
     /// </summary>
-    private static string ObtenerClaveUsuario(HttpContext contexto)
+    public static string ObtenerClaveUsuario(HttpContext contexto)
     {
         if (contexto.User.Identity?.IsAuthenticated == true)
         {
-            return contexto.User.Identity.Name ?? "anonimo";
+            string? id = contexto.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? contexto.User.Identity.Name;
+            if (!string.IsNullOrWhiteSpace(id))
+            {
+                return "u:" + id;
+            }
         }
 
-        return contexto.Connection.RemoteIpAddress?.ToString() ?? "desconocido";
+        return "ip:" + (contexto.Connection.RemoteIpAddress?.ToString() ?? "desconocido");
     }
 
     /// <summary>

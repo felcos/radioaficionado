@@ -1,3 +1,4 @@
+using RadioAficionado.Compartido.Idiomas;
 using System.Collections.ObjectModel;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -282,7 +283,7 @@ public partial class PanelPropagacionViewModel : ViewModelBase
 
         return new PrediccionBandaVm
         {
-            NombreBanda = prediccion.Banda.ObtenerNombre(),
+            NombreBanda = NombresRadio.Banda(prediccion.Banda.ToString(), TextosEscritorio.Instancia.Idioma),
             Nivel = prediccion.Nivel.ToString(),
             ColorNivel = colorNivel,
             Descripcion = prediccion.Descripcion,

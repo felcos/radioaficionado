@@ -181,7 +181,8 @@ public sealed class CorreoIntegracionTests : IClassFixture<WebApplicationFactory
 
         // Assert
         codigo.Should().Be(HttpStatusCode.Forbidden);
-        cuerpo.GetProperty("codigoMensaje").GetString().Should().Be("solo_local");
+        // M3: con el acceso por red desactivado el middleware de acceso rechaza antes que la guardia de la ruta.
+        cuerpo.GetProperty("codigoMensaje").GetString().Should().Be("acceso_red_desactivado");
     }
 
     [Fact]

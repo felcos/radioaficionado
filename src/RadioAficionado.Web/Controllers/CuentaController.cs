@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using RadioAficionado.Compartido.Temas;
 using RadioAficionado.Dominio.Entidades;
+using RadioAficionado.Web.Autenticacion;
 using RadioAficionado.Web.Servicios;
 using RadioAficionado.Web.Servicios.Mensajeria;
 using RadioAficionado.Web.ViewModels;
@@ -26,6 +27,9 @@ public class CuentaController(
     IEjecutorSegundoPlano ejecutor) : Controller
 {
     private static readonly TimeSpan VentanaEnvios = TimeSpan.FromHours(1);
+
+    /// <summary>Altas de cuenta permitidas por IP y hora.</summary>
+    public const int MaximoRegistrosPorIpYHora = 5;
 
     /// <summary>Hash de una contrasena que no pertenece a nadie, calculado una vez con el hasher de Identity para igualar el tiempo de un login de usuario inexistente.</summary>
     private static string? _hashFicticio;
@@ -68,6 +72,16 @@ public class CuentaController(
             return View(modelo);
         }
 
+        // M13 (auditoria 2026-11-26): limite de altas por IP y hora contra el spam de cuentas y la suplantacion masiva de indicativos.
+        string ipRegistro = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "desconocida";
+        if (!_limitador.Permitir($"registro:ip:{ipRegistro}", MaximoRegistrosPorIpYHora, VentanaEnvios))
+        {
+            _logger.LogWarning("Registro rechazado por exceso de altas desde la misma IP.");
+            ModelState.AddModelError(string.Empty, this.Texto("Se han creado demasiadas cuentas desde esta conexion. Prueba de nuevo mas tarde."));
+            Response.StatusCode = StatusCodes.Status429TooManyRequests;
+            return View(modelo);
+        }
+
         UsuarioRadio usuario = new()
         {
             UserName = modelo.Indicativo.ToUpperInvariant(),
@@ -84,6 +98,9 @@ public class CuentaController(
         if (resultado.Succeeded)
         {
             _logger.LogInformation("Usuario registrado exitosamente: {Indicativo}", usuario.Indicativo);
+
+            // El indicativo es lo que el usuario dice ser: queda marcado como NO verificado hasta una comprobacion posterior (no condiciona el acceso).
+            await _userManager.AddClaimAsync(usuario, new System.Security.Claims.Claim(ClaimsCuenta.IndicativoVerificado, ClaimsCuenta.ValorNo));
             await _signInManager.SignInAsync(usuario, isPersistent: false);
 
             // Envio opcional del enlace de verificacion: nunca bloquea el registro ni condiciona el acceso.

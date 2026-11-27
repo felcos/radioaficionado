@@ -21,15 +21,23 @@ public sealed class CodecMensajeB2f : ICodecMensajeB2f
     private const string FormatoFecha = "yyyy/MM/dd HH:mm";
     private const string AlfabetoMid = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
+    private static readonly System.Text.RegularExpressions.Regex _midValido = new(
+        @"^[A-Za-z0-9_-]{1,12}$", System.Text.RegularExpressions.RegexOptions.Compiled, TimeSpan.FromSeconds(1));
+
+    /// <summary>Indica si un identificador de mensaje es seguro: solo letras, digitos, guion y guion bajo, de 1 a 12 caracteres (M1: se usa como nombre de fichero).</summary>
+    /// <param name="mid">Identificador.</param>
+    /// <returns>Verdadero si es valido.</returns>
+    public static bool EsMidValido(string? mid) => !string.IsNullOrEmpty(mid) && _midValido.IsMatch(mid);
+
     private static readonly Encoding _latin1 = Encoding.Latin1;
 
     /// <inheritdoc />
     public byte[] Escribir(MensajeCorreo mensaje)
     {
         ArgumentNullException.ThrowIfNull(mensaje);
-        if (string.IsNullOrWhiteSpace(mensaje.Mid) || mensaje.Mid.Length > MensajeCorreo.LongitudMaximaMid)
+        if (!EsMidValido(mensaje.Mid))
         {
-            throw new ArgumentException("El mensaje necesita un identificador de 1 a 12 caracteres.", nameof(mensaje));
+            throw new ArgumentException("El mensaje necesita un identificador de 1 a 12 caracteres (letras, digitos, guion y guion bajo).", nameof(mensaje));
         }
 
         byte[] cuerpo = _latin1.GetBytes(NormalizarSaltos(mensaje.Cuerpo ?? string.Empty));
@@ -144,9 +152,9 @@ public sealed class CodecMensajeB2f : ICodecMensajeB2f
             throw new FormatException("Falta el identificador de mensaje (Mid).");
         }
 
-        if (mensaje.Mid.Length > MensajeCorreo.LongitudMaximaMid)
+        if (!EsMidValido(mensaje.Mid))
         {
-            throw new FormatException("El identificador de mensaje supera 12 caracteres.");
+            throw new FormatException("El identificador de mensaje no es valido (1 a 12 caracteres: letras, digitos, guion y guion bajo).");
         }
 
         if (string.IsNullOrWhiteSpace(mensaje.Origen))

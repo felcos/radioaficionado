@@ -133,7 +133,7 @@ public class OperadoresController(
             .Take(5)
             .Select(g => new BandaFavoritaViewModel
             {
-                Nombre = g.Key.ObtenerNombre(),
+                Nombre = Servicios.Idiomas.EtiquetasRadioWeb.Banda(g.Key),
                 CantidadQsos = g.Count()
             })
             .ToList();
@@ -152,7 +152,7 @@ public class OperadoresController(
                     FechaHora = q.FechaHoraInicio,
                     Frecuencia = q.Frecuencia.ToString(),
                     Modo = q.Modo.ToString(),
-                    Banda = banda?.ObtenerNombre()
+                    Banda = Servicios.Idiomas.EtiquetasRadioWeb.Banda(banda)
                 };
             })
             .ToList();
@@ -208,7 +208,7 @@ public class OperadoresController(
                     Longitud = coordenadas.Longitud,
                     Indicativo = q.IndicativoContacto.Valor,
                     Fecha = q.FechaHoraInicio.ToString("yyyy-MM-dd HH:mm UTC"),
-                    Banda = banda?.ObtenerNombre(),
+                    Banda = Servicios.Idiomas.EtiquetasRadioWeb.Banda(banda),
                     Modo = q.Modo.ToString(),
                     Localizador = q.LocalizadorContacto!.Value.Valor
                 };

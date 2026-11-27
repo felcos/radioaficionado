@@ -227,7 +227,7 @@
     <link rel="stylesheet" href="~/lib/leaflet/leaflet.min.css" />
     <script src="~/lib/leaflet/leaflet.min.js"></script>
     <script src="~/js/mapa-operador.js" asp-append-version="true"></script>
-    <script>
+    <script nonce="@(Context.Items[RadioAficionado.Compartido.Seguridad.PoliticaCabecerasSeguridad.ClaveNonce])">
         document.addEventListener('DOMContentLoaded', function () {
             inicializarMapaOperador('@Html.Raw(Model.Indicativo)');
         });

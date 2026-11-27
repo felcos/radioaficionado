@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
+using RadioAficionado.Compartido.Idiomas;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Dominio.ObjetosDeValor;
 using RadioAficionado.Dominio.Propagacion;
@@ -149,7 +150,7 @@ public partial class PanelPropagacionMobileViewModel : ViewModelBase
         try
         {
             Procesando = true;
-            TextoEstado = "Consultando índices solares...";
+            TextoEstado = Textos["prop.estado.consultandoIndices"];
 
             IndicesSolares indices = await _servicioPropagacion.ObtenerIndicesSolaresAsync(CancellationToken.None);
 
@@ -161,15 +162,15 @@ public partial class PanelPropagacionMobileViewModel : ViewModelBase
 
             ColorSfi = CalcularColorSfi(indices.Sfi);
             ColorKp = CalcularColorKp(indices.Kp);
-            (EstadoGeomagnetico, ColorEstadoGeomagnetico) = CalcularEstadoGeomagnetico(indices);
+            (EstadoGeomagnetico, ColorEstadoGeomagnetico) = CalcularEstadoGeomagnetico(indices, Textos);
 
-            TextoEstado = $"Índices actualizados — SFI: {indices.Sfi}, Kp: {indices.Kp}";
+            TextoEstado = Textos.Formato("prop.estado.indices", indices.Sfi, indices.Kp);
             _logger.LogInformation("Índices solares actualizados en mobile: SFI={Sfi}, Kp={Kp}, Ap={Ap}",
                 indices.Sfi, indices.Kp, indices.Ap);
         }
         catch (Exception ex)
         {
-            TextoEstado = $"Error al obtener índices: {ex.Message}";
+            TextoEstado = Textos.Formato("prop.error.indices", ex.Message);
             _logger.LogError(ex, "Error al obtener índices solares en mobile.");
         }
         finally
@@ -188,7 +189,7 @@ public partial class PanelPropagacionMobileViewModel : ViewModelBase
         try
         {
             Procesando = true;
-            TextoEstado = "Calculando predicciones de propagación...";
+            TextoEstado = Textos["prop.estado.calculando"];
 
             Coordenadas origen = new Coordenadas(40.4168, -3.7038);
 
@@ -201,16 +202,16 @@ public partial class PanelPropagacionMobileViewModel : ViewModelBase
             Predicciones.Clear();
             foreach (PrediccionBanda prediccion in predicciones)
             {
-                Predicciones.Add(ConvertirAVm(prediccion));
+                Predicciones.Add(ConvertirAVm(prediccion, Textos.Idioma));
             }
 
-            TextoEstado = $"Predicciones actualizadas — {predicciones.Count} bandas evaluadas";
+            TextoEstado = Textos.Formato("prop.estado.predicciones", predicciones.Count);
             _logger.LogInformation("Predicciones de propagación actualizadas en mobile: {CantidadBandas} bandas.",
                 predicciones.Count);
         }
         catch (Exception ex)
         {
-            TextoEstado = $"Error al calcular predicciones: {ex.Message}";
+            TextoEstado = Textos.Formato("prop.error.predicciones", ex.Message);
             _logger.LogError(ex, "Error al calcular predicciones de propagación en mobile.");
         }
         finally
@@ -233,8 +234,9 @@ public partial class PanelPropagacionMobileViewModel : ViewModelBase
     /// Convierte una predicción de dominio a un ViewModel visual móvil.
     /// </summary>
     /// <param name="prediccion">Predicción del dominio.</param>
+    /// <param name="idioma">Idioma de los nombres de banda.</param>
     /// <returns>Objeto visual para la lista.</returns>
-    private static PrediccionBandaMobileVm ConvertirAVm(PrediccionBanda prediccion)
+    private static PrediccionBandaMobileVm ConvertirAVm(PrediccionBanda prediccion, string? idioma)
     {
         string colorNivel = ObtenerColorNivel(prediccion.Nivel);
         string mejorHora = $"{prediccion.MejorHoraInicio:hh\\:mm} - {prediccion.MejorHoraFin:hh\\:mm} UTC";
@@ -244,7 +246,7 @@ public partial class PanelPropagacionMobileViewModel : ViewModelBase
 
         return new PrediccionBandaMobileVm
         {
-            NombreBanda = prediccion.Banda.ObtenerNombre(),
+            NombreBanda = NombresRadio.Banda(prediccion.Banda.ToString(), idioma),
             Nivel = prediccion.Nivel.ToString(),
             ColorNivel = colorNivel,
             Descripcion = prediccion.Descripcion,
@@ -302,23 +304,23 @@ public partial class PanelPropagacionMobileViewModel : ViewModelBase
     /// <summary>
     /// Calcula el estado geomagnético descriptivo y su color.
     /// </summary>
-    private static (string Texto, string Color) CalcularEstadoGeomagnetico(IndicesSolares indices)
+    private static (string Texto, string Color) CalcularEstadoGeomagnetico(IndicesSolares indices, Remoto.TextosMovil textos)
     {
         if (indices.CondicionesPerturbadas)
         {
-            return ("Perturbado", "error");
+            return (textos["prop.geo.perturbado"], "error");
         }
 
         if (indices.FlujoSolarAlto)
         {
-            return ("Excelente", "info");
+            return (textos["prop.geo.excelente"], "info");
         }
 
         if (indices.FlujoSolarBajo)
         {
-            return ("Bajo", "serie-6");
+            return (textos["prop.geo.bajo"], "serie-6");
         }
 
-        return ("Estable", "correcto");
+        return (textos["prop.geo.estable"], "correcto");
     }
 }

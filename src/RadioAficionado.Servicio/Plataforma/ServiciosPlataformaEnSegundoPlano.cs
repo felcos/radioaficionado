@@ -181,20 +181,14 @@ public sealed class ServicioSesionLocal : IHostedService
             {
                 try
                 {
-                    string temporal = ruta + "." + Guid.NewGuid().ToString("N")[..6] + ".tmp";
-                    await File.WriteAllTextAsync(temporal, creada.Valor, cancellationToken).ConfigureAwait(false);
-                    File.Move(temporal, ruta, overwrite: true);
+                    // M8: se crea ya con 0600 (Linux) o con ACL solo del usuario (Windows), sin ventana de lectura por otros.
+                    RadioAficionado.Compartido.Seguridad.ArchivoSecreto.EscribirTexto(ruta, creada.Valor);
                     break;
                 }
                 catch (IOException) when (intento < 5)
                 {
                     await Task.Delay(100 * intento, cancellationToken).ConfigureAwait(false);
                 }
-            }
-
-            if (!OperatingSystem.IsWindows())
-            {
-                File.SetUnixFileMode(ruta, UnixFileMode.UserRead | UnixFileMode.UserWrite);
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)

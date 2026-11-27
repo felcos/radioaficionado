@@ -206,4 +206,40 @@ public class CatalogoDxccTests
         // Assert
         activas.Count.Should().BeLessThan(todas.Count);
     }
+
+    [Fact]
+    public void ObtenerTodas_NumerosDeEntidad_SonUnicos()
+    {
+        // Act
+        List<int> repetidos = CatalogoDxcc.ObtenerTodas()
+            .GroupBy(e => e.Numero)
+            .Where(g => g.Count() > 1)
+            .Select(g => g.Key)
+            .ToList();
+
+        // Assert
+        repetidos.Should().BeEmpty("cada entidad DXCC tiene un número único y EstadisticasDxcc cuenta por número");
+    }
+
+    [Theory]
+    [InlineData("Suiza", 287)]
+    [InlineData("Suecia", 284)]
+    [InlineData("Croacia", 497)]
+    [InlineData("Malta", 257)]
+    [InlineData("Kuwait", 348)]
+    [InlineData("Kirguistán", 135)]
+    [InlineData("Panamá", 88)]
+    [InlineData("Honduras", 80)]
+    [InlineData("Alemania", 230)]
+    [InlineData("Tonga", 160)]
+    [InlineData("Kenia", 430)]
+    [InlineData("Estados Unidos", 291)]
+    public void ObtenerTodas_NumerosOficialesArrl_Coinciden(string nombre, int numeroEsperado)
+    {
+        // Act
+        EntidadDxcc entidad = CatalogoDxcc.ObtenerTodas().Single(e => e.Nombre == nombre && !e.Eliminada);
+
+        // Assert
+        entidad.Numero.Should().Be(numeroEsperado);
+    }
 }

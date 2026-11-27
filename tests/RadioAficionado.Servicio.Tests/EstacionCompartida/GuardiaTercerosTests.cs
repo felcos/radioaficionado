@@ -516,6 +516,8 @@ public class GuardiaTercerosTests : IDisposable
         await _c.InvitadoConTurnoAsync();
 
         await _c.EnviarAsync(TipoComandoRig.CambiarPtt, "ana", ("valor", "true"));
+        // El inicio se anota cuando el coordinador concede el PTT de verdad (auditoria de codigo 2026-11-26, M-1), no al aceptar la orden.
+        _c.Guardia.AlConcederseElPtt(null, new ConcesionPtt(GuardiaTerceros.ClientePtt("ana")));
 
         EventoActividad e = _c.Registro.Eventos.Single(x => x.Tipo == TipoEventoEstacion.TransmisionInicio);
         e.FrecuenciaHz.Should().Be(7_048_000);

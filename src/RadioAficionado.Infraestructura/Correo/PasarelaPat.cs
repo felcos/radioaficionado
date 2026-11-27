@@ -78,6 +78,7 @@ public sealed class PasarelaPat : IPasarelaCorreo
     private readonly string _carpetaCuarentena;
     private readonly VerificadorEjecutable _verificador;
     private readonly ILogger<PasarelaPat>? _logger;
+    private readonly Func<string?> _huellaConfirmada;
 
     /// <summary>Crea la pasarela.</summary>
     /// <param name="rutaPasarela">Proveedor de la ruta del ejecutable (se lee en cada sesion).</param>
@@ -86,6 +87,7 @@ public sealed class PasarelaPat : IPasarelaCorreo
     /// <param name="carpetaSesiones">Carpeta raiz de las carpetas de sesion (se crea privada).</param>
     /// <param name="verificador">Verificador del ejecutable.</param>
     /// <param name="logger">Registro (opcional).</param>
+    /// <param name="huellaConfirmada">Proveedor de la huella SHA-256 que el usuario confirmo (nulo: ninguna confirmada, no se ejecuta nada).</param>
     /// <param name="carpetaCuarentena">Carpeta privada donde se guardan los mensajes recibidos que no se pueden leer (nulo: hermana <c>ilegibles</c> de la carpeta de sesiones; nunca dentro de ella, porque se limpia al arrancar).</param>
     public PasarelaPat(
         Func<string> rutaPasarela,
@@ -94,8 +96,10 @@ public sealed class PasarelaPat : IPasarelaCorreo
         string carpetaSesiones,
         VerificadorEjecutable verificador,
         ILogger<PasarelaPat>? logger = null,
-        string? carpetaCuarentena = null)
+        string? carpetaCuarentena = null,
+        Func<string?>? huellaConfirmada = null)
     {
+        _huellaConfirmada = huellaConfirmada ?? (() => null);
         _rutaPasarela = rutaPasarela ?? throw new ArgumentNullException(nameof(rutaPasarela));
         _ejecutor = ejecutor ?? throw new ArgumentNullException(nameof(ejecutor));
         _codec = codec ?? throw new ArgumentNullException(nameof(codec));
@@ -114,13 +118,34 @@ public sealed class PasarelaPat : IPasarelaCorreo
     /// <inheritdoc />
     public async Task<(string Causa, string Detalle)> ProbarAsync(CancellationToken ct)
     {
-        ResultadoVerificacionEjecutable resultado = await _verificador.VerificarAsync(_rutaPasarela(), huellaConfirmada: null, obtenerVersion: true, ct).ConfigureAwait(false);
-        return resultado.Estado switch
+        string ruta = _rutaPasarela();
+        // Nunca se ejecuta (ni siquiera 'version') un binario cuya huella no haya confirmado el usuario (M2).
+        ResultadoVerificacionEjecutable resultado = await _verificador.VerificarAsync(ruta, _huellaConfirmada(), obtenerVersion: false, ct).ConfigureAwait(false);
+        switch (resultado.Estado)
         {
-            EstadoEjecutable.NoExiste => (CausasCorreo.PasarelaAusente, "No se encuentra el ejecutable de la pasarela."),
-            EstadoEjecutable.NoEsperado => (CausasCorreo.PasarelaNoEsperada, "El fichero indicado no es el ejecutable esperado de la pasarela."),
-            _ => (ResultadoPasarela.SinFallo, resultado.Version ?? string.Empty)
-        };
+            case EstadoEjecutable.NoExiste:
+                return (CausasCorreo.PasarelaAusente, "No se encuentra el ejecutable de la pasarela.");
+            case EstadoEjecutable.NoEsperado:
+                return (CausasCorreo.PasarelaNoEsperada, "El fichero indicado no es el ejecutable esperado de la pasarela.");
+            case EstadoEjecutable.Confirmado:
+                return (ResultadoPasarela.SinFallo, await ObtenerVersionConfirmadaAsync(ruta, ct).ConfigureAwait(false));
+            default:
+                return (CausasCorreo.HuellaCambiada, "Huella SHA-256 sin confirmar o distinta de la confirmada: " + resultado.Huella);
+        }
+    }
+
+    private async Task<string> ObtenerVersionConfirmadaAsync(string ruta, CancellationToken ct)
+    {
+        try
+        {
+            ResultadoProceso r = await _ejecutor.EjecutarAsync(
+                new SolicitudProceso(ruta, ["version"], Path.GetDirectoryName(ruta) ?? ".", TimeSpan.FromSeconds(5)), null, null, ct).ConfigureAwait(false);
+            return r.Salida.FirstOrDefault(l => !string.IsNullOrWhiteSpace(l))?.Trim() ?? string.Empty;
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception or IOException)
+        {
+            return string.Empty;
+        }
     }
 
     /// <inheritdoc />
@@ -128,7 +153,7 @@ public sealed class PasarelaPat : IPasarelaCorreo
     {
         ArgumentNullException.ThrowIfNull(solicitud);
         string ruta = _rutaPasarela();
-        ResultadoVerificacionEjecutable verificacion = await _verificador.VerificarAsync(ruta, huellaConfirmada: null, obtenerVersion: false, ct).ConfigureAwait(false);
+        ResultadoVerificacionEjecutable verificacion = await _verificador.VerificarAsync(ruta, _huellaConfirmada(), obtenerVersion: false, ct).ConfigureAwait(false);
         if (verificacion.Estado == EstadoEjecutable.NoExiste)
         {
             return Fallo(CausasCorreo.PasarelaAusente, "No se encuentra la pasarela.");
@@ -137,6 +162,11 @@ public sealed class PasarelaPat : IPasarelaCorreo
         if (verificacion.Estado == EstadoEjecutable.NoEsperado)
         {
             return Fallo(CausasCorreo.PasarelaNoEsperada, "La ruta no es el ejecutable esperado.");
+        }
+
+        if (verificacion.Estado != EstadoEjecutable.Confirmado)
+        {
+            return Fallo(CausasCorreo.HuellaCambiada, "La huella del ejecutable no esta confirmada o ha cambiado; confirmala de nuevo.");
         }
 
         if (!string.IsNullOrWhiteSpace(solicitud.Destino) && !_destinoValido.IsMatch(solicitud.Destino))
@@ -157,9 +187,21 @@ public sealed class PasarelaPat : IPasarelaCorreo
                 Directory.CreateDirectory(Path.Combine(buzon, sub));
             }
 
+            string carpetaSalida = Path.GetFullPath(Path.Combine(buzon, "out")) + Path.DirectorySeparatorChar;
             foreach (MensajeCorreo mensaje in solicitud.Salida)
             {
-                File.WriteAllBytes(Path.Combine(buzon, "out", mensaje.Mid + ".b2f"), _codec.Escribir(mensaje));
+                if (!CodecMensajeB2f.EsMidValido(mensaje.Mid))
+                {
+                    return Fallo(CausasCorreo.ErrorPasarela, "Un mensaje de salida tiene un identificador no valido.");
+                }
+
+                string destino = Path.GetFullPath(Path.Combine(buzon, "out", mensaje.Mid + ".b2f"));
+                if (!destino.StartsWith(carpetaSalida, StringComparison.OrdinalIgnoreCase))
+                {
+                    return Fallo(CausasCorreo.ErrorPasarela, "Un mensaje de salida apunta fuera de la carpeta de sesion.");
+                }
+
+                File.WriteAllBytes(destino, _codec.Escribir(mensaje));
             }
 
             string rutaConfiguracion = Path.Combine(carpeta, "config.json");

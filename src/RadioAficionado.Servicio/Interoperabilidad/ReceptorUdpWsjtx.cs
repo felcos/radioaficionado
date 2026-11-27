@@ -139,16 +139,26 @@ public sealed class ReceptorUdpWsjtx : BackgroundService
         }
     }
 
+    /// <summary>Direccion en la que se escucha: toda la red solo si <c>EscucharEnRed</c>; si no, solo loopback (tambien en modo multicast, M12).</summary>
+    /// <param name="config">Configuracion UDP.</param>
+    /// <returns>Direccion de enlace.</returns>
+    public static IPAddress DireccionDeEscucha(ConfiguracionUdpWsjtx config)
+    {
+        ArgumentNullException.ThrowIfNull(config);
+        return config.EscucharEnRed ? IPAddress.Any : IPAddress.Loopback;
+    }
+
     private async Task EscucharAsync(ConfiguracionUdpWsjtx config, CancellationToken ct)
     {
-        IPAddress direccion = config.EscucharEnRed ? IPAddress.Any : IPAddress.Loopback;
+        IPAddress direccion = DireccionDeEscucha(config);
         using UdpClient udp = new(AddressFamily.InterNetwork);
 
         if (config.ReceptorMulticast)
         {
             udp.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
-            udp.Client.Bind(new IPEndPoint(IPAddress.Any, config.PuertoReceptor));
-            if (IPAddress.TryParse(config.GrupoMulticast, out IPAddress? grupo))
+            // M12: sin EscucharEnRed solo se escucha en loopback (y no se une al grupo multicast, que es trafico de red).
+            udp.Client.Bind(new IPEndPoint(direccion, config.PuertoReceptor));
+            if (config.EscucharEnRed && IPAddress.TryParse(config.GrupoMulticast, out IPAddress? grupo))
             {
                 udp.JoinMulticastGroup(grupo);
             }

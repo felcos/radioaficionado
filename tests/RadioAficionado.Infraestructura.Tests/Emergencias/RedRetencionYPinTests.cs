@@ -317,6 +317,54 @@ public sealed class RedRetencionYPinTests : IDisposable
     }
 
     [Fact]
+    public async Task Pin_MasDeDoceCaracteres_SeRechazaSinValidar()
+    {
+        // Arrange
+        GestorPinDispositivos gestor = Gestor();
+        await gestor.CrearAsync("Tablet");
+
+        // Act
+        ResultadoAccesoPin r = await gestor.ValidarAsync(new string('1', 5000), "10.0.0.5");
+
+        // Assert
+        r.Estado.Should().Be(EstadoAccesoPin.Invalido);
+    }
+
+    [Fact]
+    public async Task Pin_ConMuchosOrigenes_ElLimiteGlobalBloqueaIncluidoElPinBueno()
+    {
+        // Arrange
+        GestorPinDispositivos gestor = Gestor();
+        (_, string pin) = await gestor.CrearAsync("Tablet");
+        for (int i = 0; i < GestorPinDispositivos.IntentosGlobalesPorMinuto; i++)
+        {
+            await gestor.ValidarAsync("999999", "10.0.1." + i);
+        }
+
+        // Act
+        ResultadoAccesoPin r = await gestor.ValidarAsync(pin, "10.0.2.1");
+
+        // Assert
+        r.Estado.Should().Be(EstadoAccesoPin.Bloqueado);
+    }
+
+    [Fact]
+    public async Task Token_LigadoALaIp_NoValeDesdeOtraIp()
+    {
+        // Arrange
+        GestorPinDispositivos gestor = Gestor();
+        (DispositivoAutorizado d, _) = await gestor.CrearAsync("Tablet");
+        string token = await gestor.EmitirTokenAsync(d.Id, default, "192.168.1.50");
+
+        // Act
+        Guid? mismaIp = await gestor.ValidarTokenAsync(token, default, "192.168.1.50");
+        Guid? otraIp = await gestor.ValidarTokenAsync(token, default, "192.168.1.99");
+
+        // Assert
+        (mismaIp, otraIp).Should().Be((d.Id, (Guid?)null));
+    }
+
+    [Fact]
     public async Task Pin_CincoFallosSeguidos_BloqueanElOrigenYElBloqueoCaduca()
     {
         // Arrange

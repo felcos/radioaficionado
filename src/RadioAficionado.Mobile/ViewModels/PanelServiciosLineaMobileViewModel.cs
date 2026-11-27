@@ -3,6 +3,7 @@ using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using RadioAficionado.Compartido.Contratos;
+using RadioAficionado.Compartido.Idiomas;
 using RadioAficionado.Dominio.ObjetosDeValor;
 using RadioAficionado.Dominio.ServiciosLinea;
 using RadioAficionado.Mobile.Remoto;
@@ -311,7 +312,7 @@ public partial class PanelServiciosLineaMobileViewModel : ViewModelBase
         string actual = BandaFiltro;
         BandasFiltro.Clear();
         BandasFiltro.Add(string.Empty);
-        foreach (string banda in _spots.Select(s => BandaDe(s.FrecuenciaHz)).Where(b => b.Length > 0).Distinct().OrderBy(b => b, StringComparer.Ordinal))
+        foreach (string banda in _spots.Select(s => BandaDe(s.FrecuenciaHz, Textos.Idioma)).Where(b => b.Length > 0).Distinct().OrderBy(b => b, StringComparer.Ordinal))
         {
             BandasFiltro.Add(banda);
         }
@@ -324,13 +325,14 @@ public partial class PanelServiciosLineaMobileViewModel : ViewModelBase
 
     /// <summary>Nombre de la banda de una frecuencia (vacio si esta fuera de las bandas conocidas).</summary>
     /// <param name="hz">Frecuencia en Hz.</param>
+    /// <param name="idioma">Idioma del nombre (es por defecto).</param>
     /// <returns>Banda.</returns>
-    public static string BandaDe(long hz)
+    public static string BandaDe(long hz, string? idioma = null)
     {
         try
         {
             BandaRadio? banda = Frecuencia.DesdeHz(hz).ObtenerBanda();
-            return banda.HasValue ? banda.Value.ObtenerNombre() : string.Empty;
+            return banda.HasValue ? NombresRadio.Banda(banda.Value.ToString(), idioma) : string.Empty;
         }
         catch (ArgumentException)
         {
@@ -343,7 +345,7 @@ public partial class PanelServiciosLineaMobileViewModel : ViewModelBase
         Spots.Clear();
         foreach (SpotActivacion s in _spots)
         {
-            string banda = BandaDe(s.FrecuenciaHz);
+            string banda = BandaDe(s.FrecuenciaHz, Textos.Idioma);
             if (ProgramaFiltro.Length > 0 && !string.Equals(s.Programa.ToString(), ProgramaFiltro, StringComparison.OrdinalIgnoreCase))
             {
                 continue;

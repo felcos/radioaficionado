@@ -67,7 +67,7 @@ public partial class EstadoSincronizacionViewModel : ViewModelBase
     {
         Sincronizando = true;
         UltimoError = null;
-        TextoEstado = "Sincronizando...";
+        TextoEstado = TextosEscritorio.Instancia["Esc_Msg_Sincronizando"];
 
         try
         {
@@ -76,11 +76,11 @@ public partial class EstadoSincronizacionViewModel : ViewModelBase
             if (resultado.Errores.Count > 0)
             {
                 UltimoError = string.Join("; ", resultado.Errores);
-                TextoEstado = "Error";
+                TextoEstado = TextosEscritorio.Instancia["Esc_Msg_SyncError"];
             }
             else
             {
-                TextoEstado = "Sincronizado";
+                TextoEstado = TextosEscritorio.Instancia["Esc_Msg_Sincronizado"];
             }
 
             UltimaSincronizacion = resultado.FechaSincronizacion.ToLocalTime().ToString("dd/MM/yyyy HH:mm");
@@ -88,7 +88,7 @@ public partial class EstadoSincronizacionViewModel : ViewModelBase
         catch (Exception ex)
         {
             UltimoError = ex.Message;
-            TextoEstado = "Error";
+            TextoEstado = TextosEscritorio.Instancia["Esc_Msg_SyncError"];
         }
         finally
         {
@@ -124,18 +124,18 @@ public partial class EstadoSincronizacionViewModel : ViewModelBase
             {
                 if (estado.QsosPendientesSincronizar > 0)
                 {
-                    TextoEstado = $"Pendiente ({estado.QsosPendientesSincronizar} QSOs)";
+                    TextoEstado = TextosEscritorio.Instancia.Formatear("Esc_Msg_SyncPendiente", estado.QsosPendientesSincronizar);
                 }
                 else if (estado.UltimaSincronizacion.HasValue)
                 {
-                    TextoEstado = "Sincronizado";
+                    TextoEstado = TextosEscritorio.Instancia["Esc_Msg_Sincronizado"];
                 }
             }
         }
         catch (Exception ex)
         {
             UltimoError = ex.Message;
-            TextoEstado = "Error";
+            TextoEstado = TextosEscritorio.Instancia["Esc_Msg_SyncError"];
         }
     }
 }

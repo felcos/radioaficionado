@@ -430,6 +430,59 @@ public sealed class ComparticionSdrTests : IDisposable
     }
 
     [Fact]
+    public void Unirse_DosVecesConLaMismaConexion_DejaUnaSolaSesion()
+    {
+        // Arrange
+        (ServicioComparticionSdr servicio, ProveedorInvitacionesSdrMinimo proveedor, _, _) = NuevoEscenario();
+        string token = proveedor.Crear("a", TimeSpan.FromHours(1), LimitesBanda40()).Token;
+
+        // Act
+        servicio.Unirse(token, "c1");
+        servicio.Unirse(token, "c1");
+
+        // Assert
+        servicio.Sesiones.Should().HaveCount(1);
+    }
+
+    [Fact]
+    public void Unirse_TopeDeUnaInvitacion_NoSeAgotaConSesionesDeOtraInvitacion()
+    {
+        // Arrange
+        (ServicioComparticionSdr servicio, ProveedorInvitacionesSdrMinimo proveedor, _, _) = NuevoEscenario(maximoOyentes: 5);
+        string ajena = proveedor.Crear("ajena", TimeSpan.FromHours(1), LimitesBanda40(oyentes: 5)).Token;
+        string propia = proveedor.Crear("propia", TimeSpan.FromHours(1), LimitesBanda40(oyentes: 2)).Token;
+        servicio.Unirse(ajena, "a1");
+        servicio.Unirse(ajena, "a2");
+
+        // Act
+        ResultadoComparticionSdr r = servicio.Unirse(propia, "p1").Resultado;
+
+        // Assert
+        r.Correcto.Should().BeTrue();
+    }
+
+    [Fact]
+    public void Unirse_MuchasVecesConLaMismaConexion_SeLimitaElRitmo()
+    {
+        // Arrange
+        (ServicioComparticionSdr servicio, ProveedorInvitacionesSdrMinimo proveedor, _, _) = NuevoEscenario();
+        string token = proveedor.Crear("a", TimeSpan.FromHours(1), LimitesBanda40()).Token;
+        int rechazos = 0;
+
+        // Act
+        for (int i = 0; i < 30; i++)
+        {
+            if (servicio.Unirse(token, "c1").Resultado.Codigo == 429)
+            {
+                rechazos++;
+            }
+        }
+
+        // Assert
+        rechazos.Should().BeGreaterThan(0);
+    }
+
+    [Fact]
     public void Expulsar_DesconectaAlInvitadoYLiberaElLugar()
     {
         // Arrange

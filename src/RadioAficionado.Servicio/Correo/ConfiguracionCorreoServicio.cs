@@ -517,7 +517,8 @@ public static class ConfiguracionCorreoServicioExtensiones
             sp.GetRequiredService<ICodecMensajeB2f>(),
             carpetaSesiones,
             sp.GetRequiredService<VerificadorEjecutable>(),
-            sp.GetService<ILogger<PasarelaPat>>()));
+            sp.GetService<ILogger<PasarelaPat>>(),
+            huellaConfirmada: () => sp.GetRequiredService<RepositorioConfiguracionCorreo>().Actual.HuellaConfirmada));
         servicios.AddSingleton<IProveedorPasarela, ProveedorPasarelaServicio>();
         servicios.AddSingleton<IVerificadorPasarela, VerificadorPasarelaServicio>();
         servicios.AddSingleton<IControlTransporteRadio, ControlTransporteRadioServicio>();

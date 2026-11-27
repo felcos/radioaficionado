@@ -52,7 +52,9 @@ public sealed class InteroperabilidadDominioTests
         EntidadDxcc eliminada = new(1, "Vieja", "UA", "EU", 16, 29, 0, 0, true);
 
         // Assert
-        suiza.Numero.Should().Be(suecia.Numero, "el catalogo interno repite este numero");
+        // Antes de 2026-11-27 el catalogo repetia el 284 (Suiza y Suecia) y este test lo daba por bueno; ahora los numeros son los oficiales y unicos,
+        // y la clave sigue distinguiendo entidades (y marcando las eliminadas) aunque algun dia dos compartieran numero.
+        suiza.Numero.Should().NotBe(suecia.Numero, "el catalogo ya no repite numeros de entidad");
         suiza.Clave().Should().NotBe(suecia.Clave());
         eliminada.Clave().Should().Be("UA*");
     }
