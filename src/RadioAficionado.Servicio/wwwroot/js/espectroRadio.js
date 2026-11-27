@@ -151,16 +151,18 @@ const EspectroRadio = (function () {
             const hamBadge = e.ham
                 ? '<span class="espectro-badge espectro-badge-ham">HAM</span>'
                 : '<span class="espectro-badge espectro-badge-no">NO</span>';
-            const catBadge = '<span class="espectro-badge-cat" style="color:' + color.texto + '">' + e.cat + '</span>';
+            const catBadge = '<span class="espectro-badge-cat" data-ctexto>' + e.cat + '</span>';
 
             tr.innerHTML =
                 '<td class="espectro-freq">' + frecTexto + '</td>' +
-                '<td><strong style="color:' + color.texto + '">' + e.banda + '</strong></td>' +
+                '<td><strong data-ctexto>' + e.banda + '</strong></td>' +
                 '<td class="espectro-onda">' + e.onda + '</td>' +
                 '<td class="espectro-uso">' + e.uso + '</td>' +
                 '<td class="espectro-ham-col">' + hamBadge + '</td>' +
                 '<td class="espectro-restriccion">' + e.restriccion + ' ' + catBadge + '</td>';
 
+            // El color se asigna por CSSOM (permitido por la CSP); un atributo style en el HTML no.
+            tr.querySelectorAll('[data-ctexto]').forEach(function (nodo) { nodo.style.color = color.texto; });
             tbody.appendChild(tr);
         }
 

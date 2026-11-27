@@ -28,6 +28,11 @@ public sealed record SolicitudCredencialDto(string? Nombre, IReadOnlyCollection<
 /// <param name="Carpeta">Carpeta elegida (unidad externa, carpeta sincronizada...).</param>
 public sealed record SolicitudCarpetaDatosDto(string? Carpeta);
 
+/// <summary>Cuerpo de la peticion de activar o desactivar el modo portable.</summary>
+/// <param name="Activar">True para activar (crea <c>portable.flag</c> junto al ejecutable); false para desactivar.</param>
+/// <param name="CopiarDatos">Al activar, copiar (no mover) los datos actuales a <c>datos/</c>. Puede incluir claves: usar con unidades de confianza.</param>
+public sealed record SolicitudModoPortableDto(bool Activar, bool CopiarDatos);
+
 /// <summary>
 /// Interfaz local de la plataforma (PRP plataforma-accesibilidad): paquetes de configuracion, copias de seguridad con restaurar, registro de cambios,
 /// diagnostico y salud, credenciales locales y ajustes. Los errores usan el contrato del PRP: 400 parametros invalidos, 401 no autorizado, 403 permiso
@@ -339,10 +344,75 @@ public sealed class PlataformaApiController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>Estado del modo portable: marca, si esta en uso, carpeta y aviso (datos junto al ejecutable).</summary>
+    /// <returns>Estado.</returns>
+    [HttpGet("carpeta-datos/portable")]
+    public IActionResult ObtenerModoPortable() => Ok(EstadoModoPortable());
+
+    /// <summary>Activa o desactiva el modo portable (marca <c>portable.flag</c> junto al ejecutable). Surte efecto al reiniciar el Servicio.</summary>
+    /// <param name="solicitud">Activar o desactivar y si se copian los datos actuales.</param>
+    /// <param name="ct">Cancelacion.</param>
+    /// <returns>Estado resultante.</returns>
+    [HttpPut("carpeta-datos/portable")]
+    public async Task<IActionResult> CambiarModoPortable([FromBody] SolicitudModoPortableDto? solicitud, CancellationToken ct)
+    {
+        if (solicitud is null)
+        {
+            return BadRequest(new { error = "solicitud", campo = "solicitud" });
+        }
+
+        string exe = AppContext.BaseDirectory;
+        int copiados = 0;
+        if (solicitud.Activar)
+        {
+            try
+            {
+                copiados = ModoPortable.Activar(exe, CarpetaDatosActual(), solicitud.CopiarDatos);
+            }
+            catch (InvalidOperationException)
+            {
+                return BadRequest(new { error = ModoPortable.AvisoSinEscritura });
+            }
+        }
+        else
+        {
+            ModoPortable.Desactivar(exe);
+        }
+
+        await _auditoria.RegistrarAsync("modo-portable", solicitud.Activar ? "Modo portable activado (efecto al reiniciar)" : "Modo portable desactivado (efecto al reiniciar)", "interfaz", ct).ConfigureAwait(false);
+        return Ok(EstadoModoPortable(copiados));
+    }
+
+    private object EstadoModoPortable(int ficherosCopiados = 0)
+    {
+        string exe = AppContext.BaseDirectory;
+        string datosPortables = Path.GetFullPath(Path.Combine(exe, "datos"));
+        DecisionCarpetaDatos decision = ModoPortable.Decidir([], null, exe, CarpetaPredeterminada());
+        bool enUso = _configuracion[ModoPortable.ClaveCarpetaDatos] is { Length: > 0 } actual
+            && string.Equals(Path.GetFullPath(actual), datosPortables, StringComparison.OrdinalIgnoreCase);
+        return new
+        {
+            activo = ModoPortable.HayMarca(exe),
+            enUso,
+            carpetaEjecutable = exe,
+            carpetaDatos = datosPortables,
+            aviso = ModoPortable.HayMarca(exe) ? decision.Aviso : null,
+            ficherosCopiados,
+            efectoAlReiniciar = true
+        };
+    }
+
+    /// <summary>Carpeta predeterminada real de la plataforma (donde vive el puntero), aunque los datos esten redirigidos.</summary>
     private string CarpetaPredeterminada() =>
-        _configuracion["ControlRig:CarpetaDatos"] is { Length: > 0 } c
-            ? c
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RadioAficionado");
+        _configuracion[ModoPortable.ClaveCarpetaPredeterminada] is { Length: > 0 } real
+            ? real
+            : _configuracion[ModoPortable.ClaveCarpetaDatos] is { Length: > 0 } c
+                ? c
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RadioAficionado");
+
+    /// <summary>Carpeta de datos en uso ahora mismo.</summary>
+    private string CarpetaDatosActual() =>
+        _configuracion[ModoPortable.ClaveCarpetaDatos] is { Length: > 0 } c ? c : CarpetaPredeterminada();
 
     private async Task<byte[]?> LeerCuerpoAsync(CancellationToken ct)
     {

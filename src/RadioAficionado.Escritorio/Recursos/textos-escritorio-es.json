@@ -276,5 +276,8 @@
   "Esc_Msg_LogExportarError": "Error al exportar: {0}",
   "Esc_Msg_LogSinVentanaAbrir": "No se pudo obtener la ventana para el diálogo de apertura.",
   "Esc_Msg_LogImportarError": "Error al importar: {0}",
-  "Esc_Msg_LogImportados": "Importados {0} QSOs. Descartados: {1}."
+  "Esc_Msg_LogImportados": "Importados {0} QSOs. Descartados: {1}.",
+  "Esc_RefrescoPaneles": "Refresco de paneles (s):",
+  "Esc_Acc_RefrescoPaneles": "Segundos entre refrescos automáticos de los paneles",
+  "Esc_RefrescoPanelesAyuda": "Cada cuántos segundos se actualizan solos los paneles del Servicio (emergencias, correo, estación compartida, servicios en línea). 0 lo desactiva; entre 5 y 3600. Emergencias y correo también se actualizan al instante cuando el Servicio avisa."
 }

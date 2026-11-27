@@ -130,13 +130,13 @@
             // Marcador especial para la ubicación del operador.
             const iconoOperador = L.divIcon({
                 className: 'marcador-operador',
-                html: '<div style="background:var(--tema-aviso);width:12px;height:12px;border-radius:50%;border:2px solid var(--tema-fondo-elevado);box-shadow:0 0 6px color-mix(in srgb, var(--tema-aviso) 70%, transparent);"></div>',
+                html: '<div class="ra-marcador-mi-estacion"></div>',
                 iconSize: [12, 12],
                 iconAnchor: [6, 6]
             });
 
             L.marker(UBICACION_OPERADOR_DEFECTO, { icon: iconoOperador })
-                .bindPopup('<strong style="color:var(--tema-aviso);">' + RA.i18n.t('js.mapa.miEstacion') + '</strong>')
+                .bindPopup('<strong class="ra-texto-aviso">' + RA.i18n.t('js.mapa.miEstacion') + '</strong>')
                 .addTo(mapa);
 
             elementoInfo.textContent = RA.i18n.plural('js.mapa.contactosMostrados', contactos.length);

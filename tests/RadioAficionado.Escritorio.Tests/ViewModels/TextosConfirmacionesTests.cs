@@ -10,7 +10,7 @@ namespace RadioAficionado.Escritorio.Tests.ViewModels;
 /// <summary>
 /// Tests de los textos localizados (es/en) de Escritorio: paridad de claves, formato y cobertura de lo que usan las vistas.
 /// </summary>
-[Collection("TextosConfirmaciones")]
+[Collection("IdiomaEscritorio")]
 public sealed class TextosConfirmacionesTests : IDisposable
 {
     public TextosConfirmacionesTests()

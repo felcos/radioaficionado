@@ -243,7 +243,13 @@
                                 {
                                     MiembroEstacion m = f.Miembro;
                                     <tr>
-                                        <td>@m.Indicativo</td>
+                                        <td>
+                                            @m.Indicativo
+                                            @if (f.SinVerificar)
+                                            {
+                                                <span class="est-pastilla est-estado-aviso" title="@L["Est_Miembros_SinVerificarAyuda"]">@L["Est_Miembros_SinVerificar"]</span>
+                                            }
+                                        </td>
                                         <td>@TextosEstacion.Rol(L, m.Rol)</td>
                                         <td>
                                             <span class="est-pastilla @ClaseEstado(m.Estado)">@TextosEstacion.Estado(L, m.Estado)</span>

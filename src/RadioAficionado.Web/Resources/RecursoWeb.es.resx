@@ -631,6 +631,7 @@
   <data name="Ya existe un usuario con ese correo electrónico." xml:space="preserve"><value>Ya existe un usuario con ese correo electrónico.</value></data>
   <data name="Se han creado demasiadas cuentas desde esta conexion. Prueba de nuevo mas tarde." xml:space="preserve"><value>Se han creado demasiadas cuentas desde esta conexion. Prueba de nuevo mas tarde.</value></data>
   <data name="Ya existe un usuario con ese indicativo." xml:space="preserve"><value>Ya existe un usuario con ese indicativo.</value></data>
+  <data name="No se pudo crear la cuenta con esos datos. Si ya tienes una cuenta, inicia sesion o restablece la contrasena." xml:space="preserve"><value>No se pudo crear la cuenta con esos datos. Si ya tienes una cuenta, inicia sesion o restablece la contrasena.</value></data>
   <data name="ControlRemoto_Index_SeguimientoTitulo" xml:space="preserve"><value>Seguimiento de satélites</value></data>
   <data name="ControlRemoto_Index_SeguimientoParar" xml:space="preserve"><value>Parada de emergencia</value></data>
   <data name="ControlRemoto_Index_SeguimientoAyuda" xml:space="preserve"><value>Solo puedes ver el estado y detener el seguimiento. Para iniciarlo, pausarlo o mover el rotor hay que estar en el equipo de casa.</value></data>
@@ -748,6 +749,8 @@
   <data name="Est_Miembros_SinLicencia" xml:space="preserve"><value>Sin licencia</value></data>
   <data name="Est_Miembros_ConfirmarLicencia" xml:space="preserve"><value>Confirmar que la he comprobado</value></data>
   <data name="Est_Miembros_LicenciaComprobada" xml:space="preserve"><value>Comprobada</value></data>
+  <data name="Est_Miembros_SinVerificar" xml:space="preserve"><value>Sin verificar</value></data>
+  <data name="Est_Miembros_SinVerificarAyuda" xml:space="preserve"><value>El indicativo de esta cuenta es solo lo que declaro la persona: no se ha comprobado que le pertenezca.</value></data>
   <data name="Est_Miembros_Aprobar" xml:space="preserve"><value>Aprobar</value></data>
   <data name="Est_Miembros_Suspender" xml:space="preserve"><value>Suspender</value></data>
   <data name="Est_Miembros_Reanudar" xml:space="preserve"><value>Reanudar</value></data>

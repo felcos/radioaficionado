@@ -12,6 +12,7 @@
 | 3 | Línea base EF del contexto principal (`20261124195536_LineaBaseContextoRadioAficionado`, por `postgres-baseline-ef-registrar.sql`): crea `campos_adif_qsos`, `entregas_qso` y `registros_confirmacion` (vacías) y anota la migración sin recrear `qsos` ni `activaciones` | Principal | **APLICADO** 2026-11-26 |
 | 4 | Fechas a `timestamptz` (`20261124195815_FechasATimestamptz`, 8 columnas de `qsos` y `activaciones`) | Principal | **APLICADO** 2026-11-26 |
 | 5 | Columna `usuarios.preferencias_ui` (`jsonb`, CHECK de 4 KB) | Identidad | **APLICADO** 2026-11-26 |
+| 6 | Buzon de emergencias del movil: `mensajes_emergencia_movil` (`20261127154005_AgregarBuzonEmergenciasMovil`, ADR-043) | Identidad | **PREPARADO, NO APLICADO** (runbook `docs/migraciones/postgres-buzon-emergencias-movil.md`) |
 
 - Copia previa: `~/backups/radioaficionado_db_20261126_1841.dump` (servidor `rivendel`, usuario `ubuntu`). Estado de los datos al aplicar: 0 QSO, 0 activaciones, 1 usuario (las conversiones no tuvieron datos que preservar).
 - Se corrigió `docs/migraciones/postgres-baseline-ef-registrar.sql` (un `IF` anidado fallaba al consultar el historial inexistente).
@@ -401,3 +402,23 @@ El PRP preveia la tabla `ReferenciasPremioQso` (sin `ToTable`, ADR-008) y un con
 | `servicios-en-linea.json` | ajustes por fuente, cadena, caducidades, topes, silencio, limite por hora | Sin secretos (las credenciales van al almacen cifrado: `ServicioExterno.Qrz`, `HamQth`, `Webhook`) |
 
 `dispositivos_movil` (token push) pertenece al PRP movil y no se modifica. Fechas de la cache en ISO "O" (coherente con el resto).
+
+### mensajes_emergencia_movil (ADR-043) — PREPARADA, NO APLICADA en producción
+
+Buzón en tránsito de los mensajes de emergencia que el móvil deja en la Web hasta que la estación de casa del propietario los confirma por el túnel. No es almacén: retención de 14 días (pendientes, pasan a `Descartado`/`caducado`) y 30 (finales, se eliminan). Contenido sin cifrar en reposo (deuda). Hasta aplicar la migración los endpoints dan 503. Solo Postgres, contexto de identidad.
+
+| Columna | Tipo | Notas |
+|---|---|---|
+| `usuario_id` | text NOT NULL, FK a `usuarios("Id")` `ON DELETE CASCADE` | Parte 1 de la clave primaria `pk_mensajes_emergencia_movil` |
+| `id` | uuid NOT NULL | Parte 2 de la clave; lo genera el teléfono (idempotencia por persona) |
+| `formulario` | text NOT NULL | 1 a 32 caracteres (**CHECK** `ck_mensajes_emergencia_movil_formulario`) |
+| `campos_json` | text NOT NULL | JSON saneado, **CHECK** `octet_length <= 16384` |
+| `estado` | integer NOT NULL | 0 Recibido, 1 Entregado, 2 Descartado (**CHECK** `estado IN (0, 1, 2)`) |
+| `creado_en_cliente` | timestamptz NOT NULL | Fecha declarada por el teléfono, acotada a -30 días/+5 min |
+| `recibido_en` | timestamptz NOT NULL DEFAULT NOW() | |
+| `actualizado_en` | timestamptz NOT NULL DEFAULT NOW() | |
+| `entregado_en` | timestamptz | Acuse de la estación |
+| `motivo_descarte` | text | Código estable (sin contenido) |
+| `intentos` | integer NOT NULL DEFAULT 0 | Envíos por el túnel |
+
+Índice `ix_mensajes_emergencia_movil_usuario_estado (usuario_id, estado, recibido_en)`.

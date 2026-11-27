@@ -81,9 +81,9 @@ public sealed class QsoApiAutorizacionTests
 
     [Theory]
     [InlineData("u-1", "EA1DUENO")]
-    [InlineData("ea1dueno", "otro")]
+    [InlineData("U-1", "otro")]
     [InlineData("u-1", "x")]
-    public async Task Politica_PropietarioPorNombreOId_Autoriza(string id, string nombre)
+    public async Task Politica_PropietarioPorId_Autoriza(string id, string nombre)
     {
         // Arrange
         IAuthorizationService autorizacion = CrearServicioDeAutorizacion("EA1DUENO,u-1");
@@ -93,6 +93,21 @@ public sealed class QsoApiAutorizacionTests
 
         // Assert
         resultado.Succeeded.Should().BeTrue();
+    }
+
+    [Theory]
+    [InlineData("EA1DUENO")]
+    [InlineData("ea1dueno")]
+    public async Task Politica_UsuarioConElNombreDelPropietarioPeroOtroId_NoAutoriza(string nombre)
+    {
+        // Arrange: el nombre de usuario es editable y se registra sin verificar, asi que no puede dar acceso (H1).
+        IAuthorizationService autorizacion = CrearServicioDeAutorizacion("u-1");
+
+        // Act
+        AuthorizationResult resultado = await autorizacion.AuthorizeAsync(Usuario("u-99", nombre), null, PoliticasWeb.PropietarioDelSitio);
+
+        // Assert
+        resultado.Succeeded.Should().BeFalse();
     }
 
     [Theory]

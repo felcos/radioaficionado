@@ -82,6 +82,9 @@ public sealed partial class PanelServiciosLineaViewModel : PanelServicioBase
     {
     }
 
+    /// <inheritdoc />
+    protected override Func<CancellationToken, Task>? AccionRefresco => CargarAsync;
+
     /// <summary>Estado de las fuentes.</summary>
     public ObservableCollection<FuenteLineaVm> Fuentes { get; } = new();
 

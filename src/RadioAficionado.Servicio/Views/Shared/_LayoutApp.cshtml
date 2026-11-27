@@ -39,7 +39,7 @@
 
     if (aparienciaGeneral.TamanoTexto is > 100 and <= 200)
     {
-        atributosExtra += " style=\"font-size:" + aparienciaGeneral.TamanoTexto + "%\"";
+        atributosExtra += " data-tamano-texto=\"" + aparienciaGeneral.TamanoTexto + "\"";
     }
     // Accesibilidad (PRP plataforma-accesibilidad): el perfil de bajo consumo se escribe en la etiqueta raiz (sin parpadeo).
     if (PrefsAcc.Obtener().BajoConsumo)
@@ -294,7 +294,7 @@
             <div class="sidebar-busqueda">
                 <input type="text" id="busqueda-global" class="form-control form-control-sm bg-dark text-light"
                        placeholder="@L["Logbook_BuscarIndicativo"]" autocomplete="off" />
-                <div class="busqueda-resultados" id="busqueda-resultados" style="display:none;"></div>
+                <div class="busqueda-resultados" id="busqueda-resultados" hidden></div>
             </div>
 
             <!-- Selector de idioma -->

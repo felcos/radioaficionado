@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using RadioAficionado.Aplicacion.Estaciones;
 using RadioAficionado.Dominio.Estaciones;
+using RadioAficionado.Web.Autenticacion;
 using RadioAficionado.Web.Data;
 
 namespace RadioAficionado.Web.Servicios;
@@ -221,7 +222,10 @@ public sealed class ProveedorDatosUsuarioEstacion : IProveedorDatosUsuarioEstaci
     {
         return await _contexto.Users.AsNoTracking()
             .Where(x => x.Id == usuarioId)
-            .Select(x => new DatosUsuarioEstacion(x.Indicativo, x.RegionItu))
+            .Select(x => new DatosUsuarioEstacion(
+                x.Indicativo,
+                x.RegionItu,
+                _contexto.UserClaims.Any(c => c.UserId == x.Id && c.ClaimType == ClaimsCuenta.IndicativoVerificado && c.ClaimValue == ClaimsCuenta.ValorSi)))
             .FirstOrDefaultAsync(ct).ConfigureAwait(false);
     }
 }

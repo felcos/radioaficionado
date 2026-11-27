@@ -296,7 +296,7 @@ const Dxcc = (function () {
             marcador.bindPopup(
                 '<strong>' + nombreEntidad + '</strong><br>' +
                 RA.i18n.t('js.dxcc.prefijo') + ': ' + prefijo + '<br>' +
-                RA.i18n.t('js.dxcc.estado') + ': <span style="color:' + color + ';">' + textoEstado + '</span>'
+                RA.i18n.t('js.dxcc.estado') + ': <span class="dxcc-popup-estado ' + (esConfirmado ? 'dxcc-popup-confirmado' : 'dxcc-popup-trabajado') + '">' + textoEstado + '</span>'
             );
 
             marcador.addTo(mapaInstance);

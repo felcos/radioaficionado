@@ -4,7 +4,7 @@ using RadioAficionado.Escritorio.Rig;
 namespace RadioAficionado.Escritorio.Tests.Rig;
 
 /// <summary>Pruebas de <see cref="LocalizadorServicioLocal"/> con comprobador y lanzador simulados.</summary>
-[Collection("TextosRig")]
+[Collection("IdiomaEscritorio")]
 public sealed class LocalizadorServicioLocalTests
 {
     private sealed class ComprobadorFalso : IComprobadorSaludServicio

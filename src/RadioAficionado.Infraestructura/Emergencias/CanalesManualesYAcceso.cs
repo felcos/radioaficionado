@@ -217,12 +217,19 @@ public sealed class GestorPinDispositivos
     private readonly Dictionary<string, (int Fallos, DateTimeOffset? Hasta)> _intentos = new(StringComparer.Ordinal);
     private readonly Dictionary<string, (Guid Dispositivo, DateTimeOffset Caduca, string Origen)> _tokens = new(StringComparer.Ordinal);
     private readonly Queue<DateTimeOffset> _intentosGlobales = new();
+    private readonly Dictionary<string, Queue<DateTimeOffset>> _intentosPorOrigen = new(StringComparer.Ordinal);
 
     /// <summary>Longitud maxima de un PIN aceptado antes de calcular ninguna huella.</summary>
     public const int LongitudMaximaPin = 12;
 
     /// <summary>Intentos de PIN (de cualquier origen) permitidos por minuto en total.</summary>
     public const int IntentosGlobalesPorMinuto = 20;
+
+    /// <summary>
+    /// Intentos de PIN permitidos por minuto desde un mismo origen (M8, auditoria 2026-11-27). Se aplica ANTES del limite global y los intentos
+    /// rechazados por el no consumen cuota global: un solo atacante no puede agotar la cuota de todos los dispositivos legitimos.
+    /// </summary>
+    public const int IntentosPorOrigenPorMinuto = 6;
 
     private const int MaximoOrigenesRecordados = 1000;
     private const int MaximoTokens = 500;
@@ -300,6 +307,11 @@ public sealed class GestorPinDispositivos
         string candidato = pin ?? string.Empty;
         lock (_cerrojo)
         {
+            if (!AdmitirOrigenLocked(clave, ahora, out int esperaOrigen))
+            {
+                return new ResultadoAccesoPin(EstadoAccesoPin.Bloqueado, null, esperaOrigen);
+            }
+
             // Limite GLOBAL de CPU de derivacion (M11): con muchas IP no se puede saturar el semaforo.
             while (_intentosGlobales.Count > 0 && ahora - _intentosGlobales.Peek() >= TimeSpan.FromMinutes(1))
             {
@@ -356,6 +368,46 @@ public sealed class GestorPinDispositivos
 
             return RegistrarFalloLocked(clave, ahora);
         }
+    }
+
+    /// <summary>Limite por origen (ventana de 1 minuto). Se llama bajo <c>_cerrojo</c>.</summary>
+    private bool AdmitirOrigenLocked(string clave, DateTimeOffset ahora, out int espera)
+    {
+        espera = 0;
+        if (_intentosPorOrigen.Count >= MaximoOrigenesRecordados && !_intentosPorOrigen.ContainsKey(clave))
+        {
+            foreach (string vieja in _intentosPorOrigen.Where(kv => kv.Value.Count == 0 || ahora - kv.Value.Peek() >= TimeSpan.FromMinutes(1)).Select(kv => kv.Key).ToList())
+            {
+                _intentosPorOrigen.Remove(vieja);
+            }
+
+            if (_intentosPorOrigen.Count >= MaximoOrigenesRecordados)
+            {
+                // Tabla llena de origenes activos: se rechaza el nuevo sin crecer (el limite global sigue protegiendo la CPU).
+                espera = 60;
+                return false;
+            }
+        }
+
+        if (!_intentosPorOrigen.TryGetValue(clave, out Queue<DateTimeOffset>? cola))
+        {
+            cola = new Queue<DateTimeOffset>();
+            _intentosPorOrigen[clave] = cola;
+        }
+
+        while (cola.Count > 0 && ahora - cola.Peek() >= TimeSpan.FromMinutes(1))
+        {
+            cola.Dequeue();
+        }
+
+        if (cola.Count >= IntentosPorOrigenPorMinuto)
+        {
+            espera = (int)Math.Max(1, 60 - (ahora - cola.Peek()).TotalSeconds);
+            return false;
+        }
+
+        cola.Enqueue(ahora);
+        return true;
     }
 
     /// <summary>Registra un fallo de PIN para un origen. Se llama bajo <c>_cerrojo</c>.</summary>

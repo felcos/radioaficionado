@@ -6,6 +6,7 @@ using RadioAficionado.Dominio.Entidades;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Dominio.ObjetosDeValor;
 using RadioAficionado.Web.Controllers;
+using RadioAficionado.Web.Servicios.Demo;
 using RadioAficionado.Web.ViewModels;
 
 namespace RadioAficionado.Web.Tests.Controllers;
@@ -17,13 +18,23 @@ public class LogbookControllerTests
 {
     private readonly Mock<IRepositorioQso> _mockRepositorio;
     private readonly Mock<ILogger<LogbookController>> _mockLogger;
+    private readonly Mock<IServicioDatosWeb> _servicioDatos;
     private readonly LogbookController _controlador;
+    private List<Qso> _qsosDelUsuario = new();
 
     public LogbookControllerTests()
     {
         _mockRepositorio = new Mock<IRepositorioQso>();
         _mockLogger = new Mock<ILogger<LogbookController>>();
-        _controlador = new LogbookController(_mockRepositorio.Object, _mockLogger.Object);
+        // Desde la auditoria 2026-11-27 (H3) el controlador solo lee a traves del servicio de datos (nunca el repositorio completo).
+        _servicioDatos = new Mock<IServicioDatosWeb>();
+        _servicioDatos
+            .Setup(d => d.ObtenerQsosAsync(It.IsAny<System.Security.Claims.ClaimsPrincipal>(), false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(() => new ResultadoDatosWeb(OrigenDatosWeb.Propios, _qsosDelUsuario, "EA4ABC"));
+        _controlador = new LogbookController(_mockRepositorio.Object, _mockLogger.Object, _servicioDatos.Object)
+        {
+            ControllerContext = new ControllerContext { HttpContext = new Microsoft.AspNetCore.Http.DefaultHttpContext() }
+        };
     }
 
     [Fact]
@@ -33,9 +44,7 @@ public class LogbookControllerTests
         List<Qso> qsos = CrearListaDeQsos(3);
         ResultadoPaginado<Qso> resultadoPaginado = new(qsos, 3);
 
-        _mockRepositorio
-            .Setup(r => r.ObtenerPaginadoAsync(1, 25, null, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(resultadoPaginado);
+        _qsosDelUsuario = resultadoPaginado.Elementos.ToList();
 
         // Act
         IActionResult resultado = await _controlador.Index(ct: CancellationToken.None);
@@ -55,13 +64,7 @@ public class LogbookControllerTests
         List<Qso> qsosFiltrados = new() { CrearQso("EA4ABC", "W1AW") };
         ResultadoPaginado<Qso> resultadoPaginado = new(qsosFiltrados, 1);
 
-        _mockRepositorio
-            .Setup(r => r.ObtenerPaginadoAsync(
-                1,
-                25,
-                It.Is<FiltroQso>(f => f != null && f.Indicativo == "W1AW"),
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync(resultadoPaginado);
+        _qsosDelUsuario = resultadoPaginado.Elementos.ToList();
 
         // Act
         IActionResult resultado = await _controlador.Index(indicativo: "W1AW", ct: CancellationToken.None);
@@ -79,13 +82,7 @@ public class LogbookControllerTests
         // Arrange
         ResultadoPaginado<Qso> resultadoPaginado = new(new List<Qso>(), 0);
 
-        _mockRepositorio
-            .Setup(r => r.ObtenerPaginadoAsync(
-                1,
-                25,
-                It.Is<FiltroQso>(f => f != null && f.Banda == BandaRadio.Banda20m),
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync(resultadoPaginado);
+        _qsosDelUsuario = resultadoPaginado.Elementos.ToList();
 
         // Act
         IActionResult resultado = await _controlador.Index(banda: BandaRadio.Banda20m, ct: CancellationToken.None);
@@ -102,13 +99,7 @@ public class LogbookControllerTests
         // Arrange
         ResultadoPaginado<Qso> resultadoPaginado = new(new List<Qso>(), 0);
 
-        _mockRepositorio
-            .Setup(r => r.ObtenerPaginadoAsync(
-                1,
-                25,
-                It.Is<FiltroQso>(f => f != null && f.Modo == ModoOperacion.FT8),
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync(resultadoPaginado);
+        _qsosDelUsuario = resultadoPaginado.Elementos.ToList();
 
         // Act
         IActionResult resultado = await _controlador.Index(modo: ModoOperacion.FT8, ct: CancellationToken.None);
@@ -125,9 +116,7 @@ public class LogbookControllerTests
         // Arrange
         ResultadoPaginado<Qso> resultadoPaginado = new(new List<Qso>(), 0);
 
-        _mockRepositorio
-            .Setup(r => r.ObtenerPaginadoAsync(1, 25, null, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(resultadoPaginado);
+        _qsosDelUsuario = resultadoPaginado.Elementos.ToList();
 
         // Act
         IActionResult resultado = await _controlador.Index(pagina: -5, ct: CancellationToken.None);
@@ -145,9 +134,7 @@ public class LogbookControllerTests
         List<Qso> qsosPagina2 = CrearListaDeQsos(2);
         ResultadoPaginado<Qso> resultadoPaginado = new(qsosPagina2, 27);
 
-        _mockRepositorio
-            .Setup(r => r.ObtenerPaginadoAsync(2, 25, null, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(resultadoPaginado);
+        _qsosDelUsuario = CrearListaDeQsos(27);
 
         // Act
         IActionResult resultado = await _controlador.Index(pagina: 2, ct: CancellationToken.None);
@@ -166,9 +153,7 @@ public class LogbookControllerTests
         Qso qso = CrearQso("EA4ABC", "W1AW");
         Guid qsoId = qso.Id;
 
-        _mockRepositorio
-            .Setup(r => r.ObtenerPorIdAsync(qsoId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(qso);
+        _qsosDelUsuario = new List<Qso> { qso };
 
         // Act
         IActionResult resultado = await _controlador.Detalle(qsoId, CancellationToken.None);
@@ -187,9 +172,7 @@ public class LogbookControllerTests
         // Arrange
         Guid idInexistente = Guid.NewGuid();
 
-        _mockRepositorio
-            .Setup(r => r.ObtenerPorIdAsync(idInexistente, It.IsAny<CancellationToken>()))
-            .ReturnsAsync((Qso?)null);
+        _qsosDelUsuario = new List<Qso>();
 
         // Act
         IActionResult resultado = await _controlador.Detalle(idInexistente, CancellationToken.None);
@@ -204,9 +187,7 @@ public class LogbookControllerTests
         // Arrange
         ResultadoPaginado<Qso> resultadoPaginado = new(new List<Qso>(), 0);
 
-        _mockRepositorio
-            .Setup(r => r.ObtenerPaginadoAsync(1, 25, null, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(resultadoPaginado);
+        _qsosDelUsuario = resultadoPaginado.Elementos.ToList();
 
         // Act
         IActionResult resultado = await _controlador.Index(ct: CancellationToken.None);
@@ -228,13 +209,7 @@ public class LogbookControllerTests
         DateTimeOffset fechaHasta = DateTimeOffset.UtcNow;
         ResultadoPaginado<Qso> resultadoPaginado = new(new List<Qso>(), 0);
 
-        _mockRepositorio
-            .Setup(r => r.ObtenerPaginadoAsync(
-                1,
-                25,
-                It.Is<FiltroQso>(f => f != null && f.FechaDesde == fechaDesde && f.FechaHasta == fechaHasta),
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync(resultadoPaginado);
+        _qsosDelUsuario = resultadoPaginado.Elementos.ToList();
 
         // Act
         IActionResult resultado = await _controlador.Index(
@@ -257,9 +232,7 @@ public class LogbookControllerTests
         qso.Completar(DateTimeOffset.UtcNow, "59");
         Guid qsoId = qso.Id;
 
-        _mockRepositorio
-            .Setup(r => r.ObtenerPorIdAsync(qsoId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(qso);
+        _qsosDelUsuario = new List<Qso> { qso };
 
         // Act
         IActionResult resultado = await _controlador.Detalle(qsoId, CancellationToken.None);

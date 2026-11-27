@@ -35,6 +35,9 @@ public static class ConfiguracionServiciosMovil
         servicios.AddScoped<ServicioDispositivosMovil>();
         servicios.AddScoped<IServicioDispositivosMovil>(p => p.GetRequiredService<ServicioDispositivosMovil>());
         servicios.AddScoped<IServicioSesionMovil>(p => p.GetRequiredService<ServicioDispositivosMovil>());
+        // Buzon minimo de emergencias del movil (ADR-043): transito hacia la estacion de casa, no almacen.
+        servicios.AddScoped<RadioAficionado.Dominio.Movil.IRepositorioBuzonEmergenciasMovil, RepositorioBuzonEmergenciasMovilEf>();
+        servicios.AddScoped<ServicioBuzonEmergenciasMovil>();
         return servicios;
     }
 

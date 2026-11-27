@@ -209,7 +209,7 @@
     <script src="~/js/mapa-operador.js" asp-append-version="true"></script>
     <script nonce="@(Context.Items[RadioAficionado.Compartido.Seguridad.PoliticaCabecerasSeguridad.ClaveNonce])">
         document.addEventListener('DOMContentLoaded', function () {
-            inicializarMapaOperador('@Html.Raw(Model.Indicativo)');
+            inicializarMapaOperador(@Json.Serialize(Model.Indicativo));
         });
     </script>
 }

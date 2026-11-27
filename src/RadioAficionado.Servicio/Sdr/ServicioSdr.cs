@@ -108,12 +108,89 @@ public sealed class SdrException : Exception
     /// <summary>Codigo HTTP equivalente.</summary>
     public int Codigo { get; }
 
+    /// <summary>Codigo estable del mensaje (<c>sdr_*</c>), independiente del idioma del texto; el cliente lo traduce.</summary>
+    public string CodigoMensaje { get; }
+
     /// <summary>Crea la excepcion.</summary>
     /// <param name="codigo">Codigo HTTP.</param>
     /// <param name="mensaje">Motivo (causa y accion recomendada).</param>
-    public SdrException(int codigo, string mensaje) : base(mensaje)
+    /// <param name="codigoMensaje">Codigo estable del mensaje; si es nulo o vacio se infiere del texto y del codigo HTTP.</param>
+    public SdrException(int codigo, string mensaje, string? codigoMensaje = null) : base(mensaje)
     {
         Codigo = codigo;
+        CodigoMensaje = string.IsNullOrWhiteSpace(codigoMensaje) ? CodigosSdr.Inferir(codigo, mensaje) : codigoMensaje;
+    }
+}
+
+/// <summary>
+/// Tabla de codigos estables de mensaje del SDR. El texto libre del Servicio sigue en espanol; el cliente (Escritorio) traduce
+/// <c>Err_{codigo}</c> en su idioma. Un mensaje dinamico sin entrada cae a un codigo generico por estado HTTP.
+/// </summary>
+public static class CodigosSdr
+{
+    private static readonly (string Prefijo, string Codigo)[] _porPrefijo =
+    [
+        ("No hay fuente de senal", "sdr_sin_fuente"),
+        ("Esta fuente no permite cambiar la frecuencia", "sdr_frecuencia_fija"),
+        ("FrecuenciaHz", "sdr_frecuencia_fuera_rango"),
+        ("GananciaDb", "sdr_ganancia_fuera_rango"),
+        ("Ppm", "sdr_ppm_fuera_rango"),
+        ("No encontrado", "sdr_no_encontrado"),
+        ("Ya se esta grabando el audio", "sdr_ya_grabando_audio"),
+        ("Ya se esta grabando", "sdr_ya_grabando"),
+        ("Segundos", "sdr_segundos_maximo"),
+        ("El historial circular", "sdr_circular_inactivo"),
+        ("La fuente actual no es un archivo", "sdr_fuente_no_archivo"),
+        ("Accion", "sdr_accion_invalida"),
+        ("Minutos", "sdr_minutos_fuera_rango"),
+        ("Host: indique", "sdr_hpsdr_sin_host"),
+        ("TasaHz", "sdr_hpsdr_tasa"),
+        ("Ejecutable", "sdr_ejecutable_no_permitido"),
+        ("Argumentos", "sdr_argumentos_invalidos"),
+        ("Ruta", "sdr_ruta_inexistente"),
+        ("Tipo de fuente", "sdr_tipo_fuente_invalido"),
+        ("Host: nombre", "sdr_host_invalido"),
+        ("Puerto", "sdr_puerto_invalido"),
+        ("ModoDecodificador", "sdr_modo_decodificador"),
+        ("Ya hay un receptor virtual", "sdr_decodificador_ocupado"),
+        ("Rango o paso", "sdr_rango_paso_invalido"),
+        ("Texto: vacio", "sdr_texto_invalido"),
+        ("La memoria necesita", "sdr_memoria_invalida"),
+        ("El perfil necesita", "sdr_perfil_invalido"),
+    ];
+
+    /// <summary>Codigos que el cliente debe saber traducir (los de la tabla mas los genericos por estado HTTP).</summary>
+    public static IReadOnlyList<string> Todos { get; } =
+        _porPrefijo.Select(e => e.Codigo)
+            .Concat(["sdr_peticion_invalida", "sdr_conflicto", "sdr_error"])
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+
+    /// <summary>Infiere el codigo estable de un mensaje.</summary>
+    /// <param name="estadoHttp">Codigo HTTP.</param>
+    /// <param name="mensaje">Texto libre.</param>
+    /// <returns>Codigo <c>sdr_*</c>.</returns>
+    public static string Inferir(int estadoHttp, string? mensaje)
+    {
+        if (!string.IsNullOrWhiteSpace(mensaje))
+        {
+            foreach ((string prefijo, string codigo) in _porPrefijo)
+            {
+                if (mensaje.StartsWith(prefijo, StringComparison.Ordinal))
+                {
+                    return codigo;
+                }
+            }
+        }
+
+        return estadoHttp switch
+        {
+            400 => "sdr_peticion_invalida",
+            404 => "sdr_no_encontrado",
+            409 => "sdr_conflicto",
+            503 => "sdr_sin_fuente",
+            _ => "sdr_error",
+        };
     }
 }
 

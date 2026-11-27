@@ -192,14 +192,20 @@
             <TabItem Header="{Binding [Esc_General], Source={x:Static txt:TextosEscritorio.Instancia}}">
                 <ScrollViewer Padding="16">
                     <StackPanel Spacing="8">
-                        <Grid ColumnDefinitions="150,*" RowDefinitions="Auto,Auto">
+                        <Grid ColumnDefinitions="150,*" RowDefinitions="Auto,Auto,Auto">
                             <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [Esc_RutaBD], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
                             <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding RutaBaseDatos}" Watermark="{Binding [Esc_RutaDeLaBaseDeDatos], Source={x:Static txt:TextosEscritorio.Instancia}}" />
 
                             <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [Esc_Idioma], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
                             <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding OpcionesIdioma}" SelectedItem="{Binding OpcionIdiomaSeleccionada}"
                                       AutomationProperties.Name="{Binding [Esc_Acc_IdiomaDeLaInterfaz], Source={x:Static txt:TextosEscritorio.Instancia}}" HorizontalAlignment="Stretch" />
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [Esc_RefrescoPaneles], Source={x:Static txt:TextosEscritorio.Instancia}}" Classes="etiqueta" />
+                            <NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding RefrescoPanelesSegundos}" Minimum="0" Maximum="3600" Increment="5" FormatString="0" HorizontalAlignment="Left" Width="150"
+                                           AutomationProperties.Name="{Binding [Esc_Acc_RefrescoPaneles], Source={x:Static txt:TextosEscritorio.Instancia}}"
+                                           ToolTip.Tip="{Binding [Esc_RefrescoPanelesAyuda], Source={x:Static txt:TextosEscritorio.Instancia}}" />
                         </Grid>
+                        <TextBlock Text="{Binding [Esc_RefrescoPanelesAyuda], Source={x:Static txt:TextosEscritorio.Instancia}}" TextWrapping="Wrap" Opacity="0.8" />
                         <CheckBox Content="{Binding [Esc_IniciarMinimizado], Source={x:Static txt:TextosEscritorio.Instancia}}" IsChecked="{Binding IniciarMinimizado}" />
                         <CheckBox Content="{Binding [Esc_MostrarNotificaciones], Source={x:Static txt:TextosEscritorio.Instancia}}" IsChecked="{Binding MostrarNotificaciones}" />
                     </StackPanel>

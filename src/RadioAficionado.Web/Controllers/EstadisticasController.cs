@@ -19,22 +19,17 @@ namespace RadioAficionado.Web.Controllers;
 public class EstadisticasController(
     IRepositorioQso repositorioQso,
     ILogger<EstadisticasController> logger,
-    IServicioDatosWeb? servicioDatos = null) : Controller
+    IServicioDatosWeb servicioDatos) : Controller
 {
     private readonly IRepositorioQso _repositorioQso = repositorioQso;
     private readonly ILogger<EstadisticasController> _logger = logger;
-    private readonly IServicioDatosWeb? _servicioDatos = servicioDatos;
+    private readonly IServicioDatosWeb _servicioDatos = servicioDatos ?? throw new ArgumentNullException(nameof(servicioDatos));
 
     /// <summary>
-    /// Contactos que corresponden al visitante: demostración sin sesión, propios con sesión (o todos si no hay servicio de datos).
+    /// Contactos que corresponden al visitante: demostración sin sesión, propios con sesión (nunca el log completo).
     /// </summary>
     private async Task<IReadOnlyList<Qso>> ObtenerQsosAsync(CancellationToken ct)
     {
-        if (_servicioDatos is null)
-        {
-            return await _repositorioQso.ObtenerTodosAsync(ct);
-        }
-
         ResultadoDatosWeb datos = await _servicioDatos.ObtenerQsosAsync(User, false, ct);
         ViewData["EsDemo"] = datos.EsDemo;
         ViewData["SinIndicativo"] = datos.Origen == OrigenDatosWeb.SinIndicativo;

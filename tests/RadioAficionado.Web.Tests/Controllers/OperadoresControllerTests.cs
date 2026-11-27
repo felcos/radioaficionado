@@ -113,6 +113,19 @@ public class OperadoresControllerTests
             .Setup(r => r.BuscarPorIndicativoAsync(It.IsAny<Indicativo>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new List<Qso> { qsoConLocalizador, qsoSinLocalizador });
 
+        // Auditoria 2026-11-27 (H3): solo el propio operador con sesion recibe sus marcadores.
+        _mockUserManager
+            .Setup(m => m.GetUserAsync(It.IsAny<System.Security.Claims.ClaimsPrincipal>()))
+            .ReturnsAsync(new UsuarioRadio { Id = "u-1", Indicativo = indicativo });
+        _controlador.ControllerContext = new ControllerContext
+        {
+            HttpContext = new Microsoft.AspNetCore.Http.DefaultHttpContext
+            {
+                User = new System.Security.Claims.ClaimsPrincipal(new System.Security.Claims.ClaimsIdentity(
+                    new[] { new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.NameIdentifier, "u-1") }, "Prueba"))
+            }
+        };
+
         // Act
         IActionResult resultado = await _controlador.MapaDatosOperador(indicativo, CancellationToken.None);
 

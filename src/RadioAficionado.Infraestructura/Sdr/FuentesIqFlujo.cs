@@ -386,6 +386,7 @@ public sealed class FuenteIqProcesoExterno : FuenteIqFlujo
             CreateNoWindow = true
         };
         Process proceso = Process.Start(info) ?? throw new FuenteIqNoRecuperableException($"No se pudo lanzar {_ejecutable}. Compruebe la ruta y que el programa esta instalado.");
+        RadioAficionado.Compartido.Procesos.ObjetoTrabajoProcesos.Compartido.Asignar(proceso);
         _proceso = proceso;
         ct.Register(() => Matar(proceso));
         return proceso.StandardOutput.BaseStream;

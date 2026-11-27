@@ -52,6 +52,22 @@ try
 {
     WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
+    // Carpeta de datos: modo portable (portable.flag o --portable), puntero o variable de entorno redirigen a todos los servicios.
+    RadioAficionado.Infraestructura.Plataforma.DecisionCarpetaDatos decisionDatos = RadioAficionado.Infraestructura.Plataforma.ModoPortable.Decidir(
+        args, builder.Configuration["ControlRig:CarpetaDatos"], AppContext.BaseDirectory,
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RadioAficionado"));
+    if (decisionDatos.Redirigida)
+    {
+        builder.Configuration.AddInMemoryCollection(decisionDatos.AjustesDeConfiguracion());
+        RadioAficionado.Compartido.Plataforma.RaizDatos.Establecer(decisionDatos.Carpeta);
+        Log.Information("Carpeta de datos redirigida ({Origen}): {Carpeta}", decisionDatos.Origen, decisionDatos.Carpeta);
+    }
+
+    if (decisionDatos.Aviso is not null)
+    {
+        Log.Warning("AVISO: la carpeta de datos elegida no se puede usar ({Aviso}); se usan los datos predeterminados.", decisionDatos.Aviso);
+    }
+
     builder.Host.UseSerilog();
 
     // Registrar Serilog.ILogger para componentes que lo inyectan directamente
@@ -212,6 +228,29 @@ try
     builder.WebHost.UseUrls("http://localhost:5200");
 
     WebApplication app = builder.Build();
+
+    // Entorno seguro (deuda de seguridad): escucha fuera de loopback con el acceso por red desactivado = abortar (salvo Servicio:PermitirEscuchaFueraDeLoopback);
+    // carpeta de datos en una ruta sincronizada (OneDrive, Dropbox, Google Drive...) = aviso fuerte.
+    {
+        bool accesoRedActivo = app.Services.GetService<RadioAficionado.Aplicacion.Emergencias.IConfiguracionEmergencias>()?.Actual.AccesoRedLocalActivo ?? false;
+        RadioAficionado.Servicio.Seguridad.ResultadoEscucha escucha = RadioAficionado.Servicio.Seguridad.VerificadorEntornoServicio.EvaluarEscucha(app.Urls, accesoRedActivo);
+        if (escucha.Incoherente)
+        {
+            if (!app.Configuration.GetValue<bool>(RadioAficionado.Servicio.Seguridad.VerificadorEntornoServicio.ClavePermitirEscuchaExterna))
+            {
+                throw new InvalidOperationException("Kestrel escucha fuera de loopback (" + string.Join(", ", escucha.UrlsFueraDeLoopback) + ") con el acceso por red desactivado. Escucha solo en localhost o activa el acceso por red en Emergencias (o fija Servicio:PermitirEscuchaFueraDeLoopback=true bajo tu responsabilidad).");
+            }
+
+            Log.Warning("AVISO DE SEGURIDAD: Kestrel escucha fuera de loopback ({Urls}) con el acceso por red desactivado; permitido por Servicio:PermitirEscuchaFueraDeLoopback.", string.Join(", ", escucha.UrlsFueraDeLoopback));
+        }
+
+        string carpetaDatos = RadioAficionado.Servicio.Seguridad.VerificadorEntornoServicio.ResolverCarpetaDatos(app.Configuration);
+        string? sincronizador = RadioAficionado.Servicio.Seguridad.VerificadorEntornoServicio.DetectarRutaSincronizada(carpetaDatos, RadioAficionado.Servicio.Seguridad.VerificadorEntornoServicio.RaicesOneDriveDelEntorno());
+        if (sincronizador is not null)
+        {
+            Log.Warning("AVISO: la carpeta de datos {Carpeta} esta en una ruta sincronizada ({Servicio}). La nube puede subir la base de datos, los tokens y las claves, y corromper SQLite. Muevela con ControlRig:CarpetaDatos.", carpetaDatos, sincronizador);
+        }
+    }
 
     // Aplicar migraciones SQLite
     try

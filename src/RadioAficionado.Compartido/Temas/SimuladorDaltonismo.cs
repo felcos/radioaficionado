@@ -81,7 +81,7 @@ public static class SimuladorDaltonismo
     public static string GenerarSvgFiltros()
     {
         StringBuilder svg = new();
-        svg.Append("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\" focusable=\"false\"><defs>");
+        svg.Append("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"0\" height=\"0\" class=\"ra-svg-filtros\" aria-hidden=\"true\" focusable=\"false\"><defs>");
         foreach (string id in Ids)
         {
             IReadOnlyList<double> m = Matriz(id);

@@ -1,5 +1,62 @@
 # Changelog — RadioAficionado
 
+## [Web/Mobile/Infra] — 2026-11-27 — Cierre de la revision 2026-11-27 (H2-H5 y MEDIUM/LOW)
+
+### Cambiado (seguridad)
+- H2: `AdifApiController.Importar` y `Exportar` exigen la politica `PropietarioDelSitio`; la exportacion ya no lleva `COMMENT` ni `NOTES` de los contactos.
+- H3: `GET /api/qsos` y `/api/qsos/{id}` ya no son anonimos (politica `PropietarioDelSitio`); `OperadoresController` no publica el log real (recuento, perfil y mapa solo para el propio operador con sesion, sin cargar la tabla entera); `LogbookController` y `EstadisticasController` exigen `IServicioDatosWeb` (fallan cerrado, sin ruta alternativa al repositorio); `Perfil` ya no da 500 con un indicativo invalido (L4).
+- H4: `SecurityStampValidatorOptions.ValidationInterval = 1 min`; `ServicioApiKeys.ValidarClaveAsync` rechaza a usuarios bloqueados; nuevo `Hubs/RegistroConexionesHub` + `FiltroCorteUsuariosBloqueados` (filtro de hub): `AdminController.Bloquear` aborta las conexiones SignalR abiertas del usuario. `AdminController.EsPropietario` compara solo por Id (como la politica).
+- H5: `ProtectorDatosMovil.InicializarAsync(hayDatosProtegidos, ct)` no genera clave nueva si ya hay una cola `ra1:` y el almacen no devuelve la clave (`ClaveIrrecuperable`); `ColaEmergenciasMovil` conserva el fichero, guarda copia `cola-emergencias.ilegible`, no lo sobrescribe y expone `DatosIlegibles`.
+- M1: mensaje unico de login (el bloqueo ya no se distingue), mensaje unico para correo o indicativo duplicado en el registro, login movil con hash ficticio para usuario desconocido y bloqueo de cuenta indistinguible de credencial incorrecta.
+- M3: `ProxiesReenviados` reenvia tambien `X-Forwarded-Proto`; `UseForwardedHeaders` va antes de HSTS.
+- M4: CSP `connect-src 'self'` (sin `ws:`/`wss:` abiertos).
+- M5: `FiltroAccesoAdmin` devuelve siempre 404 (tambien al superar el limite).
+- M7: `ColaMensajes.ConfirmarManualAsync`/`ReintentarAsync` esperan la pasada como maximo `EsperaMaximaAccionManual` (10 s) y lanzan `cola_ocupada`.
+- M8: `GestorPinDispositivos` limita 6 intentos/min por origen antes del limite global; los rechazados por origen no gastan cuota global.
+- M9: `ColaEmergenciasMovil` muta `_mensajes` bajo `lock` (Encolar, Cancelar, Reintentar, fusion de `InicializarAsync`, pasada de envio).
+- L3 (`Json.Serialize` en vez de `Html.Raw`), L7 (borrar usuario con foro: mensaje claro `Admin_Usu_ErrorForo`), L11 (`IsNullOrWhiteSpace` en Admin y Cuenta).
+
+### Tests
+- `Web.Tests/Cuenta/RevisionAuditoria20261127Tests.cs`, `Mobile.Tests/ViewModels/RevisionAuditoria20261127Tests.cs`, `Infraestructura.Tests/Emergencias/RevisionAuditoria20261127Tests.cs`; ajustados los tests que fijaban el comportamiento anterior (Logbook, Estadisticas, Operadores, 429 del panel, login movil bloqueado, `X-Forwarded-Proto`).
+
+## [Servicio/Escritorio] — 2026-11-27 — Cierre tecnico de Servicio y Escritorio
+
+### Anadido
+- Compartido: `Procesos/ObjetoTrabajoProcesos` (objeto de trabajo de Windows `KILL_ON_JOB_CLOSE` con `SafeHandle`, degradacion en Linux/Mac, `IApiObjetoTrabajo` para dobles) enchufado en `EjecutorProcesoExterno`, `FabricaProcesoRotctld` y `FuenteIqProcesoExterno`; `Plataforma/RaizDatos` (carpeta de datos redirigible para componentes que no reciben ruta).
+- Infraestructura: `Plataforma/ModoPortable` (decision de carpeta de datos con `portable.flag`, `--portable`, puntero y entorno; aviso si no disponible o sin escritura; activar con copia opcional sin mover; desactivar). Servicio: `Program.cs` la aplica al arrancar; `GET/PUT /api/plataforma/carpeta-datos/portable`; la pantalla de Plataforma indica el modo portable.
+- Servicio: `CodigosSdr` y `SdrException.CodigoMensaje`; `SdrApiController` devuelve `codigoMensaje` ademas del texto. Escritorio traduce `Err_sdr_*` (es/en).
+- Servicio y Escritorio: `tiempoMaximoEnviandoSegundos` en `GET/PUT /api/emergencias/configuracion`, campo en la pantalla local y seccion "Ajustes de la cola" en el panel de Emergencias de Escritorio (i18n es/en).
+- Escritorio: refresco automatico de paneles (`OpcionesRefrescoPaneles`, 30 s por defecto, configurable en caliente en Configuracion > General, persistente), por eventos de `/hubs/emergencias` y `/hubs/correo` (`IFabricaEscuchasHub`) en Emergencias y Correo, y periodico tambien en Estacion compartida y Servicios en linea.
+- Tests: `ObjetoTrabajoProcesosTests` (dobles y real en Windows), `ModoPortableTests`, `EjecutorProcesoObjetoTrabajoTests`, `CodigosMensajeSdrTests`, `TiempoMaximoEnviandoApiTests`, `RefrescoYConfiguracionPanelesTests`.
+
+### Cambiado
+- Escritorio.Tests: todas las clases que usan textos con idioma global estan en la coleccion secuencial `IdiomaEscritorio` y el ensamblado no paraleliza (arregla `PanelRigViewModelServicioTests` intermitente).
+- `ServicioBackup`, `ServicioConfiguracionJson`, cache de TLE y bloqueo de automatizacion usan `RaizDatos.Obtener()` (mismo valor que antes si no hay redireccion).
+
+## [Web/Servicio] — 2026-11-27 — Cierre de la deuda de seguridad (ADR-044)
+
+### Anadido
+- Web: `Hubs/FiltroLimiteInvocacionesHub` (ventana deslizante por conexion, `Hubs:LimiteInvocaciones`); limite estricto por IP en `RateLimitingMiddleware` para los POST de login, registro, olvido y restablecimiento de contrasena y confirmacion de correo (`RateLimiting:CuentaMaximoPorMinuto`, 429 con `Retry-After`).
+- Servicio: `Seguridad/VerificadorEntornoServicio` (aborta el arranque si Kestrel escucha fuera de loopback con el acceso por red desactivado, `Servicio:PermitirEscuchaFueraDeLoopback`; avisa si la carpeta de datos esta en OneDrive, Dropbox, Google Drive, iCloud, MEGA o pCloud).
+- Web: "Sin verificar" en el panel de la estacion compartida para miembros con claim `ra:indicativo_verificado` distinto de `si` (`DatosUsuarioEstacion.IndicativoVerificado`, `FilaMiembroVm.SinVerificar`, claves `Est_Miembros_SinVerificar*`).
+- ADR-044. Tests: `Web.Tests/Cuenta/CierreDeudaSeguridadTests.cs` y `Servicio.Tests/Seguridad/VerificadorEntornoServicioTests.cs` (con vigilantes que fallan si reaparece un atributo `style` en vistas o scripts).
+
+### Cambiado
+- CSP: `style-src 'self'` en Web y Servicio (sin `unsafe-inline`). Atributos `style=` de vistas y de HTML generado por JS migrados a clases (`paginas.css`, `paridad.css`, `diseno.css`, `operacion.css`, `paneles.css`, `accesibilidad.css`) o a CSSOM; tamano de texto por `data-tamano-texto`; barras de DXCC por clases `ra-par-w-N`; SVG de filtros de daltonismo con clase `ra-svg-filtros`.
+- Cookie de sesion de la Web: `SameSite=Lax` explicito (no Strict, porque los enlaces de verificacion y restablecimiento llegan desde el correo).
+
+## [Web/Servicio] — 2026-11-27 — Buzon minimo de emergencias del movil (ADR-043)
+
+### Anadido
+- Web: entidad `MensajeEmergenciaMovil` (`Dominio/Movil`), `IRepositorioBuzonEmergenciasMovil` y su repositorio EF, `ServicioBuzonEmergenciasMovil` (saneado, limites, idempotencia, cuota, retencion, entrega por el tunel y acuses), `EmergenciasMovilController` reescrito (`POST` idempotente, `GET mensajes/{id}`, `GET mensajes`), tabla `mensajes_emergencia_movil` en el contexto de identidad, `IClienteHubTunel.RecibirEmergenciaMovil` y `HubTunelServicio.ReportarEmergenciaMovilRecibida` (con reenvio de pendientes al conectarse la estacion).
+- Servicio: `Emergencias/RecepcionEmergenciasMovil` (entrada en la cola de emergencias, canal `movil-web`, acuse a la Web).
+- Compartido: `EmergenciaMovilTunelDto` y `AcuseEmergenciaMovilDto`.
+- Migracion EF `20261127154005_AgregarBuzonEmergenciasMovil` PREPARADA y NO APLICADA, con `docs/migraciones/postgres-buzon-emergencias-movil.{md,sql}`; ADR-043; spec de emergencias y de movil; SCHEMA.md.
+- Tests: `Web.Tests/Movil/BuzonEmergenciasMovilTests.cs`, `BuzonEmergenciasMovilIntegracionTests.cs` y `Servicio.Tests/Emergencias/RecepcionEmergenciasMovilTests.cs`.
+
+### Cambiado
+- `api/movil/emergencias/mensajes` ya no contesta 501: guarda en el buzon (200) o, sin la tabla (SQLSTATE 42P01), contesta 503 uniforme con `Retry-After`. El test del 501 se sustituye por el del buzon.
+
 ## [Web] — 2026-11-27 — Panel de administracion del sitio (solo propietario)
 
 ### Anadido

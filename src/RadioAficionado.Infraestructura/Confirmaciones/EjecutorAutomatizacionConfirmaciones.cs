@@ -382,8 +382,7 @@ public sealed class BucleAutomatizacionConfirmaciones
         _logger = logger;
         _esperar = esperar ?? Task.Delay;
         _rutaBloqueo = rutaBloqueo ?? Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            "RadioAficionado",
+            RadioAficionado.Compartido.Plataforma.RaizDatos.Obtener(),
             "automatizacion-confirmaciones.lock");
     }
 

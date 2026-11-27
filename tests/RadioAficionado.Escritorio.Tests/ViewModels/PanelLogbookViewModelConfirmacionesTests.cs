@@ -12,7 +12,7 @@ namespace RadioAficionado.Escritorio.Tests.ViewModels;
 /// <summary>
 /// Tests de la columna de estado de confirmación y de los filtros del logbook de Escritorio.
 /// </summary>
-[Collection("TextosConfirmaciones")]
+[Collection("IdiomaEscritorio")]
 public sealed class PanelLogbookViewModelConfirmacionesTests : IDisposable
 {
     private readonly Mock<IRepositorioQso> _repositorio = new();

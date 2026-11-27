@@ -33,8 +33,7 @@ public sealed class ServicioConfiguracionJson : IServicioConfiguracion
     {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
-        string carpetaDatos = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-        string carpetaApp = Path.Combine(carpetaDatos, "RadioAficionado");
+        string carpetaApp = RadioAficionado.Compartido.Plataforma.RaizDatos.Obtener();
         _rutaArchivo = Path.Combine(carpetaApp, "configuracion.json");
     }
 

@@ -45,13 +45,14 @@ public sealed class QsoApiController : ControllerBase
     }
 
     /// <summary>
-    /// Obtiene una lista paginada de QSOs con filtros opcionales.
+    /// Obtiene una lista paginada de QSOs con filtros opcionales. Solo el propietario del sitio: el log global ya no se sirve a anonimos
+    /// (auditoria 2026-11-27, H3).
     /// </summary>
     /// <param name="filtro">Parámetros de filtrado y paginación.</param>
     /// <param name="ct">Token de cancelación.</param>
     /// <returns>Lista paginada de QSOs.</returns>
     [HttpGet]
-    [AllowAnonymous]
+    [Authorize(Policy = PoliticasWeb.PropietarioDelSitio)]
     [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]
     public async Task<IActionResult> ObtenerTodos(
         [FromQuery] FiltroQsoDto filtro,
@@ -85,7 +86,7 @@ public sealed class QsoApiController : ControllerBase
     /// <param name="ct">Token de cancelación.</param>
     /// <returns>El QSO encontrado o 404 si no existe.</returns>
     [HttpGet("{id:guid}")]
-    [AllowAnonymous]
+    [Authorize(Policy = PoliticasWeb.PropietarioDelSitio)]
     [ProducesResponseType(typeof(QsoDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> ObtenerPorId(Guid id, CancellationToken ct)

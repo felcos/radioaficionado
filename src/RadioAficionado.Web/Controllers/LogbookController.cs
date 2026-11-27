@@ -9,17 +9,17 @@ namespace RadioAficionado.Web.Controllers;
 
 /// <summary>
 /// Controlador del logbook con paginación y filtros. Sin sesión muestra datos de demostración y con sesión los contactos propios
-/// (regla única en <see cref="IServicioDatosWeb"/>). Si no se inyecta el servicio de datos (pruebas unitarias antiguas) conserva el
-/// comportamiento histórico sobre el repositorio.
+/// (regla única en <see cref="IServicioDatosWeb"/>). El servicio es obligatorio: sin él no hay ruta alternativa que lea el log real
+/// (falla cerrado; auditoría 2026-11-27, H3).
 /// </summary>
 public class LogbookController(
     IRepositorioQso repositorioQso,
     ILogger<LogbookController> logger,
-    IServicioDatosWeb? servicioDatos = null) : Controller
+    IServicioDatosWeb servicioDatos) : Controller
 {
     private readonly IRepositorioQso _repositorioQso = repositorioQso;
     private readonly ILogger<LogbookController> _logger = logger;
-    private readonly IServicioDatosWeb? _servicioDatos = servicioDatos;
+    private readonly IServicioDatosWeb _servicioDatos = servicioDatos ?? throw new ArgumentNullException(nameof(servicioDatos));
 
     private const int TamanoPaginaPorDefecto = 25;
 
@@ -72,16 +72,8 @@ public class LogbookController(
         }
 
         ResultadoPaginado<Qso> resultado;
-        ResultadoDatosWeb? datos = null;
-        if (_servicioDatos is not null)
-        {
-            datos = await _servicioDatos.ObtenerQsosAsync(User, false, ct);
-            resultado = ConsultaQsosEnMemoria.Paginar(datos.Qsos, pagina, TamanoPaginaPorDefecto, filtro);
-        }
-        else
-        {
-            resultado = await _repositorioQso.ObtenerPaginadoAsync(pagina, TamanoPaginaPorDefecto, filtro, ct);
-        }
+        ResultadoDatosWeb datos = await _servicioDatos.ObtenerQsosAsync(User, false, ct);
+        resultado = ConsultaQsosEnMemoria.Paginar(datos.Qsos, pagina, TamanoPaginaPorDefecto, filtro);
 
         IReadOnlyList<QsoResumenViewModel> qsos = resultado.Elementos
             .Select(MapearAResumen)
@@ -100,8 +92,8 @@ public class LogbookController(
             FiltroFechaHasta = fechaHasta,
             ModosDisponibles = ObtenerModosComunes(),
             BandasDisponibles = ObtenerBandasComunes(),
-            EsDemo = datos?.EsDemo ?? false,
-            SinIndicativo = datos?.Origen == OrigenDatosWeb.SinIndicativo
+            EsDemo = datos.EsDemo,
+            SinIndicativo = datos.Origen == OrigenDatosWeb.SinIndicativo
         };
 
         ViewData["EsDemo"] = viewModel.EsDemo;
@@ -116,7 +108,7 @@ public class LogbookController(
     public IActionResult Mapa()
     {
         // Sin sesión el mapa es de demostración (el banner lo pinta el layout); con sesión, de los contactos propios.
-        ViewData["EsDemo"] = _servicioDatos is not null && User.Identity?.IsAuthenticated != true;
+        ViewData["EsDemo"] = User.Identity?.IsAuthenticated != true;
         return View();
     }
 
@@ -131,9 +123,7 @@ public class LogbookController(
     {
         _logger.LogDebug("Obteniendo datos de QSOs para el mapa de contactos.");
 
-        IReadOnlyList<Qso> todosLosQsos = _servicioDatos is null
-            ? await _repositorioQso.ObtenerTodosAsync(ct)
-            : (await _servicioDatos.ObtenerQsosAsync(User, false, ct)).Qsos;
+        IReadOnlyList<Qso> todosLosQsos = (await _servicioDatos.ObtenerQsosAsync(User, false, ct)).Qsos;
 
         IReadOnlyList<MapaContactoViewModel> marcadores = todosLosQsos
             .Where(q => q.LocalizadorContacto.HasValue)
@@ -172,18 +162,10 @@ public class LogbookController(
     {
         _logger.LogDebug("Cargando detalle del QSO: {QsoId}", id);
 
-        Qso? qso;
-        if (_servicioDatos is null)
-        {
-            qso = await _repositorioQso.ObtenerPorIdAsync(id, ct);
-        }
-        else
-        {
-            // Solo se puede abrir un contacto de la lista que le corresponde al visitante (demo o propios).
-            ResultadoDatosWeb datos = await _servicioDatos.ObtenerQsosAsync(User, false, ct);
-            qso = datos.Qsos.FirstOrDefault(q => q.Id == id);
-            ViewData["EsDemo"] = datos.EsDemo;
-        }
+        // Solo se puede abrir un contacto de la lista que le corresponde al visitante (demo o propios).
+        ResultadoDatosWeb datos = await _servicioDatos.ObtenerQsosAsync(User, false, ct);
+        Qso? qso = datos.Qsos.FirstOrDefault(q => q.Id == id);
+        ViewData["EsDemo"] = datos.EsDemo;
 
         if (qso is null)
         {

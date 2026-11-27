@@ -5,7 +5,7 @@ namespace RadioAficionado.Compartido.Seguridad;
 /// <summary>
 /// Cabeceras de seguridad HTTP comunes del Servicio y la Web (M7 de la auditoria 2026-11-26): CSP con nonce para los scripts (sin <c>unsafe-inline</c>
 /// en scripts), <c>frame-ancestors 'none'</c> contra el clickjacking, nosniff, politica de referer (strict-origin-when-cross-origin: las teselas de OpenStreetMap exigen Referer) y de permisos.
-/// Los estilos conservan <c>unsafe-inline</c> (las vistas usan atributos <c>style</c>): queda como deuda.
+/// Los estilos tampoco admiten <c>unsafe-inline</c>: las vistas ya no usan atributos <c>style</c> ni bloques <c>&lt;style&gt;</c> (los estilos dinamicos se asignan por CSSOM desde JS, que la CSP permite).
 /// </summary>
 public static class PoliticaCabecerasSeguridad
 {
@@ -31,10 +31,11 @@ public static class PoliticaCabecerasSeguridad
         return string.Join("; ",
             "default-src 'self'",
             $"script-src 'self' 'nonce-{nonce}'",
-            "style-src 'self' 'unsafe-inline'",
+            "style-src 'self'",
             $"img-src {imagenes}",
             "font-src 'self' data:",
-            "connect-src 'self' ws: wss:",
+            // M4 (auditoria 2026-11-27): 'self' ya cubre ws/wss del mismo origen; "ws: wss:" abiertos permitian exfiltrar a cualquier host.
+            "connect-src 'self'",
             "object-src 'none'",
             "frame-ancestors 'none'",
             "base-uri 'self'",

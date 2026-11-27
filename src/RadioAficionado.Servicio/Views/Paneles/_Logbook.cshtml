@@ -1,6 +1,6 @@
 <partial name="~/Views/Paneles/_ConfTextos.cshtml" />
 <div class="panel-logbook-contenido">
-    <div id="logbook-dropzone" class="logbook-dropzone" style="display:none;">
+    <div id="logbook-dropzone" class="logbook-dropzone ra-oculto">
         <div class="logbook-dropzone-contenido">
             <span class="logbook-dropzone-icono">&#128229;</span>
             <span>@L["Logbook_ArrastraAdif"]</span>
@@ -17,7 +17,7 @@
             <button class="btn btn-sm btn-importar-adif" id="btn-importar-adif" title="@L["Logbook_ImportarAdif"]">
                 @L["Logbook_ImportarAdif"]
             </button>
-            <input type="file" id="input-archivo-adif" accept=".adi,.adif" style="display:none;" />
+            <input type="file" id="input-archivo-adif" accept=".adi,.adif" hidden />
             <span class="logbook-total" id="logbook-total">@L["Paneles_Logbook_0Qsos"]</span>
         </div>
     </div>
@@ -65,6 +65,6 @@
     </div>
     <div class="logbook-paginacion" id="logbook-paginacion">
     </div>
-    <div id="resultado-importacion" class="alert alert-info mt-2" style="display:none;">
+    <div id="resultado-importacion" class="alert alert-info mt-2 ra-oculto">
     </div>
 </div>

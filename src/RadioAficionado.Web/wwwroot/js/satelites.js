@@ -189,11 +189,11 @@ const Satelites = (function () {
             tr.innerHTML =
                 '<td><strong>' + s.nombre + '</strong></td>' +
                 '<td><span class="badge bg-info text-dark">' + s.tipo + '</span></td>' +
-                '<td style="font-size:0.85rem;">' + s.modo + '</td>' +
-                '<td style="font-size:0.85rem; font-family:monospace;">' + s.uplink + '</td>' +
-                '<td style="font-size:0.85rem; font-family:monospace;">' + s.downlink + '</td>' +
+                '<td class="ra-celda-peq">' + s.modo + '</td>' +
+                '<td class="ra-celda-mono">' + s.uplink + '</td>' +
+                '<td class="ra-celda-mono">' + s.downlink + '</td>' +
                 '<td>' + estadoBadge + '</td>' +
-                '<td style="font-size:0.85rem;">' + s.orbita + '</td>';
+                '<td class="ra-celda-peq">' + s.orbita + '</td>';
 
             // Tooltip con descripcion
             tr.setAttribute('title', s.descripcion);

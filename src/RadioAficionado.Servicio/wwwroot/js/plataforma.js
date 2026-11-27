@@ -243,7 +243,7 @@ const Plataforma = (function () {
         document.getElementById('plat-act-clave').value = a.actualizaciones.clavePublica || '';
         const d = await api('/carpeta-datos');
         if (d.ok) {
-            document.getElementById('plat-carpeta-datos').textContent = t('Plat_Js_CarpetaDatos', d.cuerpo.carpeta, d.cuerpo.disponible ? '' : t('Plat_Js_NoDisponible'));
+            document.getElementById('plat-carpeta-datos').textContent = t('Plat_Js_CarpetaDatos', d.cuerpo.carpeta, (d.cuerpo.disponible ? '' : t('Plat_Js_NoDisponible')) + (d.cuerpo.origen === 'portable' ? ' ' + t('Plat_Js_Portable') : ''));
         }
     }
 

@@ -105,7 +105,7 @@ public static class ConfiguracionServicios
         // Tracking de satélites amateur
         servicios.AddSingleton<ConfiguracionSatelites>();
         servicios.AddSingleton<IAlmacenTle>(sp => new AlmacenTleEnDisco(
-            System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RadioAficionado", "tle-cache.txt"),
+            System.IO.Path.Combine(RadioAficionado.Compartido.Plataforma.RaizDatos.Obtener(), "tle-cache.txt"),
             sp.GetService<Microsoft.Extensions.Logging.ILogger<AlmacenTleEnDisco>>()));
         // Un unico servicio con estado (copia de TLE en memoria y en disco, espera de reintentos) para las dos interfaces.
         servicios.AddSingleton<ServicioSatelites>(sp => new ServicioSatelites(

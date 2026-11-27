@@ -927,6 +927,7 @@ const Emergencias = (function () {
         el('emg-aj-pantalla').checked = !!configuracion.mantenerPantallaEncendida;
         el('emg-aj-tema').value = configuracion.temaModoEmergencia;
         el('emg-aj-autoguardado').value = configuracion.autoguardadoSegundos;
+        el('emg-aj-enviando-max').value = configuracion.tiempoMaximoEnviandoSegundos || 1800;
         el('emg-aj-red').checked = !!configuracion.accesoRedLocalActivo;
         el('emg-aj-caducidad').value = configuracion.caducidadPinHoras;
         await pintarDispositivos();
@@ -948,6 +949,7 @@ const Emergencias = (function () {
         nueva.mantenerPantallaEncendida = el('emg-aj-pantalla').checked;
         nueva.temaModoEmergencia = el('emg-aj-tema').value;
         nueva.autoguardadoSegundos = parseInt(el('emg-aj-autoguardado').value, 10) || 5;
+        nueva.tiempoMaximoEnviandoSegundos = parseInt(el('emg-aj-enviando-max').value, 10) || 1800;
         nueva.accesoRedLocalActivo = el('emg-aj-red').checked;
         nueva.caducidadPinHoras = parseInt(el('emg-aj-caducidad').value, 10) || 12;
         try {

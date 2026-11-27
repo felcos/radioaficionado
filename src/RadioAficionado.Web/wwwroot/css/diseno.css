@@ -732,3 +732,8 @@ label {
         display: none !important;
     }
 }
+
+/* SVG de filtros de simulacion de daltonismo (antes style="position:absolute"). */
+.ra-svg-filtros {
+    position: absolute;
+}

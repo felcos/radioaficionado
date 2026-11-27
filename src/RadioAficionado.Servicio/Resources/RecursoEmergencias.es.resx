@@ -41,6 +41,7 @@
   <data name="Emg_Ajustes_Datos" xml:space="preserve"><value>Datos y protección</value></data>
   <data name="Emg_Ajustes_DestinoAprs" xml:space="preserve"><value>Destinatario APRS (indicativo con variante)</value></data>
   <data name="Emg_Ajustes_DestinosWinlink" xml:space="preserve"><value>Destinatarios de Winlink (separados por punto y coma)</value></data>
+  <data name="Emg_Ajustes_EnviandoMax" xml:space="preserve"><value>Tiempo máximo de un mensaje en «Enviando» antes de pasar a «Fallido» para revisión (60 a 86 400 s)</value></data>
   <data name="Emg_Ajustes_Guardado" xml:space="preserve"><value>Ajustes guardados.</value></data>
   <data name="Emg_Ajustes_Guardar" xml:space="preserve"><value>Guardar ajustes</value></data>
   <data name="Emg_Ajustes_Incidente" xml:space="preserve"><value>Incidente por defecto cuando no hay sesión</value></data>
@@ -157,7 +158,7 @@
   <data name="Emg_Entregas_Titulo" xml:space="preserve"><value>Historial de entrega</value></data>
   <data name="Emg_Err_acceso_red_desactivado" xml:space="preserve"><value>Acceso desde la red desactivado.</value></data>
   <data name="Emg_Err_https_requerido" xml:space="preserve"><value>El acceso por PIN exige una conexion cifrada (HTTPS).</value></data>
-  <data name="Emg_Err_aviso_no_aceptado" xml:space="preserve"><value>Acepte primero el aviso de uso.</value></data>
+  <data name="Emg_Err_cola_ocupada" xml:space="preserve"><value>La cola de emergencias esta procesando otra pasada. Espera unos segundos y reintenta.</value></data>  <data name="Emg_Err_aviso_no_aceptado" xml:space="preserve"><value>Acepte primero el aviso de uso.</value></data>
   <data name="Emg_Err_campos_invalidos" xml:space="preserve"><value>Hay campos no válidos:</value></data>
   <data name="Emg_Err_campos_obligatorios" xml:space="preserve"><value>Faltan campos obligatorios:</value></data>
   <data name="Emg_Err_canal_desconocido" xml:space="preserve"><value>Canal desconocido.</value></data>

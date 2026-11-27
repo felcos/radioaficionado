@@ -138,7 +138,7 @@ public sealed record AutorizacionEstacion(
 /// <summary>Datos del usuario que necesita la estacion (los entrega Identity).</summary>
 /// <param name="Indicativo">Indicativo.</param>
 /// <param name="RegionItu">Region ITU (1 a 3) o null.</param>
-public sealed record DatosUsuarioEstacion(string Indicativo, int? RegionItu);
+public sealed record DatosUsuarioEstacion(string Indicativo, int? RegionItu, bool? IndicativoVerificado = null);
 
 /// <summary>Proveedor de datos de usuario (Identity en la Web).</summary>
 public interface IProveedorDatosUsuarioEstacion

@@ -24,6 +24,9 @@ public sealed class MundoAdmin : WebApplicationFactory<Program>
     /// <summary>Contrasena de los usuarios de prueba.</summary>
     public const string Contrasena = MundoCuenta.Contrasena;
 
+    /// <summary>Identificador fijo del usuario "admin": el panel compara por Id, nunca por nombre (auditoria 2026-11-27, H1).</summary>
+    public const string IdAdmin = "00000000-0000-0000-0000-00000000ad01";
+
     private readonly string _bd = "admin_" + Guid.NewGuid().ToString("N");
 
     /// <summary>Carpeta temporal de los ajustes del panel.</summary>
@@ -40,7 +43,7 @@ public sealed class MundoAdmin : WebApplicationFactory<Program>
     {
         builder.UseEnvironment("Testing");
         builder.UseSetting("ConnectionStrings:RadioAficionado", "Host=127.0.0.1;Port=1;Database=prueba;Username=prueba;Timeout=1");
-        builder.UseSetting("Sitio:Propietarios:0", "admin");
+        builder.UseSetting("Sitio:Propietarios:0", IdAdmin);
         builder.UseSetting("Sitio:RutaAjustes", CarpetaAjustes);
         builder.ConfigureServices(servicios =>
         {
@@ -87,7 +90,7 @@ public sealed class MundoAdmin : WebApplicationFactory<Program>
     {
         using IServiceScope ambito = Services.CreateScope();
         UserManager<UsuarioRadio> usuarios = ambito.ServiceProvider.GetRequiredService<UserManager<UsuarioRadio>>();
-        UsuarioRadio usuario = new() { UserName = nombre, Email = nombre + "@ejemplo.test", Indicativo = nombre.ToUpperInvariant(), Nombre = nombre, FechaRegistro = DateTime.UtcNow };
+        UsuarioRadio usuario = new() { Id = nombre == "admin" ? IdAdmin : Guid.NewGuid().ToString(), UserName = nombre, Email = nombre + "@ejemplo.test", Indicativo = nombre.ToUpperInvariant(), Nombre = nombre, FechaRegistro = DateTime.UtcNow };
         IdentityResult resultado = await usuarios.CreateAsync(usuario, Contrasena);
         if (!resultado.Succeeded)
         {

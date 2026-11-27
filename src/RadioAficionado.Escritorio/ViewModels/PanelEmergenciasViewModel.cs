@@ -90,10 +90,28 @@ public sealed partial class PanelEmergenciasViewModel : PanelServicioBase
 
     private bool _confirmaEmergencia;
 
+    private JsonElement _configuracion;
+
+    /// <summary>Limite inferior del tiempo maximo en "Enviando" (segundos); el Servicio aplica el mismo.</summary>
+    public const int MinimoEnviandoSegundos = 60;
+
+    /// <summary>Limite superior del tiempo maximo en "Enviando" (segundos); el Servicio aplica el mismo.</summary>
+    public const int MaximoEnviandoSegundos = 86_400;
+
+    /// <summary>Tiempo maximo en "Enviando" (segundos) editable en el panel (por defecto 1800).</summary>
+    [ObservableProperty]
+    private decimal? _tiempoMaximoEnviando = 1800;
+
+    /// <summary>La configuracion del modulo se leyo del Servicio y se puede editar.</summary>
+    [ObservableProperty]
+    private bool _hayConfiguracion;
+
     /// <summary>Crea el panel.</summary>
     /// <param name="api">Cliente de la API local del Servicio.</param>
-    public PanelEmergenciasViewModel(IClienteApiLocal api) : base(api)
+    /// <param name="escuchas">Fabrica de escuchas del hub de emergencias (opcional: refresco inmediato al llegar un aviso).</param>
+    public PanelEmergenciasViewModel(IClienteApiLocal api, IFabricaEscuchasHub? escuchas = null) : base(api)
     {
+        ConfigurarEscuchaHub(escuchas, "emergencias", "Aviso");
         FiltroEstado = new OpcionPanelVm(string.Empty, Textos["Eme_Todos"]);
         EstadosFiltro.Add(FiltroEstado);
         foreach (string e in _estados)
@@ -101,6 +119,9 @@ public sealed partial class PanelEmergenciasViewModel : PanelServicioBase
             EstadosFiltro.Add(new OpcionPanelVm(e, TextoEstado(e)));
         }
     }
+
+    /// <inheritdoc />
+    protected override Func<CancellationToken, Task>? AccionRefresco => CargarAsync;
 
     /// <summary>Canales de salida.</summary>
     public ObservableCollection<CanalEmergenciaVm> Canales { get; } = new();
@@ -246,10 +267,55 @@ public sealed partial class PanelEmergenciasViewModel : PanelServicioBase
         AplicarCanales(estado.Datos);
         AplicarCola(estado.Datos);
         AplicarRetencion(estado.Datos);
+        await CargarConfiguracionAsync(ct);
         TextoSesion = ResumirSesion(JsonLector.Hijo(estado.Datos, "sesionAbierta"));
         await CargarMensajesAsync(ct);
         await CargarFormulariosAsync(ct);
         TerminarCarga();
+    }
+
+    private async Task CargarConfiguracionAsync(CancellationToken ct)
+    {
+        ResultadoApi r = await Api.ObtenerAsync("/api/emergencias/configuracion", ct);
+        if (!r.Exito || r.Datos.ValueKind != JsonValueKind.Object)
+        {
+            HayConfiguracion = false;
+            return;
+        }
+
+        AplicarConfiguracion(r.Datos);
+    }
+
+    private void AplicarConfiguracion(JsonElement datos)
+    {
+        _configuracion = datos.Clone();
+        long segundos = JsonLector.Entero(datos, "tiempoMaximoEnviandoSegundos");
+        TiempoMaximoEnviando = segundos > 0 ? Math.Clamp(segundos, MinimoEnviandoSegundos, MaximoEnviandoSegundos) : 1800;
+        HayConfiguracion = true;
+    }
+
+    /// <summary>Guarda el tiempo maximo en "Enviando" conservando el resto de la configuracion tal como la devolvio el Servicio.</summary>
+    /// <param name="ct">Token de cancelacion.</param>
+    [RelayCommand]
+    public async Task GuardarConfiguracionAsync(CancellationToken ct)
+    {
+        if (!HayConfiguracion || _configuracion.ValueKind != JsonValueKind.Object)
+        {
+            return;
+        }
+
+        int segundos = (int)Math.Clamp(Math.Round(TiempoMaximoEnviando ?? 1800m), MinimoEnviandoSegundos, MaximoEnviandoSegundos);
+        Dictionary<string, JsonElement> cuerpo = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(_configuracion.GetRawText()) ?? new();
+        cuerpo["tiempoMaximoEnviandoSegundos"] = JsonSerializer.SerializeToElement(segundos);
+        ResultadoApi r = await Api.EnviarAsync(HttpMethod.Put, "/api/emergencias/configuracion", cuerpo, ct);
+        if (ResolverAccion(r, Textos["Eme_ConfigGuardada"]))
+        {
+            JsonElement guardada = JsonLector.Hijo(r.Datos, "configuracion");
+            if (guardada.ValueKind == JsonValueKind.Object)
+            {
+                AplicarConfiguracion(guardada);
+            }
+        }
     }
 
     private void AplicarModos(JsonElement modos)

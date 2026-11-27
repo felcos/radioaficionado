@@ -142,7 +142,9 @@ public sealed class PanelAdminIntegracionTests
 
         // Assert
         estados.Take(FiltroAccesoAdmin.MaximoDenegadosPorIp).Should().OnlyContain(e => e == HttpStatusCode.NotFound);
-        estados.Last().Should().Be(HttpStatusCode.TooManyRequests);
+        // M5 (auditoria 2026-11-27): al limitar sigue el 404 uniforme (un 429 delataria que /Admin existe).
+        estados.Last().Should().Be(HttpStatusCode.NotFound);
+        estados.Should().OnlyContain(e => e == HttpStatusCode.NotFound);
         mundo.Services.GetRequiredService<RegistroPanelAdmin>().Denegados().Should().NotBeEmpty();
     }
 

@@ -8,7 +8,8 @@ namespace RadioAficionado.Web.ViewModels;
 /// <param name="Miembro">Miembro.</param>
 /// <param name="Permisos">Permisos efectivos.</param>
 /// <param name="Limites">Limites efectivos.</param>
-public sealed record FilaMiembroVm(MiembroEstacion Miembro, IReadOnlyList<PermisoEstacion> Permisos, LimitesOperador Limites);
+/// <param name="SinVerificar">True si el indicativo de la cuenta del miembro no esta verificado (claim <c>ra:indicativo_verificado</c> distinto de <c>si</c>).</param>
+public sealed record FilaMiembroVm(MiembroEstacion Miembro, IReadOnlyList<PermisoEstacion> Permisos, LimitesOperador Limites, bool SinVerificar = false);
 
 /// <summary>Panel de gestion del propietario.</summary>
 public sealed class PanelEstacionVm

@@ -349,7 +349,7 @@ La app DEBE avisar dentro de la app de los eventos relevantes y dejar preparado 
 
 ## Requisito: API movil de estacion, emergencias e indicativos
 
-El sistema DEBE ofrecer al movil los puntos `api/movil/estacion/*`, `api/movil/emergencias/mensajes` y `api/movil/servicios/indicativo/{x}` con el token Bearer del dispositivo, y NO DEBE devolver datos que la Web no tiene.
+El sistema DEBE ofrecer al movil los puntos `api/movil/estacion/*`, `api/movil/emergencias/mensajes` y `api/movil/servicios/indicativo/{x}` con el token Bearer del dispositivo, y NO DEBE devolver datos que la Web no tiene (el buzon de emergencias es solo transito: ADR-043).
 
 ### Escenario: Estacion compartida
 - **CUANDO** el movil usa `mis`, `unirse`, `{propietario}/estado`, `{propietario}/turno/pedir`, `{propietario}/turno/liberar` o `{propietario}/aviso-legal`
@@ -358,8 +358,8 @@ El sistema DEBE ofrecer al movil los puntos `api/movil/estacion/*`, `api/movil/e
 
 ### Escenario: Emergencias
 - **CUANDO** el movil envia un mensaje de emergencia a la Web
-- **ENTONCES** recibe 501 `emergencias_no_disponibles` y la app lo conserva en su cola como pendiente
-- **Test:** tests/RadioAficionado.Web.Tests/Movil/ApiMovilEstacionIntegracionTests.cs
+- **ENTONCES** la Web lo deja en su buzon de transito (200, ADR-043) y lo entrega a la estacion de casa del propietario; si la tabla del buzon no existe contesta 503 `emergencias_no_disponibles` y la app lo conserva en su cola como pendiente (tambien trata 501 igual). Detalle en `docs/specs/emergencias.md`
+- **Test:** tests/RadioAficionado.Web.Tests/Movil/BuzonEmergenciasMovilIntegracionTests.cs
 
 ### Escenario: Indicativo
 - **CUANDO** el movil consulta un indicativo

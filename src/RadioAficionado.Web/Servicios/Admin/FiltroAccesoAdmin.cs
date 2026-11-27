@@ -44,7 +44,9 @@ public sealed class FiltroAccesoAdmin(
         string ruta = contexto.HttpContext.Request.Path.Value ?? string.Empty;
         registro.AnotarDenegado(ip, usuario, ruta);
         logger.LogWarning("Acceso denegado al panel de administracion: IP {Ip}, usuario {Usuario}, ruta {Ruta}.", ip, string.IsNullOrWhiteSpace(usuario) ? "anonimo" : usuario, ruta);
-        bool permitido = limitador.Permitir("admin:denegado:" + ip, MaximoDenegadosPorIp, Ventana);
-        contexto.Result = permitido ? new NotFoundResult() : new StatusCodeResult(StatusCodes.Status429TooManyRequests);
+        // M5 (auditoria 2026-11-27): el limite solo frena el registro de denegaciones; la respuesta es siempre el 404 uniforme
+        // (un 429 delataria que /Admin existe: una ruta inexistente nunca lo devuelve).
+        _ = limitador.Permitir("admin:denegado:" + ip, MaximoDenegadosPorIp, Ventana);
+        contexto.Result = new NotFoundResult();
     }
 }

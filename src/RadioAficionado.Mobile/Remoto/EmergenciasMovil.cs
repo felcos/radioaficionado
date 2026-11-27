@@ -230,12 +230,23 @@ public sealed class ColaEmergenciasMovil
     private readonly IAlmacenLocal _almacen;
     private readonly TimeProvider _reloj;
     private readonly SemaphoreSlim _candado = new(1, 1);
+    // M9 (auditoria 2026-11-27): protege la lista (Encolar, Cancelar, Reintentar, la fusion de InicializarAsync y la pasada de envio mutan _mensajes
+    // desde hilos distintos). Es distinto de _candado, que serializa las pasadas de red y no debe tomarse en las mutaciones cortas.
+    private readonly object _datos = new();
     private readonly ProtectorDatosMovil? _protector;
+    private bool _escrituraBloqueada;
     private List<MensajeEmergenciaMovil> _mensajes;
     private bool _cargaPendiente;
 
     /// <summary>Se produce al cambiar la cola.</summary>
     public event Action? Cambiado;
+
+    /// <summary>
+    /// true si el fichero de la cola esta cifrado y no se ha podido abrir (clave del almacen seguro ausente o distinta). H5 (auditoria 2026-11-27):
+    /// el fichero se conserva intacto (copia en <c>cola-emergencias.ilegible</c>), no se sobrescribe y los mensajes nuevos viven solo en memoria
+    /// hasta recuperar la clave. La interfaz debe avisar al usuario.
+    /// </summary>
+    public bool DatosIlegibles => _escrituraBloqueada;
 
     /// <summary>Crea la cola y carga lo guardado (cola vacia si el archivo falta o esta danado).</summary>
     /// <param name="almacen">Almacen local.</param>
@@ -280,26 +291,48 @@ public sealed class ColaEmergenciasMovil
         }
 
         bool eraInicializado = _protector.Inicializado;
-        await _protector.InicializarAsync(ct).ConfigureAwait(false);
+        // H5: si ya hay una cola cifrada en disco, el protector NO debe generar una clave nueva si el almacen no devuelve la anterior.
+        await _protector.InicializarAsync(() => ProtectorDatosMovil.EstaProtegido(_almacen.Leer(ClaveCola)), ct).ConfigureAwait(false);
         if (eraInicializado && !_cargaPendiente)
         {
             return;
         }
 
         List<MensajeEmergenciaMovil> leidos = Cargar();
-        _cargaPendiente = false;
-        HashSet<Guid> conocidos = leidos.Select(m => m.Id).ToHashSet();
-        List<MensajeEmergenciaMovil> fusion = new(leidos);
-        fusion.AddRange(_mensajes.Where(m => !conocidos.Contains(m.Id)));
-        _mensajes = fusion;
-        Guardar();
+        lock (_datos)
+        {
+            _cargaPendiente = false;
+            HashSet<Guid> conocidos = leidos.Select(m => m.Id).ToHashSet();
+            List<MensajeEmergenciaMovil> fusion = new(leidos);
+            fusion.AddRange(_mensajes.Where(m => !conocidos.Contains(m.Id)));
+            _mensajes = fusion;
+            Guardar();
+        }
     }
 
     /// <summary>Mensajes, del mas reciente al mas antiguo.</summary>
-    public IReadOnlyList<MensajeEmergenciaMovil> Mensajes => _mensajes.OrderByDescending(m => m.CreadoUtc).ToList();
+    public IReadOnlyList<MensajeEmergenciaMovil> Mensajes
+    {
+        get
+        {
+            lock (_datos)
+            {
+                return _mensajes.OrderByDescending(m => m.CreadoUtc).ToList();
+            }
+        }
+    }
 
     /// <summary>Mensajes pendientes de enviar.</summary>
-    public int Pendientes => _mensajes.Count(m => m.Estado == EstadoMensajeCola.Pendiente);
+    public int Pendientes
+    {
+        get
+        {
+            lock (_datos)
+            {
+                return _mensajes.Count(m => m.Estado == EstadoMensajeCola.Pendiente);
+            }
+        }
+    }
 
     private List<MensajeEmergenciaMovil> Cargar()
     {
@@ -317,11 +350,17 @@ public sealed class ColaEmergenciasMovil
                 return new List<MensajeEmergenciaMovil>();
             }
 
-            texto = _protector.Desproteger(texto);
+            string protegido = texto;
+            texto = _protector.Desproteger(protegido);
             if (string.IsNullOrWhiteSpace(texto))
             {
+                // H5: no se da por vacia una cola que existe pero no se puede abrir. Se guarda una copia y se bloquea la escritura sobre ella.
+                _almacen.Guardar(ClaveCola + ".ilegible", protegido);
+                _escrituraBloqueada = true;
                 return new List<MensajeEmergenciaMovil>();
             }
+
+            _escrituraBloqueada = false;
         }
 
         try
@@ -351,7 +390,7 @@ public sealed class ColaEmergenciasMovil
         }
 
         // Con protector sin inicializar no se escribe (se perderia lo cifrado que aun no se ha leido): se escribe al inicializar.
-        if (_protector is null || _protector.Inicializado)
+        if (!_escrituraBloqueada && (_protector is null || _protector.Inicializado))
         {
             string json = JsonSerializer.Serialize(_mensajes, _json);
             _almacen.Guardar(ClaveCola, _protector is null ? json : _protector.Proteger(json));
@@ -373,8 +412,12 @@ public sealed class ColaEmergenciasMovil
 
         MensajeEmergenciaMovil mensaje = new(Guid.NewGuid(), formulario, new Dictionary<string, string>(camposSaneados, StringComparer.Ordinal),
             _reloj.GetUtcNow().UtcDateTime, EstadoMensajeCola.Pendiente, 0, null, null);
-        _mensajes.Add(mensaje);
-        Guardar();
+        lock (_datos)
+        {
+            _mensajes.Add(mensaje);
+            Guardar();
+        }
+
         return mensaje;
     }
 
@@ -383,15 +426,18 @@ public sealed class ColaEmergenciasMovil
     /// <returns>true si se cancelo.</returns>
     public bool Cancelar(Guid id)
     {
-        int indice = _mensajes.FindIndex(m => m.Id == id && m.Estado is EstadoMensajeCola.Pendiente or EstadoMensajeCola.Fallido);
-        if (indice < 0)
+        lock (_datos)
         {
-            return false;
-        }
+            int indice = _mensajes.FindIndex(m => m.Id == id && m.Estado is EstadoMensajeCola.Pendiente or EstadoMensajeCola.Fallido);
+            if (indice < 0)
+            {
+                return false;
+            }
 
-        _mensajes[indice] = _mensajes[indice] with { Estado = EstadoMensajeCola.Cancelado };
-        Guardar();
-        return true;
+            _mensajes[indice] = _mensajes[indice] with { Estado = EstadoMensajeCola.Cancelado };
+            Guardar();
+            return true;
+        }
     }
 
     /// <summary>Devuelve un mensaje fallido a pendiente con los intentos a cero.</summary>
@@ -399,15 +445,18 @@ public sealed class ColaEmergenciasMovil
     /// <returns>true si se reabrio.</returns>
     public bool Reintentar(Guid id)
     {
-        int indice = _mensajes.FindIndex(m => m.Id == id && m.Estado == EstadoMensajeCola.Fallido);
-        if (indice < 0)
+        lock (_datos)
         {
-            return false;
-        }
+            int indice = _mensajes.FindIndex(m => m.Id == id && m.Estado == EstadoMensajeCola.Fallido);
+            if (indice < 0)
+            {
+                return false;
+            }
 
-        _mensajes[indice] = _mensajes[indice] with { Estado = EstadoMensajeCola.Pendiente, Intentos = 0, Error = null };
-        Guardar();
-        return true;
+            _mensajes[indice] = _mensajes[indice] with { Estado = EstadoMensajeCola.Pendiente, Intentos = 0, Error = null };
+            Guardar();
+            return true;
+        }
     }
 
     /// <summary>
@@ -430,41 +479,53 @@ public sealed class ColaEmergenciasMovil
         EstadoApi? detenida = null;
         try
         {
-            foreach (MensajeEmergenciaMovil original in _mensajes.Where(m => m.Estado == EstadoMensajeCola.Pendiente).OrderBy(m => m.CreadoUtc).ToList())
+            List<MensajeEmergenciaMovil> aEnviar;
+            lock (_datos)
+            {
+                aEnviar = _mensajes.Where(m => m.Estado == EstadoMensajeCola.Pendiente).OrderBy(m => m.CreadoUtc).ToList();
+            }
+
+            foreach (MensajeEmergenciaMovil original in aEnviar)
             {
                 EnvioMensajeEmergenciaDto cuerpo = new(original.Id, original.Formulario, original.Campos, original.CreadoUtc, "movil");
                 ResultadoApi<object> r = await api.PostAsync<object>("api/movil/emergencias/mensajes", cuerpo, ct).ConfigureAwait(false);
-                int indice = _mensajes.FindIndex(m => m.Id == original.Id);
-                if (indice < 0 || _mensajes[indice].Estado != EstadoMensajeCola.Pendiente)
+                lock (_datos)
                 {
-                    continue;
-                }
+                    int indice = _mensajes.FindIndex(m => m.Id == original.Id);
+                    if (indice < 0 || _mensajes[indice].Estado != EstadoMensajeCola.Pendiente)
+                    {
+                        continue;
+                    }
 
-                if (r.Estado is EstadoApi.Ok or EstadoApi.Conflicto)
-                {
-                    _mensajes[indice] = _mensajes[indice] with { Estado = EstadoMensajeCola.Enviado, EnviadoUtc = _reloj.GetUtcNow().UtcDateTime, Error = null };
-                    enviados++;
-                    continue;
-                }
+                    if (r.Estado is EstadoApi.Ok or EstadoApi.Conflicto)
+                    {
+                        _mensajes[indice] = _mensajes[indice] with { Estado = EstadoMensajeCola.Enviado, EnviadoUtc = _reloj.GetUtcNow().UtcDateTime, Error = null };
+                        enviados++;
+                        continue;
+                    }
 
-                if (r.Estado is EstadoApi.Red or EstadoApi.SinSesion or EstadoApi.NoDisponible or EstadoApi.Limitado)
-                {
-                    detenida = r.Estado;
-                    break;
-                }
+                    if (r.Estado is EstadoApi.Red or EstadoApi.SinSesion or EstadoApi.NoDisponible or EstadoApi.Limitado)
+                    {
+                        detenida = r.Estado;
+                        break;
+                    }
 
-                int intentos = _mensajes[indice].Intentos + 1;
-                bool agotado = intentos >= MaximoIntentos || r.Estado == EstadoApi.SinPermiso;
-                _mensajes[indice] = _mensajes[indice] with { Intentos = intentos, Estado = agotado ? EstadoMensajeCola.Fallido : EstadoMensajeCola.Pendiente, Error = r.Codigo ?? r.Estado.ToString() };
-                if (agotado)
-                {
-                    fallidos++;
+                    int intentos = _mensajes[indice].Intentos + 1;
+                    bool agotado = intentos >= MaximoIntentos || r.Estado == EstadoApi.SinPermiso;
+                    _mensajes[indice] = _mensajes[indice] with { Intentos = intentos, Estado = agotado ? EstadoMensajeCola.Fallido : EstadoMensajeCola.Pendiente, Error = r.Codigo ?? r.Estado.ToString() };
+                    if (agotado)
+                    {
+                        fallidos++;
+                    }
                 }
             }
 
             if (enviados > 0 || fallidos > 0 || detenida is null)
             {
-                Guardar();
+                lock (_datos)
+                {
+                    Guardar();
+                }
             }
         }
         finally

@@ -41,6 +41,9 @@ public class ContextoIdentidadRadioAficionado : IdentityDbContext<UsuarioRadio>
     /// </summary>
     public DbSet<DispositivoMovil> DispositivosMovil { get; set; } = null!;
 
+    /// <summary>Buzon de emergencias del movil (ADR-043): mensajes en transito hacia la estacion de casa. Tabla PREPARADA, NO APLICADA.</summary>
+    public DbSet<MensajeEmergenciaMovil> MensajesEmergenciaMovil { get; set; } = null!;
+
     /// <summary>Estaciones compartidas (PRP estacion-compartida-roles): una por propietario.</summary>
     public DbSet<EstacionCompartida> EstacionesCompartidas { get; set; } = null!;
 
@@ -269,6 +272,36 @@ public class ContextoIdentidadRadioAficionado : IdentityDbContext<UsuarioRadio>
             entidad.HasIndex(d => d.HashRenovacion).IsUnique().HasDatabaseName("ux_dispositivos_movil_hash_renovacion");
             entidad.HasIndex(d => d.HashRenovacionAnterior).IsUnique()
                 .HasFilter("hash_renovacion_anterior IS NOT NULL").HasDatabaseName("ux_dispositivos_movil_hash_renovacion_anterior");
+        });
+
+        // Buzon de emergencias del movil (ADR-043)
+        modelBuilder.Entity<MensajeEmergenciaMovil>(entidad =>
+        {
+            entidad.ToTable("mensajes_emergencia_movil", t =>
+            {
+                t.HasCheckConstraint("ck_mensajes_emergencia_movil_estado", "estado IN (0, 1, 2)");
+                t.HasCheckConstraint("ck_mensajes_emergencia_movil_formulario", "char_length(formulario) BETWEEN 1 AND 32");
+                t.HasCheckConstraint("ck_mensajes_emergencia_movil_cuerpo", "octet_length(campos_json) <= 16384");
+            });
+            entidad.HasKey(m => new { m.UsuarioId, m.Id }).HasName("pk_mensajes_emergencia_movil");
+            entidad.Property(m => m.Id).HasColumnName("id");
+            entidad.Property(m => m.UsuarioId).HasColumnName("usuario_id").IsRequired();
+            entidad.Property(m => m.Formulario).HasColumnName("formulario").HasColumnType("text").IsRequired();
+            entidad.Property(m => m.CamposJson).HasColumnName("campos_json").HasColumnType("text").IsRequired();
+            entidad.Property(m => m.Estado).HasColumnName("estado").HasConversion<int>();
+            entidad.Property(m => m.CreadoEnCliente).HasColumnName("creado_en_cliente").HasColumnType("timestamptz");
+            entidad.Property(m => m.RecibidoEn).HasColumnName("recibido_en").HasColumnType("timestamptz").HasDefaultValueSql("NOW()");
+            entidad.Property(m => m.ActualizadoEn).HasColumnName("actualizado_en").HasColumnType("timestamptz").HasDefaultValueSql("NOW()");
+            entidad.Property(m => m.EntregadoEn).HasColumnName("entregado_en").HasColumnType("timestamptz");
+            entidad.Property(m => m.MotivoDescarte).HasColumnName("motivo_descarte").HasColumnType("text");
+            entidad.Property(m => m.Intentos).HasColumnName("intentos").HasDefaultValue(0);
+
+            entidad.HasOne(m => m.Usuario)
+                .WithMany()
+                .HasForeignKey(m => m.UsuarioId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entidad.HasIndex(m => new { m.UsuarioId, m.Estado, m.RecibidoEn }).HasDatabaseName("ix_mensajes_emergencia_movil_usuario_estado");
         });
 
         // Estacion compartida con roles, cuotas y turnos (PRP estacion-compartida-roles)

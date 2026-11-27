@@ -825,3 +825,13 @@ html[data-movimiento="reducir"] .sidebar-marca__isotipo {
         border-color: var(--tema-texto);
     }
 }
+
+/* CSP sin 'unsafe-inline' en style-src: sustituye al atributo style="display:none". El JS lo anula con element.style.display (permitido por CSP). */
+.ra-oculto {
+    display: none;
+}
+
+/* SVG de filtros de simulacion de daltonismo (antes style="position:absolute"). */
+.ra-svg-filtros {
+    position: absolute;
+}

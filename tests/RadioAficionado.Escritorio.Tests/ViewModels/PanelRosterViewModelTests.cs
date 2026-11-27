@@ -13,7 +13,7 @@ using RadioAficionado.Escritorio.ViewModels;
 namespace RadioAficionado.Escritorio.Tests.ViewModels;
 
 /// <summary>Panel de roster de Escritorio: carga, estados vacio y error, etiquetas con icono y texto, filtros y responder.</summary>
-[Collection("TextosConfirmaciones")]
+[Collection("IdiomaEscritorio")]
 public sealed class PanelRosterViewModelTests : IDisposable
 {
     private readonly Mock<IRepositorioQso> _repositorio = new();

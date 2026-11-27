@@ -32,7 +32,8 @@ public sealed class AdminController(
     IWebHostEnvironment entorno,
     TimeProvider reloj,
     IStringLocalizer<RecursoAdminWeb> textos,
-    ILogger<AdminController> logger) : Controller
+    ILogger<AdminController> logger,
+    RadioAficionado.Web.Hubs.RegistroConexionesHub? conexionesHub = null) : Controller
 {
     private const int TamanoPagina = 25;
     private static readonly TimeSpan VentanaEnvios = TimeSpan.FromHours(1);
@@ -114,7 +115,7 @@ public sealed class AdminController(
         {
             contrasena = null;
         }
-        else if (!string.IsNullOrEmpty(modelo.Contrasena))
+        else if (!string.IsNullOrWhiteSpace(modelo.Contrasena))
         {
             contrasena = modelo.Contrasena;
         }
@@ -135,7 +136,7 @@ public sealed class AdminController(
             UrlBase = string.IsNullOrWhiteSpace(modelo.UrlBase) ? null : modelo.UrlBase.Trim().TrimEnd('/')
         };
         almacen.Guardar(nuevos);
-        Auditar($"correo: ajustes guardados (host {nuevos.Host}, puerto {nuevos.Puerto}, ssl {nuevos.UsarSsl}, contrasena {(string.IsNullOrEmpty(contrasena) ? "no" : "si")})");
+        Auditar($"correo: ajustes guardados (host {nuevos.Host}, puerto {nuevos.Puerto}, ssl {nuevos.UsarSsl}, contrasena {(string.IsNullOrWhiteSpace(contrasena) ? "no" : "si")})");
         TempData["AdminOk"] = textos["Admin_Correo_Guardado"].Value;
         return RedirectToAction(nameof(Correo));
     }
@@ -323,7 +324,9 @@ public sealed class AdminController(
         await usuarios.SetLockoutEnabledAsync(usuario, true);
         IdentityResult resultado = await usuarios.SetLockoutEndDateAsync(usuario, DateTimeOffset.MaxValue);
         await usuarios.UpdateSecurityStampAsync(usuario);
-        Auditar($"usuario {usuario.Indicativo}: bloqueado ({(resultado.Succeeded ? "ok" : "error")})");
+        // H4 (auditoria 2026-11-27): ademas del sello (cookie y movil) y del bloqueo (clave de API), se cortan las conexiones SignalR ya abiertas.
+        int cortadas = conexionesHub?.Cortar(usuario.Id) ?? 0;
+        Auditar($"usuario {usuario.Indicativo}: bloqueado ({(resultado.Succeeded ? "ok" : "error")}, conexiones de hub cortadas: {cortadas})");
         return resultado.Succeeded ? VolverAUsuarios(ok: "Admin_Usu_OkBloqueado") : VolverAUsuarios(error: "Admin_Usu_ErrorGenerico");
     }
 
@@ -400,6 +403,13 @@ public sealed class AdminController(
             Auditar($"usuario {indicativo}: ELIMINADO ({(resultado.Succeeded ? "ok" : "error")})");
             return resultado.Succeeded ? VolverAUsuarios(ok: "Admin_Usu_Eliminado") : VolverAUsuarios(error: "Admin_Usu_ErrorGenerico");
         }
+        catch (Microsoft.EntityFrameworkCore.DbUpdateException ex)
+        {
+            // L7 (auditoria 2026-11-27): el autor de hilos o respuestas del foro tiene FK Restrict; antes salia un error generico.
+            logger.LogWarning(ex, "No se pudo eliminar al usuario {Indicativo}: tiene datos dependientes (foro).", indicativo);
+            Auditar($"usuario {indicativo}: borrado rechazado por datos del foro");
+            return VolverAUsuarios(error: "Admin_Usu_ErrorForo");
+        }
         catch (Exception ex)
         {
             logger.LogError(ex, "No se pudo eliminar al usuario {Indicativo}.", indicativo);
@@ -439,7 +449,7 @@ public sealed class AdminController(
             Remitente = efectivas.Smtp.Remitente,
             NombreRemitente = efectivas.Smtp.NombreRemitente,
             UrlBase = efectivas.UrlBase,
-            ContrasenaEstablecida = !string.IsNullOrEmpty(efectivas.Smtp.Contrasena),
+            ContrasenaEstablecida = !string.IsNullOrWhiteSpace(efectivas.Smtp.Contrasena),
             ProcedeDelPanel = proveedorOpciones.ProcedeDelPanel(),
             FicheroIlegible = almacen.Ilegible,
             DestinoPrueba = yo?.Email
@@ -460,8 +470,8 @@ public sealed class AdminController(
 
     private bool EsPropietario(UsuarioRadio usuario)
     {
-        return Propietarios().Any(p => string.Equals(p, usuario.Id, StringComparison.OrdinalIgnoreCase)
-            || string.Equals(p, usuario.UserName, StringComparison.OrdinalIgnoreCase));
+        // Solo por Id (inmutable): el nombre de usuario es editable y no esta verificado (auditoria 2026-11-27, H1).
+        return Propietarios().Any(p => string.Equals(p, usuario.Id, StringComparison.OrdinalIgnoreCase));
     }
 
     private bool EsYo(UsuarioRadio usuario)

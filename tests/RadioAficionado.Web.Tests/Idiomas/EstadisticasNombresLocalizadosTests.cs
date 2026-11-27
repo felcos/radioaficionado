@@ -7,6 +7,7 @@ using RadioAficionado.Dominio.Entidades;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Dominio.ObjetosDeValor;
 using RadioAficionado.Web.Controllers;
+using RadioAficionado.Web.Servicios.Demo;
 using RadioAficionado.Web.ViewModels;
 
 namespace RadioAficionado.Web.Tests.Idiomas;
@@ -22,7 +23,13 @@ public sealed class EstadisticasNombresLocalizadosTests
             Frecuencia.DesdeMHz(7.074), ModoOperacion.FT8, "-10");
         Mock<IRepositorioQso> repositorio = new();
         repositorio.Setup(r => r.ObtenerTodosAsync(It.IsAny<CancellationToken>())).ReturnsAsync(new List<Qso> { qso });
-        return new EstadisticasController(repositorio.Object, NullLogger<EstadisticasController>.Instance);
+        Mock<IServicioDatosWeb> datos = new();
+        datos.Setup(d => d.ObtenerQsosAsync(It.IsAny<System.Security.Claims.ClaimsPrincipal>(), false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ResultadoDatosWeb(OrigenDatosWeb.Propios, new List<Qso> { qso }, "EA1AAA"));
+        return new EstadisticasController(repositorio.Object, NullLogger<EstadisticasController>.Instance, datos.Object)
+        {
+            ControllerContext = new ControllerContext { HttpContext = new Microsoft.AspNetCore.Http.DefaultHttpContext() }
+        };
     }
 
     [Theory]

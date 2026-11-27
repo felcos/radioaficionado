@@ -86,6 +86,12 @@ public static class ConfiguracionEmergenciasDi
             carpetaEmergencias,
             sp.GetRequiredService<ILogger<InicializadorEmergencias>>()));
         servicios.AddSingleton<ServicioReenvioEmergencias>();
+
+        // Entrada de los mensajes que la Web deja en el buzon del movil (ADR-043): se meten en la cola de emergencias y se acusa a la Web.
+        servicios.AddHostedService(sp => new RecepcionEmergenciasMovil(
+            sp.GetRequiredService<ServicioMensajesEmergencia>(),
+            sp.GetService<RadioAficionado.Servicio.Remoto.ClienteRelaySignalR>(),
+            sp.GetService<ILogger<RecepcionEmergenciasMovil>>()));
         servicios.AddHostedService<ArranqueEmergencias>();
         return servicios;
     }

@@ -182,6 +182,7 @@
   <data name="Plat_Js_NoDisponible" xml:space="preserve"><value>(no disponible: ¿unidad desconectada?)</value></data>
   <data name="Plat_Js_NombreObligatorio" xml:space="preserve"><value>Escribe un nombre para la credencial.</value></data>
   <data name="Plat_Js_PaqueteDe" xml:space="preserve"><value>Paquete de la versión {0}, {1}</value></data>
+  <data name="Plat_Js_Portable" xml:space="preserve"><value>(modo portable: los datos viajan junto al ejecutable)</value></data>
   <data name="Plat_Js_Pausado" xml:space="preserve"><value>en pausa por fallos</value></data>
   <data name="Plat_Js_PrevisualizacionLista" xml:space="preserve"><value>{0} fichero(s) reconocidos. Revisa la lista antes de importar.</value></data>
   <data name="Plat_Js_Restaurada" xml:space="preserve"><value>Restaurados {0} fichero(s). Reinicia la aplicación para que surta efecto.</value></data>

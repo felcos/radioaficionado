@@ -182,6 +182,7 @@
   <data name="Plat_Js_NoDisponible" xml:space="preserve"><value>(not available: drive disconnected?)</value></data>
   <data name="Plat_Js_NombreObligatorio" xml:space="preserve"><value>Enter a name for the credential.</value></data>
   <data name="Plat_Js_PaqueteDe" xml:space="preserve"><value>Package from version {0}, {1}</value></data>
+  <data name="Plat_Js_Portable" xml:space="preserve"><value>(portable mode: data travels next to the executable)</value></data>
   <data name="Plat_Js_Pausado" xml:space="preserve"><value>paused after failures</value></data>
   <data name="Plat_Js_PrevisualizacionLista" xml:space="preserve"><value>{0} recognized file(s). Review the list before importing.</value></data>
   <data name="Plat_Js_Restaurada" xml:space="preserve"><value>Restored {0} file(s). Restart the application for it to take effect.</value></data>

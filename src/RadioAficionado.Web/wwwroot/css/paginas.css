@@ -1704,3 +1704,24 @@ dl.row dd {
     color: var(--tema-texto);
     font-size: 0.9rem;
 }
+
+/* CSP sin 'unsafe-inline' en style-src: utilidades que antes eran atributos style en las vistas. */
+.ra-leyenda-1 { background-color: color-mix(in srgb, var(--tema-dato-1) 22%, var(--tema-fondo-elevado)); border: 1px solid var(--tema-dato-1); }
+.ra-leyenda-2 { background-color: color-mix(in srgb, var(--tema-dato-2) 22%, var(--tema-fondo-elevado)); border: 1px solid var(--tema-dato-2); }
+.ra-leyenda-3 { background-color: color-mix(in srgb, var(--tema-dato-3) 22%, var(--tema-fondo-elevado)); border: 1px solid var(--tema-dato-3); }
+.ra-leyenda-4 { background-color: color-mix(in srgb, var(--tema-dato-4) 22%, var(--tema-fondo-elevado)); border: 1px solid var(--tema-dato-4); }
+.ra-leyenda-5 { background-color: color-mix(in srgb, var(--tema-dato-5) 22%, var(--tema-fondo-elevado)); border: 1px solid var(--tema-dato-5); }
+.ra-leyenda-6 { background-color: color-mix(in srgb, var(--tema-dato-6) 22%, var(--tema-fondo-elevado)); border: 1px solid var(--tema-dato-6); }
+.ra-leyenda-7 { background-color: color-mix(in srgb, var(--tema-dato-7) 22%, var(--tema-fondo-elevado)); border: 1px solid var(--tema-dato-7); }
+.ra-leyenda-8 { background-color: color-mix(in srgb, var(--tema-dato-8) 22%, var(--tema-fondo-elevado)); border: 1px solid var(--tema-dato-8); }
+.ra-min-w-180 { min-width: 180px; }
+.ra-min-w-300 { min-width: 300px; }
+.ra-texto-0-7 { font-size: 0.7rem; }
+.ra-texto-0-65 { font-size: 0.65rem; }
+.ra-alto-200 { height: 200px; }
+.ra-alto-280 { height: 280px; }
+.ra-celda-peq { font-size: 0.85rem; }
+.ra-celda-mono { font-size: 0.85rem; font-family: monospace; }
+.ra-celda-frec { white-space: nowrap; font-family: monospace; font-size: 0.85rem; }
+.ra-marcador-mi-estacion { width: 12px; height: 12px; border-radius: 50%; background: var(--tema-aviso); border: 2px solid var(--tema-fondo-elevado); box-shadow: 0 0 6px color-mix(in srgb, var(--tema-aviso) 70%, transparent); }
+.ra-texto-aviso { color: var(--tema-aviso); }

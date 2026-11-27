@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -57,12 +58,20 @@ public class OperadoresController(
             .Take(TamanoPaginaPorDefecto)
             .ToListAsync(ct);
 
-        IReadOnlyList<Qso> todosLosQsos = await _repositorioQso.ObtenerTodosAsync(ct);
+        // Regla "anonimo = demo, logado = lo suyo" (auditoria 2026-11-27, H3): el directorio es publico, asi que NO publica el log real.
+        // Solo la fila del propio usuario con sesion lleva su recuento (una consulta acotada a su indicativo, sin cargar toda la tabla).
+        string? idActual = User?.FindFirstValue(ClaimTypes.NameIdentifier);
+        UsuarioRadio? propio = string.IsNullOrWhiteSpace(idActual) ? null : usuarios.FirstOrDefault(u => u.Id == idActual);
+        int totalPropio = 0;
+        if (propio is not null && TryParsearIndicativo(propio.Indicativo, out Indicativo indicativoPropio))
+        {
+            IReadOnlyList<Qso> propios = await _repositorioQso.BuscarPorIndicativoAsync(indicativoPropio, ct);
+            totalPropio = propios.Count(q => q.IndicativoPropio.Valor.Equals(propio.Indicativo, StringComparison.OrdinalIgnoreCase));
+        }
 
         List<OperadorResumenViewModel> operadores = usuarios.Select(u =>
         {
-            int totalQsos = todosLosQsos.Count(q =>
-                q.IndicativoPropio.Valor.Equals(u.Indicativo, StringComparison.OrdinalIgnoreCase));
+            int totalQsos = propio is not null && u.Id == propio.Id ? totalPropio : 0;
 
             return new OperadorResumenViewModel
             {
@@ -113,12 +122,19 @@ public class OperadoresController(
             return NotFound();
         }
 
-        Indicativo indicativoObjeto = new(usuario.Indicativo);
-        IReadOnlyList<Qso> qsosDelOperador = await _repositorioQso.BuscarPorIndicativoAsync(indicativoObjeto, ct);
-
-        IReadOnlyList<Qso> qsosPropios = qsosDelOperador
-            .Where(q => q.IndicativoPropio.Valor.Equals(usuario.Indicativo, StringComparison.OrdinalIgnoreCase))
-            .ToList();
+        // Los contactos reales solo los ve el propio operador con sesion; el resto ve el perfil sin log (H3, auditoria 2026-11-27).
+        // Ademas, un indicativo que no cumple el objeto de valor ya no provoca un 500 (L4).
+        IReadOnlyList<Qso> qsosPropios = Array.Empty<Qso>();
+        string? idActual = User?.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrWhiteSpace(idActual)
+            && idActual == usuario.Id
+            && TryParsearIndicativo(usuario.Indicativo, out Indicativo indicativoObjeto))
+        {
+            IReadOnlyList<Qso> qsosDelOperador = await _repositorioQso.BuscarPorIndicativoAsync(indicativoObjeto, ct);
+            qsosPropios = qsosDelOperador
+                .Where(q => q.IndicativoPropio.Valor.Equals(usuario.Indicativo, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
 
         int indicativosUnicos = qsosPropios
             .Select(q => q.IndicativoContacto.Valor)
@@ -191,7 +207,15 @@ public class OperadoresController(
 
         _logger.LogDebug("Obteniendo datos de mapa para operador: {Indicativo}", indicativo);
 
-        Indicativo indicativoObjeto = new(indicativo);
+        // Solo el propio operador con sesion obtiene sus contactos; anonimo u otro usuario recibe una lista vacia (H3).
+        UsuarioRadio? actual = User?.Identity?.IsAuthenticated == true ? await _userManager.GetUserAsync(User) : null;
+        if (actual is null
+            || !string.Equals(actual.Indicativo, indicativo.Trim(), StringComparison.OrdinalIgnoreCase)
+            || !TryParsearIndicativo(indicativo.Trim().ToUpperInvariant(), out Indicativo indicativoObjeto))
+        {
+            return Json(Array.Empty<MapaContactoViewModel>());
+        }
+
         IReadOnlyList<Qso> qsosDelOperador = await _repositorioQso.BuscarPorIndicativoAsync(indicativoObjeto, ct);
 
         IReadOnlyList<MapaContactoViewModel> marcadores = qsosDelOperador
@@ -216,5 +240,25 @@ public class OperadoresController(
             .ToList();
 
         return Json(marcadores);
+    }
+
+    /// <summary>Intenta construir un indicativo sin lanzar si el texto no cumple el objeto de valor.</summary>
+    private static bool TryParsearIndicativo(string? texto, out Indicativo indicativo)
+    {
+        indicativo = default;
+        if (string.IsNullOrWhiteSpace(texto))
+        {
+            return false;
+        }
+
+        try
+        {
+            indicativo = new Indicativo(texto.Trim().ToUpperInvariant());
+            return true;
+        }
+        catch (ArgumentException)
+        {
+            return false;
+        }
     }
 }

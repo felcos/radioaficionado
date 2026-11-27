@@ -146,7 +146,7 @@ public sealed class SdrApiController(ServicioSdr servicio) : ControllerBase
     /// <returns>Estado.</returns>
     [HttpDelete("canales/{id:int}")]
     public Task<IActionResult> EliminarCanal(int id)
-        => Ejecutar(async () => await servicio.EliminarCanalAsync(id) ? Ok(servicio.Estado()) : NotFound(new { mensaje = "No encontrado." }));
+        => Ejecutar(async () => await servicio.EliminarCanalAsync(id) ? Ok(servicio.Estado()) : NotFound(new { mensaje = "No encontrado.", codigoMensaje = "sdr_no_encontrado" }));
 
     /// <summary>Estimacion de espacio de la grabacion.</summary>
     /// <param name="formato">Formato.</param>
@@ -178,7 +178,7 @@ public sealed class SdrApiController(ServicioSdr servicio) : ControllerBase
     /// <param name="id">Canal.</param>
     /// <returns>Estado.</returns>
     [HttpDelete("canales/{id:int}/grabacion-audio")]
-    public IActionResult DetenerGrabacionAudio(int id) => servicio.DetenerGrabacionAudio(id) ? Ok(servicio.Estado()) : NotFound(new { mensaje = "No encontrado." });
+    public IActionResult DetenerGrabacionAudio(int id) => servicio.DetenerGrabacionAudio(id) ? Ok(servicio.Estado()) : NotFound(new { mensaje = "No encontrado.", codigoMensaje = "sdr_no_encontrado" });
 
     /// <summary>Activa o apaga el historial circular.</summary>
     /// <param name="cuerpo">Segundos (0 lo apaga).</param>
@@ -248,7 +248,7 @@ public sealed class SdrApiController(ServicioSdr servicio) : ControllerBase
             }
             catch (ArgumentException ex)
             {
-                throw new SdrException(400, ex.Message);
+                throw new SdrException(400, ex.Message, "sdr_memoria_invalida");
             }
 
             return Task.FromResult<IActionResult>(Ok(servicio.Memorias.Listar()));
@@ -258,7 +258,7 @@ public sealed class SdrApiController(ServicioSdr servicio) : ControllerBase
     /// <param name="nombre">Nombre.</param>
     /// <returns>Memorias.</returns>
     [HttpDelete("memorias/{nombre}")]
-    public IActionResult EliminarMemoria(string nombre) => servicio.Memorias.Eliminar(nombre) ? Ok(servicio.Memorias.Listar()) : NotFound(new { mensaje = "No encontrado." });
+    public IActionResult EliminarMemoria(string nombre) => servicio.Memorias.Eliminar(nombre) ? Ok(servicio.Memorias.Listar()) : NotFound(new { mensaje = "No encontrado.", codigoMensaje = "sdr_no_encontrado" });
 
     /// <summary>Exporta las memorias en JSON o CSV.</summary>
     /// <param name="formato">json o csv.</param>
@@ -277,7 +277,7 @@ public sealed class SdrApiController(ServicioSdr servicio) : ControllerBase
     {
         if (string.IsNullOrWhiteSpace(cuerpo.Texto) || cuerpo.Texto.Length > 1_048_576)
         {
-            return BadRequest(new { mensaje = "Texto: vacio o demasiado grande (maximo 1 MB)." });
+            return BadRequest(new { mensaje = "Texto: vacio o demasiado grande (maximo 1 MB).", codigoMensaje = "sdr_texto_invalido" });
         }
 
         (int importadas, int rechazadas) = servicio.Memorias.Importar(cuerpo.Texto, cuerpo.Reemplazar);
@@ -302,7 +302,7 @@ public sealed class SdrApiController(ServicioSdr servicio) : ControllerBase
             }
             catch (ArgumentException ex)
             {
-                throw new SdrException(400, ex.Message);
+                throw new SdrException(400, ex.Message, "sdr_perfil_invalido");
             }
 
             return Task.FromResult<IActionResult>(Ok(servicio.Perfiles.Listar()));
@@ -312,7 +312,7 @@ public sealed class SdrApiController(ServicioSdr servicio) : ControllerBase
     /// <param name="nombre">Nombre.</param>
     /// <returns>Perfiles.</returns>
     [HttpDelete("perfiles/{nombre}")]
-    public IActionResult EliminarPerfil(string nombre) => servicio.Perfiles.Eliminar(nombre) ? Ok(servicio.Perfiles.Listar()) : NotFound(new { mensaje = "No encontrado." });
+    public IActionResult EliminarPerfil(string nombre) => servicio.Perfiles.Eliminar(nombre) ? Ok(servicio.Perfiles.Listar()) : NotFound(new { mensaje = "No encontrado.", codigoMensaje = "sdr_no_encontrado" });
 
     /// <summary>Aplica un perfil: conecta su fuente y recrea sus receptores virtuales.</summary>
     /// <param name="nombre">Nombre.</param>
@@ -384,7 +384,7 @@ public sealed class SdrApiController(ServicioSdr servicio) : ControllerBase
     /// <param name="id">Sesion.</param>
     /// <returns>Resultado.</returns>
     [HttpDelete("compartir/sesiones/{id}")]
-    public IActionResult Expulsar(string id) => servicio.Comparticion.Expulsar(id) ? Ok(new { expulsado = true }) : NotFound(new { mensaje = "No encontrado." });
+    public IActionResult Expulsar(string id) => servicio.Comparticion.Expulsar(id) ? Ok(new { expulsado = true }) : NotFound(new { mensaje = "No encontrado.", codigoMensaje = "sdr_no_encontrado" });
 
     /// <summary>Auditoria de la comparticion (sin tokens ni direcciones de red).</summary>
     /// <returns>Entradas recientes.</returns>
@@ -399,7 +399,7 @@ public sealed class SdrApiController(ServicioSdr servicio) : ControllerBase
         }
         catch (SdrException ex)
         {
-            return StatusCode(ex.Codigo, new { mensaje = ex.Message });
+            return StatusCode(ex.Codigo, new { mensaje = ex.Message, codigoMensaje = ex.CodigoMensaje });
         }
     }
 }

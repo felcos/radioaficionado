@@ -230,6 +230,8 @@ public class App : Application
         servicios.AddTransient<PanelSdrViewModel>();
         servicios.AddSingleton<RadioAficionado.Escritorio.ServicioLocal.IClienteApiLocal>(sp => new RadioAficionado.Escritorio.ServicioLocal.ClienteApiLocal(
             sp.GetRequiredService<RadioAficionado.Escritorio.Rig.OpcionesServicioLocal>()));
+        servicios.AddSingleton<RadioAficionado.Escritorio.ServicioLocal.IFabricaEscuchasHub>(sp => new RadioAficionado.Escritorio.ServicioLocal.FabricaEscuchasHubSignalR(
+            sp.GetRequiredService<RadioAficionado.Escritorio.Rig.OpcionesServicioLocal>().UrlHub));
         servicios.AddTransient<PanelHerramientasViewModel>();
         servicios.AddTransient<PanelEmergenciasViewModel>();
         servicios.AddTransient<PanelServiciosLineaViewModel>();

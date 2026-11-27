@@ -276,5 +276,8 @@
   "Esc_Msg_LogExportarError": "Could not export: {0}",
   "Esc_Msg_LogSinVentanaAbrir": "Could not get the window for the open dialog.",
   "Esc_Msg_LogImportarError": "Could not import: {0}",
-  "Esc_Msg_LogImportados": "Imported {0} QSOs. Skipped: {1}."
+  "Esc_Msg_LogImportados": "Imported {0} QSOs. Skipped: {1}.",
+  "Esc_RefrescoPaneles": "Panel refresh (s):",
+  "Esc_Acc_RefrescoPaneles": "Seconds between automatic panel refreshes",
+  "Esc_RefrescoPanelesAyuda": "How many seconds between automatic updates of the Service panels (emergencies, mail, shared station, online services). 0 turns it off; between 5 and 3600. Emergencies and mail also update instantly when the Service notifies."
 }

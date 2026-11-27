@@ -221,7 +221,7 @@ public sealed class ColaMensajes
         }
 
         // Serializado con la pasada de la cola: sin esto, una pasada que ya cargo el mensaje pisaba el "Entregado" puesto a mano.
-        await _pasada.WaitAsync(ct).ConfigureAwait(false);
+        await EsperarPasadaAsync(ct).ConfigureAwait(false);
         try
         {
             await ConfirmarManualSerializadoAsync(mensajeId, canalId, ct).ConfigureAwait(false);
@@ -229,6 +229,21 @@ public sealed class ColaMensajes
         finally
         {
             _pasada.Release();
+        }
+    }
+
+    /// <summary>Espera de la accion manual a que termine la pasada de la cola (M7, auditoria 2026-11-27).</summary>
+    public TimeSpan EsperaMaximaAccionManual { get; set; } = TimeSpan.FromSeconds(10);
+
+    /// <summary>
+    /// Toma el turno de la pasada con un tope: una accion manual del operador no debe quedar bloqueada tras envios por red, ni interbloquearse
+    /// si se invoca desde dentro de una pasada (el semaforo no es reentrante). Al agotarse el tope avisa de que la cola esta ocupada.
+    /// </summary>
+    private async Task EsperarPasadaAsync(CancellationToken ct)
+    {
+        if (!await _pasada.WaitAsync(EsperaMaximaAccionManual, ct).ConfigureAwait(false))
+        {
+            throw new ErrorEmergenciasException("cola_ocupada", "La cola esta enviando mensajes; reintenta en unos segundos.");
         }
     }
 
@@ -275,7 +290,7 @@ public sealed class ColaMensajes
     public async Task ReintentarAsync(Guid mensajeId, CancellationToken ct = default)
     {
         // Serializado con la pasada de la cola (ver ConfirmarManualAsync).
-        await _pasada.WaitAsync(ct).ConfigureAwait(false);
+        await EsperarPasadaAsync(ct).ConfigureAwait(false);
         try
         {
             await ReintentarSerializadoAsync(mensajeId, ct).ConfigureAwait(false);

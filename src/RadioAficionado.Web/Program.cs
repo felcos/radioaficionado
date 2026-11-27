@@ -66,12 +66,19 @@ try
     builder.Services.AddControllersWithViews().AgregarLocalizacionDeVistas();
     // M4: IP real del cliente detras de nginx, solo si la peticion viene de un proxy conocido (por defecto loopback; Proxy:Confiables).
     builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>(opciones => ProxiesReenviados.Configurar(opciones, builder.Configuration));
+    RadioAficionado.Web.Hubs.OpcionesLimiteInvocacionesHub opcionesLimiteHub = builder.Configuration.GetSection(RadioAficionado.Web.Hubs.OpcionesLimiteInvocacionesHub.Seccion).Get<RadioAficionado.Web.Hubs.OpcionesLimiteInvocacionesHub>() ?? new();
+    RadioAficionado.Web.Hubs.FiltroLimiteInvocacionesHub filtroLimiteHub = new(opcionesLimiteHub);
     builder.Services.AddSignalR(opciones =>
     {
         // Deteccion de conexiones muertas mas rapida que el valor por defecto; el PTT del movil se libera ademas por latido propio (2 s).
         opciones.KeepAliveInterval = TimeSpan.FromSeconds(10);
         opciones.ClientTimeoutInterval = TimeSpan.FromSeconds(30);
+        // Limite de invocaciones por conexion (ventana deslizante; Hubs:LimiteInvocaciones:Maximo / VentanaSegundos).
+        Microsoft.AspNetCore.SignalR.HubOptionsExtensions.AddFilter(opciones, filtroLimiteHub);
+        // H4 (auditoria 2026-11-27): registra las conexiones por usuario para cortarlas al bloquear la cuenta.
+        Microsoft.AspNetCore.SignalR.HubOptionsExtensions.AddFilter<RadioAficionado.Web.Hubs.FiltroCorteUsuariosBloqueados>(opciones);
     });
+    builder.Services.AddSingleton<RadioAficionado.Web.Hubs.RegistroConexionesHub>();
     builder.Services.AgregarCapaDeAplicacion();
     builder.Services.AgregarCapaDeInfraestructura();
     // AgregarModosDigitales() retirado (saneamiento-tecnico Fase 6): la Web no decodifica; ADR-006/ADR-007.
@@ -182,14 +189,23 @@ try
         opciones.AccessDeniedPath = "/Cuenta/IniciarSesion";
         opciones.Cookie.HttpOnly = true;
         opciones.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+        // Lax y no Strict: los enlaces de verificacion de correo y de restablecimiento llegan desde fuera (cliente de correo) y con Strict la primera navegacion iria sin sesion (ver ADR-009).
+        opciones.Cookie.SameSite = SameSiteMode.Lax;
         opciones.ExpireTimeSpan = TimeSpan.FromDays(14);
         opciones.SlidingExpiration = true;
     });
+
+    // H4 (auditoria 2026-11-27): el sello de seguridad se revalida cada minuto (por defecto 30). Al bloquear a un usuario se renueva el sello,
+    // asi que su cookie deja de valer en como mucho 1 minuto.
+    builder.Services.Configure<SecurityStampValidatorOptions>(opciones => opciones.ValidationInterval = TimeSpan.FromMinutes(1));
 
     WebApplication app = builder.Build();
 
     // Comprueba si el anillo de claves es persistente y avisa si no lo es (los tokens de los moviles dependen de el).
     app.Services.GetRequiredService<VerificadorAnilloClaves>().Registrar();
+
+    // M3 (auditoria 2026-11-27): las cabeceras reenviadas (esquema y IP) se aplican antes de HSTS y de la redireccion a HTTPS.
+    app.UseForwardedHeaders();
 
     if (!app.Environment.IsDevelopment())
     {
@@ -197,7 +213,6 @@ try
         app.UseHsts();
     }
 
-    app.UseForwardedHeaders();
     app.UseMiddleware<CabecerasSeguridadMiddleware>();
 
     // 404 con la marca del sitio para paginas; las rutas de API, hubs y ficheros estaticos conservan su respuesta original.

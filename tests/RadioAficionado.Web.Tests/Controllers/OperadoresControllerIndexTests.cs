@@ -198,12 +198,21 @@ public class OperadoresControllerIndexTests
         // Arrange
         List<UsuarioRadio> usuarios = new()
         {
-            new UsuarioRadio { Indicativo = "EA4ABC", Nombre = "Juan Pérez", Localizador = "IN80dk", FechaRegistro = new DateTime(2024, 1, 15, 0, 0, 0, DateTimeKind.Utc) },
-            new UsuarioRadio { Indicativo = "W1AW", Nombre = "ARRL HQ", Localizador = "FN31pr", FechaRegistro = new DateTime(2023, 6, 1, 0, 0, 0, DateTimeKind.Utc) }
+            new UsuarioRadio { Id = "u-ea4", Indicativo = "EA4ABC", Nombre = "Juan Pérez", Localizador = "IN80dk", FechaRegistro = new DateTime(2024, 1, 15, 0, 0, 0, DateTimeKind.Utc) },
+            new UsuarioRadio { Id = "u-w1", Indicativo = "W1AW", Nombre = "ARRL HQ", Localizador = "FN31pr", FechaRegistro = new DateTime(2023, 6, 1, 0, 0, 0, DateTimeKind.Utc) }
         };
 
         Mock<UserManager<UsuarioRadio>> mockUserManager = CrearMockUserManager(usuarios);
         OperadoresController controlador = CrearControlador(mockUserManager);
+        // Auditoria 2026-11-27 (H3): el recuento de contactos solo se publica en la fila del propio usuario con sesion.
+        controlador.ControllerContext = new ControllerContext
+        {
+            HttpContext = new Microsoft.AspNetCore.Http.DefaultHttpContext
+            {
+                User = new System.Security.Claims.ClaimsPrincipal(new System.Security.Claims.ClaimsIdentity(
+                    new[] { new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.NameIdentifier, "u-ea4") }, "Prueba"))
+            }
+        };
 
         Qso qsoEa4 = Qso.Crear(
             indicativoPropio: new Indicativo("EA4ABC"),
@@ -214,7 +223,7 @@ public class OperadoresControllerIndexTests
             senalEnviada: "59");
 
         _mockRepositorio
-            .Setup(r => r.ObtenerTodosAsync(It.IsAny<CancellationToken>()))
+            .Setup(r => r.BuscarPorIndicativoAsync(It.IsAny<Indicativo>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new List<Qso> { qsoEa4 });
 
         // Act
@@ -233,6 +242,79 @@ public class OperadoresControllerIndexTests
 
         OperadorResumenViewModel operadorW1 = viewModel.Operadores.First(o => o.Indicativo == "W1AW");
         operadorW1.TotalQsos.Should().Be(0);
+    }
+
+    [Fact]
+    public async Task Index_SinSesion_NoPublicaElLogRealNiCargaLaTablaDeQso()
+    {
+        // Arrange (auditoria 2026-11-27, H3)
+        List<UsuarioRadio> usuarios = new() { new UsuarioRadio { Id = "u-ea4", Indicativo = "EA4ABC", Nombre = "Juan", FechaRegistro = DateTime.UtcNow } };
+        OperadoresController controlador = CrearControlador(CrearMockUserManager(usuarios));
+        controlador.ControllerContext = new ControllerContext { HttpContext = new Microsoft.AspNetCore.Http.DefaultHttpContext() };
+
+        // Act
+        IActionResult resultado = await controlador.Index(ct: CancellationToken.None);
+
+        // Assert
+        OperadoresIndexViewModel modelo = resultado.Should().BeOfType<ViewResult>().Subject.Model.Should().BeOfType<OperadoresIndexViewModel>().Subject;
+        modelo.Operadores.Should().ContainSingle().Which.TotalQsos.Should().Be(0);
+        _mockRepositorio.Verify(r => r.ObtenerTodosAsync(It.IsAny<CancellationToken>()), Times.Never);
+        _mockRepositorio.Verify(r => r.BuscarPorIndicativoAsync(It.IsAny<Indicativo>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Perfil_SinSesion_NoMuestraContactosReales()
+    {
+        // Arrange
+        List<UsuarioRadio> usuarios = new() { new UsuarioRadio { Id = "u-ea4", Indicativo = "EA4ABC", Nombre = "Juan", FechaRegistro = DateTime.UtcNow } };
+        OperadoresController controlador = CrearControlador(CrearMockUserManager(usuarios));
+        controlador.ControllerContext = new ControllerContext { HttpContext = new Microsoft.AspNetCore.Http.DefaultHttpContext() };
+
+        // Act
+        IActionResult resultado = await controlador.Perfil("EA4ABC", CancellationToken.None);
+
+        // Assert
+        PerfilPublicoViewModel modelo = resultado.Should().BeOfType<ViewResult>().Subject.Model.Should().BeOfType<PerfilPublicoViewModel>().Subject;
+        modelo.TotalQsos.Should().Be(0);
+        modelo.UltimosQsos.Should().BeEmpty();
+        _mockRepositorio.Verify(r => r.BuscarPorIndicativoAsync(It.IsAny<Indicativo>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Perfil_IndicativoQueNoCumpleElObjetoDeValor_NoDa500()
+    {
+        // Arrange (L4): el perfil es del propio usuario, pero su indicativo es invalido para el dominio.
+        List<UsuarioRadio> usuarios = new() { new UsuarioRadio { Id = "u-x", Indicativo = "???", Nombre = "X", FechaRegistro = DateTime.UtcNow } };
+        OperadoresController controlador = CrearControlador(CrearMockUserManager(usuarios));
+        controlador.ControllerContext = new ControllerContext
+        {
+            HttpContext = new Microsoft.AspNetCore.Http.DefaultHttpContext
+            {
+                User = new System.Security.Claims.ClaimsPrincipal(new System.Security.Claims.ClaimsIdentity(
+                    new[] { new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.NameIdentifier, "u-x") }, "Prueba"))
+            }
+        };
+
+        // Act
+        IActionResult resultado = await controlador.Perfil("???", CancellationToken.None);
+
+        // Assert
+        resultado.Should().BeOfType<ViewResult>();
+    }
+
+    [Fact]
+    public async Task MapaDatosOperador_SinSesion_DevuelveListaVaciaSinLeerElRepositorio()
+    {
+        // Arrange
+        OperadoresController controlador = CrearControlador(CrearMockUserManager(new List<UsuarioRadio>()));
+        controlador.ControllerContext = new ControllerContext { HttpContext = new Microsoft.AspNetCore.Http.DefaultHttpContext() };
+
+        // Act
+        IActionResult resultado = await controlador.MapaDatosOperador("EA4ABC", CancellationToken.None);
+
+        // Assert
+        resultado.Should().BeOfType<JsonResult>().Which.Value.Should().BeAssignableTo<IEnumerable<MapaContactoViewModel>>().Which.Should().BeEmpty();
+        _mockRepositorio.Verify(r => r.BuscarPorIndicativoAsync(It.IsAny<Indicativo>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 }
 

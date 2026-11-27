@@ -153,6 +153,15 @@ public partial class ConfiguracionViewModel : ViewModelBase
     [ObservableProperty]
     private string _idiomaInterfaz = "es";
 
+    /// <summary>Segundos entre refrescos automaticos de los paneles del Servicio (0 los desactiva). Cambia en caliente y se guarda aparte.</summary>
+    [ObservableProperty]
+    private decimal? _refrescoPanelesSegundos = OpcionesRefrescoPaneles.Instancia.IntervaloSegundos;
+
+    partial void OnRefrescoPanelesSegundosChanged(decimal? value)
+    {
+        OpcionesRefrescoPaneles.Instancia.Establecer((int)Math.Round(value ?? 0m));
+    }
+
     /// <summary>Opciones del selector de idioma (registro de idiomas; cada una en su propio idioma).</summary>
     public IReadOnlyList<OpcionIdioma> OpcionesIdioma { get; private set; } = OpcionIdioma.Construir(IdiomasDisponibles.Registro, "es");
 

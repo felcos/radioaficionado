@@ -380,6 +380,76 @@ namespace RadioAficionado.Web.Migrations
                     b.ToTable("hilos_foro", (string)null);
                 });
 
+            modelBuilder.Entity("RadioAficionado.Dominio.Entidades.MensajeEmergenciaMovil", b =>
+                {
+                    b.Property<string>("UsuarioId")
+                        .HasColumnType("text")
+                        .HasColumnName("usuario_id");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("ActualizadoEn")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("actualizado_en")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<string>("CamposJson")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("campos_json");
+
+                    b.Property<DateTime>("CreadoEnCliente")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("creado_en_cliente");
+
+                    b.Property<DateTime?>("EntregadoEn")
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("entregado_en");
+
+                    b.Property<int>("Estado")
+                        .HasColumnType("integer")
+                        .HasColumnName("estado");
+
+                    b.Property<string>("Formulario")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("formulario");
+
+                    b.Property<int>("Intentos")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("intentos");
+
+                    b.Property<string>("MotivoDescarte")
+                        .HasColumnType("text")
+                        .HasColumnName("motivo_descarte");
+
+                    b.Property<DateTime>("RecibidoEn")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("recibido_en")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.HasKey("UsuarioId", "Id")
+                        .HasName("pk_mensajes_emergencia_movil");
+
+                    b.HasIndex("UsuarioId", "Estado", "RecibidoEn")
+                        .HasDatabaseName("ix_mensajes_emergencia_movil_usuario_estado");
+
+                    b.ToTable("mensajes_emergencia_movil", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_mensajes_emergencia_movil_cuerpo", "octet_length(campos_json) <= 16384");
+
+                            t.HasCheckConstraint("ck_mensajes_emergencia_movil_estado", "estado IN (0, 1, 2)");
+
+                            t.HasCheckConstraint("ck_mensajes_emergencia_movil_formulario", "char_length(formulario) BETWEEN 1 AND 32");
+                        });
+                });
+
             modelBuilder.Entity("RadioAficionado.Dominio.Entidades.RespuestaForo", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1069,6 +1139,17 @@ namespace RadioAficionado.Web.Migrations
                         .IsRequired();
 
                     b.Navigation("Autor");
+                });
+
+            modelBuilder.Entity("RadioAficionado.Dominio.Entidades.MensajeEmergenciaMovil", b =>
+                {
+                    b.HasOne("RadioAficionado.Dominio.Entidades.UsuarioRadio", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
                 });
 
             modelBuilder.Entity("RadioAficionado.Dominio.Entidades.RespuestaForo", b =>

@@ -48,4 +48,13 @@ public interface IClienteHubTunel
     /// <param name="senalizacion">Senalizacion con actor y conexion.</param>
     /// <returns>Tarea.</returns>
     Task RecibirSenalizacionEstacion(SenalizacionEstacionDto senalizacion);
+
+    /// <summary>
+    /// Entrega a la estacion de casa un mensaje de emergencia que el movil de su propietario dejo en el buzon de la Web (ADR-043). La estacion
+    /// lo mete en su cola de emergencias (idempotente por identificador) y acusa con <c>ReportarEmergenciaMovilRecibida</c>.
+    /// </summary>
+    /// <param name="mensaje">Mensaje saneado por la Web.</param>
+    /// <returns>Tarea.</returns>
+    Task RecibirEmergenciaMovil(EmergenciaMovilTunelDto mensaje);
+
 }

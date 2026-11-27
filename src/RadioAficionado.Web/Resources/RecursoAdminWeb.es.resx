@@ -133,6 +133,7 @@
   <data name="Admin_Usu_EnviarEnlaceConfirmar" xml:space="preserve"><value>Enviar a {0} un enlace para restablecer la contrasena?</value></data>
   <data name="Admin_Usu_ErrorEnvio" xml:space="preserve"><value>No se pudo enviar el enlace. Revisa el correo en Sitio.</value></data>
   <data name="Admin_Usu_ErrorGenerico" xml:space="preserve"><value>No se pudo completar la accion. Mira el registro del servidor.</value></data>
+  <data name="Admin_Usu_ErrorForo" xml:space="preserve"><value>No se puede eliminar: el usuario tiene mensajes en el foro. Bloquealo en su lugar (corta su acceso y conserva el historial del foro).</value></data>
   <data name="Admin_Usu_Filtro" xml:space="preserve"><value>Filtro</value></data>
   <data name="Admin_Usu_FiltroBloqueados" xml:space="preserve"><value>Bloqueados</value></data>
   <data name="Admin_Usu_FiltroNoVerificados" xml:space="preserve"><value>Sin verificar</value></data>

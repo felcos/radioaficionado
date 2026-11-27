@@ -7,7 +7,7 @@ using RadioAficionado.Escritorio.Rig;
 namespace RadioAficionado.Escritorio.Tests.Rig;
 
 /// <summary>Pruebas de <see cref="ClienteRigServicio"/> con una conexion de hub simulada (sin SignalR ni Servicio real).</summary>
-[Collection("TextosRig")]
+[Collection("IdiomaEscritorio")]
 public sealed class ClienteRigServicioTests
 {
     private readonly ConexionHubFalsa _hub = new();

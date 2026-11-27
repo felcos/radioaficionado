@@ -631,6 +631,7 @@
   <data name="Ya existe un usuario con ese correo electrónico." xml:space="preserve"><value>A user with that email address already exists.</value></data>
   <data name="Se han creado demasiadas cuentas desde esta conexion. Prueba de nuevo mas tarde." xml:space="preserve"><value>Too many accounts have been created from this connection. Try again later.</value></data>
   <data name="Ya existe un usuario con ese indicativo." xml:space="preserve"><value>A user with that call sign already exists.</value></data>
+  <data name="No se pudo crear la cuenta con esos datos. Si ya tienes una cuenta, inicia sesion o restablece la contrasena." xml:space="preserve"><value>The account could not be created with those details. If you already have an account, sign in or reset your password.</value></data>
   <data name="ControlRemoto_Index_SeguimientoTitulo" xml:space="preserve"><value>Satellite tracking</value></data>
   <data name="ControlRemoto_Index_SeguimientoParar" xml:space="preserve"><value>Emergency stop</value></data>
   <data name="ControlRemoto_Index_SeguimientoAyuda" xml:space="preserve"><value>You can only see the status and stop tracking. To start it, pause it or move the rotor you must be at the home computer.</value></data>
@@ -748,6 +749,8 @@
   <data name="Est_Miembros_SinLicencia" xml:space="preserve"><value>No licence</value></data>
   <data name="Est_Miembros_ConfirmarLicencia" xml:space="preserve"><value>Confirm I have checked it</value></data>
   <data name="Est_Miembros_LicenciaComprobada" xml:space="preserve"><value>Checked</value></data>
+  <data name="Est_Miembros_SinVerificar" xml:space="preserve"><value>Unverified</value></data>
+  <data name="Est_Miembros_SinVerificarAyuda" xml:space="preserve"><value>This account's callsign is only what the person declared: it has not been checked as theirs.</value></data>
   <data name="Est_Miembros_Aprobar" xml:space="preserve"><value>Approve</value></data>
   <data name="Est_Miembros_Suspender" xml:space="preserve"><value>Suspend</value></data>
   <data name="Est_Miembros_Reanudar" xml:space="preserve"><value>Resume</value></data>

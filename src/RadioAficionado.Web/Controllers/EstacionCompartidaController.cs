@@ -81,7 +81,8 @@ public sealed class EstacionCompartidaController : Controller
         foreach (MiembroEstacion m in miembros)
         {
             (IReadOnlySet<PermisoEstacion> permisos, LimitesOperador limites) = ResolutorPermisos.Resolver(m, plantillas);
-            filas.Add(new FilaMiembroVm(m, permisos.OrderBy(p => p).ToList(), limites));
+            DatosUsuarioEstacion? datosMiembro = await _usuarios.ObtenerAsync(m.UsuarioId, ct);
+            filas.Add(new FilaMiembroVm(m, permisos.OrderBy(p => p).ToList(), limites, SinVerificar: datosMiembro?.IndicativoVerificado == false));
         }
 
         DateTimeOffset ahora = _reloj.GetUtcNow();

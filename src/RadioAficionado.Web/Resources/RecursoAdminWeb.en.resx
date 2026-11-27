@@ -133,6 +133,7 @@
   <data name="Admin_Usu_EnviarEnlaceConfirmar" xml:space="preserve"><value>Send {0} a link to reset the password?</value></data>
   <data name="Admin_Usu_ErrorEnvio" xml:space="preserve"><value>The link could not be sent. Check email in Site.</value></data>
   <data name="Admin_Usu_ErrorGenerico" xml:space="preserve"><value>The action could not be completed. See the server log.</value></data>
+  <data name="Admin_Usu_ErrorForo" xml:space="preserve"><value>Cannot delete: the user has forum posts. Block the account instead (it cuts access and keeps the forum history).</value></data>
   <data name="Admin_Usu_Filtro" xml:space="preserve"><value>Filter</value></data>
   <data name="Admin_Usu_FiltroBloqueados" xml:space="preserve"><value>Blocked</value></data>
   <data name="Admin_Usu_FiltroNoVerificados" xml:space="preserve"><value>Unverified</value></data>

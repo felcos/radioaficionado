@@ -70,6 +70,9 @@ public sealed partial class PanelEstacionCompartidaViewModel : PanelServicioBase
     {
     }
 
+    /// <inheritdoc />
+    protected override Func<CancellationToken, Task>? AccionRefresco => CargarAsync;
+
     /// <summary>Miembros de la estacion.</summary>
     public ObservableCollection<MiembroEstacionVm> Miembros { get; } = new();
 

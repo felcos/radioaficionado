@@ -112,9 +112,22 @@ public class CuentaController(
             return RedirectToAction("Index", "Inicio");
         }
 
+        // M1: correo e indicativo duplicados comparten un unico mensaje, que no dice cual de los dos existe.
+        bool duplicado = false;
         foreach (IdentityError error in resultado.Errors)
         {
+            if (error.Code is "DuplicateUserName" or "DuplicateEmail")
+            {
+                duplicado = true;
+                continue;
+            }
+
             ModelState.AddModelError(string.Empty, TraducirErrorIdentity(error));
+        }
+
+        if (duplicado)
+        {
+            ModelState.AddModelError(string.Empty, this.Texto("No se pudo crear la cuenta con esos datos. Si ya tienes una cuenta, inicia sesion o restablece la contrasena."));
         }
 
         return View(modelo);
@@ -186,9 +199,9 @@ public class CuentaController(
 
         if (resultado.IsLockedOut)
         {
-            _logger.LogWarning("Cuenta bloqueada por intentos fallidos: {Email}", modelo.Email);
-            ModelState.AddModelError(string.Empty, this.Texto("La cuenta ha sido bloqueada temporalmente por demasiados intentos fallidos. Intenta de nuevo en unos minutos."));
-            return View(modelo);
+            // M1 (auditoria 2026-11-27): mensaje unico; "cuenta bloqueada" solo aparecia para correos registrados (oraculo de enumeracion)
+            // y mentia con "unos minutos" cuando el bloqueo lo puso el administrador (L1).
+            _logger.LogWarning("Cuenta bloqueada: {UsuarioId}", usuario.Id);
         }
 
         ModelState.AddModelError(string.Empty, this.Texto("Correo electrónico o contraseña incorrectos."));
@@ -684,7 +697,7 @@ public class CuentaController(
         {
             string? json = await _repositorioPreferencias.ObtenerJsonAsync(usuarioId, HttpContext.RequestAborted);
             string? tema = PreferenciasApariencia.ExtraerTema(json);
-            if (!string.IsNullOrEmpty(tema))
+            if (!string.IsNullOrWhiteSpace(tema))
             {
                 CookieTema.Escribir(Response, tema, Request.IsHttps);
             }

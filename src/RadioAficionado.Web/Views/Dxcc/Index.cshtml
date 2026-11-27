@@ -79,7 +79,7 @@ else
                         </div>
                         <div class="ra-par-barra mb-2" role="progressbar" aria-valuemin="0" aria-valuemax="100"
                              aria-valuenow="@Math.Round(diploma.Porcentaje)" aria-label="@LP[claveNombre]">
-                            <span class="ra-par-barra__relleno" style="width: @(Math.Min(100, diploma.Porcentaje).ToString("0.#", CultureInfo.InvariantCulture))%"></span>
+                            <span class="ra-par-barra__relleno ra-par-w-@((int)Math.Round(Math.Min(100, Math.Max(0, diploma.Porcentaje)), MidpointRounding.AwayFromZero))"></span>
                         </div>
                         <small class="text-ra-suave">@LP["Par_Dxcc_Progreso", diploma.Trabajadas, diploma.Total, diploma.Porcentaje.ToString("0.#", CultureInfo.CurrentCulture)]</small>
                         @if (faltantes.Length > 0)

@@ -20,7 +20,8 @@ public static class ProxiesReenviados
     {
         ArgumentNullException.ThrowIfNull(opciones);
         ArgumentNullException.ThrowIfNull(configuracion);
-        opciones.ForwardedHeaders = ForwardedHeaders.XForwardedFor;
+        // M3 (auditoria 2026-11-27): tambien X-Forwarded-Proto, o con TLS terminado en nginx la Web cree que va por HTTP (enlaces http, HSTS ausente).
+        opciones.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
         opciones.ForwardLimit = 1;
         opciones.KnownProxies.Clear();
         opciones.KnownIPNetworks.Clear();

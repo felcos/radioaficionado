@@ -151,16 +151,19 @@ const EspectroRadio = (function () {
             const hamBadge = e.ham
                 ? '<span class="badge bg-success">HAM</span>'
                 : '<span class="badge bg-secondary">NO</span>';
-            const catBadge = '<span class="badge" style="color:' + color.texto + '; border: 1px solid ' + color.borde + '">' + e.cat + '</span>';
+            const catBadge = '<span class="badge" data-ctexto data-cborde>' + e.cat + '</span>';
 
             tr.innerHTML =
-                '<td style="white-space:nowrap; font-family:monospace; font-size:0.85rem;">' + frecTexto + '</td>' +
-                '<td><strong style="color:' + color.texto + '">' + e.banda + '</strong></td>' +
-                '<td style="font-size:0.85rem;">' + e.onda + '</td>' +
-                '<td style="font-size:0.85rem;">' + e.uso + '</td>' +
+                '<td class="ra-celda-frec">' + frecTexto + '</td>' +
+                '<td><strong data-ctexto>' + e.banda + '</strong></td>' +
+                '<td class="ra-celda-peq">' + e.onda + '</td>' +
+                '<td class="ra-celda-peq">' + e.uso + '</td>' +
                 '<td class="text-center">' + hamBadge + '</td>' +
-                '<td style="font-size:0.85rem;">' + e.restriccion + ' ' + catBadge + '</td>';
+                '<td class="ra-celda-peq">' + e.restriccion + ' ' + catBadge + '</td>';
 
+            // El color se asigna por CSSOM (permitido por la CSP); un atributo style en el HTML no.
+            tr.querySelectorAll('[data-ctexto]').forEach(function (nodo) { nodo.style.color = color.texto; });
+            tr.querySelectorAll('[data-cborde]').forEach(function (nodo) { nodo.style.border = '1px solid ' + color.borde; });
             tbody.appendChild(tr);
         }
 

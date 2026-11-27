@@ -137,6 +137,15 @@ public class ServicioApiKeys(
                 Encoding.UTF8.GetBytes(hashCalculado),
                 Encoding.UTF8.GetBytes(candidata.HashClave)))
             {
+                // H4 (auditoria 2026-11-27): una cuenta bloqueada por el administrador no puede seguir usando su clave de API.
+                if (candidata.Usuario is not null
+                    && candidata.Usuario.LockoutEnd.HasValue
+                    && candidata.Usuario.LockoutEnd.Value > DateTimeOffset.UtcNow)
+                {
+                    _logger.LogWarning("Clave de API rechazada: usuario {UsuarioId} bloqueado", candidata.UsuarioId);
+                    return null;
+                }
+
                 candidata.FechaUltimoUso = DateTime.UtcNow;
                 await _unidad.GuardarCambiosAsync();
 

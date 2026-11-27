@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Diagnostics;
 using Microsoft.Extensions.Logging;
+using RadioAficionado.Compartido.Procesos;
 
 namespace RadioAficionado.Infraestructura.Correo;
 
@@ -38,12 +39,15 @@ public sealed class EjecutorProcesoExterno : IEjecutorProceso, IDisposable
 {
     private readonly ConcurrentDictionary<int, Process> _vivos = new();
     private readonly ILogger<EjecutorProcesoExterno>? _logger;
+    private readonly IObjetoTrabajoProcesos _trabajo;
 
     /// <summary>Crea el ejecutor.</summary>
     /// <param name="logger">Registro (opcional).</param>
-    public EjecutorProcesoExterno(ILogger<EjecutorProcesoExterno>? logger = null)
+    /// <param name="trabajo">Objeto de trabajo que ata los procesos hijo al proceso padre (opcional; por defecto el compartido del programa).</param>
+    public EjecutorProcesoExterno(ILogger<EjecutorProcesoExterno>? logger = null, IObjetoTrabajoProcesos? trabajo = null)
     {
         _logger = logger;
+        _trabajo = trabajo ?? ObjetoTrabajoProcesos.Compartido;
     }
 
     /// <summary>Numero de procesos externos vivos lanzados por este ejecutor.</summary>
@@ -88,6 +92,7 @@ public sealed class EjecutorProcesoExterno : IEjecutorProceso, IDisposable
         proceso.OutputDataReceived += (_, e) => Recoger(e.Data);
         proceso.ErrorDataReceived += (_, e) => Recoger(e.Data);
         proceso.Start();
+        _trabajo.Asignar(proceso);
         _vivos[proceso.Id] = proceso;
         alIniciar?.Invoke(proceso.Id);
         proceso.StandardInput.Close();

@@ -40,8 +40,9 @@ public sealed class RequisitoPropietarioDelSitio : IAuthorizationRequirement
 }
 
 /// <summary>
-/// Manejador del requisito de propietario del sitio. Compara el identificador y el nombre del usuario con
-/// <c>Sitio:Propietarios</c> (sin distinguir mayusculas). Con la lista vacia o ausente, deniega siempre.
+/// Manejador del requisito de propietario del sitio. Compara SOLO el identificador del usuario (<c>NameIdentifier</c>, inmutable) con
+/// <c>Sitio:Propietarios</c> (sin distinguir mayusculas). El nombre de usuario NO se usa: es editable y se registra sin verificar, asi que
+/// compararlo permitiria a cualquiera tomar el panel de administracion (auditoria 2026-11-27, H1). Con la lista vacia o ausente, deniega siempre.
 /// </summary>
 public sealed class ManejadorPropietarioDelSitio : AuthorizationHandler<RequisitoPropietarioDelSitio>
 {
@@ -64,7 +65,6 @@ public sealed class ManejadorPropietarioDelSitio : AuthorizationHandler<Requisit
         }
 
         string? id = contexto.User.FindFirstValue(ClaimTypes.NameIdentifier);
-        string? nombre = contexto.User.FindFirstValue(ClaimTypes.Name);
         foreach (string propietario in propietarios)
         {
             if (string.IsNullOrWhiteSpace(propietario))
@@ -72,8 +72,7 @@ public sealed class ManejadorPropietarioDelSitio : AuthorizationHandler<Requisit
                 continue;
             }
 
-            if (string.Equals(propietario, id, StringComparison.OrdinalIgnoreCase)
-                || string.Equals(propietario, nombre, StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(propietario, id, StringComparison.OrdinalIgnoreCase))
             {
                 contexto.Succeed(requisito);
                 break;

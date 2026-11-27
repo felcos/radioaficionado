@@ -271,9 +271,9 @@ public sealed class ApiMovilEstacionIntegracionTests
     }
 
     [Fact]
-    public async Task Emergencias_Mensajes_Da501DocumentadoConCodigoEstable()
+    public async Task Emergencias_Mensajes_AhoraSeGuardanEnElBuzonYYaNoDan501()
     {
-        // Arrange
+        // Arrange (el 501 anterior lo sustituye el buzon minimo de ADR-043; el detalle esta en BuzonEmergenciasMovilIntegracionTests)
         await using MundoMovil mundo = new();
         using HttpClient cliente = mundo.Cliente();
         string token = await TokenAsync(mundo, cliente, "ea4emerg");
@@ -283,8 +283,8 @@ public sealed class ApiMovilEstacionIntegracionTests
             new EnvioEmergenciaPrueba(Guid.NewGuid(), "checkin", new Dictionary<string, string> { ["estado"] = "operativo" }, DateTime.UtcNow, "movil"));
 
         // Assert
-        respuesta.StatusCode.Should().Be(HttpStatusCode.NotImplemented);
-        (await respuesta.Content.ReadFromJsonAsync<ErrorApiMovil>())!.Codigo.Should().Be(EmergenciasMovilController.CodigoNoDisponible);
+        respuesta.StatusCode.Should().Be(HttpStatusCode.OK);
+        (await respuesta.Content.ReadFromJsonAsync<EstadoMensajeEmergenciaMovilDto>())!.Estado.Should().Be("recibido");
     }
 
     [Fact]

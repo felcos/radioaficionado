@@ -5,6 +5,7 @@ using RadioAficionado.Dominio.Entidades;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Infraestructura.Adif;
 using RadioAficionado.Web.Api.Dtos;
+using RadioAficionado.Web.Autenticacion;
 
 namespace RadioAficionado.Web.Api;
 
@@ -50,6 +51,7 @@ public sealed class AdifApiController : ControllerBase
     /// <param name="ct">Token de cancelación.</param>
     /// <returns>Resultado de la importación con contadores detallados.</returns>
     [HttpPost("importar")]
+    [Authorize(Policy = PoliticasWeb.PropietarioDelSitio)]
     [ProducesResponseType(typeof(ResultadoSincronizacionDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [RequestSizeLimit(TamanoMaximoArchivo)]
@@ -141,12 +143,19 @@ public sealed class AdifApiController : ControllerBase
     /// <param name="ct">Token de cancelación.</param>
     /// <returns>Archivo ADIF con todos los QSOs.</returns>
     [HttpGet("exportar")]
+    [Authorize(Policy = PoliticasWeb.PropietarioDelSitio)]
     [ProducesResponseType(typeof(FileContentResult), StatusCodes.Status200OK)]
     public async Task<IActionResult> Exportar(CancellationToken ct)
     {
         IReadOnlyList<Qso> qsos = await _repositorioQso.ObtenerTodosAsync(ct);
 
+        // Sin notas ni comentarios: son datos personales de terceros (auditoria 2026-11-27, H2).
         IReadOnlyList<RegistroAdif> registrosAdif = ConvertidorAdifQso.ConvertirListaAAdif(qsos);
+        foreach (RegistroAdif registro in registrosAdif)
+        {
+            registro.Comentario = null;
+            registro.Notas = null;
+        }
 
         string contenidoAdif = GeneradorAdif.Generar(registrosAdif);
 

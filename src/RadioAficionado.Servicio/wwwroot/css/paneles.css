@@ -521,6 +521,7 @@
 }
 
 .dxcc-progreso-relleno {
+    width: 0;
     height: 100%;
     border-radius: var(--ra-radio-s);
     background: linear-gradient(90deg, var(--color-acento), var(--tema-correcto));
@@ -973,6 +974,7 @@
 }
 
 .contest-rate-relleno {
+    width: 0;
     height: 100%;
     background: linear-gradient(90deg, var(--tema-correcto), var(--tema-aviso), var(--tema-error));
     border-radius: var(--ra-radio-s);
@@ -2110,3 +2112,7 @@
         min-width: 100%;
     }
 }
+
+/* Estado en el popup del mapa DXCC (antes style="color:..."; la CSP ya no admite estilos en atributos). */
+.dxcc-popup-confirmado { color: var(--tema-correcto); }
+.dxcc-popup-trabajado { color: var(--tema-aviso); }

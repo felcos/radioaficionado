@@ -186,7 +186,8 @@ public sealed class SeguridadMediumAuditoriaTests
         // Assert
         opciones.KnownProxies.Should().BeEquivalentTo([IPAddress.Loopback, IPAddress.IPv6Loopback]);
         opciones.KnownIPNetworks.Should().BeEmpty();
-        opciones.ForwardedHeaders.Should().Be(ForwardedHeaders.XForwardedFor);
+        // M3 (auditoria 2026-11-27): tambien X-Forwarded-Proto.
+        opciones.ForwardedHeaders.Should().Be(ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto);
         opciones.ForwardLimit.Should().Be(1);
     }
 

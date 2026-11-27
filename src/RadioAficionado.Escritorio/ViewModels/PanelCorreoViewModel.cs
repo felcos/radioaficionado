@@ -68,9 +68,14 @@ public sealed partial class PanelCorreoViewModel : PanelServicioBase
 
     /// <summary>Crea el panel.</summary>
     /// <param name="api">Cliente de la API local del Servicio.</param>
-    public PanelCorreoViewModel(IClienteApiLocal api) : base(api)
+    /// <param name="escuchas">Fabrica de escuchas del hub de correo (opcional: refresco inmediato al llegar mensajes nuevos).</param>
+    public PanelCorreoViewModel(IClienteApiLocal api, IFabricaEscuchasHub? escuchas = null) : base(api)
     {
+        ConfigurarEscuchaHub(escuchas, "correo", "MensajesNuevos");
     }
+
+    /// <inheritdoc />
+    protected override Func<CancellationToken, Task>? AccionRefresco => CargarAsync;
 
     /// <summary>Carpetas del buzon.</summary>
     public ObservableCollection<CarpetaCorreoVm> Carpetas { get; } = new();

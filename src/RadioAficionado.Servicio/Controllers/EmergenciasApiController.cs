@@ -230,7 +230,7 @@ public sealed class EmergenciasApiController : ControllerBase, IActionFilter
     {
         cifrarContenido = c.CifrarContenido, retencionDias = c.RetencionDias, incidentePredeterminado = c.IncidentePredeterminado, canalesActivos = c.CanalesActivos,
         ordenCanalesAutomaticos = c.OrdenCanalesAutomaticos, destinosWinlink = c.DestinosWinlink, destinoAprs = c.DestinoAprs, autoguardadoSegundos = c.AutoguardadoSegundos,
-        reintentoBaseSegundos = c.ReintentoBaseSegundos, reintentoMaximoSegundos = c.ReintentoMaximoSegundos, maximoReintentos = c.MaximoReintentos, fallosParaPausar = c.FallosParaPausar,
+        reintentoBaseSegundos = c.ReintentoBaseSegundos, reintentoMaximoSegundos = c.ReintentoMaximoSegundos, maximoReintentos = c.MaximoReintentos, fallosParaPausar = c.FallosParaPausar, tiempoMaximoEnviandoSegundos = c.TiempoMaximoEnviandoSegundos,
         accesoRedLocalActivo = c.AccesoRedLocalActivo, caducidadPinHoras = c.CaducidadPinHoras, intentosPinMaximos = c.IntentosPinMaximos, bloqueoPinMinutos = c.BloqueoPinMinutos, exigirHttpsParaPin = c.ExigirHttpsParaPin, ligarTokenAIp = c.LigarTokenAIp,
         checkInsEnLogbook = c.CheckInsEnLogbook, incluirEnBackup = c.IncluirEnBackup, mantenerPantallaEncendida = c.MantenerPantallaEncendida,
         suspenderTareasSecundarias = c.SuspenderTareasSecundarias, temaModoEmergencia = c.TemaModoEmergencia

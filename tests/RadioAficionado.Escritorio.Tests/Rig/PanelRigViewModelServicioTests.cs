@@ -14,7 +14,7 @@ namespace RadioAficionado.Escritorio.Tests.Rig;
 /// <summary>
 /// Pruebas del panel de radio en modo "cliente del Servicio" (PRP control-rig-hamlib, Fase 6) y de la composicion de DI de Escritorio.
 /// </summary>
-[Collection("TextosRig")]
+[Collection("IdiomaEscritorio")]
 public sealed class PanelRigViewModelServicioTests
 {
     private readonly ConexionHubFalsa _hub = new();

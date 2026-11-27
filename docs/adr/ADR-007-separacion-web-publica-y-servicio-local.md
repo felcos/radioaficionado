@@ -40,3 +40,7 @@ Mantener dos proyectos de presentación separados sobre el mismo núcleo Clean A
 ## Actualizacion 2026-11-26 (PRP `prp-plataforma-accesibilidad`, ADR-032)
 
 - La separacion no cambia: el Servicio local sigue sin cuenta de usuario ni Identity. Lo que cambia es **como se identifica un programa externo ante la interfaz local `/api/*`**: ahora exige una credencial local con permisos (`lectura`, `escritura-log`, `control`, `config`), revocable y de valor no guardado; la propia interfaz del navegador pasa por `Sec-Fetch-Site: same-origin` y el Escritorio usa la credencial de sesion local automatica. Ver ADR-032.
+
+## Actualizacion 2026-11-27 (ADR-043)
+
+- La separacion no cambia: la Web sigue sin controlar el hardware ni guardar el contexto de emergencias del Servicio. Se anade un **buzon minimo de transito** (`mensajes_emergencia_movil`) por el que el movil deja un mensaje que la Web reenvia por el tunel a la estacion de casa de su propietario; la fuente de verdad sigue siendo la cola de emergencias de la estacion. Ver ADR-043.

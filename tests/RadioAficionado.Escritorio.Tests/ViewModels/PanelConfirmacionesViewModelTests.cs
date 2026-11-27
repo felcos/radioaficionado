@@ -13,8 +13,8 @@ namespace RadioAficionado.Escritorio.Tests.ViewModels;
 /// <summary>
 /// Colección que serializa los tests que usan los textos compartidos (instancia estática con idioma).
 /// </summary>
-[CollectionDefinition("TextosConfirmaciones", DisableParallelization = true)]
-public sealed class ColeccionTextosConfirmaciones
+[CollectionDefinition("IdiomaEscritorio", DisableParallelization = true)]
+public sealed class ColeccionIdiomaEscritorio
 {
 }
 
@@ -22,7 +22,7 @@ public sealed class ColeccionTextosConfirmaciones
 /// Tests del ViewModel del panel de confirmaciones de Escritorio: carga, estados, ajustes, credenciales, envío con confirmación,
 /// vista previa, descarga, informe CSV, papel y automatización.
 /// </summary>
-[Collection("TextosConfirmaciones")]
+[Collection("IdiomaEscritorio")]
 public sealed class PanelConfirmacionesViewModelTests : IDisposable
 {
     private readonly Mock<IServicioPanelConfirmaciones> _panel = new();

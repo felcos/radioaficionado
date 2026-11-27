@@ -178,6 +178,7 @@ public static class ClavesPlataforma
         "Plat_Js_NombreObligatorio",
         "Plat_Js_PaqueteDe",
         "Plat_Js_Pausado",
+        "Plat_Js_Portable",
         "Plat_Js_PrevisualizacionLista",
         "Plat_Js_Restaurada",
         "Plat_Js_Revocada",

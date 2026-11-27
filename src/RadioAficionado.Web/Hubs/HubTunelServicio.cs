@@ -29,7 +29,8 @@ public class HubTunelServicio(
     RegistroEstacionesConectadas? _estaciones = null,
     ServicioEstacionCompartida? _servicioEstacion = null,
     ServicioRegistroActividad? _registroActividad = null,
-    CacheEstadoEstacion? _cacheEstado = null) : Hub<IClienteHubTunel>
+    CacheEstadoEstacion? _cacheEstado = null,
+    ServicioBuzonEmergenciasMovil? _buzonEmergencias = null) : Hub<IClienteHubTunel>
 {
     /// <summary>
     /// Ultimo envio de linea de espectro por usuario (en ticks) para throttle a 10fps.
@@ -65,6 +66,9 @@ public class HubTunelServicio(
 
         // Estacion compartida: la estacion de casa recupera su politica al conectarse (si las tablas no existen aun, no se rompe la conexion).
         await SincronizarPoliticaAlConectarAsync(usuarioId);
+
+        // Buzon de emergencias del movil (ADR-043): se reenvian los mensajes que esperaban a que la estacion de casa se conectara.
+        await EntregarBuzonEmergenciasAlConectarAsync(usuarioId);
 
         // Notificar al navegador del usuario que su servicio se conecto
         await _hubRelay.Clients.User(usuarioId).RecibirConexionServicio(true);
@@ -456,6 +460,52 @@ public class HubTunelServicio(
         }
 
         await _hubRelay.Clients.Client(senalizacion.ConexionId).RecibirSenalizacionEstacion(senalizacion);
+    }
+
+    // ================================================================
+    // Buzon de emergencias del movil (ADR-043)
+    // ================================================================
+
+    private async Task EntregarBuzonEmergenciasAlConectarAsync(string usuarioId)
+    {
+        if (_buzonEmergencias is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await _buzonEmergencias.EntregarPendientesAsync(usuarioId);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            // Sin la tabla del buzon (migracion no aplicada) o con la BD caida: la conexion del tunel NO se rompe.
+            _logger.LogWarning(ex, "No se pudo reenviar el buzon de emergencias al conectarse la estacion de casa");
+        }
+    }
+
+    /// <summary>
+    /// La estacion de casa acusa un mensaje de emergencia del buzon: lo tiene en su cola (entregado) o lo rechazo (descartado). Solo se aplica a
+    /// mensajes del propietario cuya clave de API abrio este tunel.
+    /// </summary>
+    /// <param name="acuse">Acuse.</param>
+    /// <returns>Tarea.</returns>
+    public async Task ReportarEmergenciaMovilRecibida(AcuseEmergenciaMovilDto acuse)
+    {
+        string? propietario = Context.User?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (string.IsNullOrWhiteSpace(propietario) || acuse is null || _buzonEmergencias is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await _buzonEmergencias.RegistrarAcuseAsync(propietario, acuse);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _logger.LogWarning(ex, "No se pudo registrar el acuse de un mensaje de emergencia del buzon");
+        }
     }
 
     private bool EsInvitadoPropio(string idConexion)

@@ -702,3 +702,10 @@
 - **DXCC:** `Dominio/Dxcc/CatalogoDxcc.cs` renumerado con ADIF 3.1.4 (ADR-040).
 - **Migraciones Postgres aplicadas el 2026-11-26:** `Infraestructura.Postgres/Migraciones/` (`20261124195536_LineaBaseContextoRadioAficionado`, `20261124195815_FechasATimestamptz`), `Web/Migrations/` (`20261125112548_AgregarDispositivosMovil`, `20261126002958_AgregarEstacionCompartida`), scripts en `docs/migraciones/`. Ver `SCHEMA.md`.
 - **Auditorias:** `docs/auditoria/seguridad-2026-11-26.md` y `docs/auditoria/codigo-2026-11-26.md`; analisis de paridad en `docs/analisis/paridad-web-app.md`.
+- **Buzon de emergencias del movil (ADR-043, 2026-11-27):** `Dominio/Movil/MensajeEmergenciaMovil.cs` y `IRepositorioBuzonEmergenciasMovil.cs`; Web: `Servicios/Movil/ServicioBuzonEmergenciasMovil.cs` y `RepositorioBuzonEmergenciasMovilEf.cs`, `Controllers/EmergenciasMovilController.cs`, `Hubs/HubTunelServicio` (`ReportarEmergenciaMovilRecibida`) e `IClienteHubTunel` (`RecibirEmergenciaMovil`), `Migrations/20261127154005_AgregarBuzonEmergenciasMovil.cs` (NO aplicada); `Compartido/Contratos/EmergenciaMovilTunelDtos.cs`; Servicio: `Emergencias/RecepcionEmergenciasMovil.cs`; docs: `docs/adr/ADR-043-*.md`, `docs/migraciones/postgres-buzon-emergencias-movil.{md,sql}`; tests: `Web.Tests/Movil/BuzonEmergenciasMovil*Tests.cs`, `Servicio.Tests/Emergencias/RecepcionEmergenciasMovilTests.cs`.
+
+### Cierre tecnico de Servicio y Escritorio (2026-11-27)
+- `Compartido/Procesos/ObjetoTrabajoProcesos.cs`: objeto de trabajo de Windows (matar hijos con el padre) con degradacion; `Compartido/Plataforma/RaizDatos.cs`: carpeta de datos redirigible.
+- `Infraestructura/Plataforma/ModoPortable.cs`: modo portable y decision de carpeta de datos del arranque.
+- `Servicio/Sdr/ServicioSdr.cs`: `SdrException.CodigoMensaje` y `CodigosSdr` (codigos `sdr_*`).
+- `Escritorio/ServicioLocal/EscuchaEventosHub.cs`: escucha de eventos de hubs; `Escritorio/ViewModels/OpcionesRefrescoPaneles.cs`: intervalo de refresco compartido; refresco automatico en `PanelServicioBase`.

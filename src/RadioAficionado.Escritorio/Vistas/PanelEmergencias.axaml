@@ -174,6 +174,19 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
+                    <!-- Ajustes de la cola -->
+                    <StackPanel Spacing="4" IsVisible="{Binding HayConfiguracion}" Margin="0,8,0,0">
+                        <TextBlock Text="{Binding Textos[Eme_Config_Titulo]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="{Binding Textos[Eme_Config_EnviandoMax]}" Foreground="{DynamicResource TemaTexto}" VerticalAlignment="Center" />
+                            <NumericUpDown Value="{Binding TiempoMaximoEnviando}" Minimum="60" Maximum="86400" Increment="60" FormatString="0" Width="150"
+                                           AutomationProperties.Name="{Binding Textos[Eme_Config_EnviandoMax]}" />
+                            <Button Content="{Binding Textos[Eme_Config_Guardar]}" Command="{Binding GuardarConfiguracionCommand}"
+                                    Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" Padding="10,4" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding Textos[Eme_Config_EnviandoMaxAyuda]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    </StackPanel>
+
                     <!-- Formularios -->
                     <TextBlock Text="{Binding Textos[Eme_Formularios]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" Margin="0,8,0,0" />
                     <TextBlock Text="{Binding Textos[Eme_SinFormularios]}" Foreground="{DynamicResource TemaTextoTenue}" IsVisible="{Binding !HayFormularios}" />

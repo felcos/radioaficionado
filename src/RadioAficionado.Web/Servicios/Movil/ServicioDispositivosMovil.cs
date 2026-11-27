@@ -134,6 +134,8 @@ public sealed class ServicioDispositivosMovil(
             ?? await _usuarios.FindByEmailAsync(usuarioTexto);
         if (usuario is null)
         {
+            // M1 (auditoria 2026-11-27): mismo coste que con una cuenta existente, para que el tiempo no revele si existe.
+            IgualarTiempoDeLogin(solicitud.Contrasena);
             _logger.LogWarning("Inicio de sesion movil fallido: usuario desconocido");
             return new ResultadoSesionMovil(EstadoSesionMovil.NoAutorizado, null);
         }
@@ -141,10 +143,10 @@ public sealed class ServicioDispositivosMovil(
         Microsoft.AspNetCore.Identity.SignInResult resultado = await _signIn.CheckPasswordSignInAsync(usuario, solicitud.Contrasena, lockoutOnFailure: true);
         if (resultado.IsLockedOut)
         {
-            DateTimeOffset? fin = await _usuarios.GetLockoutEndDateAsync(usuario);
-            int segundos = fin is null ? 300 : Math.Max(1, (int)(fin.Value - _reloj.GetUtcNow()).TotalSeconds);
+            // M1: el bloqueo de la cuenta no se distingue de una credencial incorrecta (solo existe para cuentas registradas, seria un oraculo).
+            // El bloqueo por IP (arriba) si informa de la espera, porque no depende de que la cuenta exista.
             _logger.LogWarning("Inicio de sesion movil bloqueado por intentos para el usuario {UsuarioId}", usuario.Id);
-            return new ResultadoSesionMovil(EstadoSesionMovil.Bloqueado, null, segundos);
+            return new ResultadoSesionMovil(EstadoSesionMovil.NoAutorizado, null);
         }
 
         if (!resultado.Succeeded)
@@ -179,6 +181,14 @@ public sealed class ServicioDispositivosMovil(
 
         _logger.LogInformation("Dispositivo movil {DispositivoId} dado de alta para el usuario {UsuarioId}", dispositivo.Id, usuario.Id);
         return new ResultadoSesionMovil(EstadoSesionMovil.Correcto, Emitir(dispositivo, usuario, credencial));
+    }
+
+    private string? _hashFicticio;
+
+    private void IgualarTiempoDeLogin(string? contrasena)
+    {
+        string hash = _hashFicticio ??= _usuarios.PasswordHasher.HashPassword(new UsuarioRadio(), Guid.NewGuid().ToString("N"));
+        _usuarios.PasswordHasher.VerifyHashedPassword(new UsuarioRadio(), hash, contrasena ?? string.Empty);
     }
 
     /// <inheritdoc />

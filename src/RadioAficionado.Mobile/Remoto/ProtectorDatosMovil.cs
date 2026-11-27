@@ -23,6 +23,7 @@ public sealed class ProtectorDatosMovil
     private readonly SemaphoreSlim _candado = new(1, 1);
     private byte[]? _clave;
     private volatile bool _inicializado;
+    private volatile bool _claveIrrecuperable;
 
     /// <summary>Crea el protector.</summary>
     /// <param name="almacen">Almacen seguro del sistema donde vive la clave.</param>
@@ -37,10 +38,23 @@ public sealed class ProtectorDatosMovil
     /// <summary>true si hay clave y se cifra.</summary>
     public bool Activo => _clave is not null;
 
+    /// <summary>
+    /// true si ya existian datos cifrados pero el almacen seguro no devolvio la clave (error de lectura, copia restaurada en otro telefono...).
+    /// En ese caso NO se genera una clave nueva (H5, auditoria 2026-11-27): una clave nueva dejaria ilegible lo ya guardado. El protector queda
+    /// inactivo y quien lo usa debe conservar los ficheros y avisar.
+    /// </summary>
+    public bool ClaveIrrecuperable => _claveIrrecuperable;
+
     /// <summary>Obtiene la clave del almacen seguro (la crea la primera vez). Es idempotente y seguro entre hilos.</summary>
     /// <param name="ct">Cancelacion.</param>
     /// <returns>true si el cifrado queda activo.</returns>
-    public async Task<bool> InicializarAsync(CancellationToken ct = default)
+    public Task<bool> InicializarAsync(CancellationToken ct = default) => InicializarAsync(null, ct);
+
+    /// <summary>Obtiene la clave del almacen seguro; si no existe y no hay datos protegidos previos, la crea.</summary>
+    /// <param name="hayDatosProtegidos">Dice si ya hay datos cifrados en disco (si los hay y falta la clave, no se genera una nueva). Null = no hay.</param>
+    /// <param name="ct">Cancelacion.</param>
+    /// <returns>true si el cifrado queda activo.</returns>
+    public async Task<bool> InicializarAsync(Func<bool>? hayDatosProtegidos, CancellationToken ct = default)
     {
         if (_inicializado)
         {
@@ -55,7 +69,7 @@ public sealed class ProtectorDatosMovil
                 return Activo;
             }
 
-            _clave = await ObtenerClaveAsync(ct).ConfigureAwait(false);
+            _clave = await ObtenerClaveAsync(hayDatosProtegidos, ct).ConfigureAwait(false);
             _inicializado = true;
             return Activo;
         }
@@ -65,7 +79,7 @@ public sealed class ProtectorDatosMovil
         }
     }
 
-    private async Task<byte[]?> ObtenerClaveAsync(CancellationToken ct)
+    private async Task<byte[]?> ObtenerClaveAsync(Func<bool>? hayDatosProtegidos, CancellationToken ct)
     {
         if (!AesGcm.IsSupported || !_almacen.Disponible)
         {
@@ -87,6 +101,12 @@ public sealed class ProtectorDatosMovil
             {
                 // Clave danada: se genera una nueva (lo cifrado con la anterior ya no se podra leer).
             }
+        }
+
+        if (hayDatosProtegidos is not null && hayDatosProtegidos())
+        {
+            _claveIrrecuperable = true;
+            return null;
         }
 
         byte[] nueva = RandomNumberGenerator.GetBytes(BytesClave);

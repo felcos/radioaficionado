@@ -12,6 +12,7 @@ using RadioAficionado.Escritorio.ViewModels;
 namespace RadioAficionado.Escritorio.Tests.Satelites;
 
 /// <summary>Panel de satelites de Escritorio: ubicacion real (sin Madrid fijo), seguimiento como cliente del Servicio, textos es/en.</summary>
+[Collection("IdiomaEscritorio")]
 public sealed class SeguimientoEscritorioTests
 {
     private sealed class ClienteFalso : IClienteSeguimiento

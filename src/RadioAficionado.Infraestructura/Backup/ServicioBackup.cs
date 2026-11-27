@@ -34,9 +34,7 @@ public sealed partial class ServicioBackup : IServicioBackup, IRestauradorBackup
         _fuentes = fuentes?.ToList() ?? [];
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
-        string carpetaApp = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            "RadioAficionado");
+        string carpetaApp = RadioAficionado.Compartido.Plataforma.RaizDatos.Obtener();
         _carpetaDatos = carpetaApp;
         _carpetaBackups = Path.Combine(carpetaApp, "backups");
     }

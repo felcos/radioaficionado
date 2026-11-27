@@ -78,6 +78,7 @@ public sealed class FabricaProcesoRotctld : IFabricaProcesoRotctld
         }
 
         Process proceso = Process.Start(info) ?? throw new InvalidOperationException("No se pudo arrancar rotctld.");
+        RadioAficionado.Compartido.Procesos.ObjetoTrabajoProcesos.Compartido.Asignar(proceso);
         proceso.OutputDataReceived += static (_, _) => { };
         proceso.ErrorDataReceived += static (_, _) => { };
         proceso.BeginOutputReadLine();

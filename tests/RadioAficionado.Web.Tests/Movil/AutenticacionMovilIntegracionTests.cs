@@ -68,8 +68,9 @@ public sealed class AutenticacionMovilIntegracionTests
         // Act
         using HttpResponseMessage respuesta = await MundoMovil.LoginAsync(cliente, "ea4ccc");
 
-        // Assert
-        respuesta.StatusCode.Should().Be(HttpStatusCode.TooManyRequests);
+        // Assert: M1 (auditoria 2026-11-27) el bloqueo de la cuenta no se distingue de una credencial incorrecta (ni 429 ni Retry-After).
+        respuesta.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+        respuesta.Headers.Contains("Retry-After").Should().BeFalse();
     }
 
     [Fact]

@@ -41,6 +41,7 @@
   <data name="Emg_Ajustes_Datos" xml:space="preserve"><value>Data and protection</value></data>
   <data name="Emg_Ajustes_DestinoAprs" xml:space="preserve"><value>APRS recipient (call sign with SSID)</value></data>
   <data name="Emg_Ajustes_DestinosWinlink" xml:space="preserve"><value>Winlink recipients (separated by semicolons)</value></data>
+  <data name="Emg_Ajustes_EnviandoMax" xml:space="preserve"><value>Maximum time a message may stay in “Sending” before it becomes “Failed” for review (60 to 86,400 s)</value></data>
   <data name="Emg_Ajustes_Guardado" xml:space="preserve"><value>Settings saved.</value></data>
   <data name="Emg_Ajustes_Guardar" xml:space="preserve"><value>Save settings</value></data>
   <data name="Emg_Ajustes_Incidente" xml:space="preserve"><value>Default incident when there is no session</value></data>
@@ -157,7 +158,7 @@
   <data name="Emg_Entregas_Titulo" xml:space="preserve"><value>Delivery history</value></data>
   <data name="Emg_Err_acceso_red_desactivado" xml:space="preserve"><value>Network access is turned off.</value></data>
   <data name="Emg_Err_https_requerido" xml:space="preserve"><value>PIN access requires an encrypted connection (HTTPS).</value></data>
-  <data name="Emg_Err_aviso_no_aceptado" xml:space="preserve"><value>Accept the usage notice first.</value></data>
+  <data name="Emg_Err_cola_ocupada" xml:space="preserve"><value>The emergency queue is busy with another pass. Wait a few seconds and try again.</value></data>  <data name="Emg_Err_aviso_no_aceptado" xml:space="preserve"><value>Accept the usage notice first.</value></data>
   <data name="Emg_Err_campos_invalidos" xml:space="preserve"><value>There are invalid fields:</value></data>
   <data name="Emg_Err_campos_obligatorios" xml:space="preserve"><value>Required fields are missing:</value></data>
   <data name="Emg_Err_canal_desconocido" xml:space="preserve"><value>Unknown channel.</value></data>

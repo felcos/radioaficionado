@@ -322,9 +322,34 @@ El sistema DEBE guardar la aceptacion de un canal antes de dar un mensaje por en
 
 ## Requisito: Mensajes de emergencia desde el movil
 
-El sistema DEBE indicar al movil que la Web no almacena emergencias, y NO DEBE guardarlas en la Web.
+El sistema DEBE ofrecer a la app movil un buzon MINIMO en la Web (ADR-043), de transito hacia la estacion de casa del propietario: la Web NO DEBE controlar la radio, interpretar el mensaje ni ser la fuente de verdad de las emergencias (ADR-007, ADR-023); la fuente de verdad es la cola de emergencias de la estacion.
 
 ### Escenario: Envio desde la app
-- **CUANDO** el movil envia `api/movil/emergencias/mensajes` a la Web
-- **ENTONCES** recibe 501 con el codigo `emergencias_no_disponibles` y el mensaje se conserva en la cola del telefono como pendiente
-- **Test:** tests/RadioAficionado.Web.Tests/Movil/ApiMovilEstacionIntegracionTests.cs
+- **CUANDO** el movil envia `api/movil/emergencias/mensajes` con una sesion de dispositivo valida
+- **ENTONCES** la Web sanea y acota el contenido, lo guarda en estado `recibido` (clave `(usuario, id)` generada por el telefono) y contesta 200 con el estado, sin devolver nunca el contenido
+- **Test:** tests/RadioAficionado.Web.Tests/Movil/BuzonEmergenciasMovilIntegracionTests.cs
+
+### Escenario: Idempotencia y aislamiento
+- **CUANDO** el movil reenvia el mismo `Id`, o dos personas usan el mismo `Id`
+- **ENTONCES** el reintento no duplica ni sobrescribe (200 con `duplicado`), y el mensaje de una persona no es visible, consultable ni entregable a otra (404 uniforme)
+- **Test:** tests/RadioAficionado.Web.Tests/Movil/BuzonEmergenciasMovilTests.cs
+
+### Escenario: Limites
+- **CUANDO** el contenido saneado supera 16 KB, hay mas de 40 campos, una clave de campo o el formulario no cumple su patron, la persona supera 60 envios por minuto o tiene 200 mensajes pendientes
+- **ENTONCES** recibe 413, 400, 400, 429 con `Retry-After` o 429 `buzon_lleno` respectivamente, y no se guarda nada
+- **Test:** tests/RadioAficionado.Web.Tests/Movil/BuzonEmergenciasMovilTests.cs
+
+### Escenario: Entrega a la estacion de casa
+- **CUANDO** el mensaje se guarda y la estacion de casa de ESA persona esta conectada al tunel, o la estacion se conecta mas tarde con mensajes pendientes
+- **ENTONCES** la Web lo envia solo por la conexion de su propietario (`RecibirEmergenciaMovil`); la estacion lo mete en su cola de emergencias (canal `movil-web`, deduplicado por `Id`) y acusa `entregado` o `descartado` con un motivo estable; solo el acuse cambia el estado, un estado final no se reabre y una estacion no puede acusar mensajes de otra persona
+- **Test:** tests/RadioAficionado.Web.Tests/Movil/BuzonEmergenciasMovilTests.cs y tests/RadioAficionado.Servicio.Tests/Emergencias/RecepcionEmergenciasMovilTests.cs
+
+### Escenario: Retencion
+- **CUANDO** un mensaje lleva mas de 14 dias sin entregar, o mas de 30 entregado o descartado
+- **ENTONCES** el primero pasa a `descartado` (`caducado`) y el segundo se elimina
+- **Test:** tests/RadioAficionado.Web.Tests/Movil/BuzonEmergenciasMovilTests.cs
+
+### Escenario: Sin la tabla en produccion
+- **CUANDO** la migracion del buzon no esta aplicada (SQLSTATE 42P01)
+- **ENTONCES** `POST` y `GET` contestan 503 `emergencias_no_disponibles` con `Retry-After`, nunca 500, y el movil conserva el mensaje en su cola; cualquier otro error no se enmascara
+- **Test:** tests/RadioAficionado.Web.Tests/Movil/BuzonEmergenciasMovilIntegracionTests.cs
