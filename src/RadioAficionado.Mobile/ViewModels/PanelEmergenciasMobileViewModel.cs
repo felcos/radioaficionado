@@ -188,6 +188,18 @@ public partial class PanelEmergenciasMobileViewModel : ViewModelBase
     [ObservableProperty]
     private string _pendientesTexto = string.Empty;
 
+    /// <summary>Texto sobre como se guardan los mensajes en el telefono (cifrados o no).</summary>
+    [ObservableProperty]
+    private string _cifradoTexto = string.Empty;
+
+    /// <summary>true si los mensajes se guardan cifrados.</summary>
+    [ObservableProperty]
+    private bool _cifradoActivo;
+
+    /// <summary>true si hay que avisar de que los mensajes se guardan sin cifrar (solo tras comprobar el almacen seguro).</summary>
+    [ObservableProperty]
+    private bool _cifradoAviso;
+
     /// <summary>Resultado de la ultima accion.</summary>
     [ObservableProperty]
     private string _mensaje = string.Empty;
@@ -219,10 +231,53 @@ public partial class PanelEmergenciasMobileViewModel : ViewModelBase
             Formularios = ConstruirFormularios();
             OnPropertyChanged(nameof(Formularios));
             RefrescarCola();
+            ActualizarTextoCifrado();
             FormularioElegido = Formularios.FirstOrDefault(f => f.Codigo == codigo) ?? Formularios.FirstOrDefault();
         });
         RefrescarCola();
         FormularioElegido = Formularios.FirstOrDefault();
+        _ = IniciarColaAsync();
+    }
+
+    /// <summary>Tarea de inicio de la cola (clave de cifrado y lectura de lo guardado). Las pruebas la esperan.</summary>
+    public Task InicioCola { get; private set; } = Task.CompletedTask;
+
+    private Task IniciarColaAsync()
+    {
+        InicioCola = IniciarColaInternaAsync();
+        return InicioCola;
+    }
+
+    private async Task IniciarColaInternaAsync()
+    {
+        try
+        {
+            await _cola.InicializarAsync().ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            // Degradacion elegante: sin clave los mensajes se guardan como antes y el panel lo dice.
+        }
+
+        _ui.Publicar(RestaurarTrasInicioCola);
+    }
+
+    private void RestaurarTrasInicioCola()
+    {
+        RefrescarCola();
+        ActualizarTextoCifrado();
+        // El borrador y la cola cifrados solo se pueden leer cuando ya hay clave: se restaura el borrador si el usuario aun no ha escrito.
+        if (_cola.UsaProtector && FormularioElegido is not null && Campos.All(c => string.IsNullOrEmpty(c.Valor)))
+        {
+            OnFormularioElegidoChanged(FormularioElegido);
+        }
+    }
+
+    private void ActualizarTextoCifrado()
+    {
+        CifradoActivo = _cola.Cifrada;
+        CifradoAviso = !_cola.Cifrada;
+        CifradoTexto = _cola.Cifrada ? Textos["emerg.cifrado.activo"] : Textos["emerg.cifrado.noDisponible"];
     }
 
     private IReadOnlyList<FormularioItem> ConstruirFormularios()

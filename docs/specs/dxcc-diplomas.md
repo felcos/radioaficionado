@@ -3,7 +3,7 @@
 > **Linea base (PRP `saneamiento-tecnico`).** Describe el comportamiento ACTUAL, incluidas sus carencias conocidas, ANTES de cualquier cambio. Se actualiza al archivar el PRP que modifique esta area.
 
 **Area:** DXCC, catalogo de entidades y diplomas
-**Ultima actualizacion:** 2026-11-24 (PRP: saneamiento-tecnico, linea base)
+**Ultima actualizacion:** 2026-11-27 (puesta al dia: numeros oficiales de ADIF 3.1.4 y pagina DXCC de la Web; antes 2026-11-24, PRP: saneamiento-tecnico, linea base)
 
 ---
 
@@ -204,3 +204,31 @@ El sistema DEBE exponer GET /api/dxcc con el estado de cada entidad activa en la
 - **CUANDO** se construye el controlador con repositorio de contactos nulo
 - **ENTONCES** se lanza ArgumentNullException
 - **Test:** tests/RadioAficionado.Servicio.Tests/Controllers/DxccApiControllerTests.cs (Constructor_ConRepositorioNulo_LanzaArgumentNullException)
+
+## Requisito: Numeros de entidad oficiales y unicos
+
+El sistema DEBE identificar cada entidad DXCC con el numero de la enumeracion "DXCC Entity Code" de ADIF 3.1.4 y NO DEBE repetir numeros.
+
+### Escenario: Numeros unicos
+- **CUANDO** se recorre el catalogo
+- **ENTONCES** ningun numero de entidad se repite (antes se repetian 088, 230, 284, 354, 404 y 514)
+- **Test:** tests/RadioAficionado.Dominio.Tests/Dxcc/CatalogoDxccTests.cs (ObtenerTodas_NumerosDeEntidad_SonUnicos)
+
+### Escenario: Numeros oficiales
+- **CUANDO** se consulta una muestra de entidades (por ejemplo Suiza 287, Suecia 284)
+- **ENTONCES** el numero coincide con la lista oficial, y Suiza y Suecia cuentan como dos entidades
+- **Test:** tests/RadioAficionado.Dominio.Tests/Dxcc/CatalogoDxccTests.cs (ObtenerTodas_NumerosOficialesArrl_Coinciden, EntidadesTrabajadas_SuizaYSuecia_CuentanComoDos)
+
+### Escenario: Entidades sin codigo vigente
+- **CUANDO** una entidad historica no tiene codigo en la lista (Yugoslavia, Alemania Federal, URSS)
+- **ENTONCES** lleva un numero interno de 901 a 903 y `Turquia Europea` se elimina del catalogo
+- **Test:** tests/RadioAficionado.Dominio.Tests/Dxcc/CatalogoDxccTests.cs
+
+## Requisito: Pagina DXCC en la Web
+
+El sistema DEBERIA mostrar en la Web el progreso DXCC y de diplomas con datos de demostracion para el anonimo y los contactos propios con sesion.
+
+### Escenario: Progreso
+- **CUANDO** se abre `/Dxcc`
+- **ENTONCES** se ven las entidades por banda, modo y continente, WAC, WAZ, WAS y VUCC, los pendientes y graficos de Chart.js locales, contando trabajadas (no confirmadas), con la regla anonimo = demostracion y sesion = propios
+- **Test:** tests/RadioAficionado.Web.Tests/Paridad/ParidadWebTests.cs

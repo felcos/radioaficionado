@@ -27,6 +27,7 @@ public static class AnonimizadorSesion
     /// <returns>Texto sin los datos propios.</returns>
     public static string AnonimizarTexto(string texto, string indicativo, string? cuadricula)
     {
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (string.IsNullOrEmpty(texto))
         {
             return texto;

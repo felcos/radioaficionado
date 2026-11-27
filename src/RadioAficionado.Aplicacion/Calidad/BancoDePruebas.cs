@@ -638,16 +638,22 @@ public sealed class BancoDePruebas
         private readonly Dictionary<string, List<(double Cpu, double Memoria, double Retardo)>> _costes = new();
         private readonly Dictionary<string, int> _fallosExterno = new();
 
+        /// <summary>Resumen de resultados por modo.</summary>
         public List<ResumenModo> Modos { get; } = new();
 
+        /// <summary>Curvas de rendimiento por modo.</summary>
         public List<CurvaModo> Curvas { get; } = new();
 
+        /// <summary>Detalle de resultados por periodo.</summary>
         public List<DetallePeriodo> Periodos { get; } = new();
 
+        /// <summary>Material omitido y motivo.</summary>
         public List<MaterialOmitido> Omitidos { get; } = new();
 
+        /// <summary>Avisos generados durante la medicion.</summary>
         public List<string> Avisos { get; } = new();
 
+        /// <summary>Registra un material omitido de la medicion junto con el motivo.</summary>
         public void Omitir(string nombre, string motivo)
         {
             if (!Omitidos.Any(o => o.Nombre == nombre && o.Motivo == motivo))
@@ -656,6 +662,7 @@ public sealed class BancoDePruebas
             }
         }
 
+        /// <summary>Acumula el coste de ejecucion (CPU, memoria y retardo) de un modo y fuente.</summary>
         public void Coste(string modo, string fuente, double cpu, double memoriaMb, double retardo)
         {
             string clave = modo + "|" + fuente;
@@ -668,8 +675,10 @@ public sealed class BancoDePruebas
             lista.Add((cpu, memoriaMb, retardo));
         }
 
+        /// <summary>Cuenta un fallo del motor externo para el modo indicado.</summary>
         public void FalloExterno(string modo) => _fallosExterno[modo] = _fallosExterno.GetValueOrDefault(modo) + 1;
 
+        /// <summary>Anade una comparacion contra una referencia al acumulado del modo y fuente.</summary>
         public void AnadirComparacion(string modo, string fuente, string material, string tipoReferencia, IReadOnlyList<MensajeReferencia> referencia, IReadOnlyList<MensajeReferencia> obtenidos, int periodos, int tolerancia)
         {
             ResultadoEmparejado r = ComparadorDecodificaciones.Comparar(referencia, obtenidos, tolerancia);
@@ -677,6 +686,7 @@ public sealed class BancoDePruebas
             AnadirDetalle(modo, fuente, tipoReferencia, r);
         }
 
+        /// <summary>Anade el resultado de una prueba sintetica con la densidad indicada.</summary>
         public void AnadirSintetico(string modo, string fuente, string material, int densidad, IReadOnlyList<MensajeReferencia> verdad, IReadOnlyList<MensajeReferencia> obtenidos, int periodos, IReadOnlyDictionary<string, double> snrPorCaso, int tolerancia)
         {
             ResultadoEmparejado r = ComparadorDecodificaciones.Comparar(verdad, obtenidos, tolerancia);
@@ -714,6 +724,7 @@ public sealed class BancoDePruebas
                 r.Coincidencias.Count, r.Perdidos.Count, r.Extras.Count, plausibles, r.Extras.Count - plausibles, recuperacion, pcExtras, snrMedio, snrDesv, dt, df);
         }
 
+        /// <summary>Construye el informe de calidad final con todo lo acumulado.</summary>
         public InformeCalidad Construir(ConfiguracionMedicion cfg, IReadOnlyList<EntradaManifiesto> manifiesto, IMotorDecodificacionExterno? motor, TimeProvider reloj, int concurrencia)
         {
             List<string> avisos = Avisos.Distinct().OrderBy(a => a, StringComparer.Ordinal).ToList();

@@ -2,6 +2,7 @@
 @inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoAccesibilidadWeb> LAccWeb
 @inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoTemasWeb> LTemWeb
 @inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoDemoWeb> LDemoNav
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoAdminWeb> LAdminNav
 @using RadioAficionado.Web.Servicios
 @using RadioAficionado.Compartido.Idiomas
 @inject RegistroIdiomas RegistroDeIdiomas
@@ -156,6 +157,15 @@
                             <li class="nav-item">
                                 <a class="nav-link" asp-controller="EstacionCompartida" asp-action="Index">@L["Shared_Layout_EstacionCompartida"]</a>
                             </li>
+                            @* Panel de administracion: el enlace solo existe para el propietario del sitio (Sitio:Propietarios). *@
+                            Microsoft.AspNetCore.Authorization.AuthorizationResult resultadoAdmin = await Microsoft.AspNetCore.Authorization.AuthorizationServiceExtensions.AuthorizeAsync(
+                                Context.RequestServices.GetRequiredService<Microsoft.AspNetCore.Authorization.IAuthorizationService>(), User, RadioAficionado.Web.Autenticacion.PoliticasWeb.PropietarioDelSitio);
+                            if (resultadoAdmin.Succeeded)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Admin" asp-action="Index">@LAdminNav["Admin_Nav_Enlace"]</a>
+                                </li>
+                            }
                             <li class="nav-item">
                                 <a class="nav-link text-ra-acento fw-bold" asp-controller="Cuenta" asp-action="Perfil">
                                     @User.Identity.Name
@@ -204,7 +214,7 @@
                 <div class="ra-pie__columna">
                     <h2 class="ra-pie__titulo">@L["Marca_Pie_Idioma"]</h2>
                     @await Html.PartialAsync("_SelectorIdioma", new ViewDataDictionary(ViewData) { ["SufijoIdioma"] = "pie" })
-                    <div class="mt-2"><a asp-controller="Inicio" asp-action="Index" asp-fragment="acerca">@L["Acerca_Enlace"]</a></div>
+                    <div class="mt-2"><a asp-controller="Inicio" asp-action="Acerca">@L["Acerca_Enlace"]</a></div>
                     <div class="mt-1"><a asp-controller="Inicio" asp-action="Privacy">@L["Inicio_Privacy_PoliticaDePrivacidad"]</a></div>
                     <div class="mt-1"><a href="/temas/avisos-licencias" target="_blank" rel="noopener">@LTemWeb["Tem_AvisosLicencias"]</a></div>
                 </div>

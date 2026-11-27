@@ -94,7 +94,7 @@ public sealed class AlmacenTleEnDisco : IAlmacenTle
         try
         {
             string? carpeta = Path.GetDirectoryName(Path.GetFullPath(_ruta));
-            if (!string.IsNullOrEmpty(carpeta))
+            if (!string.IsNullOrWhiteSpace(carpeta))
             {
                 Directory.CreateDirectory(carpeta);
             }

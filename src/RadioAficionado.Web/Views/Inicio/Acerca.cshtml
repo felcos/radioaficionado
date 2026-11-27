@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = L["Aca2_Titulo"].Value;
+}
+
+<header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <p class="ra-pagina-sobretitulo">@L["Acerca_Sobretitulo"]</p>
+        <h1 class="ra-pagina-titulo">@L["Aca2_Titulo"]</h1>
+        <p class="ra-pagina-subtitulo">@L["Aca2_Subtitulo"]</p>
+    </div>
+    <div class="ra-pagina-acciones">
+        <a asp-controller="Inicio" asp-action="Index" class="btn btn-ra-secundario btn-sm">@L["Aca2_Volver"]</a>
+    </div>
+</header>
+
+<div class="ra-acerca">
+    <section aria-labelledby="acerca-historial">
+        <h2 class="h4 mb-3" id="acerca-historial">@L["Aca2_HistorialTitulo"]</h2>
+        <ol class="ra-novedades">
+                <li class="ra-novedad">
+                    <p class="ra-novedad__fecha">@L["Aca2_N1_Fecha"]</p>
+                    <h3 class="ra-novedad__titulo">@L["Aca2_N1_Titulo"]</h3>
+                    <p class="ra-novedad__texto">@L["Aca2_N1_Texto"]</p>
+                </li>
+                <li class="ra-novedad">
+                    <p class="ra-novedad__fecha">@L["Aca2_N2_Fecha"]</p>
+                    <h3 class="ra-novedad__titulo">@L["Aca2_N2_Titulo"]</h3>
+                    <p class="ra-novedad__texto">@L["Aca2_N2_Texto"]</p>
+                </li>
+                <li class="ra-novedad">
+                    <p class="ra-novedad__fecha">@L["Aca2_N3_Fecha"]</p>
+                    <h3 class="ra-novedad__titulo">@L["Aca2_N3_Titulo"]</h3>
+                    <p class="ra-novedad__texto">@L["Aca2_N3_Texto"]</p>
+                </li>
+                <li class="ra-novedad">
+                    <p class="ra-novedad__fecha">@L["Aca2_N4_Fecha"]</p>
+                    <h3 class="ra-novedad__titulo">@L["Aca2_N4_Titulo"]</h3>
+                    <p class="ra-novedad__texto">@L["Aca2_N4_Texto"]</p>
+                </li>
+                <li class="ra-novedad">
+                    <p class="ra-novedad__fecha">@L["Aca2_N5_Fecha"]</p>
+                    <h3 class="ra-novedad__titulo">@L["Aca2_N5_Titulo"]</h3>
+                    <p class="ra-novedad__texto">@L["Aca2_N5_Texto"]</p>
+                </li>
+                <li class="ra-novedad">
+                    <p class="ra-novedad__fecha">@L["Aca2_N6_Fecha"]</p>
+                    <h3 class="ra-novedad__titulo">@L["Aca2_N6_Titulo"]</h3>
+                    <p class="ra-novedad__texto">@L["Aca2_N6_Texto"]</p>
+                </li>
+                <li class="ra-novedad">
+                    <p class="ra-novedad__fecha">@L["Aca2_N7_Fecha"]</p>
+                    <h3 class="ra-novedad__titulo">@L["Aca2_N7_Titulo"]</h3>
+                    <p class="ra-novedad__texto">@L["Aca2_N7_Texto"]</p>
+                </li>
+                <li class="ra-novedad">
+                    <p class="ra-novedad__fecha">@L["Aca2_N8_Fecha"]</p>
+                    <h3 class="ra-novedad__titulo">@L["Aca2_N8_Titulo"]</h3>
+                    <p class="ra-novedad__texto">@L["Aca2_N8_Texto"]</p>
+                </li>
+                <li class="ra-novedad">
+                    <p class="ra-novedad__fecha">@L["Aca2_N9_Fecha"]</p>
+                    <h3 class="ra-novedad__titulo">@L["Aca2_N9_Titulo"]</h3>
+                    <p class="ra-novedad__texto">@L["Aca2_N9_Texto"]</p>
+                </li>
+                <li class="ra-novedad">
+                    <p class="ra-novedad__fecha">@L["Aca2_N10_Fecha"]</p>
+                    <h3 class="ra-novedad__titulo">@L["Aca2_N10_Titulo"]</h3>
+                    <p class="ra-novedad__texto">@L["Aca2_N10_Texto"]</p>
+                </li>
+        </ol>
+        <p class="ra-estado-ayuda mt-3">@L["Aca2_Nota"]</p>
+    </section>
+
+    <aside aria-labelledby="acerca-ficha">
+        <h2 class="h4 mb-3" id="acerca-ficha">@L["Acerca_FichaTitulo"]</h2>
+        <dl class="ra-ficha">
+            <div><dt>@L["Acerca_Ficha_Plataforma"]</dt><dd>@L["Acerca_Ficha_PlataformaValor"]</dd></div>
+            <div><dt>@L["Acerca_Ficha_Idiomas"]</dt><dd>@L["Acerca_Ficha_IdiomasValor"]</dd></div>
+            <div><dt>@L["Acerca_Ficha_Temas"]</dt><dd>@L["Acerca_Ficha_TemasValor"]</dd></div>
+            <div><dt>@L["Acerca_Ficha_Accesibilidad"]</dt><dd>@L["Acerca_Ficha_AccesibilidadValor"]</dd></div>
+            <div><dt>@L["Acerca_Ficha_Privacidad"]</dt><dd>@L["Acerca_Ficha_PrivacidadValor"]</dd></div>
+        </dl>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <a asp-controller="Inicio" asp-action="Privacy" class="btn btn-ra-secundario btn-sm">@L["Inicio_Privacy_PoliticaDePrivacidad"]</a>
+            <a href="/temas/avisos-licencias" target="_blank" rel="noopener" class="btn btn-ra-secundario btn-sm">@L["Acerca_Licencias"]</a>
+        </div>
+    </aside>
+</div>

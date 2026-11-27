@@ -79,6 +79,7 @@ public static class ExportadorPendientesConfirmaciones
     /// <returns>Valor seguro para el CSV.</returns>
     public static string Escapar(string? valor)
     {
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (string.IsNullOrEmpty(valor))
         {
             return string.Empty;

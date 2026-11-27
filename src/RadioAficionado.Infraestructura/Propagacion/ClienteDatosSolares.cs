@@ -15,6 +15,7 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
 {
     private readonly HttpClient _httpClient;
     private readonly ILogger _logger;
+    private readonly TimeProvider _reloj;
 
     // URLs de NOAA SWPC
     private const string UrlFlujo10cm = "https://services.swpc.noaa.gov/products/summary/10cm-flux.json";
@@ -52,19 +53,21 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
     /// </summary>
     /// <param name="httpClient">HttpClient configurado para peticiones externas.</param>
     /// <param name="logger">Logger de Serilog.</param>
-    public ClienteDatosSolares(HttpClient httpClient, ILogger logger)
+    /// <param name="reloj">Reloj inyectable (por defecto el del sistema); permite tests con reloj fijo.</param>
+    public ClienteDatosSolares(HttpClient httpClient, ILogger logger, TimeProvider? reloj = null)
     {
         ArgumentNullException.ThrowIfNull(httpClient);
         ArgumentNullException.ThrowIfNull(logger);
 
         _httpClient = httpClient;
         _logger = logger;
+        _reloj = reloj ?? TimeProvider.System;
     }
 
     /// <inheritdoc />
     public async Task<DatosSolaresCompletos> ObtenerDatosSolaresCompletosAsync(CancellationToken ct = default)
     {
-        if (_cacheDatosCompletos is not null && DateTime.UtcNow - _ultimaActualizacionDatosCompletos < _ttlDatosCompletos)
+        if (_cacheDatosCompletos is not null && _reloj.GetUtcNow().UtcDateTime - _ultimaActualizacionDatosCompletos < _ttlDatosCompletos)
         {
             _logger.Debug("Retornando datos solares completos desde caché");
             return _cacheDatosCompletos;
@@ -74,7 +77,7 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
         try
         {
             // Doble comprobación tras adquirir el semáforo
-            if (_cacheDatosCompletos is not null && DateTime.UtcNow - _ultimaActualizacionDatosCompletos < _ttlDatosCompletos)
+            if (_cacheDatosCompletos is not null && _reloj.GetUtcNow().UtcDateTime - _ultimaActualizacionDatosCompletos < _ttlDatosCompletos)
             {
                 return _cacheDatosCompletos;
             }
@@ -83,7 +86,7 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
 
             DatosSolaresCompletos datos = await ConsultarYCombinarFuentesAsync(ct).ConfigureAwait(false);
             _cacheDatosCompletos = datos;
-            _ultimaActualizacionDatosCompletos = DateTime.UtcNow;
+            _ultimaActualizacionDatosCompletos = _reloj.GetUtcNow().UtcDateTime;
             return datos;
         }
         finally
@@ -95,7 +98,7 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
     /// <inheritdoc />
     public async Task<IReadOnlyList<PuntoHistoricoSfi>> ObtenerHistoricoSfiAsync(CancellationToken ct = default)
     {
-        if (_cacheHistoricoSfi is not null && DateTime.UtcNow - _ultimaActualizacionHistoricoSfi < _ttlHistorico)
+        if (_cacheHistoricoSfi is not null && _reloj.GetUtcNow().UtcDateTime - _ultimaActualizacionHistoricoSfi < _ttlHistorico)
         {
             _logger.Debug("Retornando histórico SFI desde caché");
             return _cacheHistoricoSfi;
@@ -104,7 +107,7 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
         await _semaforo.WaitAsync(ct).ConfigureAwait(false);
         try
         {
-            if (_cacheHistoricoSfi is not null && DateTime.UtcNow - _ultimaActualizacionHistoricoSfi < _ttlHistorico)
+            if (_cacheHistoricoSfi is not null && _reloj.GetUtcNow().UtcDateTime - _ultimaActualizacionHistoricoSfi < _ttlHistorico)
             {
                 return _cacheHistoricoSfi;
             }
@@ -116,7 +119,7 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
                 string json = await _httpClient.GetStringAsync(UrlFlujo30Dias, ct).ConfigureAwait(false);
                 IReadOnlyList<PuntoHistoricoSfi> historico = ParsearHistoricoSfi(json);
                 _cacheHistoricoSfi = historico;
-                _ultimaActualizacionHistoricoSfi = DateTime.UtcNow;
+                _ultimaActualizacionHistoricoSfi = _reloj.GetUtcNow().UtcDateTime;
                 return historico;
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
@@ -134,7 +137,7 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
     /// <inheritdoc />
     public async Task<IReadOnlyList<PuntoHistoricoKp>> ObtenerHistoricoKpAsync(CancellationToken ct = default)
     {
-        if (_cacheHistoricoKp is not null && DateTime.UtcNow - _ultimaActualizacionHistoricoKp < _ttlHistorico)
+        if (_cacheHistoricoKp is not null && _reloj.GetUtcNow().UtcDateTime - _ultimaActualizacionHistoricoKp < _ttlHistorico)
         {
             _logger.Debug("Retornando histórico Kp desde caché");
             return _cacheHistoricoKp;
@@ -143,7 +146,7 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
         await _semaforo.WaitAsync(ct).ConfigureAwait(false);
         try
         {
-            if (_cacheHistoricoKp is not null && DateTime.UtcNow - _ultimaActualizacionHistoricoKp < _ttlHistorico)
+            if (_cacheHistoricoKp is not null && _reloj.GetUtcNow().UtcDateTime - _ultimaActualizacionHistoricoKp < _ttlHistorico)
             {
                 return _cacheHistoricoKp;
             }
@@ -155,7 +158,7 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
                 string json = await _httpClient.GetStringAsync(UrlIndicePlanetarioKp, ct).ConfigureAwait(false);
                 IReadOnlyList<PuntoHistoricoKp> historico = ParsearHistoricoKp(json);
                 _cacheHistoricoKp = historico;
-                _ultimaActualizacionHistoricoKp = DateTime.UtcNow;
+                _ultimaActualizacionHistoricoKp = _reloj.GetUtcNow().UtcDateTime;
                 return historico;
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
@@ -723,10 +726,10 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
             condicionesVhf,
             escalas,
             alertas,
-            DateTime.UtcNow);
+            _reloj.GetUtcNow().UtcDateTime);
     }
 
-    private static DatosSolaresCompletos CrearDatosDeRespaldo()
+    private DatosSolaresCompletos CrearDatosDeRespaldo()
     {
         return new DatosSolaresCompletos(
             Sfi: 0,
@@ -745,7 +748,7 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
             CondicionesVhf: new CondicionesVhf("N/A", "N/A", "N/A"),
             Escalas: new EscalasEspaciales("0", "0", "0", 0, 0, 0),
             AlertasActivas: Array.Empty<AlertaSolar>(),
-            FechaActualizacion: DateTime.UtcNow);
+            FechaActualizacion: _reloj.GetUtcNow().UtcDateTime);
     }
 
     // ─── Utilidades ─────────────────────────────────────────────────────
@@ -776,29 +779,49 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
 
     internal sealed class DatosNoaa
     {
+        /// <summary>Flujo solar (SFI) en unidades de flujo solar.</summary>
         public int Sfi { get; set; }
+        /// <summary>Velocidad del viento solar en km/s.</summary>
         public double VelocidadVientoSolar { get; set; }
+        /// <summary>Intensidad total del campo magnetico interplanetario (Bt) en nT.</summary>
         public double Bt { get; set; }
+        /// <summary>Componente Bz del campo magnetico interplanetario (GSM) en nT.</summary>
         public double BzGsm { get; set; }
+        /// <summary>Indice planetario Kp.</summary>
         public double Kp { get; set; }
+        /// <summary>Escalas espaciales NOAA (R, S, G), o nulo si no estan disponibles.</summary>
         public EscalasEspaciales? Escalas { get; set; }
+        /// <summary>Alertas solares vigentes, o nulo si no hay datos.</summary>
         public IReadOnlyList<AlertaSolar>? Alertas { get; set; }
     }
 
     internal sealed class DatosN0nbh
     {
+        /// <summary>Flujo solar (SFI).</summary>
         public int Sfi { get; set; }
+        /// <summary>Indice planetario Ap.</summary>
         public int Ap { get; set; }
+        /// <summary>Indice planetario Kp.</summary>
         public int Kp { get; set; }
+        /// <summary>Clase de rayos X recibida, o N/A si no hay dato.</summary>
         public string RayosX { get; set; } = "N/A";
+        /// <summary>Numero de manchas solares.</summary>
         public double NumeroManchasSolares { get; set; }
+        /// <summary>Velocidad del viento solar en km/s.</summary>
         public double VelocidadVientoSolar { get; set; }
+        /// <summary>Flujo de protones.</summary>
         public double FlujoProtones { get; set; }
+        /// <summary>Flujo de electrones.</summary>
         public double FlujoElectrones { get; set; }
+        /// <summary>Intensidad del campo magnetico interplanetario.</summary>
         public double CampoMagnetico { get; set; }
+        /// <summary>Estado del campo geomagnetico, o N/A si no hay dato.</summary>
         public string CampoGeomagnetico { get; set; } = "N/A";
+        /// <summary>Nivel de ruido de senal, o N/A si no hay dato.</summary>
         public string RuidoSenal { get; set; } = "N/A";
+        /// <summary>Condiciones HF por banda, o nulo si no hay datos.</summary>
         public List<CondicionBandaHf>? CondicionesHf { get; set; }
+        /// <summary>Condiciones VHF, o nulo si no hay datos.</summary>
         public CondicionesVhf? CondicionesVhf { get; set; }
     }
 }

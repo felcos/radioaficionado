@@ -43,6 +43,7 @@ public static class ClaveKiosco
         }
 
         string[] partes = guardada.Split('$');
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (partes.Length != 4 || partes[0] != "pbkdf2" || !int.TryParse(partes[1], out int iteraciones) || iteraciones < 1000 || string.IsNullOrEmpty(clave))
         {
             return false;

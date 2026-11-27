@@ -207,6 +207,7 @@ public sealed class ServicioRegistroActividad : IRegistroActividadEstacion
     /// <returns>Campo seguro.</returns>
     public static string CampoCsv(string? valor)
     {
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (string.IsNullOrEmpty(valor))
         {
             return string.Empty;

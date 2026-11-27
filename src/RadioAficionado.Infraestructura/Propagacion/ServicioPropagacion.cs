@@ -13,6 +13,7 @@ namespace RadioAficionado.Infraestructura.Propagacion;
 public sealed class ServicioPropagacion : IServicioPropagacion
 {
     private readonly ILogger<ServicioPropagacion> _logger;
+    private readonly TimeProvider _reloj;
     private readonly HttpClient _clienteHttp;
     private readonly ConfiguracionPropagacion _configuracion;
 
@@ -43,11 +44,13 @@ public sealed class ServicioPropagacion : IServicioPropagacion
     /// <param name="logger">Logger de Microsoft.Extensions.Logging.</param>
     /// <param name="clienteHttp">Cliente HTTP para consultas externas.</param>
     /// <param name="configuracion">Configuracion del servicio.</param>
-    public ServicioPropagacion(ILogger<ServicioPropagacion> logger, HttpClient clienteHttp, ConfiguracionPropagacion configuracion)
+    /// <param name="reloj">Reloj inyectable (por defecto el del sistema); permite tests con reloj fijo.</param>
+    public ServicioPropagacion(ILogger<ServicioPropagacion> logger, HttpClient clienteHttp, ConfiguracionPropagacion configuracion, TimeProvider? reloj = null)
     {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         _clienteHttp = clienteHttp ?? throw new ArgumentNullException(nameof(clienteHttp));
         _configuracion = configuracion ?? throw new ArgumentNullException(nameof(configuracion));
+        _reloj = reloj ?? TimeProvider.System;
     }
 
     /// <inheritdoc />
@@ -56,7 +59,7 @@ public sealed class ServicioPropagacion : IServicioPropagacion
         lock (_lockCache)
         {
             if (_indicesCacheados is not null
-                && (DateTime.UtcNow - _ultimaConsulta).TotalMinutes < _configuracion.IntervaloActualizacionMinutos)
+                && (_reloj.GetUtcNow().UtcDateTime - _ultimaConsulta).TotalMinutes < _configuracion.IntervaloActualizacionMinutos)
             {
                 return _indicesCacheados;
             }
@@ -71,7 +74,7 @@ public sealed class ServicioPropagacion : IServicioPropagacion
             lock (_lockCache)
             {
                 _indicesCacheados = indices;
-                _ultimaConsulta = DateTime.UtcNow;
+                _ultimaConsulta = _reloj.GetUtcNow().UtcDateTime;
             }
 
             return indices;
@@ -358,7 +361,7 @@ public sealed class ServicioPropagacion : IServicioPropagacion
                 Kp: 2,
                 Ap: 8,
                 NumeroManchasSolares: 85.0,
-                FechaActualizacion: DateTime.UtcNow);
+                FechaActualizacion: _reloj.GetUtcNow().UtcDateTime);
         }
         catch (Exception ex)
         {
@@ -371,14 +374,14 @@ public sealed class ServicioPropagacion : IServicioPropagacion
     /// Retorna indices solares de respaldo cuando no hay conexion a la fuente de datos.
     /// Valores tipicos de un ciclo solar moderado.
     /// </summary>
-    private static IndicesSolares ObtenerIndicesDeFallback()
+    private IndicesSolares ObtenerIndicesDeFallback()
     {
         return new IndicesSolares(
             Sfi: 100,
             Kp: 2,
             Ap: 7,
             NumeroManchasSolares: 60.0,
-            FechaActualizacion: DateTime.UtcNow);
+            FechaActualizacion: _reloj.GetUtcNow().UtcDateTime);
     }
 
     /// <summary>
@@ -390,7 +393,7 @@ public sealed class ServicioPropagacion : IServicioPropagacion
         lock (_lockCache)
         {
             _indicesCacheados = indices ?? throw new ArgumentNullException(nameof(indices));
-            _ultimaConsulta = DateTime.UtcNow;
+            _ultimaConsulta = _reloj.GetUtcNow().UtcDateTime;
         }
     }
 

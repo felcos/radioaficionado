@@ -1,0 +1,16 @@
+@{
+    string accion = ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty;
+    string[] pestanas = { "Sitio", "Correo", "Usuarios", "Seguridad" };
+}
+<nav class="mb-4" aria-label="@LA["Admin_Nav_Etiqueta"]">
+    <ul class="nav nav-pills gap-1 flex-wrap">
+        @foreach (string pestana in pestanas)
+        {
+            bool activa = string.Equals(accion, pestana, StringComparison.OrdinalIgnoreCase)
+                || (pestana == "Usuarios" && string.Equals(accion, "ConfirmarEliminar", StringComparison.OrdinalIgnoreCase));
+            <li class="nav-item">
+                <a class="nav-link @(activa ? "active" : string.Empty)" asp-controller="Admin" asp-action="@pestana" aria-current="@(activa ? "page" : null)">@LA["Admin_Nav_" + pestana]</a>
+            </li>
+        }
+    </ul>
+</nav>

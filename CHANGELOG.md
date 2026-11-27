@@ -1,5 +1,53 @@
 # Changelog — RadioAficionado
 
+## [Web] — 2026-11-27 — Panel de administracion del sitio (solo propietario)
+
+### Anadido
+- `Web/Controllers/AdminController.cs` y `Views/Admin/*`: panel con Sitio (version, entorno, hora, anillo de claves, SMTP, propietarios en solo lectura, envios recientes), Correo (SMTP con correo de prueba), Usuarios (buscador, verificar, restablecimiento, bloquear, eliminar con doble confirmacion) y Seguridad (accesos denegados y acciones auditadas). Acceso solo con la politica `PropietarioDelSitio` (`Sitio:Propietarios`); el resto, anonimos incluidos, recibe 404 uniforme; 429 tras 10 denegaciones por IP en 10 min; antiforgery en todos los POST; enlace "Administracion" en el menu solo para el propietario.
+- `Web/Servicios/Admin/`: `AlmacenAjustesCorreo` (fichero `ajustes-correo.protegido` cifrado con Data Protection en `Sitio:RutaAjustes`, o la carpeta de `DataProtection:RutaClaves`, o `./datos`; sin BD ni migraciones), `ProveedorOpcionesCorreo` (los ajustes del panel mandan sobre `Email:*`), `OpcionesCorreoEnCaliente` (`IOptions<OpcionesCorreo>` por peticion: cambios sin reiniciar), `ValidadorAjustesCorreo`, `RegistroPanelAdmin`, `FiltroAccesoAdmin`, `EnviadorCorreoConRegistro`.
+- `Resources/RecursoAdminWeb.{es,en}.resx`, `wwwroot/js/admin.js`.
+- Tests: `Web.Tests/Admin/` (integracion con `MundoAdmin` y unitarios).
+
+### Cambiado
+- `SelectorEnviadorCorreo` envuelve el enviador con `EnviadorCorreoConRegistro` si el panel esta registrado; `Program.cs` llama a `AgregarPanelAdministracion()`; `_Layout.cshtml` muestra el enlace solo al propietario.
+
+## [Higiene] — 2026-11-27 — Barrido en Dominio, Aplicacion e Infraestructura
+
+### Cambiado
+- `IsNullOrEmpty` -> `IsNullOrWhiteSpace` en 25 sitios seguros (carpetas, identificadores, tokens); los 34 restantes se dejan a proposito con comentario `IsNullOrEmpty intencionado` (payloads, contrasenas, validaciones de formato).
+- `TimeProvider? reloj = null` (por defecto `TimeProvider.System`) en 14 clases: `ClienteDatosSolares`, `ServicioPropagacion`, `ServicioSincronizacion`, `ServicioBackup`, `ClientePskReporter`, `ClienteQrz`, `ClienteHamQth`, `FuenteIqArchivo`, `FuenteIqConReintentos`, `GrabadorIqSigMf`, `AlmacenMensajesAprsJson`, `PasarelaPat`, `ServicioMemorias`, `RegistrarQsoValidador`.
+- `RegistrarQsoValidador` comparaba la fecha contra el reloj de su construccion; ahora contra el reloj en cada validacion.
+- `GrabadorSesionEnDisco.DetenerPorDisco`: bloqueo sincrono documentado como inevitable (ruta de escritura sincrona).
+
+### Anadido
+- `/// <summary>` en los 126 miembros publicos sin documentar de los 3 proyectos (el contador pasa a 0).
+- Tests: `Infraestructura.Tests/RelojInyectable/RelojInyectableTests.cs` (4) y 2 en `RegistrarQsoValidadorTests`.
+
+## [Mobile] — 2026-11-27 — Espanol acentuado, refresco del turno, QR, ICS-214, radiograma y cifrado de emergencias
+
+### Anadido
+- `Mobile/Remoto/ProtectorDatosMovil.cs`: cifrado AES-256-GCM en reposo con la clave en `IAlmacenSeguroCredencial`; `ColaEmergenciasMovil` cifra la cola y el borrador (migra una cola antigua en claro) y el panel de emergencias avisa de si se guarda cifrado o no.
+- Estacion compartida: refresco automatico del turno cada 10 s mientras la pantalla esta abierta (`IniciarRefresco`, `DetenerRefresco`, `RefrescarTurnoSilenciosoAsync`) con aviso de turno desactualizado; lectura de QR con validacion (codigo, servidor distinto, permiso de camara denegado).
+- Emergencias: formularios ICS-214 y radiograma de trafico (mismos identificadores que `FormulariosDeFabrica`).
+- Tests: `Mobile.Tests/ViewModels/MejorasMovilTests.cs` (42).
+
+### Cambiado
+- Los textos en espanol de `TextosMovil` y `TextosMasMovil` llevan tildes, enye y signos de apertura; se ajustaron los tests que comparaban texto sin tilde.
+- Iconos junto al texto en los estados vacio, pausa, exportado y turno desactualizado (Decodificaciones, Espectro, Estacion).
+
+## [Web] — 2026-11-27 — Pulido fase 2: detalle de QSO, perfil, foro, control remoto, claves, dispositivos, estacion compartida, Acerca y privacidad
+
+### Anadido
+- Pagina propia `/Inicio/Acerca` (accion `InicioController.Acerca`, `Views/Inicio/Acerca.cshtml`): historial de cambios legible (10 entradas `Aca2_*` resumidas de este CHANGELOG) y ficha de la plataforma; enlazada desde el pie, la portada y la seccion `#acerca`.
+- `paginas.css`: clases `ra-texto-pre`, `ra-autor`, `ra-mensaje`, `ra-ficha-qso`, `ra-perfil__*`, `ra-progreso`, `ra-mapa-operador`, mapa de contactos, `ra-clave-nueva`, Control remoto (migrado de `<style>`), `ra-medidor`, `ra-resumen-estados`, `ra-acerca`, `ra-nota-legal`; todo con tokens, sin colores fijos.
+- Mis dispositivos: resumen de activos/nuevos/revocados, leyenda de estados, filas marcadas y confirmacion al revocar. Estacion compartida: resumen de estaciones activas/pendientes/no disponibles y estados vacio y de error con `ra-vacio`/`ra-error`.
+- Tests: `Web.Tests/Diseno/PulidoPaginasFase2Tests.cs`, `InicioControllerTests.Acerca_*` y `/Inicio/Acerca` en la prueba de idiomas.
+
+### Cambiado
+- Cabecera de pagina uniforme en Logbook/Detalle, Operadores/Perfil, Foro/Detalle, Control remoto (Index y Radio) y Estacion compartida (Mis, Operar, Unirse); sin `<style>` ni `style=` en Mapa, Control remoto, Claves de API, Foro/Detalle y Perfil.
+- `data-confirmar` de Claves de API y Logbook privado sale de recursos es/en (antes texto fijo); el boton Copiar usa atributos `data-texto-*`.
+- Privacidad: texto corregido a la realidad del sistema (hash de contrasenas, cookies, estacion compartida, sin analitica, registros tecnicos) con aviso de revision legal.
+
 ## [SDR] — 2026-11-27 — Panadapter interactivo y pagina de invitado
 
 ### Anadido

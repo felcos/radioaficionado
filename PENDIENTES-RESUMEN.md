@@ -2,13 +2,13 @@
 
 > Resumen deduplicado de `PENDIENTES.md` (773 lineas). `Lnnn` = numero de linea en `PENDIENTES.md`. Marca `[x]` al confirmar; si algo no es cierto, escribe la correccion al lado y se reabre como tarea (Regla 4).
 > Contexto leido: `DEUDA.md` (🔴/🟠), `docs/prp/ROADMAP.md`, `CLAUDE.md`. `[revisar]` = dato ambiguo o no verificado contra su fichero fuente.
-> Nada de esto se ha desplegado, commiteado ni aplicado en produccion.
+> **Actualizado el 2026-11-27.** Se aplicaron en produccion las migraciones Postgres (2026-11-26) y se desplego la Web (2026-11-27, https://ham.felcos.es); lo cerrado esta marcado con `[HECHO 2026-11-2x]` y en la seccion 1.3. Sigue sin commit, push ni PR (Regla 4). Lo marcado "no verificado" no se pudo comprobar desde la sesion de documentacion.
 
 ---
 
 ## 0. Lectura rapida: que hacer el primer dia
 
-1. **No despliegues nada todavia.** La Web nueva exige migraciones Postgres que NO estan aplicadas (sin ellas: 500 en `/api/movil/*`, `/EstacionCompartida/*`, sincronizacion de confirmaciones). Web y Servicio se despliegan juntos (contrato remoto cambiado, L350).
+1. **[HECHO 2026-11-26 y 2026-11-27]** Migraciones Postgres aplicadas (2026-11-26, tras `pg_dump`) y Web desplegada (2026-11-27). Falta la comprobacion posterior: CSP con nonce, mapas bajo la CSP, `X-Forwarded-For` de nginx y SMTP (seccion 1.3). El Servicio local no se despliega: lo instala el usuario (contrato remoto cambiado, L350).
 2. **Copia de seguridad** de `radioaficionado.db` (Servicio y Escritorio) ANTES de arrancar cualquier build nuevo: `Database.Migrate()` aplica 3+ migraciones solas, una reconstruye `RegistrosConfirmacion` (L17, L306, L564).
 3. **`pg_dump` de produccion** y comparar `pg_dump --schema-only` con la linea base EF (nunca se comparo, L83, L166). Es el paso que condiciona todo lo demas de Postgres.
 4. **Tests: verificado 2026-11-26, los 11 proyectos pasan** (0 fallos; Infraestructura y Hardware corren en serie, Infraestructura tarda ~5,5 min). Los rojos citados en L602 y L742 ya estan arreglados. Antes de commitear vuelve a ejecutar `dotnet test` completo: el hook `puerta_git` lo exige.
@@ -33,19 +33,19 @@
 | 4 | `git commit` (por PRP o uno solo [revisar: ningun commit intermedio existe]) y `git push` / PR | Medio: ~30 PRP en un arbol; commits grandes | L71, L353 y cierre de cada PRP |
 | 5 | Rotar contrasena Postgres dev (`postgres/postgres` sigue en el historial de git) y activar secret scanning remoto | Medio | L86 |
 | 6 | `docker build .` para validar digests de `sdk:10.0` y `aspnet:10.0` | Bajo | L87, L167 |
-| 7 | **Postgres produccion, paso 0:** `pg_dump` completo + recuentos + comparar `esquema_real.sql` con la linea base | **Alto**: sin comparar no se sabe si hay diferencias de tipo/nulabilidad | L83, L166 |
-| 8 | **Regenerar y revisar la linea base EF** (el modelo tiene cambios de otros PRP: CHECK con `Qrz`, `HamQth`, `Webhook`...) y aplicar `postgres-baseline-ef.md` + `-registrar.sql` (crea `registros_confirmacion`, `entregas_qso`, `campos_adif_qsos`) | **Alto** | L83, L685, DEUDA L49/L472 |
-| 9 | `usuarios.preferencias_ui` (`postgres-usuarios-preferencias-ui.md`) | Bajo (tabla con datos, columna nueva) | L74, L138, L323 |
-| 10 | `timestamptz` de 8 fechas (`postgres-fechas-timestamptz.md`): **Web nueva y script en la MISMA ventana**; se pierde el desfase horario original | **Alto** (irreversible en la practica) | L84, L201 |
-| 11 | `dispositivos_movil` (`.sql`): leer "Antes de aplicar"; si no hay `__EFMigrationsHistory`, quitar el `INSERT` | Medio | L383 |
-| 12 | `AgregarEstacionCompartida` (`postgres-estacion-compartida.md`) | Medio | L127, L629 |
+| 7 | **[HECHO 2026-11-26]** **Postgres produccion, paso 0:** `pg_dump` completo + recuentos + comparar `esquema_real.sql` con la linea base | **Alto**: sin comparar no se sabe si hay diferencias de tipo/nulabilidad | L83, L166 |
+| 8 | **[HECHO 2026-11-26]** **Regenerar y revisar la linea base EF** (el modelo tiene cambios de otros PRP: CHECK con `Qrz`, `HamQth`, `Webhook`...) y aplicar `postgres-baseline-ef.md` + `-registrar.sql` (crea `registros_confirmacion`, `entregas_qso`, `campos_adif_qsos`) | **Alto** | L83, L685, DEUDA L49/L472 |
+| 9 | **[HECHO 2026-11-26]** `usuarios.preferencias_ui` (`postgres-usuarios-preferencias-ui.md`) | Bajo (tabla con datos, columna nueva) | L74, L138, L323 |
+| 10 | **[HECHO 2026-11-26]** `timestamptz` de 8 fechas (`postgres-fechas-timestamptz.md`): **Web nueva y script en la MISMA ventana**; se pierde el desfase horario original | **Alto** (irreversible en la practica) | L84, L201 |
+| 11 | **[HECHO 2026-11-26]** `dispositivos_movil` (`.sql`): leer "Antes de aplicar"; si no hay `__EFMigrationsHistory`, quitar el `INSERT` | Medio | L383 |
+| 12 | **[HECHO 2026-11-26]** `AgregarEstacionCompartida` (`postgres-estacion-compartida.md`) | Medio | L127, L629 |
 | 13 | Accion en servidor: `DataProtection__RutaClaves=/var/lib/radioaficionado/dp-keys` (700) en `radioaficionado.service`; **invalida todas las sesiones/cookies** la primera vez | Medio | L384, L162 |
 | 14 | Comprobar logs del proxy inverso (ticket `?ticket=` en `access_log`, reenvio de WebSockets) | Bajo | L385, L200 |
-| 15 | Desplegar Web + Servicio juntos a `ham.felcos.es` (publish linux-arm64 self-contained, NUNCA sobreescribir `appsettings.Production.json`) | **Alto** | L350, L484, L564 |
+| 15 | **[HECHO 2026-11-27, solo la Web; el Servicio es local]** Desplegar Web + Servicio juntos a `ham.felcos.es` (publish linux-arm64 self-contained, NUNCA sobreescribir `appsettings.Production.json`) | **Alto** | L350, L484, L564 |
 | 16 | Post-despliegue: probar frecuencia/modo/PTT desde `/ControlRemoto` (se corrigio un error latente de contrato, probablemente no funcionaba) | Medio | L247 |
 | 17 | Vaciar `Remoto:ClaveApi` de tu `appsettings.json` tras comprobar que la app de casa conecta; si salio de tu equipo, generar otra y desactivar la vieja | Medio | L85, L169 |
 
-`[revisar]` El orden 8 -> 9 -> 10 -> 11 -> 12 lo deduzco de dependencias citadas (interop L307 "tras la baseline"; movil L383 depende de `__EFMigrationsHistory`); los `.md` de cada runbook no los he abierto. Las migraciones de confirmaciones-web (`postgres-confirmaciones-web.md`, L685) y las de interop/PTT/servicios en linea (`entregas_qso`, `campos_adif_qsos`, `dispositivos_push`, `ReferenciasPremioQso`, L127, L133, L307) pueden depender de la linea base: confirmar en cada runbook.
+`[HECHO]` Orden realmente aplicado el 2026-11-26: `dispositivos_movil`, estacion compartida, linea base EF (registrar), fechas a `timestamptz`, `usuarios.preferencias_ui` (copia previa `~/backups/radioaficionado_db_20261126_1841.dump`; tablas vacias; se corrigio `postgres-baseline-ef-registrar.sql`; se concedio `SELECT,INSERT,UPDATE,DELETE` sobre todas las tablas a `radioaficionado_app`). `[revisar]` (historico) El orden 8 -> 9 -> 10 -> 11 -> 12 lo deduzco de dependencias citadas (interop L307 "tras la baseline"; movil L383 depende de `__EFMigrationsHistory`); los `.md` de cada runbook no los he abierto. Las migraciones de confirmaciones-web (`postgres-confirmaciones-web.md`, L685) y las de interop/PTT/servicios en linea (`entregas_qso`, `campos_adif_qsos`, `dispositivos_push`, `ReferenciasPremioQso`, L127, L133, L307) pueden depender de la linea base: confirmar en cada runbook.
 
 ### 1.2 Otras acciones diferidas
 
@@ -59,8 +59,27 @@
 | [ ] 6 | Comprobar primera ejecucion de Dependabot y de la puerta de vulnerabilidades en CI; resultado de las 4 pruebas contra PostgreSQL real (incluye 100 000 contactos < 100 ms) | Al subir el repo | Bajo | L88, L101 |
 | [ ] 7 | Comprobar que `idiomaInterfaz` en tu `configuracion.json` real sigue en `es` (pruebas anteriores pudieron dejarlo en `en`) | Dia 1 | Bajo | L377 |
 | [ ] 8 | Si usas el Escritorio antiguo: indicar `ControlRig:RutaConfiguracionEscritorio` ANTES del primer arranque con perfiles (si no, el perfil no migra) | Dia 1 | Medio | L221 |
-| [ ] 9 | Actualizar estado en `docs/prp/ROADMAP.md` (varios PRP quedaron "Redactado" en la fila aunque estan construidos: i18n, PTT, satelites, estacion compartida) | Al cerrar | Bajo | L257, L309, L326, L351, L375 |
+| [x] 9 | **[HECHO 2026-11-27]** Actualizar estado en `docs/prp/ROADMAP.md` (varios PRP quedaron "Redactado" en la fila aunque estan construidos: i18n, PTT, satelites, estacion compartida) | Al cerrar | Bajo | L257, L309, L326, L351, L375 |
 | [ ] 10 | Copias previas faltantes (`.snapshots/`): no se hicieron para herramientas-extra ni demo; i18n y PTT se tomaron a mitad (no son el estado inicial) | Si las quieres | Bajo | L327, L376, L565, L606 |
+
+### 1.3 Pendiente nuevo tras el 2026-11-27 (lo que ha aparecido al cerrar lo anterior)
+
+| # | Accion | Que comprobar o hacer | Si no |
+|---|---|---|---|
+| [ ] 1 | **Revision visual** de todas las pantallas de Web, Servicio, Escritorio y Movil (marca ETER, pulido, panadapter, pagina de invitado, paneles nuevos) en los 11 temas, en movil y a 200 % de texto | Nada se ha visto nunca en navegador ni Avalonia (sin capturas por regla); `PENDIENTES.md` ("Pulido de paginas", "Migracion visual", "SDR") | Ajustar tokens en `paginas.css`, `diseno.css`, `sdrPanadapter.css`, `sdrInvitado.css` |
+| [ ] 2 | **SMTP real** en el servidor: `Email:Smtp:Host/Puerto/Usuario/Remitente`, contrasena solo por `Email__Smtp__Contrasena`, `Email:UrlBase=https://ham.felcos.es` (sin tocar `appsettings.Production.json` desde codigo) | Pedir "Olvide mi contrasena" y recibir el correo; sin SMTP el enlace queda en `journalctl -u radioaficionado` | Dejar el respaldo de registro o configurar otro proveedor |
+| [ ] 3 | **Clave publica del actualizador** (`ClavesPublicasActualizacion.Incrustadas` esta VACIA): generar el par ECDSA P-256, guardar la privada fuera del repo y pegar la SPKI base64 publica | Sin ella el actualizador solo funciona con la clave adicional puesta a mano en `plataforma.json` | Dejarlo desactivado (comportamiento seguro) |
+| [ ] 4 | **`Sitio:Propietarios`** en `appsettings.Production.json` del servidor (lista de indicativos o Id) | Sin ella nadie puede crear, sincronizar ni borrar QSO por la API (ADR-041); probar `POST /api/qsos` con tu cookie o clave de API. El cliente de sincronizacion del Servicio usa `Bearer`, no `X-Api-Key` (DEUDA) | Ajustar la politica o el cliente |
+| [ ] 5 | **Textos legales y de privacidad**: avisos por pais (aviso generico por region ITU), novedades (`Acerca_Nov*`) y privacidad (`Pul_Privacidad_*`) de la Web, cookies, retencion | Revisar redaccion, fechas y alcance antes de publicar o activar transmision, digipeater, iGate o compartir estacion/SDR | Corregir los recursos `.resx` |
+| [ ] 6 | **Comprobaciones tras el despliegue del 2026-11-27**: cabecera `Content-Security-Policy` con nonce, ningun "Refused to execute inline script", mapas de OpenStreetMap bajo la CSP y que nginx envie `X-Forwarded-For` desde 127.0.0.1 (si no, anadir su IP a `Proxy:Confiables`) | Ver la consola del navegador en cada pantalla y la IP real en el registro | `CabecerasSeguridadMiddleware.OrigenesImagen`, `Proxy:Confiables` |
+| [ ] 7 | **Esquema real de produccion**: `pg_dump --schema-only` tras las migraciones y comparar con `SCHEMA.md`; comprobar que `registros_confirmacion` lleva el CHECK de servicio con `Qrz`, `HamQth` y `Webhook` (la linea base se genero antes) | No se pudo verificar desde la sesion de documentacion | Migracion nueva que amplie el CHECK |
+| [ ] 8 | **Anillo de Data Protection** de la Web (`DataProtection__RutaClaves`, modo 700) y `Remoto:ClaveApi`: no consta si se hizo | Sin anillo persistente cada reinicio cierra las sesiones y los tokens del movil | Aplicar el bloqueante 13 de la tabla 1.1 |
+| [ ] 9 | **Pagina 404 con marca** sin ruta (`Views/Shared/NoEncontrado.cshtml`): falta `Inicio/NoEncontrado` y `UseStatusCodePagesWithReExecute` | Pedir una URL inexistente | Anadir accion y middleware (C#, fuera de este alcance) |
+| [ ] 10 | **Catalogo DXCC (ADIF 3.1.4)** contrastar una muestra con arrl.org (Suiza 287, Suecia 284, Croacia 497, Kuwait 348, Kirguistan 135, Panama 88); ingles pulido revisado por un nativo | `PENDIENTES.md` ("catalogo DXCC", "i18n") | Corregir `CatalogoDxcc.cs` o los `.resx` |
+| [ ] 11 | **Servicio como servicio de Windows** con la ACL de `ArchivoSecreto` (usuario distinto de quien creo los ficheros) | Arrancar como servicio | Ejecutarlo con el mismo usuario |
+| [ ] 12 | Cabeceras de `docs/migraciones/*.md` siguen diciendo "NO APLICADO" | Actualizarlas (el registro de lo aplicado esta en `SCHEMA.md`) | — |
+| [ ] 13 | Incidencia ajena abierta: `CalculadorasWebTests.Scripts_DeLaWebSonIgualesALosDelServicioLocal` exige copiar `herramientasExtra.css` del Servicio a `Web/wwwroot/css/` | Ejecutar `Web.Tests` (la cifra de 865 de la ultima ejecucion no se verifico desde esta sesion) | Copiar el fichero |
+| [ ] 14 | **Commit, push y PR** de `feature/plataforma-completa`; excluir `publish-*`, `.snapshots_tmp_baseline.sql` y los `logs/*.log` versionados | Orden del usuario tras revisar `PENDIENTES.md` | — |
 
 ---
 
@@ -90,14 +109,14 @@
 | [ ] 2 | Contrasena Postgres dev en el historial de git | Rotar; secret scanning | L86 |
 | [ ] 3 | Certificado LoTW **sin contrasena** (si TQSL la pide, el firmador espera 120 s y no envia) | Firmar 1 contacto de prueba | L14 |
 | [ ] 4 | Contrasenas LoTW/eQSL/Club Log: solo en almacen protegido; nada en claro | Comprobar con el panel de confirmaciones | L16 |
-| [ ] 5 | Clave de invitaciones SDR `invitaciones-sdr.clave` (32 bytes, **sin cifrar en disco**); borrarla invalida invitaciones | Decidir si DPAPI/`IDataProtector` | L491 |
+| [ ] 5 | Clave de invitaciones SDR `invitaciones-sdr.clave` (32 bytes, sin cifrar pero **desde 2026-11-27 con permisos solo del usuario**, `ArchivoSecreto`, ADR-042); borrarla invalida invitaciones | Decidir si ademas DPAPI/`IDataProtector` | L491 |
 | [ ] 6 | Buzon Winlink/emergencias cifrado AES-GCM con clave local compartida; si pierdes la clave y no la exportaste, es irrecuperable. En Linux/macOS la clave queda en anillo con permisos del propietario (sin DPAPI) | Exportar la clave (frase de paso >= 8) y guardarla fuera del equipo | L521, L525, L586 |
 | [ ] 7 | Credencial local **obligatoria** para clientes no-navegador (`exigir` por defecto): `curl localhost:5200/api/logbook` da 401. Navegadores sin `Sec-Fetch-Site` pasan solo con `Origin` | Comprobar navegador y WebView2 del Lanzador; si falla, `Modo=avisar` | L714-715 |
 | [ ] 8 | Token de sesion local en `meta` + `ProteccionLocalMiddleware` (rechaza Host/Origin ajenos): no protege frente a un programa hostil ya en el equipo; un nombre de equipo en red local seria rechazado | Probar `localhost`, `127.0.0.1`, Lanzador y Escritorio; si falla, `Seguridad:HostsPermitidos` | L245, L267 |
 | [ ] 9 | Acceso a emergencias con PIN desde red local: Kestrel debe escuchar en red; PIN >= 6 digitos, 12 h, bloqueo a 5 fallos; el menu, radio y buzon dan 403 | Simulacro con tablet | L184, L576 |
 | [ ] 10 | Proxy de radio compartido (puerto 4533, desactivado por defecto); webhooks solo a IP privadas con firma HMAC | Comprobar uso real | L246, L722 |
 | [ ] 11 | Anillo de Data Protection no persistente en produccion -> cada reinicio cierra la sesion de todos los telefonos; al persistirlo se cierran todas una vez | Ver bloqueante 13 | L162, L384 |
-| [ ] 12 | `/project:seguridad` completo **NO ejecutado** (solo revision dirigida de Fase 4 y pruebas de seguridad escritas) | Ejecutarlo antes de desplegar; hallazgos en `DEUDA.md` "Revision de seguridad de la Fase 4" | L249, L269, L494 |
+| [x] 12 | **[HECHO 2026-11-26]** Auditoria de seguridad completa ejecutada (`docs/auditoria/seguridad-2026-11-26.md`: 1 CRITICAL, 5 HIGH, 14 MEDIUM, 14 LOW); C1, H1 a H5 y los MEDIUM estan corregidos (algunos parcialmente, ver `DEUDA.md`); LOW sin tratar. Antes: `/project:seguridad` completo **NO ejecutado** (solo revision dirigida de Fase 4 y pruebas de seguridad escritas) | Ejecutarlo antes de desplegar; hallazgos en `DEUDA.md` "Revision de seguridad de la Fase 4" | L249, L269, L494 |
 | [ ] 13 | Ampliar limites de alguien ya aprobado SI se aplica sin reaprobar (DEUDA 🟠): una Web comprometida podria subirlos hasta lo que permita su licencia declarada | Decidir si firmar tambien los limites | DEUDA L432 |
 
 ### 2.3 RGPD y privacidad
@@ -173,7 +192,7 @@ Leyenda: ★ = uno de los 15 supuestos mas probables de estar equivocados (escri
 | [ ] 7 | | Demodulaciones solo con IQ sintetico (SINAD > 50 dB); sonido real sin oir | Escuchar FM, AM, 40 m LSB, CW, repetidor | Ajustar `CanalReceptorDsp` | L475 |
 | [ ] 8 | | Espectro/waterfall con FFT compleja centrado en la portadora (sin imagen espejo); defecto original "deducido del codigo" | SDR real o demo con tono conocido | Retirar Fase 1 del PRP si ya era correcto | L98, L175 |
 | [ ] 9 | | Rendimiento: solo 3 s con 4 receptores a 2,4 MS/s (27-53 % tiempo real); no se midieron 10 min ni P95 150 ms | `--filter Category=Rendimiento`; 10 min con `rtl_tcp` | Anotar equipo de referencia | L476, L504 |
-| [ ] 10 | | Invitados reales por `ham.felcos.es` (`/hubs/relay-sdr`), audio G.711 64 kbit/s; **falta la pagina web de invitado**; `Origin` vs `Host` tras proxy | Tras desplegar | DEUDA 🟠 | L484-485 |
+| [ ] 10 | | Invitados reales por `ham.felcos.es` (`/hubs/relay-sdr`), audio G.711 64 kbit/s; la pagina web de invitado (`/Sdr/Invitado`) esta construida desde 2026-11-27 pero sin probar con navegador ni invitado reales; `Origin` vs `Host` tras proxy | Tras desplegar | DEUDA 🟠 | L484-485 |
 | [ ] 11 | | Decodificar FT8 desde un receptor virtual a 14,074 MHz (audio a 12 kHz) | Receptor USB, destino "decodificador" | | L487 |
 | [ ] 12 | | `HW-SDR-01..06`: muestras perdidas ESTIMADAS (el receptor no las cuenta); tolerancia 2 bloques/0,5 % | `ra-pruebas sdr --referencia-mhz <emisora>` | Contador real en `IReceptorSdr` | L753 |
 | [ ] 13 | | Satelites meteorologicos con SatDump | Ver 3.6 | | |
@@ -329,7 +348,7 @@ Fuente: `ROADMAP.md` (estado), `DEUDA.md` (🟠) y `PENDIENTES.md`. Los PRP futu
 | [ ] 5 | satelites-doppler-rotor | Sin SDP4 (espacio profundo); sin rotor ni radio reales; sin campo de coordenadas exactas en Escritorio; futuro: dos radios y SDR, campos de satelite en el log, grabacion del paso, avisos por pais, telemetria | L333, L344, L351 |
 | [ ] 6 | packet-kiss-direwolf | Sin terminal, BBS ni nodos (llegan con Winlink o packet fase 2); panel de APRS de Escritorio minimo; sin modem AFSK propio | L456-457 |
 | [ ] 7 | calidad-decodificadores | 95 % FT8/FT4 propio no alcanzado (falta `ft8_lib`); JT65/JT9/Q65/WSPR/FT2 solo detectan simbolos; medicion larga no hecha | ROADMAP fila 7, L426 |
-| [ ] 8 | sdr-avanzado | Pagina web de invitado; WebRTC/Opus por oyente (hoy G.711 64 kbit/s); panadapter interactivo (clic derecho, marcas, arrastre de filtro, estereo FM ancha); HPSDR protocolo 2 y descubrimiento; bloqueo de dispositivo entre aplicaciones; mensajes de decodificadores no entran al logbook | L484-485, L494 |
+| [ ] 8 | sdr-avanzado | ~~Pagina web de invitado~~ y ~~panadapter interactivo~~ (construidos 2026-11-27, sin probar en navegador); WebRTC/Opus por oyente (hoy G.711 64 kbit/s); pellizco tactil, clic para sintonizar el radio fisico, estereo FM ancha; HPSDR protocolo 2 y descubrimiento; bloqueo de dispositivo entre aplicaciones; mensajes de decodificadores no entran al logbook | L484-485, L494 |
 | [ ] 9 | movil-control-remoto | Push real (FCM/APNs); logbook offline; limite de 10 dispositivos con mensaje generico; aviso de dispositivo nuevo solo visual; sin brillo en modo portatil | L398-401, ROADMAP futuros |
 | [ ] 10 | ptt-gpio-cm108 | Web y movil no ven bloqueo ni historial ni avisos; futuros `prp-ptt-heredado/-por-red/-hombre-muerto`; Escritorio heredado sin camino de entrada | L368, L373, L375 |
 | [ ] 11 | i18n-web | pt/ca/gl/eu vacios; mensajes de ViewModels y bandas en Escritorio/filtros; estructura de paginas Web solo en espanol | L316, ROADMAP fila 11 |

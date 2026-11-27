@@ -115,6 +115,7 @@ public sealed class ServicioSincronizacion : IServicioSincronizacion
     private readonly HttpClient _httpClient;
     private readonly IRepositorioQso _repositorioQso;
     private readonly ILogger<ServicioSincronizacion> _logger;
+    private readonly TimeProvider _reloj;
     private readonly JsonSerializerOptions _opcionesJson;
 
     private ConfiguracionSincronizacion? _configuracion;
@@ -128,11 +129,14 @@ public sealed class ServicioSincronizacion : IServicioSincronizacion
     /// <param name="httpClient">Cliente HTTP inyectado por la fábrica.</param>
     /// <param name="repositorioQso">Repositorio de QSOs locales.</param>
     /// <param name="logger">Logger para registrar operaciones.</param>
+    /// <param name="reloj">Reloj inyectable (por defecto el del sistema); permite tests con reloj fijo.</param>
     public ServicioSincronizacion(
         HttpClient httpClient,
         IRepositorioQso repositorioQso,
-        ILogger<ServicioSincronizacion> logger)
+        ILogger<ServicioSincronizacion> logger,
+        TimeProvider? reloj = null)
     {
+        _reloj = reloj ?? TimeProvider.System;
         ArgumentNullException.ThrowIfNull(httpClient);
         ArgumentNullException.ThrowIfNull(repositorioQso);
         ArgumentNullException.ThrowIfNull(logger);
@@ -158,7 +162,7 @@ public sealed class ServicioSincronizacion : IServicioSincronizacion
                 QsosRecibidos: 0,
                 QsosDuplicados: 0,
                 Errores: ["El servicio de sincronización no está configurado."],
-                FechaSincronizacion: DateTimeOffset.UtcNow);
+                FechaSincronizacion: _reloj.GetUtcNow());
         }
 
         List<string> errores = [];
@@ -207,7 +211,7 @@ public sealed class ServicioSincronizacion : IServicioSincronizacion
                     QsosRecibidos: 0,
                     QsosDuplicados: 0,
                     Errores: errores,
-                    FechaSincronizacion: DateTimeOffset.UtcNow);
+                    FechaSincronizacion: _reloj.GetUtcNow());
             }
 
             RespuestaSincronizacion? respuesta = await respuestaHttp.Content
@@ -216,7 +220,7 @@ public sealed class ServicioSincronizacion : IServicioSincronizacion
             if (respuesta is null)
             {
                 errores.Add("La respuesta del servidor es nula o no se pudo deserializar.");
-                return new ResultadoSincronizacion(0, 0, 0, errores, DateTimeOffset.UtcNow);
+                return new ResultadoSincronizacion(0, 0, 0, errores, _reloj.GetUtcNow());
             }
 
             // 3. Procesar resultados
@@ -241,7 +245,7 @@ public sealed class ServicioSincronizacion : IServicioSincronizacion
             }
 
             // 5. Actualizar timestamp de última sincronización
-            _ultimaSincronizacion = DateTimeOffset.UtcNow;
+            _ultimaSincronizacion = _reloj.GetUtcNow();
 
             _logger.LogInformation(
                 "Sincronización completada: {Enviados} enviados, {Recibidos} recibidos, {Duplicados} duplicados, {Errores} errores.",
@@ -270,7 +274,7 @@ public sealed class ServicioSincronizacion : IServicioSincronizacion
             QsosRecibidos: qsosRecibidos,
             QsosDuplicados: qsosDuplicados,
             Errores: errores,
-            FechaSincronizacion: DateTimeOffset.UtcNow);
+            FechaSincronizacion: _reloj.GetUtcNow());
     }
 
     /// <inheritdoc />

@@ -1,0 +1,127 @@
+@model CorreoAdminViewModel
+@{
+    ViewData["Title"] = LA["Admin_Correo_Titulo"].Value;
+    string Error(string campo) => Model.Errores.TryGetValue(campo, out string? texto) ? texto : string.Empty;
+}
+<div class="ra-pagina-contenido">
+    <header class="ra-pagina-cabecera">
+        <div class="ra-pagina-cabecera__texto">
+            <p class="ra-pagina-sobretitulo">@LA["Admin_Sobretitulo"]</p>
+            <h1 class="ra-pagina-titulo">@LA["Admin_Correo_Titulo"]</h1>
+            <p class="ra-pagina-subtitulo">@LA["Admin_Correo_Subtitulo"]</p>
+        </div>
+    </header>
+    <partial name="_AdminNav" />
+    <partial name="_Avisos" />
+
+    @if (Model.FicheroIlegible)
+    {
+        <div class="alert alert-danger" role="alert">@LA["Admin_Correo_Ilegible"]</div>
+    }
+    @if (Model.Errores.Count > 0)
+    {
+        <div class="alert alert-danger" role="alert">@LA["Admin_Correo_HayErrores"]</div>
+    }
+
+    <p>
+        <span class="ra-insignia @(Model.ProcedeDelPanel ? "ra-insignia--info" : "ra-insignia--aviso")">@(Model.ProcedeDelPanel ? LA["Admin_Correo_OrigenPanel"] : LA["Admin_Correo_OrigenConfig"])</span>
+    </p>
+
+    <form asp-action="Correo" method="post" novalidate class="card bg-ra-tarjeta border-ra-borde mb-4">
+        <div class="card-body row g-3">
+            <div class="col-md-8">
+                <label for="Host" class="form-label">@LA["Admin_Correo_Host"]</label>
+                <input id="Host" name="Host" value="@Model.Host" class="form-control @(Error("Host").Length > 0 ? "is-invalid" : string.Empty)" maxlength="253" autocomplete="off" required aria-describedby="Host-ayuda" />
+                <div id="Host-ayuda" class="form-text">@LA["Admin_Correo_HostAyuda"]</div>
+                @if (Error("Host").Length > 0) { <div class="invalid-feedback d-block" role="alert">@Error("Host")</div> }
+            </div>
+            <div class="col-md-4">
+                <label for="Puerto" class="form-label">@LA["Admin_Correo_Puerto"]</label>
+                <input id="Puerto" name="Puerto" type="number" min="1" max="65535" value="@Model.Puerto" class="form-control @(Error("Puerto").Length > 0 ? "is-invalid" : string.Empty)" required />
+                @if (Error("Puerto").Length > 0) { <div class="invalid-feedback d-block" role="alert">@Error("Puerto")</div> }
+            </div>
+            <div class="col-md-6">
+                <label for="Usuario" class="form-label">@LA["Admin_Correo_Usuario"]</label>
+                <input id="Usuario" name="Usuario" value="@Model.Usuario" class="form-control @(Error("Usuario").Length > 0 ? "is-invalid" : string.Empty)" maxlength="256" autocomplete="off" />
+                @if (Error("Usuario").Length > 0) { <div class="invalid-feedback d-block" role="alert">@Error("Usuario")</div> }
+            </div>
+            <div class="col-md-6">
+                <label for="Contrasena" class="form-label">@LA["Admin_Correo_Contrasena"]</label>
+                <input id="Contrasena" name="Contrasena" type="password" value="" class="form-control @(Error("Contrasena").Length > 0 ? "is-invalid" : string.Empty)" maxlength="256" autocomplete="new-password" aria-describedby="Contrasena-ayuda" />
+                <div id="Contrasena-ayuda" class="form-text">
+                    @if (Model.ContrasenaEstablecida)
+                    {
+                        <span class="ra-insignia ra-insignia--correcto me-1">@LA["Admin_Correo_ContrasenaEstablecida"]</span>
+                        @LA["Admin_Correo_ContrasenaReemplazar"]
+                    }
+                    else
+                    {
+                        <span class="ra-insignia ra-insignia--aviso me-1">@LA["Admin_Correo_ContrasenaNoEstablecida"]</span>
+                    }
+                </div>
+                @if (Error("Contrasena").Length > 0) { <div class="invalid-feedback d-block" role="alert">@Error("Contrasena")</div> }
+                @if (Model.ContrasenaEstablecida)
+                {
+                    <div class="form-check mt-2">
+                        <input class="form-check-input" type="checkbox" id="QuitarContrasena" name="QuitarContrasena" value="true" />
+                        <label class="form-check-label" for="QuitarContrasena">@LA["Admin_Correo_QuitarContrasena"]</label>
+                    </div>
+                }
+            </div>
+            <div class="col-md-6">
+                <label for="Remitente" class="form-label">@LA["Admin_Correo_Remitente"]</label>
+                <input id="Remitente" name="Remitente" type="email" value="@Model.Remitente" class="form-control @(Error("Remitente").Length > 0 ? "is-invalid" : string.Empty)" maxlength="254" autocomplete="off" required />
+                @if (Error("Remitente").Length > 0) { <div class="invalid-feedback d-block" role="alert">@Error("Remitente")</div> }
+            </div>
+            <div class="col-md-6">
+                <label for="NombreRemitente" class="form-label">@LA["Admin_Correo_NombreRemitente"]</label>
+                <input id="NombreRemitente" name="NombreRemitente" value="@Model.NombreRemitente" class="form-control @(Error("NombreRemitente").Length > 0 ? "is-invalid" : string.Empty)" maxlength="100" />
+                @if (Error("NombreRemitente").Length > 0) { <div class="invalid-feedback d-block" role="alert">@Error("NombreRemitente")</div> }
+            </div>
+            <div class="col-md-8">
+                <label for="UrlBase" class="form-label">@LA["Admin_Correo_UrlBase"]</label>
+                <input id="UrlBase" name="UrlBase" type="url" value="@Model.UrlBase" class="form-control @(Error("UrlBase").Length > 0 ? "is-invalid" : string.Empty)" maxlength="300" placeholder="https://ham.felcos.es" aria-describedby="UrlBase-ayuda" />
+                <div id="UrlBase-ayuda" class="form-text">@LA["Admin_Correo_UrlBaseAyuda"]</div>
+                @if (Error("UrlBase").Length > 0) { <div class="invalid-feedback d-block" role="alert">@Error("UrlBase")</div> }
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="UsarSsl" name="UsarSsl" value="true" checked="@Model.UsarSsl" />
+                    <label class="form-check-label" for="UsarSsl">@LA["Admin_Correo_Ssl"]</label>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-ra-acento" data-ocupado="@LA["Admin_Guardando"]">@LA["Admin_Correo_Guardar"]</button>
+        </div>
+    </form>
+
+    <section class="card bg-ra-tarjeta border-ra-borde mb-4" aria-labelledby="titulo-prueba">
+        <div class="card-body">
+            <h2 class="h5" id="titulo-prueba">@LA["Admin_Prueba_Titulo"]</h2>
+            @if (string.IsNullOrWhiteSpace(Model.DestinoPrueba))
+            {
+                <p class="mb-0 text-ra-suave">@LA["Admin_Prueba_SinCorreo"]</p>
+            }
+            else
+            {
+                <p class="text-ra-suave">@LA["Admin_Prueba_Ayuda", Model.DestinoPrueba]</p>
+                <form asp-action="CorreoPrueba" method="post">
+                    <button type="submit" class="btn btn-outline-secondary" data-ocupado="@LA["Admin_Enviando"]">@LA["Admin_Prueba_Boton"]</button>
+                </form>
+            }
+        </div>
+    </section>
+
+    @if (Model.ProcedeDelPanel)
+    {
+        <form asp-action="CorreoRestablecer" method="post" data-confirmar="@LA["Admin_Correo_RestablecerConfirmar"]">
+            <button type="submit" class="btn btn-outline-danger btn-sm">@LA["Admin_Correo_Restablecer"]</button>
+            <span class="small text-ra-suave ms-2">@LA["Admin_Correo_RestablecerAyuda"]</span>
+        </form>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+}

@@ -7,11 +7,15 @@ namespace RadioAficionado.Aplicacion.Qsos.RegistrarQso;
 /// </summary>
 public sealed class RegistrarQsoValidador : AbstractValidator<RegistrarQsoComando>
 {
+    private readonly TimeProvider _reloj;
+
     /// <summary>
     /// Configura las reglas de validación.
     /// </summary>
-    public RegistrarQsoValidador()
+    /// <param name="reloj">Reloj inyectable (por defecto el del sistema); permite tests con reloj fijo.</param>
+    public RegistrarQsoValidador(TimeProvider? reloj = null)
     {
+        _reloj = reloj ?? TimeProvider.System;
         RuleFor(x => x.IndicativoPropio)
             .NotEmpty().WithMessage("El indicativo propio es obligatorio.")
             .MinimumLength(3).WithMessage("El indicativo propio debe tener al menos 3 caracteres.")
@@ -23,7 +27,7 @@ public sealed class RegistrarQsoValidador : AbstractValidator<RegistrarQsoComand
             .MaximumLength(10).WithMessage("El indicativo del contacto no puede exceder 10 caracteres.");
 
         RuleFor(x => x.FechaHoraInicio)
-            .LessThanOrEqualTo(DateTimeOffset.UtcNow).WithMessage("La fecha de inicio no puede ser futura.");
+            .LessThanOrEqualTo(_ => _reloj.GetUtcNow()).WithMessage("La fecha de inicio no puede ser futura.");
 
         RuleFor(x => x.FrecuenciaHz)
             .GreaterThan(0).WithMessage("La frecuencia debe ser positiva.");

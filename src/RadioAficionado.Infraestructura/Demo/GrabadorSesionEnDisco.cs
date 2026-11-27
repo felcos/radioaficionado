@@ -386,6 +386,8 @@ public sealed class GrabadorSesionEnDisco : IGrabadorSesion
         string ruta;
         try
         {
+            // Bloqueo sincrono inevitable: se llama desde la ruta de escritura sincrona (EscribirEvento/audio), cuya interfaz
+            // no es asincrona. DetenerAsync usa ConfigureAwait(false) y no depende de un contexto de sincronizacion.
             ruta = DetenerAsync().GetAwaiter().GetResult();
         }
         catch (Exception)
@@ -401,7 +403,7 @@ public sealed class GrabadorSesionEnDisco : IGrabadorSesion
         try
         {
             string? raiz = Path.GetPathRoot(Path.GetFullPath(ruta));
-            return string.IsNullOrEmpty(raiz) ? long.MaxValue : new DriveInfo(raiz).AvailableFreeSpace;
+            return string.IsNullOrWhiteSpace(raiz) ? long.MaxValue : new DriveInfo(raiz).AvailableFreeSpace;
         }
         catch (Exception)
         {
@@ -521,8 +523,10 @@ public sealed class BufferCircularSesion
     {
         private DateTimeOffset _ahora;
 
+        /// <summary>Crea el reloj de volcado fijado en el instante inicial indicado.</summary>
         public RelojDeVolcado(DateTimeOffset inicio) => _ahora = inicio;
 
+        /// <summary>Fija el instante que devolvera el reloj a partir de ahora.</summary>
         public void Fijar(DateTimeOffset ahora) => _ahora = ahora;
 
         public override DateTimeOffset GetUtcNow() => _ahora;

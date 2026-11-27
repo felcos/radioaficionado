@@ -28,6 +28,7 @@ public static class FormulariosEmergenciaMovil
     private static readonly string[] _tiposDanos = { "vivienda", "via", "puente", "servicio", "otro" };
     private static readonly string[] _gravedades = { "leve", "moderado", "grave", "destruido" };
     private static readonly string[] _siNo = { "no", "si" };
+    private static readonly string[] _precedenciasRadiograma = { "emergencia", "prioritario", "bienestar", "rutina" };
 
     /// <summary>Formularios disponibles.</summary>
     public static IReadOnlyList<FormularioEmergenciaMovil> Todos { get; } = new[]
@@ -73,6 +74,35 @@ public static class FormulariosEmergenciaMovil
             new CampoFormularioMovil("lugarEntrega", "emerg.c.lugarEntrega", true, false, 120),
             new CampoFormularioMovil("contacto", "emerg.c.contacto", false, false, 80),
             new CampoFormularioMovil("justificacion", "emerg.c.justificacion", false, true, 400)
+        }),
+        // Mismos identificadores de campo que los formularios de fabrica del Servicio local (FormulariosDeFabrica), para que el servidor los reconozca.
+        new FormularioEmergenciaMovil("ICS-214", "emerg.f.ics214", "emerg.f.ics214.d", new[]
+        {
+            new CampoFormularioMovil("incidente", "emerg.c.incidente", true, false, 80),
+            new CampoFormularioMovil("periodo_desde", "emerg.c.periodoDesde", true, false, 40),
+            new CampoFormularioMovil("periodo_hasta", "emerg.c.periodoHasta", false, false, 40),
+            new CampoFormularioMovil("nombre", "emerg.c.nombre", true, false, 60),
+            new CampoFormularioMovil("cargo", "emerg.c.cargo", false, false, 60),
+            new CampoFormularioMovil("organizacion", "emerg.c.organizacion", false, false, 80),
+            new CampoFormularioMovil("recursos", "emerg.c.recursos", false, true, 400),
+            new CampoFormularioMovil("actividades", "emerg.c.actividades", true, true, 1500),
+            new CampoFormularioMovil("preparado_por", "emerg.c.preparadoPor", true, false, 60)
+        }),
+        new FormularioEmergenciaMovil("RADIOGRAMA", "emerg.f.radiograma", "emerg.f.radiograma.d", new[]
+        {
+            new CampoFormularioMovil("numero", "emerg.c.numero", false, false, 10),
+            new CampoFormularioMovil("precedencia", "emerg.c.precedencia", true, false, 16, _precedenciasRadiograma),
+            new CampoFormularioMovil("instrucciones", "emerg.c.instruccionesHx", false, false, 40),
+            new CampoFormularioMovil("estacion_origen", "emerg.c.estacionOrigen", true, false, 20),
+            new CampoFormularioMovil("palabras", "emerg.c.palabras", true, false, 4),
+            new CampoFormularioMovil("lugar_origen", "emerg.c.lugarOrigen", true, false, 80),
+            new CampoFormularioMovil("hora", "emerg.c.hora", true, false, 10),
+            new CampoFormularioMovil("fecha", "emerg.c.fecha", true, false, 12),
+            new CampoFormularioMovil("destinatario", "emerg.c.destinatario", true, false, 80),
+            new CampoFormularioMovil("direccion", "emerg.c.direccion", false, false, 120),
+            new CampoFormularioMovil("telefono", "emerg.c.telefono", false, false, 24),
+            new CampoFormularioMovil("texto", "emerg.c.textoRadiograma", true, true, 600),
+            new CampoFormularioMovil("firma", "emerg.c.firma", true, false, 60)
         })
     };
 
@@ -200,7 +230,9 @@ public sealed class ColaEmergenciasMovil
     private readonly IAlmacenLocal _almacen;
     private readonly TimeProvider _reloj;
     private readonly SemaphoreSlim _candado = new(1, 1);
+    private readonly ProtectorDatosMovil? _protector;
     private List<MensajeEmergenciaMovil> _mensajes;
+    private bool _cargaPendiente;
 
     /// <summary>Se produce al cambiar la cola.</summary>
     public event Action? Cambiado;
@@ -209,10 +241,58 @@ public sealed class ColaEmergenciasMovil
     /// <param name="almacen">Almacen local.</param>
     /// <param name="reloj">Reloj.</param>
     public ColaEmergenciasMovil(IAlmacenLocal almacen, TimeProvider reloj)
+        : this(almacen, reloj, null)
+    {
+    }
+
+    /// <summary>
+    /// Crea la cola con cifrado en reposo. Hasta que se llama a <see cref="InicializarAsync"/> la clave no esta disponible: lo que se
+    /// encole antes se conserva en memoria y se escribe (ya cifrado) al inicializar; lo cifrado en disco se lee en ese momento.
+    /// </summary>
+    /// <param name="almacen">Almacen local.</param>
+    /// <param name="reloj">Reloj.</param>
+    /// <param name="protector">Protector de datos (null = sin cifrado).</param>
+    public ColaEmergenciasMovil(IAlmacenLocal almacen, TimeProvider reloj, ProtectorDatosMovil? protector)
     {
         _almacen = almacen ?? throw new ArgumentNullException(nameof(almacen));
         _reloj = reloj ?? throw new ArgumentNullException(nameof(reloj));
+        _protector = protector;
         _mensajes = Cargar();
+    }
+
+    /// <summary>true si la cola se ha creado con un protector de datos (hay que llamar a <see cref="InicializarAsync"/>).</summary>
+    public bool UsaProtector => _protector is not null;
+
+    /// <summary>true si la cola y el borrador se guardan cifrados (protector con clave).</summary>
+    public bool Cifrada => _protector is { Activo: true };
+
+    /// <summary>
+    /// Obtiene la clave de cifrado del almacen seguro, lee la cola cifrada, la fusiona con lo encolado entretanto y la vuelve a guardar
+    /// cifrada (esto tambien migra una cola antigua en claro). Sin protector no hace nada. Es idempotente.
+    /// </summary>
+    /// <param name="ct">Cancelacion.</param>
+    /// <returns>Tarea.</returns>
+    public async Task InicializarAsync(CancellationToken ct = default)
+    {
+        if (_protector is null)
+        {
+            return;
+        }
+
+        bool eraInicializado = _protector.Inicializado;
+        await _protector.InicializarAsync(ct).ConfigureAwait(false);
+        if (eraInicializado && !_cargaPendiente)
+        {
+            return;
+        }
+
+        List<MensajeEmergenciaMovil> leidos = Cargar();
+        _cargaPendiente = false;
+        HashSet<Guid> conocidos = leidos.Select(m => m.Id).ToHashSet();
+        List<MensajeEmergenciaMovil> fusion = new(leidos);
+        fusion.AddRange(_mensajes.Where(m => !conocidos.Contains(m.Id)));
+        _mensajes = fusion;
+        Guardar();
     }
 
     /// <summary>Mensajes, del mas reciente al mas antiguo.</summary>
@@ -227,6 +307,21 @@ public sealed class ColaEmergenciasMovil
         if (string.IsNullOrWhiteSpace(texto))
         {
             return new List<MensajeEmergenciaMovil>();
+        }
+
+        if (_protector is not null && ProtectorDatosMovil.EstaProtegido(texto))
+        {
+            if (!_protector.Inicializado)
+            {
+                _cargaPendiente = true;
+                return new List<MensajeEmergenciaMovil>();
+            }
+
+            texto = _protector.Desproteger(texto);
+            if (string.IsNullOrWhiteSpace(texto))
+            {
+                return new List<MensajeEmergenciaMovil>();
+            }
         }
 
         try
@@ -255,7 +350,13 @@ public sealed class ColaEmergenciasMovil
             }
         }
 
-        _almacen.Guardar(ClaveCola, JsonSerializer.Serialize(_mensajes, _json));
+        // Con protector sin inicializar no se escribe (se perderia lo cifrado que aun no se ha leido): se escribe al inicializar.
+        if (_protector is null || _protector.Inicializado)
+        {
+            string json = JsonSerializer.Serialize(_mensajes, _json);
+            _almacen.Guardar(ClaveCola, _protector is null ? json : _protector.Proteger(json));
+        }
+
         Cambiado?.Invoke();
     }
 
@@ -379,7 +480,13 @@ public sealed class ColaEmergenciasMovil
     /// <param name="valores">Valores escritos.</param>
     public void GuardarBorrador(string formulario, IReadOnlyDictionary<string, string> valores)
     {
-        _almacen.Guardar(ClaveBorrador, JsonSerializer.Serialize(new BorradorEmergenciaMovil(formulario, valores.ToDictionary(p => p.Key, p => p.Value, StringComparer.Ordinal)), _json));
+        if (_protector is { Inicializado: false })
+        {
+            return;
+        }
+
+        string json = JsonSerializer.Serialize(new BorradorEmergenciaMovil(formulario, valores.ToDictionary(p => p.Key, p => p.Value, StringComparer.Ordinal)), _json);
+        _almacen.Guardar(ClaveBorrador, _protector is null ? json : _protector.Proteger(json));
     }
 
     /// <summary>Lee el borrador guardado de un formulario.</summary>
@@ -388,6 +495,11 @@ public sealed class ColaEmergenciasMovil
     public IReadOnlyDictionary<string, string> LeerBorrador(string formulario)
     {
         string? texto = _almacen.Leer(ClaveBorrador);
+        if (!string.IsNullOrWhiteSpace(texto) && ProtectorDatosMovil.EstaProtegido(texto))
+        {
+            texto = _protector?.Desproteger(texto);
+        }
+
         if (string.IsNullOrWhiteSpace(texto))
         {
             return new Dictionary<string, string>();

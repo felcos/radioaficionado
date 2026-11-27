@@ -21,6 +21,7 @@ public abstract class FuenteIqConReintentos : IFuenteIq
     private readonly Func<TimeSpan, CancellationToken, Task> _esperar;
     private readonly TimeSpan _esperaInicial;
     private readonly TimeSpan _esperaMaxima;
+    private readonly TimeProvider _reloj;
     private readonly List<TimeSpan> _esperas = new();
     private readonly object _cerrojoCiclo = new();
     private CancellationTokenSource? _cancelacion;
@@ -77,8 +78,10 @@ public abstract class FuenteIqConReintentos : IFuenteIq
     /// <param name="esperar">Funcion de espera (null = <see cref="Task.Delay(TimeSpan, CancellationToken)"/>; las pruebas la sustituyen).</param>
     /// <param name="esperaInicial">Primera espera (1 s por defecto).</param>
     /// <param name="esperaMaxima">Tope de la espera (30 s por defecto).</param>
-    protected FuenteIqConReintentos(string nombre, double tasaHz, double frecuenciaHz, Func<TimeSpan, CancellationToken, Task>? esperar = null, TimeSpan? esperaInicial = null, TimeSpan? esperaMaxima = null)
+    /// <param name="reloj">Reloj inyectable (por defecto el del sistema); permite tests con reloj fijo.</param>
+    protected FuenteIqConReintentos(string nombre, double tasaHz, double frecuenciaHz, Func<TimeSpan, CancellationToken, Task>? esperar = null, TimeSpan? esperaInicial = null, TimeSpan? esperaMaxima = null, TimeProvider? reloj = null)
     {
+        _reloj = reloj ?? TimeProvider.System;
         Nombre = nombre;
         _tasaHz = tasaHz;
         _frecuenciaHz = frecuenciaHz;
@@ -134,7 +137,7 @@ public abstract class FuenteIqConReintentos : IFuenteIq
             return;
         }
 
-        BloqueIq bloque = new(datos, _frecuenciaHz, _tasaHz, _secuencia++, DateTimeOffset.UtcNow);
+        BloqueIq bloque = new(datos, _frecuenciaHz, _tasaHz, _secuencia++, _reloj.GetUtcNow());
         foreach (Delegate manejador in manejadores.GetInvocationList())
         {
             try

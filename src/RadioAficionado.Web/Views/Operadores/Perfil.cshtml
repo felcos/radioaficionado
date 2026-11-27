@@ -19,68 +19,53 @@
     <div class="col-lg-10">
 
         <!-- Cabecera del perfil -->
-        <div class="card bg-ra-tarjeta border-ra-borde mb-4">
-            <div class="card-body p-4">
-                <div class="row align-items-center">
-                    <div class="col-md-8">
-                        <h1 class="display-5 fw-bold text-ra-acento mb-1">@Model.Indicativo</h1>
-                        <h2 class="h4 text-light mb-2">@Model.Nombre</h2>
-                        @if (!string.IsNullOrWhiteSpace(Model.Localizador))
-                        {
-                            <span class="badge bg-secondary fs-6 me-2">@Model.Localizador</span>
-                        }
-                        @if (Model.RegionItu.HasValue)
-                        {
-                            <span class="badge bg-secondary fs-6">
-                                @L["Perfil_RegionItu_Etiqueta", Model.RegionItu!]
-                                @(Model.RegionItu switch
-                                {
-                                    1 => L["Perfil_RegionItu_Detalle1"].Value,
-                                    2 => L["Perfil_RegionItu_Detalle2"].Value,
-                                    3 => L["Perfil_RegionItu_Detalle3"].Value,
-                                    _ => ""
-                                })
-                            </span>
-                        }
-                        <div class="text-ra-suave mt-2">
-                            @L["Operadores_Index_MiembroDesde", Model.FechaRegistro.ToString("D", System.Globalization.CultureInfo.CurrentCulture)]
-                        </div>
-                    </div>
-                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
-                        <div class="d-flex flex-column align-items-md-end gap-2">
-                            <div class="text-center text-md-end">
-                                <span class="display-6 fw-bold text-ra-acento">@Model.TotalQsos</span>
-                                <br />
-                                <span class="text-ra-suave small">@L["Operadores_Perfil_QsosTotales"]</span>
-                            </div>
-                            <div class="text-center text-md-end">
-                                <span class="h4 fw-bold text-light">@Model.IndicativosUnicos</span>
-                                <br />
-                                <span class="text-ra-suave small">@L["Operadores_Perfil_IndicativosUnicos"]</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <header class="ra-pagina-cabecera">
+            <div class="ra-pagina-cabecera__texto">
+                <h1 class="ra-pagina-titulo ra-perfil__indicativo">@Model.Indicativo</h1>
+                <p class="ra-perfil__nombre">@Model.Nombre</p>
+                <p class="ra-pagina-subtitulo">
+                    @if (!string.IsNullOrWhiteSpace(Model.Localizador))
+                    {
+                        <span class="ra-insignia">@Model.Localizador</span>
+                    }
+                    @if (Model.RegionItu.HasValue)
+                    {
+                        <span class="ra-insignia">
+                            @L["Perfil_RegionItu_Etiqueta", Model.RegionItu!]
+                            @(Model.RegionItu switch
+                            {
+                                1 => L["Perfil_RegionItu_Detalle1"].Value,
+                                2 => L["Perfil_RegionItu_Detalle2"].Value,
+                                3 => L["Perfil_RegionItu_Detalle3"].Value,
+                                _ => ""
+                            })
+                        </span>
+                    }
+                    <span class="d-block mt-2">@L["Operadores_Index_MiembroDesde", Model.FechaRegistro.ToString("D", System.Globalization.CultureInfo.CurrentCulture)]</span>
+                </p>
             </div>
-        </div>
+            <div class="ra-pagina-acciones">
+                <a asp-controller="Operadores" asp-action="Index" class="btn btn-ra-secundario btn-sm">@L["Operadores_Perfil_VolverAlDirectorio"]</a>
+            </div>
+        </header>
 
         <!-- Tarjetas de estadísticas -->
         <div class="row g-3 mb-4">
             <div class="col-6 col-md-3">
                 <div class="card bg-ra-tarjeta border-ra-borde text-center p-3">
-                    <span class="h3 fw-bold text-ra-acento">@Model.TotalQsos</span>
+                    <span class="ra-perfil__cifra">@Model.TotalQsos</span>
                     <span class="text-ra-suave small">@L["Estadisticas_Index_TotalQsos"]</span>
                 </div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="card bg-ra-tarjeta border-ra-borde text-center p-3">
-                    <span class="h3 fw-bold text-light">@Model.IndicativosUnicos</span>
+                    <span class="ra-perfil__cifra ra-perfil__cifra--neutra">@Model.IndicativosUnicos</span>
                     <span class="text-ra-suave small">@L["Operadores_Perfil_IndicativosUnicos2"]</span>
                 </div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="card bg-ra-tarjeta border-ra-borde text-center p-3">
-                    <span class="h3 fw-bold text-light">
+                    <span class="ra-perfil__cifra ra-perfil__cifra--neutra">
                         @Model.FechaRegistro.ToString("d", System.Globalization.CultureInfo.CurrentCulture)
                     </span>
                     <span class="text-ra-suave small">@L["Operadores_Perfil_FechaRegistro"]</span>
@@ -88,7 +73,7 @@
             </div>
             <div class="col-6 col-md-3">
                 <div class="card bg-ra-tarjeta border-ra-borde text-center p-3">
-                    <span class="h3 fw-bold text-light">
+                    <span class="ra-perfil__cifra ra-perfil__cifra--neutra">
                         @(Model.RegionItu.HasValue ? L["Cuenta_Perfil_RegionNumero", Model.RegionItu!].Value : "—")
                     </span>
                     <span class="text-ra-suave small">@L["Cuenta_Perfil_RegionItu"]</span>
@@ -101,16 +86,16 @@
             <div class="col-md-8">
                 <div class="card bg-ra-tarjeta border-ra-borde h-100">
                     <div class="card-header border-ra-borde">
-                        <h3 class="h5 mb-0 text-ra-acento">@L["Cuenta_Perfil_Biografia"]</h3>
+                        <h2 class="h5 mb-0 text-ra-acento">@L["Cuenta_Perfil_Biografia"]</h2>
                     </div>
                     <div class="card-body">
                         @if (!string.IsNullOrWhiteSpace(Model.Biografia))
                         {
-                            <p class="text-light mb-0">@Model.Biografia</p>
+                            <p class="mb-0 ra-texto-pre">@Model.Biografia</p>
                         }
                         else
                         {
-                            <p class="text-ra-suave fst-italic mb-0">@L["Operadores_Perfil_EsteOperadorNoHaAnadido"]</p>
+                            <p class="ra-dato-vacio mb-0">@L["Operadores_Perfil_EsteOperadorNoHaAnadido"]</p>
                         }
                     </div>
                 </div>
@@ -120,7 +105,7 @@
             <div class="col-md-4">
                 <div class="card bg-ra-tarjeta border-ra-borde h-100">
                     <div class="card-header border-ra-borde">
-                        <h3 class="h5 mb-0 text-ra-acento">@L["Operadores_Perfil_BandasFavoritas"]</h3>
+                        <h2 class="h5 mb-0 text-ra-acento">@L["Operadores_Perfil_BandasFavoritas"]</h2>
                     </div>
                     <div class="card-body">
                         @if (Model.BandasFavoritas.Count > 0)
@@ -132,23 +117,18 @@
                                         ? (int)Math.Round((double)banda.CantidadQsos / Model.TotalQsos * 100)
                                         : 0;
                                     <li class="mb-3">
-                                        <div class="d-flex justify-content-between text-light small mb-1">
+                                        <div class="d-flex justify-content-between small mb-1">
                                             <span>@banda.Nombre</span>
                                             <span>@banda.CantidadQsos QSOs (@porcentaje%)</span>
                                         </div>
-                                        <div class="progress" style="height: 6px;">
-                                            <div class="progress-bar bg-ra-acento-solido" role="progressbar"
-                                                 style="width: @porcentaje%"
-                                                 aria-valuenow="@porcentaje" aria-valuemin="0" aria-valuemax="100">
-                                            </div>
-                                        </div>
+                                        <progress class="ra-progreso" value="@porcentaje" max="100" aria-label="@banda.Nombre">@porcentaje%</progress>
                                     </li>
                                 }
                             </ul>
                         }
                         else
                         {
-                            <p class="text-ra-suave fst-italic mb-0">@L["Operadores_Perfil_SinQsosRegistrados"]</p>
+                            <p class="ra-dato-vacio mb-0">@L["Operadores_Perfil_SinQsosRegistrados"]</p>
                         }
                     </div>
                 </div>
@@ -158,7 +138,7 @@
         <!-- Últimos QSOs -->
         <div class="card bg-ra-tarjeta border-ra-borde mt-4">
             <div class="card-header border-ra-borde">
-                <h3 class="h5 mb-0 text-ra-acento">@L["Operadores_Perfil_UltimosContactos"]</h3>
+                <h2 class="h5 mb-0 text-ra-acento">@L["Operadores_Perfil_UltimosContactos"]</h2>
             </div>
             <div class="card-body">
                 @if (Model.UltimosQsos.Count > 0)
@@ -183,7 +163,7 @@
                                         <td class="fw-bold text-ra-acento">@qso.IndicativoContacto</td>
                                         <td>@qso.Frecuencia</td>
                                         <td>@(qso.Banda ?? "—")</td>
-                                        <td><span class="badge bg-ra-modo">@qso.Modo</span></td>
+                                        <td><span class="ra-insignia ra-insignia--info">@qso.Modo</span></td>
                                         <td>
                                             <a asp-controller="Logbook" asp-action="Detalle" asp-route-id="@qso.Id"
                                                class="btn btn-sm btn-outline-ra-acento">
@@ -198,7 +178,7 @@
                 }
                 else
                 {
-                    <p class="text-ra-suave fst-italic mb-0">@L["Operadores_Perfil_EsteOperadorNoTieneContactos"]</p>
+                    <p class="ra-dato-vacio mb-0">@L["Operadores_Perfil_EsteOperadorNoTieneContactos"]</p>
                 }
             </div>
         </div>
@@ -206,10 +186,10 @@
         <!-- Mapa de contactos -->
         <div class="card bg-ra-tarjeta border-ra-borde mt-4">
             <div class="card-header border-ra-borde">
-                <h3 class="h5 mb-0 text-ra-acento">@L["Operadores_Perfil_MapaDeContactos"]</h3>
+                <h2 class="h5 mb-0 text-ra-acento">@L["Operadores_Perfil_MapaDeContactos"]</h2>
             </div>
             <div class="card-body p-0">
-                <div id="mapa-contactos-operador" style="height: 450px; border-radius: 0 0 8px 8px;"></div>
+                <div id="mapa-contactos-operador" class="ra-mapa-operador"></div>
             </div>
         </div>
 

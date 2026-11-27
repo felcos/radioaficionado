@@ -114,6 +114,7 @@ public static class ValidadorConfiguracionPtt
         }
 
         string? ruta = ptt.Dispositivo;
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (!string.IsNullOrEmpty(ruta) && (ruta.Length > 260 || ruta.Any(char.IsControl)))
         {
             errores.Add(new ErrorPerfil(PrefijoCampo + nameof(ConfiguracionPtt.Dispositivo), "La ruta del dispositivo no es valida."));

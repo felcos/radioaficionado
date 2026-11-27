@@ -4,199 +4,20 @@
     bool servicioConectado = (bool)(ViewData["ServicioConectado"] ?? false);
 }
 
-<style>
-    .pantalla-frecuencia {
-        font-family: 'Courier New', Courier, monospace;
-        font-size: 3rem;
-        color: var(--tema-acento);
-        background-color: var(--tema-fondo-hundido);
-        border: 2px solid var(--ra-borde, var(--tema-borde-suave));
-        border-radius: 8px;
-        padding: 1rem 1.5rem;
-        text-align: center;
-        text-shadow: 0 0 10px color-mix(in srgb, var(--tema-acento) 50%, transparent);
-        letter-spacing: 0.1em;
-    }
-
-    .indicador-conexion {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.4rem 1rem;
-        border-radius: 20px;
-        font-weight: 600;
-        font-size: 0.875rem;
-    }
-
-    .indicador-conexion .punto {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        display: inline-block;
-    }
-
-    .indicador-conectado {
-        background-color: color-mix(in srgb, var(--tema-correcto) 20%, transparent);
-        color: var(--tema-correcto);
-        border: 1px solid var(--tema-correcto);
-    }
-
-    .indicador-conectado .punto {
-        background-color: var(--tema-correcto);
-        box-shadow: 0 0 6px var(--tema-correcto);
-    }
-
-    .indicador-desconectado {
-        background-color: color-mix(in srgb, var(--tema-error) 20%, transparent);
-        color: var(--tema-error);
-        border: 1px solid var(--tema-error);
-    }
-
-    .indicador-desconectado .punto {
-        background-color: var(--tema-error);
-        box-shadow: 0 0 6px var(--tema-error);
-    }
-
-    .badge-modo {
-        font-size: 1rem;
-        padding: 0.4rem 0.8rem;
-    }
-
-    .smeter-contenedor {
-        height: 24px;
-        background-color: var(--tema-fondo);
-        border-radius: 4px;
-        overflow: hidden;
-        position: relative;
-    }
-
-    .smeter-barra {
-        height: 100%;
-        transition: width 0.3s ease;
-        border-radius: 4px;
-    }
-
-    .smeter-etiqueta {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        font-size: 0.75rem;
-        font-weight: bold;
-        color: white;
-        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-    }
-
-    .btn-ptt {
-        width: 100%;
-        padding: 1rem;
-        font-size: 1.25rem;
-        font-weight: 700;
-        border-radius: 8px;
-        transition: all 0.2s;
-    }
-
-    .btn-ptt-inactivo {
-        background-color: var(--tema-fondo-hover);
-        border: 2px solid var(--tema-borde);
-        color: var(--tema-texto);
-    }
-
-    .btn-ptt-inactivo:hover {
-        background-color: var(--tema-borde);
-        color: var(--tema-texto);
-    }
-
-    .btn-ptt-activo {
-        background-color: var(--tema-error);
-        border: 2px solid var(--tema-error);
-        color: var(--tema-sobre-error);
-        box-shadow: 0 0 20px color-mix(in srgb, var(--tema-error) 50%, transparent);
-    }
-
-    .indicador-txrx {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0.25rem 0.75rem;
-        border-radius: 4px;
-        font-weight: 700;
-        font-size: 0.875rem;
-        min-width: 50px;
-    }
-
-    .indicador-rx {
-        background-color: color-mix(in srgb, var(--tema-correcto) 30%, transparent);
-        color: var(--tema-correcto);
-        border: 1px solid var(--tema-correcto);
-    }
-
-    .indicador-tx {
-        background-color: color-mix(in srgb, var(--tema-error) 30%, transparent);
-        color: var(--tema-error);
-        border: 1px solid var(--tema-error);
-        animation: parpadeo-tx 0.8s infinite;
-    }
-
-    @@keyframes parpadeo-tx {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.5; }
-    }
-
-    .log-comandos {
-        max-height: 300px;
-        overflow-y: auto;
-        font-family: 'Courier New', Courier, monospace;
-        font-size: 0.8rem;
-        background-color: var(--tema-fondo-hundido);
-        border: 1px solid var(--ra-borde, var(--tema-borde-suave));
-        border-radius: 6px;
-        padding: 0.75rem;
-    }
-
-    .log-entrada {
-        padding: 0.15rem 0;
-        border-bottom: 1px solid color-mix(in srgb, var(--tema-texto) 5%, transparent);
-    }
-
-    .log-timestamp {
-        color: var(--tema-texto-tenue);
-    }
-
-    .log-exito {
-        color: var(--tema-correcto);
-    }
-
-    .log-error {
-        color: var(--tema-error);
-    }
-
-    .log-info {
-        color: var(--tema-info);
-    }
-
-    .ptt-countdown {
-        font-size: 0.75rem;
-        color: var(--tema-aviso);
-        margin-top: 0.25rem;
-    }
-
-    .panel-controles .form-label {
-        color: var(--ra-texto-suave, var(--tema-texto-tenue));
-        font-size: 0.875rem;
-        margin-bottom: 0.25rem;
-    }
-</style>
-
 <div class="container-fluid">
-    <!-- Indicador de conexion -->
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="mb-0">@L["ControlRemoto_Index_ControlRemotoDelRig"]</h4>
-        <div id="indicadorConexion" class="indicador-conexion @(servicioConectado ? "indicador-conectado" : "indicador-desconectado")">
-            <span class="punto"></span>
-            <span id="textoConexion">@(servicioConectado ? "Servicio conectado" : "Servicio desconectado")</span>
+    <header class="ra-pagina-cabecera">
+        <div class="ra-pagina-cabecera__texto">
+            <h1 class="ra-pagina-titulo">@L["ControlRemoto_Index_ControlRemotoDelRig"]</h1>
+            <p class="ra-pagina-subtitulo">@L["Pul_CR_Subtitulo"]</p>
         </div>
-    </div>
+        <div class="ra-pagina-acciones">
+            <div id="indicadorConexion" class="indicador-conexion @(servicioConectado ? "indicador-conectado" : "indicador-desconectado")" role="status">
+                <span class="punto" aria-hidden="true"></span>
+                <span id="textoConexion">@(servicioConectado ? L["js.remoto.servicioConectado"] : L["js.remoto.servicioDesconectado"])</span>
+            </div>
+            <a asp-controller="ControlRemoto" asp-action="Radio" class="btn btn-ra-secundario btn-sm">@L["ControlRemoto_Index_ConfiguracionDeRadioPerfilesPruebas"]</a>
+        </div>
+    </header>
 
     <div class="row g-3">
         <!-- Panel izquierdo: Display del rig -->
@@ -224,7 +45,7 @@
                     <div class="mb-2">
                         <label class="form-label text-secondary small mb-1">@L["ControlRemoto_Index_SMeter"]</label>
                         <div class="smeter-contenedor">
-                            <div id="smeterBarra" class="smeter-barra" style="width: 0%; background: linear-gradient(90deg, var(--tema-correcto) 0%, var(--tema-aviso) 60%, var(--tema-error) 100%);">
+                            <div id="smeterBarra" class="smeter-barra">
                             </div>
                             <span id="smeterEtiqueta" class="smeter-etiqueta">S0</span>
                         </div>
@@ -233,9 +54,9 @@
                     <!-- Potencia -->
                     <div>
                         <label class="form-label text-secondary small mb-1">@L["ControlRemoto_Index_Potencia"] <span id="valorPotenciaDisplay">0</span> W</label>
-                        <div class="progress" style="height: 8px; background-color: var(--tema-fondo);">
-                            <div id="barraPotencia" class="progress-bar bg-warning" role="progressbar"
-                                 style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                        <div class="ra-medidor">
+                            <div id="barraPotencia" class="ra-medidor__barra" role="progressbar"
+                                 aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
                             </div>
                         </div>
                     </div>
@@ -307,9 +128,9 @@
                     <!-- PTT -->
                     <div class="mb-3">
                         <button id="btnPtt" class="btn btn-ptt btn-ptt-inactivo" type="button">
-                            PTT - TRANSMITIR
+                            @L["Pul_CR_PttTransmitir"]
                         </button>
-                        <div id="pttCountdown" class="ptt-countdown text-center" style="display: none;">
+                        <div id="pttCountdown" class="ptt-countdown text-center">
                             @L["ControlRemoto_Index_TimeoutEn"] <span id="pttTimer">180</span>s
                         </div>
                     </div>
@@ -362,9 +183,6 @@
     </div>
 </div>
 
-<p class="mt-3 small">
-    <a asp-controller="ControlRemoto" asp-action="Radio">@L["ControlRemoto_Index_ConfiguracionDeRadioPerfilesPruebas"]</a>
-</p>
 
 <input type="hidden" id="usuarioId" value="@usuarioId" />
 

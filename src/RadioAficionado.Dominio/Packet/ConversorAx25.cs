@@ -149,6 +149,7 @@ public static class ConversorAx25
     /// <returns>La trama UI, o null si el texto no es valido en AX.25 (indicativo mayor de 6, variante fuera de 0 a 15, mas de 8 repetidores).</returns>
     public static TramaAx25? DeTexto(string? texto)
     {
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (string.IsNullOrEmpty(texto))
         {
             return null;

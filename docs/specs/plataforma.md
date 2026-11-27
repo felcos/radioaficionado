@@ -3,7 +3,7 @@
 > **Spec viva del PRP `prp-plataforma-accesibilidad` (Fases 0 a 4 y 7 a 9 y webhooks de la Fase 5).** Describe el comportamiento ACTUAL. La linea base de copias y configuracion esta en `docs/specs/configuracion-copias.md`; la accesibilidad y los atajos, en ADR-029. Lo que exige red, servidor, clave de firma, lector de pantalla o hardware reales queda en `PENDIENTES.md`.
 
 **Area:** Plataforma local (`plataforma.json`, `credenciales-locales.json`, `auditoria-config.jsonl`, `extensiones/`, `telemetria/`, `webhooks.json`, `actual.json`)
-**Ultima actualizacion:** 2026-11-26 (PRP: plataforma-accesibilidad, construccion sin red ni hardware reales)
+**Ultima actualizacion:** 2026-11-27 (puesta al dia: ficheros de secretos con permisos, clave publica del actualizador, lista cerrada de ejecutables, cabeceras del Servicio; antes 2026-11-26, PRP plataforma-accesibilidad)
 
 ---
 
@@ -302,3 +302,54 @@ El sistema DEBE poder avisar a una direccion local elegida por el usuario cuando
 - **CUANDO** la direccion es publica, lleva credenciales o resuelve a una IP publica
 - **ENTONCES** se rechaza y no se siguen redirecciones
 - **Test:** tests/RadioAficionado.Infraestructura.Tests/Plataforma/ActualizacionesTelemetriaWebhooksTests.cs (Anadir_ValidaElDestino, Emitir_UnaRedireccionCuentaComoFalloYNoSeSigue, Emitir_SiElNombreAhoraResuelveAUnaIpPublica_NoEnvia)
+
+## Requisito: Ficheros de secretos con permisos desde el primer byte
+
+El sistema DEBE escribir los ficheros con claves, tokens y credenciales con permisos solo para el usuario actual desde que existen, de forma atomica.
+
+### Escenario: Escritura
+- **CUANDO** se guarda una clave de invitaciones SDR o de estacion compartida, `sesion-local.token`, la clave del protector local o el almacen de credenciales
+- **ENTONCES** el fichero se crea con 0600 (Linux y macOS) o con una ACL solo del usuario actual (Windows) antes de escribir el contenido, mediante un temporal y un movimiento
+- **Test:** tests/RadioAficionado.Compartido.Tests/Seguridad/ArchivoSecretoTests.cs
+
+## Requisito: Ancla de confianza del actualizador
+
+El sistema DEBE verificar las actualizaciones con una clave publica incrustada en el programa y NO DEBE permitir cambiarla por la API ni por un paquete de configuracion.
+
+### Escenario: Clave incrustada y adicional
+- **CUANDO** se verifica un manifiesto de actualizacion
+- **ENTONCES** se aceptan las claves de `ClavesPublicasActualizacion.Incrustadas` (hoy vacia: hay que pegar la clave real al publicar) y la clave adicional puesta a mano en `plataforma.json`; sin ninguna, el actualizador queda desactivado
+- **Test:** tests/RadioAficionado.Infraestructura.Tests/Plataforma/ServicioPaquetesSeguridadTests.cs
+
+### Escenario: Intentos de cambiarla
+- **CUANDO** `PUT /api/plataforma/ajustes` recibe una `ClavePublica` o se importa un paquete con la seccion `Actualizaciones`
+- **ENTONCES** se ignora; `Actualizaciones` (Url, ClavePublica, Canal, Modo) no se exporta ni se importa
+- **Test:** tests/RadioAficionado.Infraestructura.Tests/Plataforma/ServicioPaquetesSeguridadTests.cs
+
+## Requisito: Herramientas externas y extensiones de lista cerrada
+
+El sistema DEBE ejecutar solo herramientas externas con nombre de fichero de una lista cerrada y rechazar extensiones con ficheros ejecutables.
+
+### Escenario: Rutas de herramientas
+- **CUANDO** se configura o ejecuta SatDump o un simulador NEC
+- **ENTONCES** el nombre del fichero debe estar en la lista cerrada (`satdump`, `satdump-ui`, `nec2c`, `nec2++`, `nec2dxs`, `nec2`, `xnec2c`, con o sin `.exe`); `RutaSatDump`, `RutaNec` y `Licencia*Aceptada` no viajan en los paquetes (aviso `campo_local_ignorado`)
+- **Test:** tests/RadioAficionado.Infraestructura.Tests/HerramientasExtra/HerramientasExternasTests.cs
+
+### Escenario: Extensiones importadas
+- **CUANDO** se importa una extension con ficheros `.exe`, `.dll`, `.bat`, `.cmd`, `.ps1`, `.sh`, `.so`, `.msi`, `.com`, `.scr`, `.vbs`, `.lnk` o `.dylib` (tambien con puntos o espacios finales o flujos `:`)
+- **ENTONCES** se rechaza
+- **Test:** tests/RadioAficionado.Infraestructura.Tests/Plataforma/ServicioPaquetesSeguridadTests.cs
+
+## Requisito: Cabeceras de seguridad del Servicio
+
+El sistema DEBE enviar en cada respuesta del Servicio local una CSP con nonce y las cabeceras de seguridad fijas, igual que la Web.
+
+### Escenario: Respuesta del Servicio
+- **CUANDO** el Servicio atiende cualquier peticion
+- **ENTONCES** la respuesta lleva la CSP con nonce (scripts sin `unsafe-inline`; teselas de CARTO admitidas en `img-src`), `frame-ancestors 'none'` y las demas cabeceras; las vistas llevan el nonce y no hay manejadores `on*=`
+- **Test:** tests/RadioAficionado.Servicio.Tests/Seguridad/CabecerasSeguridadMiddlewareTests.cs
+
+### Escenario: CLI contra otra URL
+- **CUANDO** la CLI usa una URL que no es loopback
+- **ENTONCES** no envia `sesion-local.token` salvo `--enviar-sesion-local` explicito
+- **Test:** tests/RadioAficionado.Cli.Tests/AplicacionCliTests.cs

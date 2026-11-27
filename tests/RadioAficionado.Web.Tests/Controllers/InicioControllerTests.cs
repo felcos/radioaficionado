@@ -43,4 +43,16 @@ public class InicioControllerTests
         // Assert
         resultado.Should().BeOfType<ViewResult>();
     }
+
+    [Fact]
+    public void Acerca_SinParametros_RetornaViewResult()
+    {
+        // Arrange — controlador ya instanciado
+
+        // Act
+        IActionResult resultado = _controlador.Acerca();
+
+        // Assert
+        resultado.Should().BeOfType<ViewResult>();
+    }
 }

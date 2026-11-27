@@ -16,8 +16,12 @@ public static class SelectorEnviadorCorreo
     {
         ArgumentNullException.ThrowIfNull(proveedor);
         OpcionesCorreo opciones = proveedor.GetRequiredService<IOptions<OpcionesCorreo>>().Value;
-        return opciones.Smtp.EstaConfigurado
+        IEnviadorCorreo enviador = opciones.Smtp.EstaConfigurado
             ? ActivatorUtilities.CreateInstance<EnviadorCorreoSmtp>(proveedor)
             : ActivatorUtilities.CreateInstance<EnviadorCorreoRegistro>(proveedor);
+
+        // Panel de administracion: anota envios y errores recientes en memoria (si el panel esta registrado).
+        RadioAficionado.Web.Servicios.Admin.RegistroPanelAdmin? registro = proveedor.GetService<RadioAficionado.Web.Servicios.Admin.RegistroPanelAdmin>();
+        return registro is null ? enviador : new RadioAficionado.Web.Servicios.Admin.EnviadorCorreoConRegistro(enviador, registro);
     }
 }

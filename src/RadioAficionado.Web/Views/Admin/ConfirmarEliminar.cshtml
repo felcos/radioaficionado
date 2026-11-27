@@ -1,0 +1,38 @@
+@model ConfirmarEliminarViewModel
+@{
+    ViewData["Title"] = LA["Admin_Eliminar_Titulo"].Value;
+}
+<div class="ra-pagina-contenido">
+    <header class="ra-pagina-cabecera">
+        <div class="ra-pagina-cabecera__texto">
+            <p class="ra-pagina-sobretitulo">@LA["Admin_Sobretitulo"]</p>
+            <h1 class="ra-pagina-titulo">@LA["Admin_Eliminar_Titulo"]</h1>
+        </div>
+    </header>
+    <partial name="_AdminNav" />
+    <partial name="_Avisos" />
+
+    <div class="alert alert-danger" role="alert">
+        <p class="mb-1"><strong>@LA["Admin_Eliminar_Aviso", Model.Indicativo]</strong></p>
+        <p class="mb-0">@LA["Admin_Eliminar_Detalle"]</p>
+    </div>
+    <form asp-action="Eliminar" method="post" class="card bg-ra-tarjeta border-ra-borde">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <div class="card-body">
+            <label for="confirmacion" class="form-label">@LA["Admin_Eliminar_Escribe", Model.Indicativo]</label>
+            <input id="confirmacion" name="confirmacion" class="form-control mb-3" autocomplete="off" required />
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="entiendo" name="entiendo" value="true" required />
+                <label class="form-check-label" for="entiendo">@LA["Admin_Eliminar_Entiendo"]</label>
+            </div>
+        </div>
+        <div class="card-footer d-flex gap-2">
+            <button type="submit" class="btn btn-danger" data-ocupado="@LA["Admin_Eliminando"]">@LA["Admin_Eliminar_Boton"]</button>
+            <a class="btn btn-outline-secondary" asp-action="Usuarios">@LA["Admin_Cancelar"]</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+}

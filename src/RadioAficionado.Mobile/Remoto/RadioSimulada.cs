@@ -249,7 +249,7 @@ public sealed class RadioSimulada : IClienteRelay, IDisposable
                 respuesta = ActivarPerfil(id, payload);
                 break;
             default:
-                respuesta = RespuestaRemotoRig.ErrorConCodigo(id, 400, "Comando no soportado en la demostracion", "comando_no_soportado");
+                respuesta = RespuestaRemotoRig.ErrorConCodigo(id, 400, "Comando no soportado en la demostración", "comando_no_soportado");
                 break;
         }
 
@@ -300,7 +300,7 @@ public sealed class RadioSimulada : IClienteRelay, IDisposable
 
         if (perfil == Guid.Parse("33333333-3333-3333-3333-333333333333"))
         {
-            return RespuestaRemotoRig.ErrorConCodigo(id, 409, "El perfil esta pendiente de aprobacion en el PC de casa.", "perfil_pendiente");
+            return RespuestaRemotoRig.ErrorConCodigo(id, 409, "El perfil está pendiente de aprobación en el PC de casa.", "perfil_pendiente");
         }
 
         _perfilActivo = perfil;

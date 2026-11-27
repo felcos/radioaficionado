@@ -1,0 +1,112 @@
+@model UsuariosAdminViewModel
+@{
+    ViewData["Title"] = LA["Admin_Usu_Titulo"].Value;
+}
+<div class="ra-pagina-contenido">
+    <header class="ra-pagina-cabecera">
+        <div class="ra-pagina-cabecera__texto">
+            <p class="ra-pagina-sobretitulo">@LA["Admin_Sobretitulo"]</p>
+            <h1 class="ra-pagina-titulo">@LA["Admin_Usu_Titulo"]</h1>
+            <p class="ra-pagina-subtitulo">@LA["Admin_Usu_Subtitulo"]</p>
+        </div>
+    </header>
+    <partial name="_AdminNav" />
+    <partial name="_Avisos" />
+
+    <form asp-action="Usuarios" method="get" class="row g-2 mb-3" role="search">
+        <div class="col-md-6">
+            <label for="busqueda" class="form-label visually-hidden">@LA["Admin_Usu_Buscar"]</label>
+            <input id="busqueda" name="busqueda" value="@Model.Busqueda" class="form-control" maxlength="100" placeholder="@LA["Admin_Usu_BuscarPlaceholder"]" />
+        </div>
+        <div class="col-md-3">
+            <label for="filtro" class="form-label visually-hidden">@LA["Admin_Usu_Filtro"]</label>
+            <select id="filtro" name="filtro" class="form-select">
+                <option value="todos" selected="@(Model.Filtro == "todos")">@LA["Admin_Usu_FiltroTodos"]</option>
+                <option value="noverificados" selected="@(Model.Filtro == "noverificados")">@LA["Admin_Usu_FiltroNoVerificados"]</option>
+                <option value="bloqueados" selected="@(Model.Filtro == "bloqueados")">@LA["Admin_Usu_FiltroBloqueados"]</option>
+            </select>
+        </div>
+        <div class="col-md-3"><button type="submit" class="btn btn-ra-acento w-100">@LA["Admin_Usu_BotonBuscar"]</button></div>
+    </form>
+
+    <p class="small text-ra-suave" role="status">@LA["Admin_Usu_Total", Model.Total]</p>
+
+    @if (Model.Filas.Count == 0)
+    {
+        <div class="ra-vacio"><p class="ra-vacio__titulo">@LA["Admin_Usu_Vacio"]</p><p class="ra-vacio__texto">@LA["Admin_Usu_VacioAyuda"]</p></div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <caption class="visually-hidden">@LA["Admin_Usu_Titulo"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@LA["Admin_Col_Indicativo"]</th>
+                        <th scope="col">@LA["Admin_Col_Email"]</th>
+                        <th scope="col">@LA["Admin_Col_Verificado"]</th>
+                        <th scope="col">@LA["Admin_Col_Registro"]</th>
+                        <th scope="col">@LA["Admin_Col_Estado"]</th>
+                        <th scope="col">@LA["Admin_Col_Acciones"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (FilaUsuarioAdmin fila in Model.Filas)
+                    {
+                        <tr>
+                            <th scope="row">@fila.Indicativo @if (fila.EsPropietario) { <span class="ra-insignia ra-insignia--info ms-1">@LA["Admin_Usu_Propietario"]</span> }</th>
+                            <td>@fila.Email</td>
+                            <td>
+                                @if (fila.EmailVerificado) { <span class="ra-insignia ra-insignia--correcto">@LA["Admin_Si"]</span> }
+                                else { <span class="ra-insignia ra-insignia--aviso">@LA["Admin_No"]</span> }
+                            </td>
+                            <td>@fila.FechaRegistro.ToString("yyyy-MM-dd")</td>
+                            <td>
+                                @if (fila.Bloqueado) { <span class="ra-insignia ra-insignia--error">@LA["Admin_Usu_Bloqueado"]</span> }
+                                else { <span class="ra-insignia ra-insignia--correcto">@LA["Admin_Usu_Activo"]</span> }
+                            </td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-1">
+                                    @if (!fila.EmailVerificado)
+                                    {
+                                        <form asp-action="VerificarEmail" method="post"><input type="hidden" name="id" value="@fila.Id" /><button type="submit" class="btn btn-sm btn-outline-secondary">@LA["Admin_Usu_MarcarVerificado"]</button></form>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(fila.Email))
+                                    {
+                                        <form asp-action="EnviarRestablecimiento" method="post" data-confirmar="@LA["Admin_Usu_EnviarEnlaceConfirmar", fila.Indicativo]"><input type="hidden" name="id" value="@fila.Id" /><button type="submit" class="btn btn-sm btn-outline-secondary">@LA["Admin_Usu_EnviarEnlace"]</button></form>
+                                    }
+                                    @if (fila.Bloqueado)
+                                    {
+                                        <form asp-action="Desbloquear" method="post"><input type="hidden" name="id" value="@fila.Id" /><button type="submit" class="btn btn-sm btn-outline-secondary">@LA["Admin_Usu_Desbloquear"]</button></form>
+                                    }
+                                    else if (!fila.EsYo && !fila.EsPropietario)
+                                    {
+                                        <form asp-action="Bloquear" method="post" data-confirmar="@LA["Admin_Usu_BloquearConfirmar", fila.Indicativo]"><input type="hidden" name="id" value="@fila.Id" /><button type="submit" class="btn btn-sm btn-outline-warning">@LA["Admin_Usu_Bloquear"]</button></form>
+                                    }
+                                    @if (!fila.EsYo && !fila.EsPropietario)
+                                    {
+                                        <a class="btn btn-sm btn-outline-danger" asp-action="ConfirmarEliminar" asp-route-id="@fila.Id">@LA["Admin_Usu_Eliminar"]</a>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (Model.TotalPaginas > 1)
+        {
+            <nav aria-label="@LA["Admin_Usu_Paginacion"]">
+                <ul class="pagination">
+                    @for (int p = 1; p <= Model.TotalPaginas; p++)
+                    {
+                        <li class="page-item @(p == Model.Pagina ? "active" : string.Empty)">
+                            <a class="page-link" asp-action="Usuarios" asp-route-busqueda="@Model.Busqueda" asp-route-filtro="@Model.Filtro" asp-route-pagina="@p" aria-current="@(p == Model.Pagina ? "page" : null)">@p</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+    }
+</div>

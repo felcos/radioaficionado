@@ -211,7 +211,8 @@ public class App : Application
         servicios.TryAddSingleton<IEscanerQr, EscanerQrNoDisponible>();
         servicios.AddSingleton<IClienteApiMovil>(p => new ClienteApiMovil(new HttpClient(), p.GetRequiredService<IServicioSesion>()));
         servicios.AddSingleton<IServicioEstacionMovil, ServicioEstacionMovil>();
-        servicios.AddSingleton<ColaEmergenciasMovil>();
+        servicios.AddSingleton<ProtectorDatosMovil>();
+        servicios.AddSingleton(p => new ColaEmergenciasMovil(p.GetRequiredService<IAlmacenLocal>(), p.GetRequiredService<TimeProvider>(), p.GetRequiredService<ProtectorDatosMovil>()));
         servicios.AddSingleton<IConsultaIndicativoMovil, ConsultaIndicativoMovil>();
         servicios.AddSingleton<IServiciosLineaMovil>(p => ServiciosLineaMovil.CrearReal(p.GetRequiredService<IAlmacenLocal>(), p.GetRequiredService<TimeProvider>()));
         servicios.AddSingleton<PanelEstacionMobileViewModel>();

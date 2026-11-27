@@ -127,6 +127,7 @@ public sealed class IdiomasWebIntegracionTests : IClassFixture<WebApplicationFac
     [InlineData("/Cuenta/IniciarSesion")]
     [InlineData("/Cuenta/Registrar")]
     [InlineData("/Inicio/Privacy")]
+    [InlineData("/Inicio/Acerca")]
     public async Task PaginasPublicas_EnIngles_NoMuestranClavesTecnicas(string ruta)
     {
         // Arrange

@@ -216,10 +216,13 @@ public sealed class RepositorioEmergencias : IRepositorioEmergencias
 
     private sealed class DatosCheckIn
     {
+        /// <summary>Nombre del incidente persistido.</summary>
         public string Nombre { get; set; } = string.Empty;
 
+        /// <summary>Lugar del incidente persistido.</summary>
         public string Lugar { get; set; } = string.Empty;
 
+        /// <summary>Notas libres del incidente persistido.</summary>
         public string Notas { get; set; } = string.Empty;
     }
 

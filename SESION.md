@@ -1,5 +1,13 @@
 # Sesion — RadioAficionado
 
+## Ultima sesion: 2026-11-27 (puesta al dia de la documentacion viva)
+
+- Documentacion alineada con lo construido desde el 2026-11-26: `SCHEMA.md` (migraciones Postgres aplicadas en produccion el 2026-11-26, historial `__ef_historial_radioaficionado`, permisos de `radioaficionado_app`, diagrama ER), `ARQUITECTURA.md` (Web con demostracion y cuenta, API movil, CSP y cabeceras, proxies reenviados, `ArchivoSecreto`, `PttConcedido` y `LiberacionPendiente`, invitado SDR), specs vivas (web-identidad, estacion-compartida, sdr, emergencias, plataforma, ptt, dxcc-diplomas, movil-control-remoto), ADR-037 a ADR-042, `ESTRUCTURA.md`, `CONTEXT.md`, `PENDIENTES-RESUMEN.md` y `docs/prp/ROADMAP.md`. `lint_specs.py`: 0 errores.
+- Construido en las jornadas del 2026-11-26 y 2026-11-27 (ver `CHANGELOG.md`): paridad Web/app con demostracion para anonimos, seguridad de cuenta, API movil de la Web, auditoria de seguridad (C1, H1 a H5, M1 a M14) y de codigo (CR-1, H-1 a H-5, M-1 a M-12), marca ETER en Web y Servicio, pulido de paginas, panadapter y pagina de invitado del SDR, paneles de Escritorio y Movil, catalogo DXCC con numeros oficiales, i18n restante.
+- Tests (ultima ejecucion): Dominio 967, Compartido 620, Cli 42, IA 188, Aplicacion 1135, Mobile 426, Escritorio 404, Web 865, Servicio 2005, Hardware 257 (+7 omitidos), Infraestructura 2773 (+4 omitidos). 0 fallos propios.
+- Produccion: https://ham.felcos.es; migraciones Postgres del 2026-11-26 y despliegue de la Web del 2026-11-27.
+- Pendiente: revision humana de `PENDIENTES.md`/`PENDIENTES-RESUMEN.md`, `git commit`/`push`/PR (Regla 4: nada hasta el final), pruebas con hardware real.
+
 ## Ultima sesion: 2026-11-25 (PRP `prp-ptt-gpio-cm108`)
 
 - Construidas las fases 0 a 6 construibles del PRP de PTT: metodos tarjeta CM108 (HID) y pin GPIO, coordinador unico ampliado (limite 10 a 180 s, retardo, cola, bloqueo persistente, arranque seguro, aviso al 60 %, PTT pegado opcional, registro), estado seguro al arrancar y al parar, liberacion por suspension, corte de audio, API local con token de sesion, pantalla de radio (es/en), historial y guia de montaje y permisos.

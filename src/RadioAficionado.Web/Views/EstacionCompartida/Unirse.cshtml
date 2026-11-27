@@ -12,6 +12,7 @@
     <header class="ra-pagina-cabecera">
     <div class="ra-pagina-cabecera__texto">
         <h1 class="ra-pagina-titulo">@L["Est_Unirse_Titulo"]</h1>
+        <p class="ra-pagina-subtitulo">@L["Pul_Est_Unirse_Subtitulo"]</p>
     </div>
 </header>
     @if (!string.IsNullOrWhiteSpace(error)) { <div class="alert alert-danger" role="alert">@error</div> }
@@ -31,7 +32,7 @@
             }
             @if (Model.Vista.ModoEstricto)
             {
-                <p class="small text-warning">@L["Est_Unirse_EstrictoAviso"]</p>
+                <p class="ra-insignia ra-insignia--aviso">@L["Est_Unirse_EstrictoAviso"]</p>
             }
         </div>
     </section>

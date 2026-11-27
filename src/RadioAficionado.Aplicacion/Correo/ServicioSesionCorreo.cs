@@ -291,6 +291,7 @@ public sealed class ServicioSesionCorreo
         string? contrasena = config.GuardarContrasena
             ? await _credenciales.ObtenerAsync(ServicioExterno.Winlink, indicativo, "password", ct).ConfigureAwait(false)
             : temporal;
+        // IsNullOrEmpty intencionado: una contrasena o secreto puede ser legitimamente solo espacios; se rechaza solo la cadena vacia.
         if (string.IsNullOrEmpty(contrasena))
         {
             throw new ErrorCorreoException("falta_contrasena", "Falta la contrasena de Winlink.");

@@ -19,6 +19,7 @@ public sealed class ClientePskReporter : IPskReporter
     private readonly ILogger<ClientePskReporter> _logger;
     private readonly HttpClient _clienteHttp;
     private readonly ConfiguracionPskReporter _configuracion;
+    private readonly TimeProvider _reloj;
     private readonly ConcurrentQueue<SpotPsk> _bufferSpots = new();
     private readonly SemaphoreSlim _semaforo = new(1, 1);
 
@@ -36,8 +37,10 @@ public sealed class ClientePskReporter : IPskReporter
     /// <param name="clienteHttp">Cliente HTTP para las peticiones a PSKReporter.</param>
     /// <param name="configuracion">Configuración del cliente PSKReporter.</param>
     /// <exception cref="ArgumentNullException">Si algún parámetro es null.</exception>
-    public ClientePskReporter(ILogger<ClientePskReporter> logger, HttpClient clienteHttp, ConfiguracionPskReporter configuracion)
+    /// <param name="reloj">Reloj inyectable (por defecto el del sistema); permite tests con reloj fijo.</param>
+    public ClientePskReporter(ILogger<ClientePskReporter> logger, HttpClient clienteHttp, ConfiguracionPskReporter configuracion, TimeProvider? reloj = null)
     {
+        _reloj = reloj ?? TimeProvider.System;
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         _clienteHttp = clienteHttp ?? throw new ArgumentNullException(nameof(clienteHttp));
         _configuracion = configuracion ?? throw new ArgumentNullException(nameof(configuracion));
@@ -438,7 +441,7 @@ public sealed class ClientePskReporter : IPskReporter
 
             DateTime hora = horaUnix > 0
                 ? DateTimeOffset.FromUnixTimeSeconds(horaUnix).UtcDateTime
-                : DateTime.UtcNow;
+                : _reloj.GetUtcNow().UtcDateTime;
 
             return new SpotPsk(
                 new Indicativo(indicativoReceptor),

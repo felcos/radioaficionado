@@ -75,7 +75,7 @@ public sealed class RepositorioAjustesHerramientas
         {
             _actual = ajustes.Clonar();
             string? carpeta = Path.GetDirectoryName(_ruta);
-            if (!string.IsNullOrEmpty(carpeta))
+            if (!string.IsNullOrWhiteSpace(carpeta))
             {
                 Directory.CreateDirectory(carpeta);
             }
@@ -190,7 +190,7 @@ public sealed class AlmacenCalculosJson : IAlmacenCalculos
     private async Task EscribirAsync(List<CalculoGuardado> lista, CancellationToken ct)
     {
         string? carpeta = Path.GetDirectoryName(_ruta);
-        if (!string.IsNullOrEmpty(carpeta))
+        if (!string.IsNullOrWhiteSpace(carpeta))
         {
             Directory.CreateDirectory(carpeta);
         }

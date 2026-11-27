@@ -119,6 +119,7 @@ public static class ParserAprs
     /// <returns>El tipo de paquete identificado.</returns>
     public static TipoPaqueteAprs IdentificarTipoPaquete(string contenido)
     {
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (string.IsNullOrEmpty(contenido))
         {
             return TipoPaqueteAprs.Estado;
@@ -184,6 +185,7 @@ public static class ParserAprs
             datoPosicion = contenido[1..];
         }
 
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (string.IsNullOrEmpty(datoPosicion))
         {
             return null;
@@ -590,6 +592,7 @@ public static class ParserAprs
         }
 
         // Buscar altitud en el comentario: /A=NNNNNN
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (!string.IsNullOrEmpty(comentario))
         {
             int indiceAltitud = comentario.IndexOf("/A=", StringComparison.Ordinal);

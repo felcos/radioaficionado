@@ -10,8 +10,8 @@
         <StackPanel Grid.Row="0" Spacing="4">
             <TextBlock Text="{Binding Textos[espectro.titulo]}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TemaTexto}" />
             <TextBlock Text="{Binding Textos[espectro.ayuda]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
-            <TextBlock IsVisible="{Binding Pausado}" Text="{Binding Textos[espectro.pausado]}" Foreground="{DynamicResource TemaAvisoTexto}" />
-            <TextBlock IsVisible="{Binding !HayEspectro}" Text="{Binding Textos[espectro.vacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+            <TextBlock IsVisible="{Binding Pausado}" Text="{Binding Textos[espectro.pausado], StringFormat='&#x23F8; {0}'}" Foreground="{DynamicResource TemaAvisoTexto}" />
+            <TextBlock IsVisible="{Binding !HayEspectro}" Text="{Binding Textos[espectro.vacio], StringFormat='&#x2139; {0}'}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
         </StackPanel>
 
         <Border Grid.Row="1" Background="{DynamicResource TemaFondoHundido}" CornerRadius="8" ClipToBounds="True"
@@ -24,7 +24,7 @@
             <ToggleButton IsChecked="{Binding BajoConsumo}" MinHeight="48" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                           Content="{Binding Textos[espectro.bajoConsumo]}" AutomationProperties.Name="{Binding Textos[espectro.bajoConsumo]}" />
             <TextBlock Text="{Binding DatosTexto}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
-            <TextBlock IsVisible="{Binding Mensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding Mensaje}"
+            <TextBlock IsVisible="{Binding Mensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding Mensaje, StringFormat='&#x26A0; {0}'}"
                        Foreground="{DynamicResource TemaAvisoTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive" />
         </StackPanel>
     </Grid>

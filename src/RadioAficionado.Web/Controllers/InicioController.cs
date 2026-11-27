@@ -33,6 +33,16 @@ public class InicioController(ILogger<InicioController> logger) : Controller
     }
 
     /// <summary>
+    /// Muestra la pagina "Acerca de y novedades": ficha de la plataforma e historial de cambios legible.
+    /// </summary>
+    /// <returns>Vista de acerca de.</returns>
+    [HttpGet]
+    public IActionResult Acerca()
+    {
+        return View();
+    }
+
+    /// <summary>
     /// Muestra la página de error con el identificador de solicitud.
     /// Usada por UseExceptionHandler("/Inicio/Error") en Program.cs.
     /// </summary>

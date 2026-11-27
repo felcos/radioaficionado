@@ -190,11 +190,14 @@ public sealed class AlmacenMensajesAprsJson : IAlmacenMensajesAprs
 {
     private static readonly JsonSerializerOptions _opciones = new() { WriteIndented = true };
     private readonly string _ruta;
+    private readonly TimeProvider _reloj;
 
     /// <summary>Crea el almacen.</summary>
     /// <param name="ruta">Ruta de <c>mensajes-aprs.json</c>.</param>
-    public AlmacenMensajesAprsJson(string ruta)
+    /// <param name="reloj">Reloj inyectable (por defecto el del sistema); permite tests con reloj fijo.</param>
+    public AlmacenMensajesAprsJson(string ruta, TimeProvider? reloj = null)
     {
+        _reloj = reloj ?? TimeProvider.System;
         _ruta = string.IsNullOrWhiteSpace(ruta) ? throw new ArgumentException("Falta la ruta.", nameof(ruta)) : ruta;
     }
 
@@ -218,7 +221,7 @@ public sealed class AlmacenMensajesAprsJson : IAlmacenMensajesAprs
             {
                 if (File.Exists(_ruta))
                 {
-                    File.Move(_ruta, _ruta + ".danado-" + DateTime.UtcNow.ToString("yyyyMMddHHmmss", CultureInfo.InvariantCulture), overwrite: true);
+                    File.Move(_ruta, _ruta + ".danado-" + _reloj.GetUtcNow().UtcDateTime.ToString("yyyyMMddHHmmss", CultureInfo.InvariantCulture), overwrite: true);
                 }
             }
             catch (IOException)
@@ -235,7 +238,7 @@ public sealed class AlmacenMensajesAprsJson : IAlmacenMensajesAprs
     {
         ArgumentNullException.ThrowIfNull(contenido);
         string? carpeta = Path.GetDirectoryName(_ruta);
-        if (!string.IsNullOrEmpty(carpeta))
+        if (!string.IsNullOrWhiteSpace(carpeta))
         {
             Directory.CreateDirectory(carpeta);
         }

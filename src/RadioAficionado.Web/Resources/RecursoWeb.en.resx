@@ -1151,11 +1151,11 @@ It expires in {2} hours and works only once. If you did not request it, ignore t
   <data name="Pul_Calculadoras_Subtitulo" xml:space="preserve"><value>Antenna, cable, power and conversion calculators for everyday use.</value></data>
   <data name="Pul_Privacidad_Subtitulo" xml:space="preserve"><value>What data we keep, why, and how you control it.</value></data>
   <data name="Pul_Privacidad_DatosTitulo" xml:space="preserve"><value>Data we keep</value></data>
-  <data name="Pul_Privacidad_DatosTexto" xml:space="preserve"><value>Your account (callsign, name and email), your logbook contacts and your interface preferences. We use no trackers or advertising.</value></data>
+  <data name="Pul_Privacidad_DatosTexto" xml:space="preserve"><value>Your account (email, callsign, name and, if you fill them in, locator, ITU region and biography), the QSOs you log in your logbook, your forum messages, your API keys (only a digest and a prefix, never the full key), the mobile devices you link (name, platform, creation date and last use) and your language and theme preferences. We use no trackers or advertising.</value></data>
   <data name="Pul_Privacidad_ControlTitulo" xml:space="preserve"><value>Your control</value></data>
-  <data name="Pul_Privacidad_ControlTexto" xml:space="preserve"><value>You can edit your profile, revoke API keys and mobile devices, and choose which contacts are public or private.</value></data>
+  <data name="Pul_Privacidad_ControlTexto" xml:space="preserve"><value>You can edit your profile, deactivate API keys, revoke mobile devices and choose which contacts are public or private.</value></data>
   <data name="Pul_Privacidad_SeguridadTitulo" xml:space="preserve"><value>Security</value></data>
-  <data name="Pul_Privacidad_SeguridadTexto" xml:space="preserve"><value>Passwords are stored hashed, connections use HTTPS and every web resource is served from this same site.</value></data>
+  <data name="Pul_Privacidad_SeguridadTexto" xml:space="preserve"><value>Passwords are not stored in clear text, only a cryptographic digest (hash). Connections use HTTPS, session cookies are not readable by scripts and every web resource is served from this same site, with no CDN or third-party services.</value></data>
   <data name="Pul_Ini_Funciones_Sobretitulo" xml:space="preserve"><value>Features</value></data>
   <data name="Pul_Ini_QueEs_Sobretitulo" xml:space="preserve"><value>What ETER is</value></data>
   <data name="Pul_Ini_QueEs_Titulo" xml:space="preserve"><value>Your amateur radio station, in one place</value></data>
@@ -1195,4 +1195,69 @@ It expires in {2} hours and works only once. If you did not request it, ignore t
   <data name="Pul_Ini_Paso3_Texto" xml:space="preserve"><value>Download the desktop app or link your phone to operate your real rig.</value></data>
   <data name="Pul_Ini_Final_Titulo" xml:space="preserve"><value>Start with ETER today</value></data>
   <data name="Pul_Ini_Final_Texto" xml:space="preserve"><value>Free, ad-free and built so any radio amateur can use it.</value></data>
+  <data name="Pul_Qso_Subtitulo" xml:space="preserve"><value>Everything about this contact: frequency, signal reports, power and notes.</value></data>
+  <data name="Pul_Qso_Con" xml:space="preserve"><value>with</value></data>
+  <data name="Pul_Qso_NoIdentificada" xml:space="preserve"><value>Not identified</value></data>
+  <data name="Pul_Qso_Id" xml:space="preserve"><value>ID:</value></data>
+  <data name="Pul_Foro_VolverAlForo" xml:space="preserve"><value>Back to the forum</value></data>
+  <data name="Pul_CR_Subtitulo" xml:space="preserve"><value>Control your radio from the browser: frequency, mode, power and PTT with a safety timeout.</value></data>
+  <data name="Pul_CR_PttTransmitir" xml:space="preserve"><value>PTT - TRANSMIT</value></data>
+  <data name="ApiKeys_Index_ConfirmarDesactivar" xml:space="preserve"><value>Deactivate this key? Services using it will stop working.</value></data>
+  <data name="ApiKeys_Index_Copiada" xml:space="preserve"><value>Copied</value></data>
+  <data name="LogbookPrivado_ConfirmarEliminar" xml:space="preserve"><value>Are you sure you want to delete this QSO?</value></data>
+  <data name="Pul_Disp_Activos" xml:space="preserve"><value>{0} active</value></data>
+  <data name="Pul_Disp_Nuevos" xml:space="preserve"><value>{0} new, unconfirmed</value></data>
+  <data name="Pul_Disp_Revocados" xml:space="preserve"><value>{0} revoked</value></data>
+  <data name="Pul_Disp_Leyenda" xml:space="preserve"><value>Active: it can connect. New: used for the first time and waiting for your confirmation. Revoked: it can no longer connect and must be linked again.</value></data>
+  <data name="Pul_Disp_ConfirmarRevocar" xml:space="preserve"><value>Revoke this device? It will no longer be able to connect.</value></data>
+  <data name="Pul_Disp_ConfirmarRevocarTodos" xml:space="preserve"><value>Revoke ALL devices? You will have to link them again.</value></data>
+  <data name="Pul_Est_Operar_Subtitulo" xml:space="preserve"><value>Shared radio: wait for your turn, control what your role allows and watch the station status.</value></data>
+  <data name="Pul_Est_Unirse_Subtitulo" xml:space="preserve"><value>Read the rules, declare your licence and accept the legal notice to join the station.</value></data>
+  <data name="Pul_Est_Mis_Activas" xml:space="preserve"><value>{0} active</value></data>
+  <data name="Pul_Est_Mis_Pendientes" xml:space="preserve"><value>{0} awaiting approval</value></data>
+  <data name="Pul_Est_Mis_NoDisponibles" xml:space="preserve"><value>{0} unavailable</value></data>
+  <data name="Aca2_Titulo" xml:space="preserve"><value>About ETER and what is new</value></data>
+  <data name="Aca2_Subtitulo" xml:space="preserve"><value>What the platform is and what has changed, without jargon.</value></data>
+  <data name="Aca2_HistorialTitulo" xml:space="preserve"><value>Change log</value></data>
+  <data name="Aca2_Nota" xml:space="preserve"><value>A readable summary of the project change log; the full technical detail is in the repository CHANGELOG.</value></data>
+  <data name="Aca2_Volver" xml:space="preserve"><value>Back to the home page</value></data>
+  <data name="Aca2_N1_Fecha" xml:space="preserve"><value>27 November 2026</value></data>
+  <data name="Aca2_N1_Titulo" xml:space="preserve"><value>Web polish, guest SDR and interactive panadapter</value></data>
+  <data name="Aca2_N1_Texto" xml:space="preserve"><value>Uniform headers, empty and loading states, tables and forms on every page. New guest page to listen to a shared SDR and a panadapter where a click tunes the radio.</value></data>
+  <data name="Aca2_N2_Fecha" xml:space="preserve"><value>27 November 2026</value></data>
+  <data name="Aca2_N2_Titulo" xml:space="preserve"><value>Security and code audits</value></data>
+  <data name="Aca2_N2_Texto" xml:space="preserve"><value>Content policy with nonce, sign-up and per-user limits, security headers and several PTT fixes so the radio is always released.</value></data>
+  <data name="Aca2_N3_Fecha" xml:space="preserve"><value>27 November 2026</value></data>
+  <data name="Aca2_N3_Titulo" xml:space="preserve"><value>Official DXCC catalogue and complete languages</value></data>
+  <data name="Aca2_N3_Texto" xml:space="preserve"><value>DXCC entity numbers now follow the official list. Band names and Desktop and Mobile messages are in Spanish and English.</value></data>
+  <data name="Aca2_N4_Fecha" xml:space="preserve"><value>26 November 2026</value></data>
+  <data name="Aca2_N4_Titulo" xml:space="preserve"><value>The web and the app, with the same features</value></data>
+  <data name="Aca2_N4_Texto" xml:space="preserve"><value>DXCC and awards, satellites, contests, activations and roster also on the web, with a demo mode for visitors and your own data once signed in.</value></data>
+  <data name="Aca2_N5_Fecha" xml:space="preserve"><value>26 November 2026</value></data>
+  <data name="Aca2_N5_Titulo" xml:space="preserve"><value>Safer account and mobile app</value></data>
+  <data name="Aca2_N5_Texto" xml:space="preserve"><value>Password change and recovery, email verification, revocable API keys and control of linked mobile devices.</value></data>
+  <data name="Aca2_N6_Fecha" xml:space="preserve"><value>26 November 2026</value></data>
+  <data name="Aca2_N6_Titulo" xml:space="preserve"><value>Shared station</value></data>
+  <data name="Aca2_N6_Texto" xml:space="preserve"><value>Invite other operators to your radio with roles, quotas, turns, an emergency cut-off and an activity log.</value></data>
+  <data name="Aca2_N7_Fecha" xml:space="preserve"><value>25 and 26 November 2026</value></data>
+  <data name="Aca2_N7_Titulo" xml:space="preserve"><value>Emergencies, radio mail and tools</value></data>
+  <data name="Aca2_N7_Texto" xml:space="preserve"><value>EmComm emergency mode, radio mail with its own mailbox, packet and APRS, calculators, radio memories and advanced SDR.</value></data>
+  <data name="Aca2_N8_Fecha" xml:space="preserve"><value>25 November 2026</value></data>
+  <data name="Aca2_N8_Titulo" xml:space="preserve"><value>Satellites, PTT and decoders</value></data>
+  <data name="Aca2_N8_Texto" xml:space="preserve"><value>Automatic satellite tracking with Doppler and rotator, PTT through a CM108 card or GPIO with guaranteed release and more reliable digital decoders.</value></data>
+  <data name="Aca2_N9_Fecha" xml:space="preserve"><value>25 November 2026</value></data>
+  <data name="Aca2_N9_Titulo" xml:space="preserve"><value>Web in Spanish and English</value></data>
+  <data name="Aca2_N9_Texto" xml:space="preserve"><value>Every web and script text can switch language instantly, with quality gates that prevent untranslated text.</value></data>
+  <data name="Aca2_N10_Fecha" xml:space="preserve"><value>24 November 2026</value></data>
+  <data name="Aca2_N10_Titulo" xml:space="preserve"><value>Log interoperability</value></data>
+  <data name="Aca2_N10_Texto" xml:space="preserve"><value>Roster, live map, WSJT-X UDP, Wavelog, N1MM+ and ADIF import and export.</value></data>
+  <data name="Pul_Privacidad_PublicoTitulo" xml:space="preserve"><value>What others can see</value></data>
+  <data name="Pul_Privacidad_PublicoTexto" xml:space="preserve"><value>Your public profile (callsign, name, locator, ITU region, biography, sign-up date and statistics), the contacts you mark as public and your forum messages. Your email and account details are not shown to other users.</value></data>
+  <data name="Pul_Privacidad_EstacionTitulo" xml:space="preserve"><value>Shared station</value></data>
+  <data name="Pul_Privacidad_EstacionTexto" xml:space="preserve"><value>If you share your station or join someone else's, we keep the members and their roles, the licence you declare (country, level and expiry), the version of the legal notice you accepted and an activity log (turns, commands and cut-offs). The station owner can see that log.</value></data>
+  <data name="Pul_Privacidad_CookiesTitulo" xml:space="preserve"><value>Cookies</value></data>
+  <data name="Pul_Privacidad_CookiesTexto" xml:space="preserve"><value>We only use necessary cookies: the sign-in session, form protection and temporary messages, the chosen language and the visual theme. There are no advertising or tracking cookies.</value></data>
+  <data name="Pul_Privacidad_AnaliticaTitulo" xml:space="preserve"><value>Analytics</value></data>
+  <data name="Pul_Privacidad_AnaliticaTexto" xml:space="preserve"><value>This website includes no analytics or third-party tracking. The server keeps technical logs (path, response code and network address) only for security and diagnostics.</value></data>
+  <data name="Pul_Privacidad_RevisionLegal" xml:space="preserve"><value>This text is informational and pending legal review. It does not replace the legal notice or the applicable data protection rules.</value></data>
 </root>

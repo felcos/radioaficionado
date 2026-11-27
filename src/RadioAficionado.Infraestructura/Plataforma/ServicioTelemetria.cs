@@ -238,15 +238,19 @@ public sealed partial class ServicioTelemetria : IServicioTelemetria
 
     private sealed class Estado
     {
+        /// <summary>Indica si el usuario ha activado la telemetria (desactivada por defecto).</summary>
         public bool Activada { get; set; }
 
+        /// <summary>Destino al que se envia la telemetria, o nulo si no hay.</summary>
         public string? Destino { get; set; }
 
+        /// <summary>Identificador anonimo de la instalacion, o nulo si aun no se ha generado.</summary>
         public string? IdInstalacion { get; set; }
     }
 
     private sealed class DestinoTelemetriaNulo : IDestinoTelemetria
     {
+        /// <summary>Emisor nulo: descarta el envio y devuelve falso sin salir a la red.</summary>
         public Task<bool> EnviarAsync(string destino, string cuerpoJson, CancellationToken ct = default) => Task.FromResult(false);
     }
 }

@@ -49,6 +49,12 @@ public sealed class EstacionItem
 /// </summary>
 public partial class PanelEstacionMobileViewModel : ViewModelBase, IDisposable
 {
+    /// <summary>Cada cuanto se refresca el turno mientras la pantalla esta abierta (el servidor no avisa por el hub de los cambios de turno).</summary>
+    public static readonly TimeSpan IntervaloRefresco = TimeSpan.FromSeconds(10);
+
+    private readonly TimeProvider _reloj;
+    private ITimer? _temporizador;
+    private int _refrescando;
     private readonly IServicioEstacionMovil _servicio;
     private readonly IServicioSesion _sesion;
     private readonly IClienteRelay _relay;
@@ -118,6 +124,14 @@ public partial class PanelEstacionMobileViewModel : ViewModelBase, IDisposable
     [ObservableProperty]
     private bool _vivoVacio = true;
 
+    /// <summary>El ultimo refresco automatico del turno fallo: se muestra el ultimo estado conocido.</summary>
+    [ObservableProperty]
+    private bool _turnoDesactualizado;
+
+    /// <summary>Aviso de que el turno mostrado puede estar desactualizado (vacio si esta al dia).</summary>
+    [ObservableProperty]
+    private string _turnoAvisoTexto = string.Empty;
+
     /// <summary>Texto sobre el PTT segun el rol.</summary>
     [ObservableProperty]
     private string _pttAyuda = string.Empty;
@@ -129,8 +143,10 @@ public partial class PanelEstacionMobileViewModel : ViewModelBase, IDisposable
     /// <param name="textos">Textos.</param>
     /// <param name="ui">Hilo de la interfaz.</param>
     /// <param name="escaner">Lector de QR (opcional).</param>
-    public PanelEstacionMobileViewModel(IServicioEstacionMovil servicio, IServicioSesion sesion, IClienteRelay relay, TextosMovil textos, IHiloUi ui, IEscanerQr? escaner = null)
+    /// <param name="reloj">Reloj del refresco automatico del turno (opcional; por defecto el del sistema).</param>
+    public PanelEstacionMobileViewModel(IServicioEstacionMovil servicio, IServicioSesion sesion, IClienteRelay relay, TextosMovil textos, IHiloUi ui, IEscanerQr? escaner = null, TimeProvider? reloj = null)
     {
+        _reloj = reloj ?? TimeProvider.System;
         _servicio = servicio ?? throw new ArgumentNullException(nameof(servicio));
         _sesion = sesion ?? throw new ArgumentNullException(nameof(sesion));
         _relay = relay ?? throw new ArgumentNullException(nameof(relay));
@@ -204,10 +220,112 @@ public partial class PanelEstacionMobileViewModel : ViewModelBase, IDisposable
             return;
         }
 
-        string? texto = await _escaner.EscanearAsync().ConfigureAwait(true);
-        if (!string.IsNullOrWhiteSpace(texto))
+        ErrorTexto = string.Empty;
+        Mensaje = string.Empty;
+        string? texto;
+        try
         {
-            CodigoInvitacion = texto;
+            texto = await _escaner.EscanearAsync().ConfigureAwait(true);
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or InvalidOperationException or NotSupportedException or IOException)
+        {
+            // Permiso de camara denegado o camara ocupada: el usuario aun puede pegar el enlace.
+            ErrorTexto = Textos["estacion.error.camara"];
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(texto))
+        {
+            return;
+        }
+
+        CodigoInvitacion = texto;
+        InvitacionAnalizada invitacion = AnalizadorInvitacion.Analizar(texto);
+        Uri? servidor = _sesion.Servidor;
+        if (!invitacion.Valida)
+        {
+            ErrorTexto = Textos["estacion.error.codigo"];
+        }
+        else if (invitacion.Servidor is not null && servidor is not null && !string.Equals(invitacion.Servidor, servidor.Host, StringComparison.OrdinalIgnoreCase))
+        {
+            ErrorTexto = Textos["estacion.error.servidorDistinto"];
+        }
+        else
+        {
+            Mensaje = Textos["estacion.qr.leido"];
+        }
+    }
+
+    /// <summary>
+    /// Empieza a refrescar el turno cada <see cref="IntervaloRefresco"/>. La vista lo llama al mostrarse. Es idempotente.
+    /// </summary>
+    public void IniciarRefresco()
+    {
+        if (_temporizador is not null)
+        {
+            return;
+        }
+
+        _temporizador = _reloj.CreateTimer(_ => _ = RefrescarTurnoSilenciosoAsync(), null, IntervaloRefresco, IntervaloRefresco);
+    }
+
+    /// <summary>Deja de refrescar el turno (la vista lo llama al ocultarse, para no gastar datos ni bateria en segundo plano).</summary>
+    public void DetenerRefresco()
+    {
+        _temporizador?.Dispose();
+        _temporizador = null;
+    }
+
+    /// <summary>true si el refresco automatico esta en marcha.</summary>
+    public bool RefrescoActivo => _temporizador is not null;
+
+    /// <summary>
+    /// Un refresco de fondo del turno: no muestra la carga ni borra mensajes ni errores; si falla mantiene el ultimo estado y lo avisa.
+    /// Se omite si hay otra operacion en curso o no hay estacion elegida.
+    /// </summary>
+    /// <returns>Tarea.</returns>
+    public async Task RefrescarTurnoSilenciosoAsync()
+    {
+        EstacionItem? estacion = Seleccionada;
+        if (estacion is null || Cargando || Interlocked.Exchange(ref _refrescando, 1) == 1)
+        {
+            return;
+        }
+
+        try
+        {
+            ResultadoApi<EstadoEstacionDto> r = await _servicio.ObtenerEstadoAsync(estacion.PropietarioId).ConfigureAwait(false);
+            _ui.Publicar(() =>
+            {
+                if (Seleccionada?.PropietarioId != estacion.PropietarioId)
+                {
+                    return;
+                }
+
+                if (r.Exito && r.Valor is not null)
+                {
+                    AplicarEstado(r.Valor);
+                    TurnoDesactualizado = false;
+                    TurnoAvisoTexto = string.Empty;
+                }
+                else
+                {
+                    TurnoDesactualizado = true;
+                    TurnoAvisoTexto = Textos["estacion.turno.desactualizado"];
+                }
+            });
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or InvalidOperationException)
+        {
+            _ui.Publicar(() =>
+            {
+                TurnoDesactualizado = true;
+                TurnoAvisoTexto = Textos["estacion.turno.desactualizado"];
+            });
+        }
+        finally
+        {
+            Interlocked.Exchange(ref _refrescando, 0);
         }
     }
 
@@ -400,5 +518,9 @@ public partial class PanelEstacionMobileViewModel : ViewModelBase, IDisposable
     }
 
     /// <summary>Libera la suscripcion al relay.</summary>
-    public void Dispose() => _relay.EstadoRigRecibido -= OnEstadoRig;
+    public void Dispose()
+    {
+        DetenerRefresco();
+        _relay.EstadoRigRecibido -= OnEstadoRig;
+    }
 }

@@ -19,6 +19,11 @@
                            AutomationProperties.LiveSetting="Polite" />
             </Border>
 
+            <TextBlock IsVisible="{Binding CifradoActivo}" Text="{Binding CifradoTexto, StringFormat='&#x1F512; {0}'}" FontSize="12"
+                       Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+            <TextBlock IsVisible="{Binding CifradoAviso}" Text="{Binding CifradoTexto, StringFormat='&#x26A0; {0}'}" FontSize="12"
+                       Foreground="{DynamicResource TemaAvisoTexto}" TextWrapping="Wrap" />
+
             <TextBlock IsVisible="{Binding ErrorTexto, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding ErrorTexto, StringFormat='&#x26A0; {0}'}"
                        Foreground="{DynamicResource TemaErrorTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive" />
             <TextBlock IsVisible="{Binding Mensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding Mensaje, StringFormat='&#x2714; {0}'}"

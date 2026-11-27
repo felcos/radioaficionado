@@ -107,14 +107,17 @@ public sealed class ServicioMemorias
     private readonly IReadOnlyList<ILectorMemorias> _lectores;
     private readonly IReadOnlyList<IEscritorMemorias> _escritores;
     private readonly EstadoLibretaMemorias _estado;
+    private readonly TimeProvider _reloj;
 
     /// <summary>Crea el servicio.</summary>
     /// <param name="repositorio">Repositorio.</param>
     /// <param name="lectores">Lectores de formatos.</param>
     /// <param name="escritores">Escritores de formatos.</param>
     /// <param name="estado">Estado compartido (papelera y semaforo).</param>
-    public ServicioMemorias(IRepositorioMemorias repositorio, IEnumerable<ILectorMemorias> lectores, IEnumerable<IEscritorMemorias> escritores, EstadoLibretaMemorias estado)
+    /// <param name="reloj">Reloj inyectable (por defecto el del sistema); permite tests con reloj fijo.</param>
+    public ServicioMemorias(IRepositorioMemorias repositorio, IEnumerable<ILectorMemorias> lectores, IEnumerable<IEscritorMemorias> escritores, EstadoLibretaMemorias estado, TimeProvider? reloj = null)
     {
+        _reloj = reloj ?? TimeProvider.System;
         _repositorio = repositorio ?? throw new ArgumentNullException(nameof(repositorio));
         _lectores = (lectores ?? throw new ArgumentNullException(nameof(lectores))).ToList();
         _escritores = (escritores ?? throw new ArgumentNullException(nameof(escritores))).ToList();
@@ -166,7 +169,7 @@ public sealed class ServicioMemorias
         IReadOnlyList<MemoriaRadio> delGrupo = await _repositorio.ListarAsync(memoria.Grupo, ct).ConfigureAwait(false);
         memoria.Id = Guid.NewGuid();
         memoria.Orden = delGrupo.Count == 0 ? 0 : delGrupo.Max(m => m.Orden) + 1;
-        memoria.FechaCreacion = DateTimeOffset.UtcNow;
+        memoria.FechaCreacion = _reloj.GetUtcNow();
         await _repositorio.AgregarAsync(new[] { memoria }, ct).ConfigureAwait(false);
         return null;
     }

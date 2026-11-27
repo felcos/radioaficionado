@@ -1,7 +1,24 @@
 # SCHEMA.md — Estado de la base de datos (Art. 21)
 
-> **Generado por inspección de migraciones y configuraciones Fluent API el 2026-06-12.**
-> Debe verificarse contra la BD real antes de escribir SQL. No es output de `dotnet ef dbcontext info`.
+> **Actualizado el 2026-11-27** a partir de las migraciones, las configuraciones Fluent API y el registro de lo aplicado en producción el 2026-11-26 (`PENDIENTES.md`, sección "Migraciones Postgres aplicadas en producción"). Base inicial generada por inspección el 2026-06-12.
+> **No se ha podido verificar** contra un `pg_dump --schema-only` real posterior a la aplicación (sin acceso desde esta sesión): debe verificarse contra la BD real antes de escribir SQL. No es output de `dotnet ef dbcontext info`.
+
+## Estado de producción (PostgreSQL, `radioaficionado_db`) — aplicado el 2026-11-26
+
+| Orden | Cambio | Contexto | Estado |
+|---|---|---|---|
+| 1 | `dispositivos_movil` (`20261125112548_AgregarDispositivosMovil`) | Identidad | **APLICADO** 2026-11-26 |
+| 2 | Estación compartida: 6 tablas (`20261126002958_AgregarEstacionCompartida`) | Identidad | **APLICADO** 2026-11-26 |
+| 3 | Línea base EF del contexto principal (`20261124195536_LineaBaseContextoRadioAficionado`, por `postgres-baseline-ef-registrar.sql`): crea `campos_adif_qsos`, `entregas_qso` y `registros_confirmacion` (vacías) y anota la migración sin recrear `qsos` ni `activaciones` | Principal | **APLICADO** 2026-11-26 |
+| 4 | Fechas a `timestamptz` (`20261124195815_FechasATimestamptz`, 8 columnas de `qsos` y `activaciones`) | Principal | **APLICADO** 2026-11-26 |
+| 5 | Columna `usuarios.preferencias_ui` (`jsonb`, CHECK de 4 KB) | Identidad | **APLICADO** 2026-11-26 |
+
+- Copia previa: `~/backups/radioaficionado_db_20261126_1841.dump` (servidor `rivendel`, usuario `ubuntu`). Estado de los datos al aplicar: 0 QSO, 0 activaciones, 1 usuario (las conversiones no tuvieron datos que preservar).
+- Se corrigió `docs/migraciones/postgres-baseline-ef-registrar.sql` (un `IF` anidado fallaba al consultar el historial inexistente).
+- **Historial propio del contexto principal: `__ef_historial_radioaficionado`** (el contexto de identidad conserva `__EFMigrationsHistory`).
+- **Permisos:** se concedió `SELECT, INSERT, UPDATE, DELETE` sobre todas las tablas al usuario de la aplicación `radioaficionado_app` (las tablas creadas a mano por otro rol no los heredaban).
+- Consecuencia: `/api/movil/*`, la página "Mis dispositivos móviles", `/EstacionCompartida/*` y la sincronización de confirmaciones con la Web ya tienen sus tablas. Pendiente de comprobar en producción: que `registros_confirmacion` lleve el CHECK de servicio con `Qrz`, `HamQth` y `Webhook` (la línea base se generó antes de añadirlos; ver "Línea base" más abajo).
+- Las cabeceras de `docs/migraciones/*.md` pueden seguir diciendo "NO APLICADO": el registro de lo aplicado es esta sección.
 
 ## Arquitectura de persistencia
 
@@ -10,17 +27,104 @@ Dos `DbContext` separados (decisión ADR-004):
 | Contexto | Proyecto | BD producción | BD local/escritorio | Contenido |
 |---|---|---|---|---|
 | `ContextoRadioAficionado` | `Infraestructura` (+ `.Postgres` / `.Sqlite`) | PostgreSQL 17 | SQLite | QSOs, Activaciones |
-| `ContextoIdentidadRadioAficionado` | `Web/Data` | PostgreSQL 17 | — | Identity (usuarios), Foro, Claves API |
+| `ContextoIdentidadRadioAficionado` | `Web/Data` | PostgreSQL 17 | — | Identity (usuarios), Foro, Claves API, dispositivos móviles, estación compartida |
 
 > ✅ **Resuelto (2026-06-13, ADR-008 Opción A aplicada):** en **Postgres** las tablas son `qsos`/`activaciones` con columnas/índices/constraints snake_case (`UseSnakeCaseNamingConvention()` solo en `AgregarPostgres()` + eliminado `ToTable` explícito). En **SQLite** (escritorio) siguen como `Qsos`/`Activaciones` porque no aplica la convención y el nombre deriva del `DbSet` — config Fluent compartida, intacta.
-> ⚠️ **Pendiente:** sigue sin existir migración Postgres formal del `ContextoRadioAficionado` (`Web/Program.cs` no llama `Migrate()`); las tablas se crearon manualmente y el rename a snake_case se aplicó por SQL directo (runbook). Las tablas Identity base (`AspNet*`) permanecen en PascalCase (default de Identity, fuera del alcance de este ADR).
+> ✅ **Resuelto (2026-11-26):** ya existe la línea base de migraciones Postgres del `ContextoRadioAficionado` (historial `__ef_historial_radioaficionado`, ADR-012), aplicada en producción por script revisado (la Web sigue SIN llamar a `Migrate()`). Las tablas Identity base (`AspNet*`) permanecen en PascalCase (default de Identity, fuera del alcance de ADR-008).
+
+
+## Diagrama entidad-relacion (Postgres de producción, 2026-11-27)
+
+Dos contextos sin claves foráneas entre sí: `qsos.indicativo_propio` se compara por valor con `usuarios.indicativo` (no hay FK). Solo se dibujan las columnas relevantes para las relaciones. SQLite añade tablas que NO existen en Postgres (`MemoriasRadio` y los contextos de correo y emergencias): ver sus secciones.
+
+```mermaid
+erDiagram
+    activaciones ||--o{ qsos : "activacion_id (SET NULL)"
+    qsos ||--o{ registros_confirmacion : "qso_id (CASCADE)"
+    qsos ||--o{ entregas_qso : "qso_id (CASCADE)"
+    qsos ||--o| campos_adif_qsos : "qso_id (CASCADE)"
+
+    usuarios ||--o{ hilos_foro : "autor_id (RESTRICT)"
+    hilos_foro ||--o{ respuestas_foro : "hilo_id"
+    usuarios ||--o{ respuestas_foro : "autor_id"
+    usuarios ||--o{ claves_api : "usuario_id"
+    usuarios ||--o{ dispositivos_movil : "usuario_id (CASCADE)"
+    usuarios ||--o| estaciones_compartidas : "propietario_id (UNICO)"
+    estaciones_compartidas ||--o{ miembros_estacion : "estacion_id"
+    usuarios ||--o{ miembros_estacion : "usuario_id"
+    estaciones_compartidas ||--o{ plantillas_rol : "estacion_id"
+    plantillas_rol ||--o{ miembros_estacion : "plantilla_id (SET NULL)"
+    estaciones_compartidas ||--o{ invitaciones_estacion : "estacion_id"
+    estaciones_compartidas ||--o{ reservas_estacion : "estacion_id"
+    usuarios ||--o{ reservas_estacion : "usuario_id"
+    estaciones_compartidas ||--o{ registro_actividad_estacion : "estacion_id"
+
+    qsos {
+        uuid id PK
+        text indicativo_propio
+        text indicativo_contacto
+        timestamptz fecha_hora_inicio
+        uuid activacion_id FK
+    }
+    activaciones {
+        uuid id PK
+        text referencia
+        timestamptz fecha_inicio
+    }
+    registros_confirmacion {
+        uuid id PK
+        uuid qso_id FK
+        text servicio
+        text estado
+    }
+    entregas_qso {
+        uuid id PK
+        uuid qso_id FK
+        text destino
+        text estado
+    }
+    campos_adif_qsos {
+        uuid qso_id PK
+        text campos_json
+    }
+    usuarios {
+        text Id PK
+        text indicativo UK
+        jsonb preferencias_ui
+    }
+    dispositivos_movil {
+        uuid id PK
+        text usuario_id FK
+        text hash_renovacion UK
+    }
+    estaciones_compartidas {
+        uuid id PK
+        text propietario_id FK
+    }
+    miembros_estacion {
+        uuid id PK
+        uuid estacion_id FK
+        text usuario_id FK
+        text rol
+    }
+    invitaciones_estacion {
+        uuid id PK
+        uuid estacion_id FK
+        text hash_codigo
+    }
+    registro_actividad_estacion {
+        uuid id PK
+        bigint secuencia
+        text hash
+    }
+```
 
 ---
 
 ## Contexto principal — `ContextoRadioAficionado`
 
 ### qsos (Postgres) / `Qsos` (SQLite escritorio)
-PK + indicativo, frecuencia, modo, fecha/hora inicio (DateTimeOffset, almacenado como string ISO "O" / `text` en ambos proveedores), `activacion_id` (FK nullable → activaciones, `ON DELETE SET NULL`).
+PK + indicativo, frecuencia, modo, fecha/hora inicio (DateTimeOffset: texto ISO "O" en SQLite; **`timestamptz` en Postgres desde el 2026-11-26**), `activacion_id` (FK nullable → activaciones, `ON DELETE SET NULL`).
 - Columnas en snake_case en PG: `indicativo_propio`, `indicativo_contacto`, `fecha_hora_inicio`, `senal_enviada`, etc.
 - Índices PG: `ix_qsos_indicativo_propio`, `ix_qsos_indicativo_contacto`, `ix_qsos_fecha_hora_inicio`, `ix_qsos_frecuencia`, `ix_qsos_sincronizado`, `ix_qsos_activacion_id`.
 
@@ -47,8 +151,8 @@ Estado de confirmación por contacto y servicio. Entidad `RegistroConfirmacion`;
 
 - Índice **único** `IX_RegistrosConfirmacion_QsoId_Servicio` (idempotencia: un registro por contacto y servicio) e índice `IX_RegistrosConfirmacion_Servicio_Estado`.
 - CHECK: `CK_RegistrosConfirmacion_Servicio`, `CK_RegistrosConfirmacion_Estado`, `CK_RegistrosConfirmacion_Motivo` (`Estado <> 'Rechazado' OR Motivo IS NOT NULL`). Escritos con identificadores sin comillas de una sola palabra para que valgan igual con PascalCase (SQLite) y snake_case (Postgres). Las invariantes de fechas (Enviado => FechaEnvio, Confirmado => FechaConfirmacion) las impone la entidad, no un CHECK, porque `FechaEnvio` no es una sola palabra en snake_case.
-- Postgres (verificado construyendo el modelo con `UseSnakeCaseNamingConvention()`, sin conexión): tabla `registros_confirmacion`, columnas `id, qso_id, servicio, estado, fecha_envio, fecha_confirmacion, motivo`. **No existe en el Postgres de producción** (la Web no ejecuta `Migrate()` y no usa esta tabla; Fase 7 opcional, tras la línea base de migraciones de PG).
-- **Fase 7 (2026-11-26), sin cambio de esquema:** la Web escribe en esta misma tabla los estados que le envía la app de casa (`POST /api/confirmaciones/sincronizar`), solo para contactos cuyo `indicativo_propio` es el del dueño de la clave de API; la tabla ya estaba en la línea base de EF de Postgres (`20261124195536_LineaBaseContextoRadioAficionado`, NO aplicada en producción). Runbook: `docs/migraciones/postgres-confirmaciones-web.md`. Aviso: el CHECK de servicio del modelo actual ya admite `Qrz`, `HamQth` y `Webhook` (otros PRP) y la línea base no; la próxima migración de Postgres debe incluirlo.
+- Postgres (verificado construyendo el modelo con `UseSnakeCaseNamingConvention()`, sin conexión): tabla `registros_confirmacion`, columnas `id, qso_id, servicio, estado, fecha_envio, fecha_confirmacion, motivo`. **Existe en el Postgres de producción desde el 2026-11-26** (creada por la línea base; la Web no ejecuta `Migrate()`).
+- **Fase 7 (2026-11-26), sin cambio de esquema:** la Web escribe en esta misma tabla los estados que le envía la app de casa (`POST /api/confirmaciones/sincronizar`), solo para contactos cuyo `indicativo_propio` es el del dueño de la clave de API; la tabla ya estaba en la línea base de EF de Postgres (`20261124195536_LineaBaseContextoRadioAficionado`, aplicada en producción el 2026-11-26: `registros_confirmacion` existe, vacía, y la sincronización puede activarse). Runbook: `docs/migraciones/postgres-confirmaciones-web.md`. Aviso: el CHECK de servicio del modelo actual ya admite `Qrz`, `HamQth` y `Webhook` (otros PRP) y la línea base no; la próxima migración de Postgres debe incluirlo.
 - Migración: `Infraestructura.Sqlite/Migraciones/20261123222810_AgregarRegistrosConfirmacion.cs` (SQL revisado: solo `CREATE TABLE` + 2 `CREATE INDEX`; `Down` = `DROP TABLE`). Se aplica sola en el próximo arranque de Escritorio, Servicio y Móvil (`Database.Migrate()`); es aditiva, no toca datos existentes. El snapshot también corrigió tipos de columnas de fecha de `Activaciones` que estaban desactualizados (`DateTimeOffset` → `string`; ambos son `TEXT`, sin efecto en la BD).
 
 ---
@@ -73,15 +177,14 @@ Estado de confirmación por contacto y servicio. Entidad `RegistroConfirmacion`;
 
 ---
 
-## Cambios PREPARADOS y NO aplicados
+## Cambios del contexto de identidad APLICADOS en producción (2026-11-26)
 
-### usuarios.preferencias_ui (PRP `prp-sistema-temas-ux`, Fase 2) — DIFERIDA
+### usuarios.preferencias_ui (PRP `prp-sistema-temas-ux`, Fase 2) — APLICADA en producción el 2026-11-26
 - `preferencias_ui` — `jsonb` NULL, con `CHECK (octet_length(preferencias_ui::text) <= 4096)` (`ck_usuarios_preferencias_ui_tamano`). Claves: `tema`, `tamanoTexto`, `densidad`, `movimiento` (este PRP) e `idioma` (`prp-i18n-web`).
-- **No está mapeada en la entidad `UsuarioRadio` a propósito** y NO hay migración EF ni cambio en el snapshot: se lee y escribe con SQL parametrizado (`RepositorioPreferenciasUi`), que tolera que la columna no exista (error `42703`). Así, mientras no se aplique en producción, el inicio de sesión no se rompe.
-- SQL revisado, comprobación y reversión: `docs/migraciones/postgres-usuarios-preferencias-ui.md`. Aplicar solo con orden expresa y tras `pg_dump`.
-- Cuando exista la baseline de Postgres (`prp-saneamiento-tecnico`) debe incluir esta columna.
+- **No está mapeada en la entidad `UsuarioRadio` a propósito** y NO hay migración EF ni cambio en el snapshot: se lee y escribe con SQL parametrizado (`RepositorioPreferenciasUi`), que tolera que la columna no exista (error `42703`; los entornos sin la columna no rompen el inicio de sesión). En producción la columna se creó por el SQL del runbook el 2026-11-26.
+- SQL revisado, comprobación y reversión: `docs/migraciones/postgres-usuarios-preferencias-ui.md`. Aplicada tras `pg_dump`. Sigue fuera de la migración EF de identidad: un entorno nuevo debe aplicar el SQL aparte.
 
-### dispositivos_movil (PRP `prp-movil-control-remoto`, Fase 1) — PREPARADA, NO APLICADA
+### dispositivos_movil (PRP `prp-movil-control-remoto`, Fase 1) — APLICADA en producción el 2026-11-26
 Contexto de Identidad (`ContextoIdentidadRadioAficionado`, PostgreSQL, snake_case). Telefonos autorizados a operar la radio de un usuario.
 
 | Columna | Tipo | Notas |
@@ -100,7 +203,7 @@ Contexto de Identidad (`ContextoIdentidadRadioAficionado`, PostgreSQL, snake_cas
 | `primer_uso_avisado` | boolean NOT NULL `DEFAULT false` | Marca "nuevo" en la web hasta que el propietario lo confirma |
 | `sello_seguridad` | text NULL | Sello de seguridad de la cuenta al iniciar sesion: si cambia (cambio de contrasena) el dispositivo queda invalidado |
 
-- Migracion EF: `Web/Migrations/20261125112548_AgregarDispositivosMovil.cs` (snapshot actualizado). SQL revisado, comprobacion y reversion: `docs/migraciones/postgres-dispositivos-movil.md` y `.sql`. **Aplicar solo con orden expresa y tras `pg_dump`** (ADR-012). Mientras no se aplique, `/api/movil/*` y la pagina "Mis dispositivos moviles" dan error 500 (el resto de la web no).
+- Migracion EF: `Web/Migrations/20261125112548_AgregarDispositivosMovil.cs` (snapshot actualizado). SQL revisado, comprobacion y reversion: `docs/migraciones/postgres-dispositivos-movil.md` y `.sql`. Aplicada el 2026-11-26 tras `pg_dump` (ADR-012); `/api/movil/*` y la pagina "Mis dispositivos moviles" ya tienen su tabla. Un entorno nuevo debe aplicar el script antes de usar el movil.
 - Los tickets de hub (30 s, un solo uso), el registro de revocados y la cache de la ventana de gracia viven solo en memoria.
 
 ---
@@ -112,14 +215,17 @@ Contexto de Identidad (`ContextoIdentidadRadioAficionado`, PostgreSQL, snake_cas
 - `Infraestructura.Sqlite/Migraciones/20261124103436_AgregarInteroperabilidad.cs` — tablas `EntregasQso` y `CamposAdifQsos`; reconstruye `RegistrosConfirmacion` (SQLite no puede cambiar un CHECK) para admitir el servicio `Wavelog` (INSERT desde la tabla vieja, con datos).
 - `Infraestructura.Sqlite/Migraciones/20261125212250_AgregarMemoriasRadio.cs` — tabla `MemoriasRadio` (libreta de memorias de radio; solo SQLite, no entra en Postgres).
 - `Web/Migrations/20260517112250_Inicial.cs` — `usuarios`, `hilos_foro`, `respuestas_foro`, `claves_api` (snake_case).
-- `Web/Migrations/20261125112548_AgregarDispositivosMovil.cs` — `dispositivos_movil` (PREPARADA, NO aplicada en produccion).
+- `Web/Migrations/20261125112548_AgregarDispositivosMovil.cs` — `dispositivos_movil` (APLICADA en produccion el 2026-11-26).
+- `Web/Migrations/20261126002958_AgregarEstacionCompartida.cs` — las 6 tablas de la estacion compartida (APLICADA en produccion el 2026-11-26).
+- `Infraestructura.Postgres/Migraciones/20261124195536_LineaBaseContextoRadioAficionado.cs` y `20261124195815_FechasATimestamptz.cs` — contexto principal, historial `__ef_historial_radioaficionado` (APLICADAS en produccion el 2026-11-26).
+- `usuarios.preferencias_ui` — SQL manual (sin migracion EF), APLICADA el 2026-11-26.
 
 ## Pendiente (ver ADR-008 y DEUDA.md)
-1. Decidir el enfoque de naming por proveedor (ADR-008, Opción A recomendada) ANTES de tocar la BD.
-2. Confirmar estado real del servidor: ¿existen `Qsos`/`Activaciones` en Postgres y con datos?
-3. Crear migración Postgres del `ContextoRadioAficionado` preservando datos (rename, no drop+create).
-4. Migrar fechas a `timestamptz` real en Postgres (mantener string ISO solo en SQLite).
-5. Considerar transacciones cruzadas entre los dos contextos para operaciones atómicas.
+1. ~~Decidir naming por proveedor (ADR-008)~~ — hecho (Opción A, aplicada 2026-06-13).
+2. ~~Migración Postgres del `ContextoRadioAficionado`~~ — línea base y fechas `timestamptz` aplicadas el 2026-11-26.
+3. Verificar con un `pg_dump --schema-only` real el esquema resultante (no se pudo desde esta sesión) y regenerar la línea base si el modelo ya cambió (CHECK de `registros_confirmacion.servicio` con `Qrz`, `HamQth`, `Webhook`).
+4. Considerar transacciones cruzadas entre los dos contextos para operaciones atómicas.
+5. Unificar en una sola migración EF la columna `usuarios.preferencias_ui` (hoy SQL manual).
 
 > Nota: el índice en `hilos_foro.autor_id` **ya existe** (no era deuda — falso positivo de la auditoría).
 
@@ -139,7 +245,7 @@ Sin cambios de base de datos. Los perfiles, el catalogo y los ajustes del radio 
 
 ## Interoperabilidad del log (PRP `prp-interoperabilidad-log`, 2026-11-24)
 
-Verificado contra `20261124103436_AgregarInteroperabilidad.cs` y el SQL generado (`dotnet ef migrations script`), Art. 15. SQLite escritorio/Servicio: **aplicada por `Database.Migrate()` al arrancar**. Postgres (Web): el modelo compartido incluye las tablas, pero la Web no ejecuta `Migrate()` y **NO estan creadas en produccion** (preparadas, NO aplicadas; entran en la baseline de `prp-saneamiento-tecnico`). Sin `ToTable(nombre)` (ADR-008): en SQLite el nombre sale del `DbSet`; en Postgres seria `entregas_qso` y `campos_adif_qsos`.
+Verificado contra `20261124103436_AgregarInteroperabilidad.cs` y el SQL generado (`dotnet ef migrations script`), Art. 15. SQLite escritorio/Servicio: **aplicada por `Database.Migrate()` al arrancar**. Postgres (Web): el modelo compartido incluye las tablas; la Web no ejecuta `Migrate()`; **`entregas_qso` y `campos_adif_qsos` se crearon en produccion el 2026-11-26** con la linea base de `prp-saneamiento-tecnico`. Sin `ToTable(nombre)` (ADR-008): en SQLite el nombre sale del `DbSet`; en Postgres seria `entregas_qso` y `campos_adif_qsos`.
 
 ### EntregasQso (DbSet `EntregasQso`)
 | Columna | Tipo | Notas |
@@ -169,20 +275,21 @@ Seccion `Interoperabilidad` de `configuracion.json` (UDP, roster, alertas, prese
 
 ---
 
-## Linea base de migraciones de PostgreSQL y fechas nativas (PRP `prp-saneamiento-tecnico`, Fases 2 y 3, 2026-11-24) — PREPARADO, NO APLICADO EN PRODUCCION
+## Linea base de migraciones de PostgreSQL y fechas nativas (PRP `prp-saneamiento-tecnico`, Fases 2 y 3, 2026-11-24) — APLICADO EN PRODUCCION el 2026-11-26
 
-Verificado contra el SQL generado por `dotnet ef migrations script --idempotent` (sin conexion a ninguna base de datos). **No se pudo comparar con una exportacion real de produccion** (sin acceso): la comparacion es el Paso 0 de `docs/migraciones/postgres-baseline-ef.md`. ADR-012.
+Verificado contra el SQL generado por `dotnet ef migrations script --idempotent`; aplicado en produccion el 2026-11-26 (tablas vacias, copia previa en `~/backups`). **No consta una comparacion con una exportacion `--schema-only` previa ni posterior** (Paso 0 de `docs/migraciones/postgres-baseline-ef.md`). ADR-012.
 
 | Migracion (`Infraestructura.Postgres/Migraciones`) | Que hace | Estado |
 |---|---|---|
-| `20261124195536_LineaBaseContextoRadioAficionado` | Esquema del modelo con las fechas como `text` (igual que produccion): `activaciones`, `qsos` (+ `fk_qsos_activaciones_activacion_id` `ON DELETE SET NULL`), `campos_adif_qsos`, `entregas_qso`, `registros_confirmacion` y sus indices (`ix_*`). **Produccion solo tiene `qsos` y `activaciones`**: el script de registro crea las otras tres (vacias) y anota la migracion como aplicada sin recrear `qsos` ni `activaciones` | Preparada, NO ejecutada |
-| `20261124195815_FechasATimestamptz` | `ALTER COLUMN ... TYPE timestamp with time zone USING col::timestamp with time zone` en 8 columnas: `qsos.fecha_hora_inicio`, `fecha_hora_fin`, `fecha_creacion`, `fecha_modificacion` y `activaciones.fecha_inicio`, `fecha_fin`, `fecha_creacion`, `fecha_modificacion`. `Down`: `to_char(col AT TIME ZONE 'UTC', ...)` a texto ISO | Preparada, NO ejecutada |
+| `20261124195536_LineaBaseContextoRadioAficionado` | Esquema del modelo con las fechas como `text` (igual que produccion): `activaciones`, `qsos` (+ `fk_qsos_activaciones_activacion_id` `ON DELETE SET NULL`), `campos_adif_qsos`, `entregas_qso`, `registros_confirmacion` y sus indices (`ix_*`). **Produccion solo tiene `qsos` y `activaciones`**: el script de registro crea las otras tres (vacias) y anota la migracion como aplicada sin recrear `qsos` ni `activaciones` | **Aplicada** 2026-11-26 |
+| `20261124195815_FechasATimestamptz` | `ALTER COLUMN ... TYPE timestamp with time zone USING col::timestamp with time zone` en 8 columnas: `qsos.fecha_hora_inicio`, `fecha_hora_fin`, `fecha_creacion`, `fecha_modificacion` y `activaciones.fecha_inicio`, `fecha_fin`, `fecha_creacion`, `fecha_modificacion`. `Down`: `to_char(col AT TIME ZONE 'UTC', ...)` a texto ISO | **Aplicada** 2026-11-26 |
 
 - Historial de migraciones propio: `__ef_historial_radioaficionado` (el contexto de identidad conserva el suyo).
 - La conversion de fechas se aplica en el modelo **solo si el proveedor es Npgsql** (`UsarFechasNativas`); se escribe en UTC (se conserva el instante, no el desfase). SQLite no cambia (`Sqlite_ConservaLasFechasComoTexto`; `has-pending-model-changes` limpio).
 - `RegistrosConfirmacion`: la restriccion CHECK de `servicio` NO incluye `RelayWeb` (valor que existe solo para `IAlmacenCredenciales`).
 - Scripts: `docs/migraciones/postgres-baseline-ef-registrar.sql` y `postgres-fechas-timestamptz.sql` (con comprobacion de recuento y de fechas minima y maxima antes y despues). La Web sigue SIN llamar a `Migrate()`.
-- `usuarios.preferencias_ui` (PRP temas) NO esta en la linea base: es de otro contexto (Identity) y sigue preparado aparte.
+- `usuarios.preferencias_ui` (PRP temas) NO esta en la linea base: es de otro contexto (Identity); se aplico aparte por SQL el 2026-11-26.
+- Tras la aplicacion, los tipos de `fecha_*` en produccion son `timestamptz` (antes `text` ISO "O"); la Web nueva y el script se desplegaron en la misma ventana (el desfase horario original no se conserva: se guarda el instante en UTC).
 
 ## Seguimiento de satelites (prp-satelites-doppler-rotor, 2026-11-25)
 
@@ -268,9 +375,9 @@ Los calculos guardados, las rutas y licencias de SatDump y del simulador NEC y e
 
 Los ajustes (`emergencias.json`: canales activos, retencion, modos, PIN y bloqueo, tema del modo) son un fichero JSON de la carpeta de datos sin PIN ni claves; la clave de cifrado esta en `correo/seguridad/` (compartida con Winlink) y se exporta con frase de paso.
 
-## Estacion compartida (PRP `prp-estacion-compartida-roles`, 2026-11-26) — contexto de identidad (Postgres) — PREPARADO, NO APLICADO EN PRODUCCION
+## Estacion compartida (PRP `prp-estacion-compartida-roles`, 2026-11-26) — contexto de identidad (Postgres) — APLICADO EN PRODUCCION el 2026-11-26
 
-Migracion `20261126002958_AgregarEstacionCompartida`; runbook `docs/migraciones/postgres-estacion-compartida.md`. Nombres en snake_case explicitos. `nivel_licencia` NO existe en `usuarios` (ni en la entidad ni en el contexto): el nivel declarado vive en `miembros_estacion.nivel_licencia_declarado` (correccion de la mencion antigua).
+Migracion `20261126002958_AgregarEstacionCompartida` (aplicada el 2026-11-26 antes que la linea base del contexto principal); runbook `docs/migraciones/postgres-estacion-compartida.md`. Nombres en snake_case explicitos. `nivel_licencia` NO existe en `usuarios` (ni en la entidad ni en el contexto): el nivel declarado vive en `miembros_estacion.nivel_licencia_declarado` (correccion de la mencion antigua).
 
 | Tabla | Columnas principales | Restricciones |
 |---|---|---|

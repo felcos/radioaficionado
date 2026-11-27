@@ -16,11 +16,13 @@ public sealed class IndiceLogbook : IIndiceLogbook
     {
         private readonly Dictionary<T, int> _valores = new();
 
+        /// <summary>Suma una unidad a la clave indicada.</summary>
         public void Sumar(T clave)
         {
             _valores[clave] = _valores.TryGetValue(clave, out int actual) ? actual + 1 : 1;
         }
 
+        /// <summary>Resta una unidad a la clave indicada y la elimina si llega a cero.</summary>
         public void Restar(T clave)
         {
             if (!_valores.TryGetValue(clave, out int actual))
@@ -38,21 +40,28 @@ public sealed class IndiceLogbook : IIndiceLogbook
             }
         }
 
+        /// <summary>Indica si la clave tiene alguna cuenta positiva.</summary>
         public bool Contiene(T clave) => _valores.ContainsKey(clave);
 
+        /// <summary>Elimina todas las cuentas.</summary>
         public void Vaciar() => _valores.Clear();
     }
 
     private sealed class GrupoIndicativos
     {
+        /// <summary>Cuentas por indicativo.</summary>
         public Conteo<string> Todos { get; } = new();
 
+        /// <summary>Cuentas por indicativo y banda.</summary>
         public Conteo<(string, BandaRadio)> PorBanda { get; } = new();
 
+        /// <summary>Cuentas por indicativo y modo.</summary>
         public Conteo<(string, ModoOperacion)> PorModo { get; } = new();
 
+        /// <summary>Cuentas por indicativo, banda y modo.</summary>
         public Conteo<(string, BandaRadio, ModoOperacion)> PorBandaYModo { get; } = new();
 
+        /// <summary>Aplica una entrada al indice, sumandola o restandola.</summary>
         public void Aplicar(EntradaIndice e, bool sumar)
         {
             if (sumar)
@@ -77,6 +86,7 @@ public sealed class IndiceLogbook : IIndiceLogbook
             }
         }
 
+        /// <summary>Indica si ya existe un contacto con ese indicativo y, opcionalmente, banda y modo.</summary>
         public bool Consulta(string indicativo, BandaRadio? banda, ModoOperacion? modo)
         {
             if (banda.HasValue && modo.HasValue)
@@ -92,6 +102,7 @@ public sealed class IndiceLogbook : IIndiceLogbook
             return modo.HasValue ? PorModo.Contiene((indicativo, modo.Value)) : Todos.Contiene(indicativo);
         }
 
+        /// <summary>Vacia todos los conteos del indice.</summary>
         public void Vaciar()
         {
             Todos.Vaciar();

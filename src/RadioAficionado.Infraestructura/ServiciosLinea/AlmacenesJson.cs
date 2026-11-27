@@ -26,7 +26,7 @@ public static class AlmacenamientoServiciosLinea
     internal static async Task EscribirAtomicoAsync(string ruta, string contenido, CancellationToken ct)
     {
         string? dir = Path.GetDirectoryName(ruta);
-        if (!string.IsNullOrEmpty(dir))
+        if (!string.IsNullOrWhiteSpace(dir))
         {
             Directory.CreateDirectory(dir);
         }
@@ -51,8 +51,10 @@ public sealed class CopiaLocalJson<T> : ICopiaLocal<T>
 {
     private sealed class Sobre
     {
+        /// <summary>Instante en que se guardo el dato.</summary>
         public DateTimeOffset GuardadoEn { get; set; }
 
+        /// <summary>Datos guardados, o nulo si no hay.</summary>
         public T? Datos { get; set; }
     }
 

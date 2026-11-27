@@ -357,4 +357,62 @@ public class RegistrarQsoValidadorTests
         resultado.IsValid.Should().BeFalse();
         resultado.Errors.Should().Contain(e => e.PropertyName == "IndicativoPropio");
     }
+
+    /// <summary>
+    /// Verifica con reloj fijo que la fecha de inicio se compara contra el reloj inyectado en cada validacion.
+    /// </summary>
+    [Fact]
+    public void Validar_RelojFijo_FechaPosteriorAlRelojPresentaError()
+    {
+        // Arrange
+        RelojFijoValidador reloj = new(new DateTimeOffset(2026, 1, 1, 12, 0, 0, TimeSpan.Zero));
+        RegistrarQsoValidador validador = new(reloj);
+        RegistrarQsoComando comando = CrearComandoConFecha(new DateTimeOffset(2026, 1, 1, 12, 30, 0, TimeSpan.Zero));
+
+        // Act
+        ValidationResult resultado = validador.Validate(comando);
+
+        // Assert
+        resultado.Errors.Should().ContainSingle(e => e.PropertyName == nameof(RegistrarQsoComando.FechaHoraInicio));
+    }
+
+    /// <summary>
+    /// Verifica que al avanzar el reloj la misma fecha deja de ser futura (el reloj no se congela al construir el validador).
+    /// </summary>
+    [Fact]
+    public void Validar_RelojAvanza_FechaDejaDeSerFutura()
+    {
+        // Arrange
+        RelojFijoValidador reloj = new(new DateTimeOffset(2026, 1, 1, 12, 0, 0, TimeSpan.Zero));
+        RegistrarQsoValidador validador = new(reloj);
+        RegistrarQsoComando comando = CrearComandoConFecha(new DateTimeOffset(2026, 1, 1, 12, 30, 0, TimeSpan.Zero));
+        reloj.Ahora = new DateTimeOffset(2026, 1, 1, 13, 0, 0, TimeSpan.Zero);
+
+        // Act
+        ValidationResult resultado = validador.Validate(comando);
+
+        // Assert
+        resultado.IsValid.Should().BeTrue();
+    }
+
+    private static RegistrarQsoComando CrearComandoConFecha(DateTimeOffset fecha)
+    {
+        return new RegistrarQsoComando
+        {
+            IndicativoPropio = "EA4ABC",
+            IndicativoContacto = "W1AW",
+            FechaHoraInicio = fecha,
+            FrecuenciaHz = 14_074_000,
+            Modo = ModoOperacion.FT8,
+            SenalEnviada = "59",
+            SenalRecibida = string.Empty
+        };
+    }
+
+    private sealed class RelojFijoValidador(DateTimeOffset ahora) : TimeProvider
+    {
+        public DateTimeOffset Ahora { get; set; } = ahora;
+
+        public override DateTimeOffset GetUtcNow() => Ahora;
+    }
 }

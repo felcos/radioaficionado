@@ -423,7 +423,7 @@ public sealed class GestorPinDispositivos
     /// <returns>Dispositivo o nulo.</returns>
     public async Task<Guid?> ValidarTokenAsync(string? token, CancellationToken ct = default, string? origen = null)
     {
-        if (string.IsNullOrEmpty(token) || token.Length > 80)
+        if (string.IsNullOrWhiteSpace(token) || token.Length > 80)
         {
             return null;
         }
@@ -442,6 +442,7 @@ public sealed class GestorPinDispositivos
             return null;
         }
 
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (!string.IsNullOrEmpty(entrada.Origen) && !string.Equals(entrada.Origen, origen, StringComparison.Ordinal))
         {
             return null;

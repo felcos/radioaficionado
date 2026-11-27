@@ -5,39 +5,6 @@
 
 <link rel="stylesheet" href="~/lib/leaflet/leaflet.min.css" />
 
-<style>
-    #mapa-contactos {
-        height: 75vh;
-        min-height: 400px;
-        border-radius: 0.5rem;
-        border: 1px solid var(--bs-border-color);
-    }
-
-    .popup-indicativo {
-        font-weight: bold;
-        font-size: 1.1em;
-        color: var(--tema-aviso);
-    }
-
-    .popup-tabla {
-        margin: 0;
-        font-size: 0.85em;
-    }
-
-    .popup-tabla td {
-        padding: 1px 6px;
-    }
-
-    .popup-tabla td:first-child {
-        font-weight: 600;
-        color: var(--tema-texto-tenue);
-    }
-
-    #mapa-info {
-        font-size: 0.9em;
-    }
-</style>
-
 <header class="ra-pagina-cabecera">
     <div class="ra-pagina-cabecera__texto">
         <h1 class="ra-pagina-titulo">@(ViewData["EsDemo"] is true ? LD["Demo_Mapa_TituloDemo"] : L["Logbook_Mapa_MapaDeContactos"])</h1>

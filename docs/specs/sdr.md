@@ -3,7 +3,7 @@
 > **Spec viva del PRP `prp-sdr-avanzado`.** Describe el comportamiento ACTUAL del SDR: la parte 1 es la linea base anterior (que ya no es el comportamiento vigente salvo lo que se conserva) y la parte 2 lo construido. Se actualiza al archivar un PRP con delta de SDR. Todo lo que exige un receptor, un radio o una cuenta reales queda en `PENDIENTES.md`.
 
 **Area:** SDR (fuentes IQ, espectro y waterfall, receptores virtuales y demodulacion, grabacion y reproduccion, exploracion, memorias y perfiles, comparticion con invitados)
-**Ultima actualizacion:** 2026-11-25 (PRP `prp-sdr-avanzado`: fases 0 a 8 construibles sin SDR real)
+**Ultima actualizacion:** 2026-11-27 (puesta al dia: pagina web del invitado y panadapter interactivo; antes 2026-11-25, PRP `prp-sdr-avanzado`: fases 0 a 8 construibles sin SDR real)
 
 ---
 
@@ -150,6 +150,39 @@ El sistema DEBE ofrecer un panel con espectro, waterfall, receptores virtuales, 
 - **CUANDO** el usuario abre el panel sin fuente **ENTONCES** ve un estado vacio que explica como conectar; **CUANDO** hay un error de fuente **ENTONCES** ve la causa y la accion recomendada; el estado se dice con texto o simbolo (`[OK]`, `[X]`, `[...]`, `[REC]`, `[SILENCIADO]`), no solo con color
 - La pantalla Razor `/{cultura}/Operacion/Sdr` (es y en, 124 claves `Sdr_*`, tokens de tema, operable con teclado: flechas para sintonizar, Intro para crear un receptor en el centro, lectura de frecuencia y modo en una region `aria-live`) y el panel de Escritorio (receptores virtuales, modo demo y audio local con NAudio)
 
+## Requisito: Pagina web del invitado
+
+El sistema DEBE ofrecer en la Web una pagina de solo escucha para el invitado de un SDR compartido, con controles limitados por la invitacion y sin exponer el token.
+
+### Escenario: Unirse
+- **CUANDO** el invitado con sesion abre `/Sdr/Invitado?propietario=...&token=...` y pulsa Unirse
+- **ENTONCES** la pagina se une por `HubRelaySdr`, muestra panadapter y waterfall de solo escucha y reproduce el audio G.711 del relay con un colchon de 120 ms; el token se guarda solo en `sessionStorage` y se retira de la URL (tambien se acepta `#token=`)
+- **Test:** tests/RadioAficionado.Web.Tests/Sdr/SdrInvitadoPaginaTests.cs
+
+### Escenario: Controles limitados
+- **CUANDO** el invitado cambia frecuencia, modo o ancho de su receptor virtual
+- **ENTONCES** la pagina solo ofrece lo que permite la invitacion y limita los comandos a unos 14 por segundo
+- **Test:** tests/RadioAficionado.Web.Tests/Sdr/SdrInvitadoPaginaTests.cs
+
+### Escenario: Estados
+- **CUANDO** la sesion esta vacia, cargando, en error, caducada, revocada, expulsada, sin cuota, con la estacion completa o no disponible
+- **ENTONCES** la pagina lo explica con texto (no solo color), con la marca ETER, sin script en linea y con `Cache-Control: no-store` y `Referrer-Policy: no-referrer`
+- **Test:** tests/RadioAficionado.Web.Tests/Sdr/SdrInvitadoPaginaTests.cs
+
+## Requisito: Panadapter interactivo
+
+El sistema DEBERIA ofrecer un panadapter con espectro y waterfall que se maneje con raton y teclado y use los tokens del tema.
+
+### Escenario: Gestos
+- **CUANDO** el usuario hace clic en el espectro, Ctrl+clic o clic derecho, arrastra o usa la rueda
+- **ENTONCES** se sintoniza el receptor activo, se crea un receptor nuevo, se desplaza el espectro o se hace zoom en el cursor; arrastrar los bordes del filtro cambia su ancho
+- **Test:** tests/RadioAficionado.Servicio.Tests/Sdr/SdrPanadapterTests.cs
+
+### Escenario: Teclado y marcas
+- **CUANDO** el usuario usa flechas, +, -, 0, Inicio o corchetes
+- **ENTONCES** sintoniza, hace zoom o cambia el paso con anuncios en una region `aria-live`; se dibujan marcas de bandas, memorias y receptores con texto, picos mantenidos y contraste del waterfall ajustable
+- **Test:** tests/RadioAficionado.Servicio.Tests/Sdr/SdrPanadapterTests.cs
+
 ---
 
 # Contrato de errores de `/api/sdr/*`
@@ -168,5 +201,5 @@ El sistema DEBE ofrecer un panel con espectro, waterfall, receptores virtuales, 
 
 - Nada de lo anterior se ha probado con un SDR, una emisora, un TNC o una cuenta externa reales: SoapySDR, `rtl_tcp`, TCI y HPSDR solo contra servidores o simuladores propios.
 - WebRTC con un par por invitado (`GestorParesWebRtc`) y el codec de baja tasa (Opus) NO estan construidos: el audio de invitados va por el relay en G.711 mu-law a 8 kHz (64 kbit/s), no menos de 32 kbit/s.
-- Falta la pagina web del invitado (hay hub, registro y reparto, pero no la vista Razor).
-- FM ancha con estereo y nombre de emisora, el panadapter con clic para sintonizar el radio por `IControlRig` y las marcas de plan de banda y de spots sobre el espectro quedan pendientes.
+- La pagina web del invitado y el panadapter interactivo estan construidos (2026-11-27); sin probar con un navegador real ni con invitados reales (`PENDIENTES.md`).
+- FM ancha con estereo y nombre de emisora, el clic para sintonizar el radio fisico por `IControlRig` (el clic crea un receptor virtual), el pellizco tactil y las marcas de spots sobre el espectro quedan pendientes; las bandas del panadapter son orientativas.

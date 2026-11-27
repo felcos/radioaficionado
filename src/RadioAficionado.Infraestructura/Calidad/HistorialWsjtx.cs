@@ -409,7 +409,7 @@ public sealed class AlmacenInformes
     /// <summary>Indica si un identificador es valido (sin separadores ni caracteres raros).</summary>
     /// <param name="id">Identificador.</param>
     /// <returns>True si es valido.</returns>
-    public static bool IdValido(string? id) => !string.IsNullOrEmpty(id) && _idValido.IsMatch(id) && !id.Contains("..", StringComparison.Ordinal);
+    public static bool IdValido(string? id) => !string.IsNullOrWhiteSpace(id) && _idValido.IsMatch(id) && !id.Contains("..", StringComparison.Ordinal);
 
     /// <summary>Guarda un informe.</summary>
     /// <param name="id">Identificador del informe.</param>

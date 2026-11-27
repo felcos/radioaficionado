@@ -208,7 +208,7 @@ public sealed class ProveedorInvitacionesSdrMinimo : IProveedorInvitacionesSdr
     private void Guardar()
     {
         string? carpeta = Path.GetDirectoryName(Path.GetFullPath(_rutaEstado));
-        if (!string.IsNullOrEmpty(carpeta))
+        if (!string.IsNullOrWhiteSpace(carpeta))
         {
             Directory.CreateDirectory(carpeta);
         }
@@ -232,7 +232,7 @@ public sealed class ProveedorInvitacionesSdrMinimo : IProveedorInvitacionesSdr
         }
 
         string? carpeta = Path.GetDirectoryName(Path.GetFullPath(ruta));
-        if (!string.IsNullOrEmpty(carpeta))
+        if (!string.IsNullOrWhiteSpace(carpeta))
         {
             Directory.CreateDirectory(carpeta);
         }

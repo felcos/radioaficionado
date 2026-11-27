@@ -16,6 +16,7 @@ using RadioAficionado.Web.Data;
 using RadioAficionado.Web.Hubs;
 using RadioAficionado.Web.Middleware;
 using RadioAficionado.Web.Servicios;
+using RadioAficionado.Web.Servicios.Admin;
 using RadioAficionado.Web.Servicios.Demo;
 using RadioAficionado.Web.Servicios.Idiomas;
 using RadioAficionado.Web.Servicios.Movil;
@@ -156,6 +157,8 @@ try
     builder.Services.TryAddSingleton(TimeProvider.System);
     builder.Services.TryAddSingleton<RadioAficionado.Web.Servicios.Mensajeria.IEjecutorSegundoPlano, RadioAficionado.Web.Servicios.Mensajeria.EjecutorSegundoPlano>();
     builder.Services.AddSingleton<RadioAficionado.Web.Servicios.Mensajeria.ILimitadorEnviosCorreo, RadioAficionado.Web.Servicios.Mensajeria.LimitadorEnviosCorreo>();
+    // Panel de administracion (solo propietario): ajustes de correo cifrados en fichero, con prioridad sobre Email:* y lectura en caliente.
+    builder.Services.AgregarPanelAdministracion();
     builder.Services.AddScoped<RadioAficionado.Web.Servicios.Mensajeria.IEnviadorCorreo>(RadioAficionado.Web.Servicios.Mensajeria.SelectorEnviadorCorreo.Crear);
     builder.Services.AddScoped<RadioAficionado.Web.Servicios.Mensajeria.IServicioCorreosCuenta, RadioAficionado.Web.Servicios.Mensajeria.ServicioCorreosCuenta>();
 

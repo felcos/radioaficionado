@@ -332,7 +332,7 @@ public sealed class AlmacenInvitacionesJson : IAlmacenInvitacionesEstacion
         DateTimeOffset limite = _reloj.GetUtcNow().AddDays(-1);
         _lista.RemoveAll(i => i.Invitacion.CaducaEn < limite);
         string? carpeta = Path.GetDirectoryName(Path.GetFullPath(_ruta));
-        if (!string.IsNullOrEmpty(carpeta))
+        if (!string.IsNullOrWhiteSpace(carpeta))
         {
             Directory.CreateDirectory(carpeta);
         }

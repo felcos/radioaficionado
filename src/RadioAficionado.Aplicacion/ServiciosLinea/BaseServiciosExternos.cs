@@ -121,13 +121,21 @@ public sealed class RegistroEstadoFuentes : IEstadoFuentes
 
     private sealed class Entrada
     {
+        /// <summary>Instante del ultimo exito.</summary>
         public DateTimeOffset? UltimoExito;
+        /// <summary>Instante del ultimo error.</summary>
         public DateTimeOffset? UltimoError;
+        /// <summary>Mensaje del ultimo error.</summary>
         public string? Mensaje;
+        /// <summary>Peticiones realizadas en el dia en curso.</summary>
         public int Peticiones;
+        /// <summary>Dia (texto) al que corresponde el contador de peticiones.</summary>
         public string Dia = string.Empty;
+        /// <summary>Indica si la ultima respuesta del servicio tenia un formato no reconocido.</summary>
         public bool Formato;
+        /// <summary>Desfase del reloj del servicio respecto al local, en segundos.</summary>
         public int DesfaseSegundos;
+        /// <summary>Indica si el reloj del servicio esta desfasado.</summary>
         public bool Desfasado;
     }
 
@@ -227,7 +235,9 @@ public sealed class LimitadorDeRitmo
 {
     private sealed class Estado
     {
+        /// <summary>Instante de la ultima peticion.</summary>
         public DateTimeOffset UltimaPeticion = DateTimeOffset.MinValue;
+        /// <summary>Instante hasta el que el servicio esta bloqueado.</summary>
         public DateTimeOffset BloqueadoHasta = DateTimeOffset.MinValue;
     }
 
@@ -333,9 +343,13 @@ public sealed class InterruptorDeCircuito
 {
     private sealed class Circuito
     {
+        /// <summary>Fallos consecutivos acumulados.</summary>
         public int Fallos;
+        /// <summary>Veces que se ha abierto el cortacircuitos.</summary>
         public int Aperturas;
+        /// <summary>Instante hasta el que el cortacircuitos permanece abierto.</summary>
         public DateTimeOffset AbiertoHasta = DateTimeOffset.MinValue;
+        /// <summary>Indica si el circuito esta abierto por un formato de respuesta no reconocido (no se rearma solo por tiempo).</summary>
         public bool Formato;
     }
 

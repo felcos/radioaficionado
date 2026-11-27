@@ -138,7 +138,7 @@ public sealed partial class ServicioBackup
         // Copia previa del estado actual: si algo falla, se vuelve a ella. El nombre de la copia lleva la hora en segundos: se espera a que no exista ya
         // una carpeta con el nombre que tendria la nueva (por ejemplo la propia copia que se restaura, creada en el mismo segundo), porque la copia
         // previa SOBRESCRIBIRIA sus ficheros con el estado actual y se perderia lo que se queria restaurar.
-        for (int i = 0; i < 25 && Directory.Exists(Path.Combine(_carpetaBackups, "backup_" + DateTime.UtcNow.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture))); i++)
+        for (int i = 0; i < 25 && Directory.Exists(Path.Combine(_carpetaBackups, "backup_" + _reloj.GetUtcNow().UtcDateTime.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture))); i++)
         {
             await Task.Delay(250, ct).ConfigureAwait(false);
         }
@@ -238,7 +238,7 @@ public sealed partial class ServicioBackup
                 ficheros.Add(new FicheroPaquete(Path.GetFullPath(f)[baseLen..].Replace(Path.DirectorySeparatorChar, '/'), ManifiestoActualizacionJson.Sha256Hex(flujo), flujo.Length));
             }
 
-            File.WriteAllText(Path.Combine(carpetaCopia, NombreManifiestoCopia), JsonSerializer.Serialize(new ManifiestoCopia(DateTimeOffset.UtcNow, ficheros), _jsonCopia));
+            File.WriteAllText(Path.Combine(carpetaCopia, NombreManifiestoCopia), JsonSerializer.Serialize(new ManifiestoCopia(_reloj.GetUtcNow(), ficheros), _jsonCopia));
         }
         catch (IOException ex)
         {

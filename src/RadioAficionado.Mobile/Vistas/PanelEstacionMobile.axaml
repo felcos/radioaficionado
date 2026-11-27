@@ -35,7 +35,7 @@
                 <StackPanel Spacing="8">
                     <TextBlock Text="{Binding Textos[estacion.mis]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
                     <Button Content="{Binding Textos[estacion.actualizar]}" Command="{Binding ActualizarCommand}" MinHeight="48" HorizontalAlignment="Stretch" />
-                    <TextBlock IsVisible="{Binding Vacio}" Text="{Binding Textos[estacion.vacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    <TextBlock IsVisible="{Binding Vacio}" Text="{Binding Textos[estacion.vacio], StringFormat='&#x2139; {0}'}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
                     <ListBox ItemsSource="{Binding Estaciones}" SelectedItem="{Binding Seleccionada}" Background="Transparent">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="vm:EstacionItem">
@@ -54,6 +54,8 @@
                 <StackPanel Spacing="8">
                     <TextBlock Text="{Binding Textos[estacion.turno.titulo]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
                     <TextBlock Text="{Binding TurnoTexto}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                    <TextBlock IsVisible="{Binding TurnoDesactualizado}" Text="{Binding TurnoAvisoTexto, StringFormat='&#x26A0; {0}'}"
+                               Foreground="{DynamicResource TemaAvisoTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
                     <TextBlock Text="{Binding PosicionTexto}" IsVisible="{Binding PosicionTexto, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                Foreground="{DynamicResource TemaInfoTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
                     <Button Content="{Binding Textos[estacion.pedirTurno]}" Command="{Binding PedirTurnoCommand}" IsEnabled="{Binding PuedePedirTurno}" MinHeight="48" HorizontalAlignment="Stretch" />
@@ -66,7 +68,7 @@
             <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
                 <StackPanel Spacing="8">
                     <TextBlock Text="{Binding Textos[estacion.vivo.titulo]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
-                    <TextBlock IsVisible="{Binding VivoVacio}" Text="{Binding Textos[estacion.vivo.vacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    <TextBlock IsVisible="{Binding VivoVacio}" Text="{Binding Textos[estacion.vivo.vacio], StringFormat='&#x2139; {0}'}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
                     <TextBlock IsVisible="{Binding !VivoVacio}" Text="{Binding VivoTexto}" FontFamily="monospace" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
                 </StackPanel>
             </Border>

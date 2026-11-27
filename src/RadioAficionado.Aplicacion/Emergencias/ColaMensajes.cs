@@ -334,7 +334,7 @@ public sealed class ColaMensajes
         IReadOnlyList<EntregaMensaje> entregas = await _repositorio.ListarEntregasAsync(id, ct).ConfigureAwait(false);
         EntregaMensaje? aceptada = entregas.LastOrDefault(e => e.Estado == EntregaMensaje.EstadoAceptada);
         ICanalDeEnvio? canal = aceptada is null ? null : _canales.FirstOrDefault(c => c.Id == aceptada.Canal);
-        if (aceptada is null || canal is null || string.IsNullOrEmpty(aceptada.Referencia))
+        if (aceptada is null || canal is null || string.IsNullOrWhiteSpace(aceptada.Referencia))
         {
             // El mensaje pudo haber salido ya: devolverlo a Pendiente lo reenviaria (duplicado de emergencia). Pasa a Fallido y decide el operador.
             await MarcarParaRevisionAsync(mensaje, aceptada?.Canal ?? string.Empty, "referencia_perdida", ct).ConfigureAwait(false);
@@ -446,7 +446,7 @@ public sealed class ColaMensajes
                 resultado = new ResultadoEnvioCanal(ResultadoEnvio.Fallo, Motivo: "excepcion_canal");
             }
 
-            if (resultado.Resultado == ResultadoEnvio.Aceptado && !string.IsNullOrEmpty(resultado.Referencia))
+            if (resultado.Resultado == ResultadoEnvio.Aceptado && !string.IsNullOrWhiteSpace(resultado.Referencia))
             {
                 lock (_cerrojo)
                 {
@@ -545,7 +545,7 @@ public sealed class ColaMensajes
         await _repositorio.ActualizarMensajeAsync(mensaje, config.CifrarContenido, ct).ConfigureAwait(false);
         Avisar(new AvisoCola("mensaje", mensaje.Id, canalId, mensaje.Estado == EstadoMensajeEmergencia.Fallido ? "fallido" : "fallo"));
 
-        if (string.IsNullOrEmpty(canalId))
+        if (string.IsNullOrWhiteSpace(canalId))
         {
             return;
         }

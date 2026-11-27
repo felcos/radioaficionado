@@ -248,24 +248,34 @@ public sealed class AlmacenCredencialesLocales : IAlmacenCredencialesLocales
 
     private sealed class Registro
     {
+        /// <summary>Identificador unico de la credencial.</summary>
         public string Id { get; set; } = string.Empty;
 
+        /// <summary>Nombre descriptivo de la credencial.</summary>
         public string Nombre { get; set; } = string.Empty;
 
+        /// <summary>Prefijo visible de la credencial para identificarla sin revelar el secreto.</summary>
         public string Prefijo { get; set; } = string.Empty;
 
+        /// <summary>Sal aleatoria usada al calcular la suma de verificacion del secreto.</summary>
         public string Sal { get; set; } = string.Empty;
 
+        /// <summary>Suma de verificacion (hash) del secreto; nunca se guarda el secreto en claro.</summary>
         public string Suma { get; set; } = string.Empty;
 
+        /// <summary>Permisos concedidos a la credencial.</summary>
         public List<string> Permisos { get; set; } = [];
 
+        /// <summary>Fecha de creacion de la credencial.</summary>
         public DateTimeOffset Creada { get; set; }
 
+        /// <summary>Fecha del ultimo uso, o nulo si nunca se ha usado.</summary>
         public DateTimeOffset? UltimoUso { get; set; }
 
+        /// <summary>Indica si la credencial esta revocada y ya no es valida.</summary>
         public bool Revocada { get; set; }
 
+        /// <summary>Propietario de la credencial, o nulo si no tiene.</summary>
         public string? Propietario { get; set; }
     }
 }

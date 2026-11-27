@@ -170,6 +170,7 @@ public sealed class ProtectorDatosLocales : IProtectorDatosLocales, IDisposable
     public bool ImportarClave(byte[] copia, string fraseDePaso)
     {
         ArgumentNullException.ThrowIfNull(copia);
+        // IsNullOrEmpty intencionado: una contrasena o secreto puede ser legitimamente solo espacios; se rechaza solo la cadena vacia.
         if (string.IsNullOrEmpty(fraseDePaso))
         {
             return false;

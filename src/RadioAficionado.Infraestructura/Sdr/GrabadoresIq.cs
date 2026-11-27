@@ -122,7 +122,7 @@ public abstract class GrabadorIqBase : IGrabadorIq
 
             RutaDatos = RutaDeDatos(ruta);
             string? carpeta = Path.GetDirectoryName(Path.GetFullPath(RutaDatos));
-            if (!string.IsNullOrEmpty(carpeta))
+            if (!string.IsNullOrWhiteSpace(carpeta))
             {
                 Directory.CreateDirectory(carpeta);
             }
@@ -244,13 +244,16 @@ public sealed class GrabadorIqSigMf : GrabadorIqBase
     private readonly List<(long Inicio, double Frecuencia, DateTimeOffset Hora)> _segmentos = new();
     private byte[] _buffer = new byte[1 << 16];
     private string _rutaMeta = string.Empty;
+    private readonly TimeProvider _reloj;
 
     /// <summary>Crea el grabador.</summary>
     /// <param name="espacioLibre">Funcion de espacio libre (null = disco real).</param>
     /// <param name="minimoLibreBytes">Minimo libre en bytes.</param>
-    public GrabadorIqSigMf(Func<string, long>? espacioLibre = null, long minimoLibreBytes = EstimadorEspacioGrabacion.MinimoLibreBytes)
+    /// <param name="reloj">Reloj inyectable (por defecto el del sistema); permite tests con reloj fijo.</param>
+    public GrabadorIqSigMf(Func<string, long>? espacioLibre = null, long minimoLibreBytes = EstimadorEspacioGrabacion.MinimoLibreBytes, TimeProvider? reloj = null)
         : base(espacioLibre, minimoLibreBytes)
     {
+        _reloj = reloj ?? TimeProvider.System;
     }
 
     /// <inheritdoc />
@@ -274,7 +277,7 @@ public sealed class GrabadorIqSigMf : GrabadorIqBase
 
     /// <inheritdoc />
     protected override void AlCambiarFrecuencia(double frecuenciaHz)
-        => _segmentos.Add((Muestras, frecuenciaHz, DateTimeOffset.UtcNow));
+        => _segmentos.Add((Muestras, frecuenciaHz, _reloj.GetUtcNow()));
 
     /// <inheritdoc />
     protected override void EscribirBloque(BloqueIq bloque)
@@ -494,7 +497,7 @@ public sealed class GrabadorAudioDemodulado : IAsyncDisposable
             }
 
             string? carpeta = Path.GetDirectoryName(Path.GetFullPath(ruta));
-            if (!string.IsNullOrEmpty(carpeta))
+            if (!string.IsNullOrWhiteSpace(carpeta))
             {
                 Directory.CreateDirectory(carpeta);
             }

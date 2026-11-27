@@ -552,6 +552,7 @@ public sealed class ServicioBuzon
         {
             string nombre = m.Groups[1].Value.Trim();
             string? clave = valores.Keys.FirstOrDefault(k => string.Equals(k, nombre, StringComparison.OrdinalIgnoreCase));
+            // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
             return clave is not null && !string.IsNullOrEmpty(valores[clave]) ? valores[clave] : m.Value;
         });
     }

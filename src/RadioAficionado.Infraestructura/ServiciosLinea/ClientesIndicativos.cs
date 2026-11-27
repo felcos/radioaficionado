@@ -122,6 +122,7 @@ public sealed class ClienteQrz : IFuenteIndicativos, IFuenteConSesion
     private readonly HttpClient _http;
     private readonly IAlmacenCredenciales _almacen;
     private readonly IConfiguracionServiciosLinea _configuracion;
+    private readonly TimeProvider _reloj;
     private readonly SemaphoreSlim _sesion = new(1, 1);
     private string? _clave;
 
@@ -129,8 +130,10 @@ public sealed class ClienteQrz : IFuenteIndicativos, IFuenteConSesion
     /// <param name="http">Cliente HTTP.</param>
     /// <param name="almacen">Almacen cifrado de credenciales.</param>
     /// <param name="configuracion">Configuracion.</param>
-    public ClienteQrz(HttpClient http, IAlmacenCredenciales almacen, IConfiguracionServiciosLinea configuracion)
+    /// <param name="reloj">Reloj inyectable (por defecto el del sistema); permite tests con reloj fijo.</param>
+    public ClienteQrz(HttpClient http, IAlmacenCredenciales almacen, IConfiguracionServiciosLinea configuracion, TimeProvider? reloj = null)
     {
+        _reloj = reloj ?? TimeProvider.System;
         _http = http ?? throw new ArgumentNullException(nameof(http));
         _almacen = almacen ?? throw new ArgumentNullException(nameof(almacen));
         _configuracion = configuracion ?? throw new ArgumentNullException(nameof(configuracion));
@@ -178,7 +181,7 @@ public sealed class ClienteQrz : IFuenteIndicativos, IFuenteConSesion
                 return error;
             }
 
-            (ResultadoFuente res, DatosIndicativo? datos, string? mensaje, string? clave) = Interpretar(http.Cuerpo, indicativo, DateTimeOffset.UtcNow);
+            (ResultadoFuente res, DatosIndicativo? datos, string? mensaje, string? clave) = Interpretar(http.Cuerpo, indicativo, _reloj.GetUtcNow());
             if (res == ResultadoFuente.SinRespuesta && mensaje == "sesion_caducada" && intento == 0)
             {
                 _clave = null;
@@ -284,7 +287,7 @@ public sealed class ClienteQrz : IFuenteIndicativos, IFuenteConSesion
                 return error;
             }
 
-            (ResultadoFuente res, _, string? mensaje, string? clave) = Interpretar(http.Cuerpo, string.Empty, DateTimeOffset.UtcNow);
+            (ResultadoFuente res, _, string? mensaje, string? clave) = Interpretar(http.Cuerpo, string.Empty, _reloj.GetUtcNow());
             if (res == ResultadoFuente.Ok && clave is not null)
             {
                 _clave = clave;
@@ -309,6 +312,7 @@ public sealed class ClienteHamQth : IFuenteIndicativos, IFuenteConSesion
     private readonly HttpClient _http;
     private readonly IAlmacenCredenciales _almacen;
     private readonly IConfiguracionServiciosLinea _configuracion;
+    private readonly TimeProvider _reloj;
     private readonly SemaphoreSlim _sesion = new(1, 1);
     private string? _id;
 
@@ -316,8 +320,10 @@ public sealed class ClienteHamQth : IFuenteIndicativos, IFuenteConSesion
     /// <param name="http">Cliente HTTP.</param>
     /// <param name="almacen">Almacen cifrado.</param>
     /// <param name="configuracion">Configuracion.</param>
-    public ClienteHamQth(HttpClient http, IAlmacenCredenciales almacen, IConfiguracionServiciosLinea configuracion)
+    /// <param name="reloj">Reloj inyectable (por defecto el del sistema); permite tests con reloj fijo.</param>
+    public ClienteHamQth(HttpClient http, IAlmacenCredenciales almacen, IConfiguracionServiciosLinea configuracion, TimeProvider? reloj = null)
     {
+        _reloj = reloj ?? TimeProvider.System;
         _http = http ?? throw new ArgumentNullException(nameof(http));
         _almacen = almacen ?? throw new ArgumentNullException(nameof(almacen));
         _configuracion = configuracion ?? throw new ArgumentNullException(nameof(configuracion));
@@ -364,7 +370,7 @@ public sealed class ClienteHamQth : IFuenteIndicativos, IFuenteConSesion
                 return error;
             }
 
-            (ResultadoFuente res, DatosIndicativo? datos, string? mensaje, string? id) = Interpretar(http.Cuerpo, indicativo, DateTimeOffset.UtcNow);
+            (ResultadoFuente res, DatosIndicativo? datos, string? mensaje, string? id) = Interpretar(http.Cuerpo, indicativo, _reloj.GetUtcNow());
             if (res == ResultadoFuente.SinRespuesta && mensaje == "sesion_caducada" && intento == 0)
             {
                 _id = null;
@@ -464,7 +470,7 @@ public sealed class ClienteHamQth : IFuenteIndicativos, IFuenteConSesion
                 return error;
             }
 
-            (ResultadoFuente res, _, string? mensaje, string? id) = Interpretar(http.Cuerpo, string.Empty, DateTimeOffset.UtcNow);
+            (ResultadoFuente res, _, string? mensaje, string? id) = Interpretar(http.Cuerpo, string.Empty, _reloj.GetUtcNow());
             if (res == ResultadoFuente.Ok && id is not null)
             {
                 _id = id;

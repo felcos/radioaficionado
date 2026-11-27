@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+    <data name="Admin_Cancelar" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Admin_Col_Acciones" xml:space="preserve"><value>Acciones</value></data>
+  <data name="Admin_Col_Administrador" xml:space="preserve"><value>Administrador</value></data>
+  <data name="Admin_Col_Destinatario" xml:space="preserve"><value>Destinatario</value></data>
+  <data name="Admin_Col_Detalle" xml:space="preserve"><value>Detalle</value></data>
+  <data name="Admin_Col_Email" xml:space="preserve"><value>Correo</value></data>
+  <data name="Admin_Col_Estado" xml:space="preserve"><value>Estado</value></data>
+  <data name="Admin_Col_Fecha" xml:space="preserve"><value>Fecha (UTC)</value></data>
+  <data name="Admin_Col_Indicativo" xml:space="preserve"><value>Indicativo</value></data>
+  <data name="Admin_Col_Ip" xml:space="preserve"><value>IP</value></data>
+  <data name="Admin_Col_Registro" xml:space="preserve"><value>Registro</value></data>
+  <data name="Admin_Col_Verificado" xml:space="preserve"><value>Verificado</value></data>
+  <data name="Admin_Correo_Contrasena" xml:space="preserve"><value>Contrasena</value></data>
+  <data name="Admin_Correo_ContrasenaEstablecida" xml:space="preserve"><value>Establecida</value></data>
+  <data name="Admin_Correo_ContrasenaNoEstablecida" xml:space="preserve"><value>No establecida</value></data>
+  <data name="Admin_Correo_ContrasenaReemplazar" xml:space="preserve"><value>Escribe una nueva solo si quieres reemplazarla.</value></data>
+  <data name="Admin_Correo_Guardado" xml:space="preserve"><value>Ajustes de correo guardados (cifrados) y aplicados.</value></data>
+  <data name="Admin_Correo_Guardar" xml:space="preserve"><value>Guardar ajustes</value></data>
+  <data name="Admin_Correo_HayErrores" xml:space="preserve"><value>Revisa los campos marcados. No se ha guardado nada.</value></data>
+  <data name="Admin_Correo_Host" xml:space="preserve"><value>Servidor SMTP</value></data>
+  <data name="Admin_Correo_HostAyuda" xml:space="preserve"><value>Nombre de host o IP, por ejemplo smtp.ejemplo.org.</value></data>
+  <data name="Admin_Correo_Ilegible" xml:space="preserve"><value>El fichero de ajustes del panel existe pero no se pudo descifrar (anillo de claves cambiado). Se usa la configuracion del servidor; guarda los ajustes de nuevo.</value></data>
+  <data name="Admin_Correo_NombreRemitente" xml:space="preserve"><value>Nombre del remitente</value></data>
+  <data name="Admin_Correo_OrigenConfig" xml:space="preserve"><value>En uso: configuracion del servidor (Email:*)</value></data>
+  <data name="Admin_Correo_OrigenPanel" xml:space="preserve"><value>En uso: ajustes del panel</value></data>
+  <data name="Admin_Correo_Puerto" xml:space="preserve"><value>Puerto</value></data>
+  <data name="Admin_Correo_QuitarContrasena" xml:space="preserve"><value>Quitar la contrasena guardada</value></data>
+  <data name="Admin_Correo_Remitente" xml:space="preserve"><value>Correo del remitente</value></data>
+  <data name="Admin_Correo_Restablecer" xml:space="preserve"><value>Restablecer a la configuracion del servidor</value></data>
+  <data name="Admin_Correo_RestablecerAyuda" xml:space="preserve"><value>Borra los ajustes del panel y vuelve a Email:*.</value></data>
+  <data name="Admin_Correo_RestablecerConfirmar" xml:space="preserve"><value>Se eliminaran los ajustes guardados en el panel. Continuar?</value></data>
+  <data name="Admin_Correo_Restablecido" xml:space="preserve"><value>Ajustes del panel eliminados: vuelve a mandar la configuracion del servidor.</value></data>
+  <data name="Admin_Correo_Ssl" xml:space="preserve"><value>SSL / StartTLS</value></data>
+  <data name="Admin_Correo_Subtitulo" xml:space="preserve"><value>Servidor de correo para verificar cuentas y restablecer contrasenas. Los cambios se aplican al instante, sin reiniciar.</value></data>
+  <data name="Admin_Correo_Titulo" xml:space="preserve"><value>Correo (SMTP)</value></data>
+  <data name="Admin_Correo_UrlBase" xml:space="preserve"><value>URL base publica</value></data>
+  <data name="Admin_Correo_UrlBaseAyuda" xml:space="preserve"><value>Para los enlaces de los correos. Vacia = la de la peticion.</value></data>
+  <data name="Admin_Correo_Usuario" xml:space="preserve"><value>Usuario</value></data>
+  <data name="Admin_Eliminando" xml:space="preserve"><value>Eliminando...</value></data>
+  <data name="Admin_Eliminar_Aviso" xml:space="preserve"><value>Vas a eliminar la cuenta {0}.</value></data>
+  <data name="Admin_Eliminar_Boton" xml:space="preserve"><value>Eliminar definitivamente</value></data>
+  <data name="Admin_Eliminar_ConfirmacionIncorrecta" xml:space="preserve"><value>El indicativo no coincide o falta marcar la casilla. No se ha eliminado nada.</value></data>
+  <data name="Admin_Eliminar_Detalle" xml:space="preserve"><value>Es irreversible. Se borran su cuenta y sus datos de acceso.</value></data>
+  <data name="Admin_Eliminar_Entiendo" xml:space="preserve"><value>Entiendo que no se puede deshacer</value></data>
+  <data name="Admin_Eliminar_Escribe" xml:space="preserve"><value>Escribe el indicativo {0} para confirmar</value></data>
+  <data name="Admin_Eliminar_Titulo" xml:space="preserve"><value>Eliminar usuario</value></data>
+  <data name="Admin_Enviando" xml:space="preserve"><value>Enviando...</value></data>
+  <data name="Admin_Estado_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Admin_Estado_Ok" xml:space="preserve"><value>Correcto</value></data>
+  <data name="Admin_Guardando" xml:space="preserve"><value>Guardando...</value></data>
+  <data name="Admin_Nav_Correo" xml:space="preserve"><value>Correo</value></data>
+  <data name="Admin_Nav_Enlace" xml:space="preserve"><value>Administracion</value></data>
+  <data name="Admin_Nav_Etiqueta" xml:space="preserve"><value>Secciones del panel de administracion</value></data>
+  <data name="Admin_Nav_Seguridad" xml:space="preserve"><value>Seguridad</value></data>
+  <data name="Admin_Nav_Sitio" xml:space="preserve"><value>Sitio</value></data>
+  <data name="Admin_Nav_Usuarios" xml:space="preserve"><value>Usuarios</value></data>
+  <data name="Admin_No" xml:space="preserve"><value>No</value></data>
+  <data name="Admin_Prueba_Asunto" xml:space="preserve"><value>Prueba de correo de RadioAficionado</value></data>
+  <data name="Admin_Prueba_Ayuda" xml:space="preserve"><value>Envia un correo de prueba a {0} con los ajustes actuales.</value></data>
+  <data name="Admin_Prueba_Boton" xml:space="preserve"><value>Enviar correo de prueba</value></data>
+  <data name="Admin_Prueba_Cuerpo" xml:space="preserve"><value>Este es un correo de prueba enviado desde el panel de administracion el {0} (UTC). Si lo lees, el SMTP funciona.</value></data>
+  <data name="Admin_Prueba_Error" xml:space="preserve"><value>Fallo el envio ({0}): {1}</value></data>
+  <data name="Admin_Prueba_Limite" xml:space="preserve"><value>Demasiados envios desde el panel en la ultima hora. Prueba mas tarde.</value></data>
+  <data name="Admin_Prueba_Ok" xml:space="preserve"><value>Correo de prueba enviado a {0}. Revisa la bandeja de entrada.</value></data>
+  <data name="Admin_Prueba_SinCorreo" xml:space="preserve"><value>Tu cuenta no tiene correo: no se puede enviar la prueba.</value></data>
+  <data name="Admin_Prueba_SinSmtp" xml:space="preserve"><value>No hay SMTP configurado: el correo no se envio, solo se escribio en el registro del servidor.</value></data>
+  <data name="Admin_Prueba_Titulo" xml:space="preserve"><value>Correo de prueba</value></data>
+  <data name="Admin_Seg_Acciones" xml:space="preserve"><value>Acciones recientes del administrador</value></data>
+  <data name="Admin_Seg_AccionesVacio" xml:space="preserve"><value>Aun no hay acciones desde el arranque.</value></data>
+  <data name="Admin_Seg_Denegados" xml:space="preserve"><value>Accesos denegados recientes</value></data>
+  <data name="Admin_Seg_DenegadosVacio" xml:space="preserve"><value>Ningun acceso denegado desde el arranque.</value></data>
+  <data name="Admin_Seg_Subtitulo" xml:space="preserve"><value>Tras {0} accesos denegados desde una IP en {1} minutos, el panel responde 429. Todo se registra en el log.</value></data>
+  <data name="Admin_Seg_Titulo" xml:space="preserve"><value>Seguridad del panel</value></data>
+  <data name="Admin_Si" xml:space="preserve"><value>Si</value></data>
+  <data name="Admin_Sitio_Anillo" xml:space="preserve"><value>Anillo de claves persistente</value></data>
+  <data name="Admin_Sitio_AnilloAviso" xml:space="preserve"><value>Las claves se pierden al reiniciar: las sesiones, los tokens del movil y los ajustes cifrados dejarian de ser legibles. Configura DataProtection:RutaClaves.</value></data>
+  <data name="Admin_Sitio_ClavesActivas" xml:space="preserve"><value>{0} claves activas</value></data>
+  <data name="Admin_Sitio_Entorno" xml:space="preserve"><value>Entorno</value></data>
+  <data name="Admin_Sitio_Envios" xml:space="preserve"><value>Envios de correo recientes</value></data>
+  <data name="Admin_Sitio_EnviosAyuda" xml:space="preserve"><value>Ultimos envios y errores desde el arranque (en memoria; se pierden al reiniciar).</value></data>
+  <data name="Admin_Sitio_EnviosVacio" xml:space="preserve"><value>Aun no se ha enviado ningun correo desde el arranque.</value></data>
+  <data name="Admin_Sitio_Hora" xml:space="preserve"><value>Hora del servidor</value></data>
+  <data name="Admin_Sitio_Propietarios" xml:space="preserve"><value>Propietarios del sitio</value></data>
+  <data name="Admin_Sitio_PropietariosAyuda" xml:space="preserve"><value>Solo lectura. Se definen fuera de la aplicacion (Sitio:Propietarios en la configuracion o la variable de entorno Sitio__Propietarios__0).</value></data>
+  <data name="Admin_Sitio_PropietariosVacio" xml:space="preserve"><value>No hay propietarios configurados.</value></data>
+  <data name="Admin_Sitio_RutaAjustes" xml:space="preserve"><value>Fichero de ajustes del panel</value></data>
+  <data name="Admin_Sitio_SinPropietarios" xml:space="preserve"><value>Sitio:Propietarios esta vacia: nadie podria entrar en este panel. Define la lista en la configuracion del servidor (fuera de la aplicacion).</value></data>
+  <data name="Admin_Sitio_Smtp" xml:space="preserve"><value>SMTP configurado</value></data>
+  <data name="Admin_Sitio_SmtpAviso" xml:space="preserve"><value>Sin SMTP los enlaces solo se escriben en el registro del servidor. Configuralo en</value></data>
+  <data name="Admin_Sitio_SmtpConfig" xml:space="preserve"><value>Configuracion del servidor (Email:*)</value></data>
+  <data name="Admin_Sitio_SmtpPanel" xml:space="preserve"><value>Ajustes del panel</value></data>
+  <data name="Admin_Sitio_Subtitulo" xml:space="preserve"><value>Resumen del servidor, del correo y de las claves de proteccion de datos.</value></data>
+  <data name="Admin_Sitio_Titulo" xml:space="preserve"><value>Estado del sitio</value></data>
+  <data name="Admin_Sitio_Version" xml:space="preserve"><value>Version</value></data>
+  <data name="Admin_Sobretitulo" xml:space="preserve"><value>Administracion</value></data>
+  <data name="Admin_Usu_Activo" xml:space="preserve"><value>Activo</value></data>
+  <data name="Admin_Usu_Bloqueado" xml:space="preserve"><value>Bloqueado</value></data>
+  <data name="Admin_Usu_Bloquear" xml:space="preserve"><value>Bloquear</value></data>
+  <data name="Admin_Usu_BloquearConfirmar" xml:space="preserve"><value>Bloquear a {0}? No podra iniciar sesion.</value></data>
+  <data name="Admin_Usu_BotonBuscar" xml:space="preserve"><value>Buscar</value></data>
+  <data name="Admin_Usu_Buscar" xml:space="preserve"><value>Buscar</value></data>
+  <data name="Admin_Usu_BuscarPlaceholder" xml:space="preserve"><value>Indicativo o correo</value></data>
+  <data name="Admin_Usu_Desbloqueado" xml:space="preserve"><value>Usuario desbloqueado.</value></data>
+  <data name="Admin_Usu_Desbloquear" xml:space="preserve"><value>Desbloquear</value></data>
+  <data name="Admin_Usu_Eliminado" xml:space="preserve"><value>Usuario eliminado.</value></data>
+  <data name="Admin_Usu_Eliminar" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="Admin_Usu_EnlaceEnviado" xml:space="preserve"><value>Enlace de restablecimiento enviado.</value></data>
+  <data name="Admin_Usu_EnlaceSoloLog" xml:space="preserve"><value>Sin SMTP: el enlace solo se escribio en el registro del servidor.</value></data>
+  <data name="Admin_Usu_EnviarEnlace" xml:space="preserve"><value>Enviar enlace de contrasena</value></data>
+  <data name="Admin_Usu_EnviarEnlaceConfirmar" xml:space="preserve"><value>Enviar a {0} un enlace para restablecer la contrasena?</value></data>
+  <data name="Admin_Usu_ErrorEnvio" xml:space="preserve"><value>No se pudo enviar el enlace. Revisa el correo en Sitio.</value></data>
+  <data name="Admin_Usu_ErrorGenerico" xml:space="preserve"><value>No se pudo completar la accion. Mira el registro del servidor.</value></data>
+  <data name="Admin_Usu_Filtro" xml:space="preserve"><value>Filtro</value></data>
+  <data name="Admin_Usu_FiltroBloqueados" xml:space="preserve"><value>Bloqueados</value></data>
+  <data name="Admin_Usu_FiltroNoVerificados" xml:space="preserve"><value>Sin verificar</value></data>
+  <data name="Admin_Usu_FiltroTodos" xml:space="preserve"><value>Todos</value></data>
+  <data name="Admin_Usu_MarcarVerificado" xml:space="preserve"><value>Marcar verificado</value></data>
+  <data name="Admin_Usu_NoBloquearse" xml:space="preserve"><value>No puedes bloquearte a ti mismo ni a un propietario.</value></data>
+  <data name="Admin_Usu_NoEliminarse" xml:space="preserve"><value>No puedes eliminarte a ti mismo ni a un propietario.</value></data>
+  <data name="Admin_Usu_NoExiste" xml:space="preserve"><value>El usuario ya no existe.</value></data>
+  <data name="Admin_Usu_OkBloqueado" xml:space="preserve"><value>Usuario bloqueado y sesiones invalidadas.</value></data>
+  <data name="Admin_Usu_Paginacion" xml:space="preserve"><value>Paginas de usuarios</value></data>
+  <data name="Admin_Usu_Propietario" xml:space="preserve"><value>Propietario</value></data>
+  <data name="Admin_Usu_SinCorreo" xml:space="preserve"><value>Ese usuario no tiene correo.</value></data>
+  <data name="Admin_Usu_Subtitulo" xml:space="preserve"><value>Busca, verifica, bloquea o elimina cuentas. Nunca se muestran las contrasenas.</value></data>
+  <data name="Admin_Usu_Titulo" xml:space="preserve"><value>Usuarios</value></data>
+  <data name="Admin_Usu_Total" xml:space="preserve"><value>{0} usuarios</value></data>
+  <data name="Admin_Usu_Vacio" xml:space="preserve"><value>No hay usuarios que coincidan.</value></data>
+  <data name="Admin_Usu_VacioAyuda" xml:space="preserve"><value>Prueba con otro texto o quita el filtro.</value></data>
+  <data name="Admin_Usu_Verificado" xml:space="preserve"><value>Correo marcado como verificado.</value></data>
+  <data name="Admin_Val_Contrasena" xml:space="preserve"><value>Contrasena no valida (maximo 256 caracteres, sin saltos de linea).</value></data>
+  <data name="Admin_Val_Host" xml:space="preserve"><value>Indica un nombre de host o IP valido, sin espacios.</value></data>
+  <data name="Admin_Val_NombreRemitente" xml:space="preserve"><value>Nombre no valido (maximo 100 caracteres, sin saltos de linea).</value></data>
+  <data name="Admin_Val_Puerto" xml:space="preserve"><value>El puerto debe estar entre 1 y 65535.</value></data>
+  <data name="Admin_Val_Remitente" xml:space="preserve"><value>Indica una direccion de correo valida.</value></data>
+  <data name="Admin_Val_UrlBase" xml:space="preserve"><value>Indica una URL http(s) absoluta, sin parametros.</value></data>
+  <data name="Admin_Val_Usuario" xml:space="preserve"><value>Usuario no valido (maximo 256 caracteres, sin saltos de linea).</value></data>
+</root>

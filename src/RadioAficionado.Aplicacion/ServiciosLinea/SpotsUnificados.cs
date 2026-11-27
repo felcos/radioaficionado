@@ -194,14 +194,23 @@ public sealed class ServicioSpotsUnificados
 
     private sealed class Entrada
     {
+        /// <summary>Indicativo de la estacion.</summary>
         public string Indicativo = string.Empty;
+        /// <summary>Frecuencia en hercios.</summary>
         public long FrecuenciaHz;
+        /// <summary>Modo de operacion.</summary>
         public string Modo = string.Empty;
+        /// <summary>Hora del spot.</summary>
         public DateTimeOffset Hora;
+        /// <summary>Origenes que han reportado el spot.</summary>
         public HashSet<OrigenSpot> Origenes = [];
+        /// <summary>Referencia (por ejemplo de activacion), si existe.</summary>
         public string? Referencia;
+        /// <summary>Nombre del operador, si existe.</summary>
         public string? Nombre;
+        /// <summary>Comentario del spot, si existe.</summary>
         public string? Comentario;
+        /// <summary>Localizador, si existe.</summary>
         public string? Localizador;
     }
 

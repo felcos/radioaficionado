@@ -6,11 +6,15 @@
 <link rel="stylesheet" href="~/css/radioConfig.css" asp-append-version="true" />
 
 <div class="container py-3">
-    <h2 class="h4">@L["ControlRemoto_Radio_ConfiguracionDeRadioRemota"]</h2>
-    <p class="text-muted small">
-        @L["ControlRemoto_Radio_PerfilesDelRadioDeCasa"]
-        <a asp-controller="ControlRemoto" asp-action="Index">@L["ControlRemoto_Radio_VolverAlControlRemoto"]</a>
-    </p>
+    <header class="ra-pagina-cabecera">
+        <div class="ra-pagina-cabecera__texto">
+            <h1 class="ra-pagina-titulo">@L["ControlRemoto_Radio_ConfiguracionDeRadioRemota"]</h1>
+            <p class="ra-pagina-subtitulo">@L["ControlRemoto_Radio_PerfilesDelRadioDeCasa"]</p>
+        </div>
+        <div class="ra-pagina-acciones">
+            <a asp-controller="ControlRemoto" asp-action="Index" class="btn btn-ra-secundario btn-sm">@L["ControlRemoto_Radio_VolverAlControlRemoto"]</a>
+        </div>
+    </header>
     <div id="rig-raiz" aria-live="polite"></div>
     <input type="hidden" id="usuarioId" value="@usuarioId" />
 </div>

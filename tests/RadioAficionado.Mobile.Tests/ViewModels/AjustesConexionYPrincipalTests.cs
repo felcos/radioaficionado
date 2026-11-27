@@ -213,7 +213,7 @@ public sealed class AjustesConexionYPrincipalTests
         await m.Ajustes_.AlternarPushAsync();
 
         // Assert
-        m.Ajustes_.PushMensaje.Should().Contain("aun no estan disponibles");
+        m.Ajustes_.PushMensaje.Should().Contain("aún no están disponibles");
         m.Sesion.PushRegistrado.Should().Be("sin-registrar");
     }
 
@@ -486,7 +486,7 @@ public sealed class AjustesConexionYPrincipalTests
     }
 
     [Theory]
-    [InlineData(MotivoSesion.Credenciales, "Usuario o contrasena incorrectos")]
+    [InlineData(MotivoSesion.Credenciales, "Usuario o contraseña incorrectos")]
     [InlineData(MotivoSesion.VersionAntigua, "Actualiza la app")]
     [InlineData(MotivoSesion.Red, "No se puede contactar")]
     [InlineData(MotivoSesion.Certificado, "certificado")]
@@ -535,7 +535,7 @@ public sealed class AjustesConexionYPrincipalTests
         PantallaConexionMobileViewModel pantalla = new(m.Sesion, m.Ajustes, m.Seguro, m.Textos, new HiloUiInmediato());
 
         // Assert
-        pantalla.Aviso.Should().Contain("almacen seguro");
+        pantalla.Aviso.Should().Contain("almacén seguro");
     }
 
     [Fact]
@@ -548,7 +548,7 @@ public sealed class AjustesConexionYPrincipalTests
         m.Conexion.MostrarSesionCaducada();
 
         // Assert
-        m.Conexion.Error.Should().Contain("caducado").And.Contain("revocado").And.Contain("contrasena");
+        m.Conexion.Error.Should().Contain("caducado").And.Contain("revocado").And.Contain("contraseña");
     }
 
     [Fact]

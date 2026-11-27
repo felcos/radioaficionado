@@ -1,0 +1,61 @@
+@model SeguridadAdminViewModel
+@{
+    ViewData["Title"] = LA["Admin_Seg_Titulo"].Value;
+}
+<div class="ra-pagina-contenido">
+    <header class="ra-pagina-cabecera">
+        <div class="ra-pagina-cabecera__texto">
+            <p class="ra-pagina-sobretitulo">@LA["Admin_Sobretitulo"]</p>
+            <h1 class="ra-pagina-titulo">@LA["Admin_Seg_Titulo"]</h1>
+            <p class="ra-pagina-subtitulo">@LA["Admin_Seg_Subtitulo", Model.MaximoDenegados, Model.VentanaMinutos]</p>
+        </div>
+    </header>
+    <partial name="_AdminNav" />
+    <partial name="_Avisos" />
+
+    <section class="mb-4" aria-labelledby="titulo-denegados">
+        <h2 class="h5" id="titulo-denegados">@LA["Admin_Seg_Denegados"]</h2>
+        @if (Model.Denegados.Count == 0)
+        {
+            <div class="ra-vacio"><p class="ra-vacio__titulo">@LA["Admin_Seg_DenegadosVacio"]</p></div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <caption class="visually-hidden">@LA["Admin_Seg_Denegados"]</caption>
+                    <thead><tr><th scope="col">@LA["Admin_Col_Fecha"]</th><th scope="col">@LA["Admin_Col_Ip"]</th><th scope="col">@LA["Admin_Col_Detalle"]</th></tr></thead>
+                    <tbody>
+                        @foreach (EventoPanelAdmin e in Model.Denegados)
+                        {
+                            <tr><td>@e.Momento.ToString("yyyy-MM-dd HH:mm:ss")</td><td>@e.Actor</td><td>@e.Detalle</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+
+    <section aria-labelledby="titulo-acciones">
+        <h2 class="h5" id="titulo-acciones">@LA["Admin_Seg_Acciones"]</h2>
+        @if (Model.Acciones.Count == 0)
+        {
+            <div class="ra-vacio"><p class="ra-vacio__titulo">@LA["Admin_Seg_AccionesVacio"]</p></div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <caption class="visually-hidden">@LA["Admin_Seg_Acciones"]</caption>
+                    <thead><tr><th scope="col">@LA["Admin_Col_Fecha"]</th><th scope="col">@LA["Admin_Col_Administrador"]</th><th scope="col">@LA["Admin_Col_Detalle"]</th></tr></thead>
+                    <tbody>
+                        @foreach (EventoPanelAdmin e in Model.Acciones)
+                        {
+                            <tr><td>@e.Momento.ToString("yyyy-MM-dd HH:mm:ss")</td><td>@e.Actor</td><td>@e.Detalle</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</div>

@@ -111,7 +111,7 @@ public sealed class PanelRadioMobileViewModelTests
 
     [Theory]
     [InlineData(EstadoConexionRelay.VersionAntigua, "Actualiza la app")]
-    [InlineData(EstadoConexionRelay.SesionCaducada, "sesion ha terminado")]
+    [InlineData(EstadoConexionRelay.SesionCaducada, "sesión ha terminado")]
     [InlineData(EstadoConexionRelay.Pausado, "Reintentar")]
     public void Estado_EstadosDegradados_TienenTextoDeAyuda(EstadoConexionRelay estado, string fragmento)
     {
@@ -207,7 +207,7 @@ public sealed class PanelRadioMobileViewModelTests
 
         // Assert
         e.Relay.Comandos.Should().BeEmpty();
-        e.Panel.Mensaje.Should().Contain("no valida");
+        e.Panel.Mensaje.Should().Contain("no válida");
     }
 
     [Theory]
@@ -258,7 +258,7 @@ public sealed class PanelRadioMobileViewModelTests
         await e.Panel.AlternarSplitAsync();
 
         // Assert
-        e.Panel.Mensaje.Should().Contain("no respondio");
+        e.Panel.Mensaje.Should().Contain("no respondió");
     }
 
     [Fact]
@@ -499,7 +499,7 @@ public sealed class PanelRadioMobileViewModelTests
         // Assert
         e.Panel.PttActivo.Should().BeFalse();
         e.Registro.Entradas.Should().ContainSingle().Which.Causa.Should().Be("limite");
-        e.Panel.UltimaLiberacion.Should().Contain("limite");
+        e.Panel.UltimaLiberacion.Should().Contain("límite");
     }
 
     [Fact]

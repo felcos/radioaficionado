@@ -3,7 +3,7 @@
 > **Spec viva del PRP `prp-estacion-compartida-roles`.** Describe el comportamiento ACTUAL: la parte 1 es la linea base anterior al PRP (el unico que opera la radio es su propietario) y la parte 2 lo construido. Se actualiza al archivar un PRP con delta de esta area. Todo lo que exige radio, red, telefono o revision legal reales queda en `PENDIENTES.md`.
 
 **Area:** Estacion compartida (invitaciones, roles y permisos, limites por licencia, turnos y cola, cuotas, reservas, corte, modo estricto, registro encadenado, audio de invitados)
-**Ultima actualizacion:** 2026-11-26 (PRP `prp-estacion-compartida-roles`: fases 0 a 8 construibles sin hardware)
+**Ultima actualizacion:** 2026-11-27 (puesta al dia: API movil de la estacion, cuota desde la concesion del PTT, migracion aplicada en produccion el 2026-11-26)
 
 ---
 
@@ -232,6 +232,39 @@ El sistema DEBE ser el dueno de la tabla unica de invitaciones y del gestor unic
 ### Escenario: Pares WebRTC
 - **CUANDO** una persona autorizada a escuchar audio abre un par **ENTONCES** `GestorParesWebRtc` crea uno por oyente respetando el tope; al revocar, suspender, cortar o caerse el tunel se cierran los pares afectados; el audio entrante hacia la radio solo se acepta del titular del turno con permiso de enviar audio
 
+## Requisito: API movil de la estacion compartida
+
+El sistema DEBE ofrecer al movil, con su token Bearer, la lista de estaciones, unirse con invitacion, el estado, pedir y liberar turno y el aviso legal, y NO DEBE decidir el turno en la Web.
+
+### Escenario: Unirse
+- **CUANDO** el movil se une con una invitacion
+- **ENTONCES** debe aceptar el aviso legal y las reglas de la casa (`aceptaAvisoLegal`), con un limite de 10 intentos por 10 minutos; un no miembro y el propietario reciben el mismo 404
+- **Test:** tests/RadioAficionado.Web.Tests/Movil/ApiMovilEstacionIntegracionTests.cs
+
+### Escenario: Turno y estado
+- **CUANDO** el movil pide o libera turno o consulta el estado
+- **ENTONCES** la Web comprueba la membresia y el permiso de la matriz de permisos, envia la orden a la estacion de casa y responde con el ultimo estado que esta comunico (`CacheEstadoEstacion`, espera de hasta 2,5 s) o vacio; el resultado real llega por el hub
+- **Test:** tests/RadioAficionado.Web.Tests/Movil/ApiMovilEstacionIntegracionTests.cs
+
+## Requisito: La cuota de un tercero cuenta desde la concesion del PTT
+
+El sistema DEBE empezar a contar la cuota de transmision de un tercero cuando el coordinador concede el PTT, y NO DEBE contarla al aceptar la orden.
+
+### Escenario: Concesion
+- **CUANDO** `ICoordinadorPtt` dispara `PttConcedido` para un cliente tercero (prefijo `web:`)
+- **ENTONCES** `GuardiaTerceros` inicia el contador de cuota y anota `TransmisionInicio`; el segundo cliente que recibe `OcupadoPorOtro` no consume cuota
+- **Test:** tests/RadioAficionado.Servicio.Tests/EstacionCompartida/RegresionesAuditoriaCodigoTests.cs
+
+### Escenario: Transmision que nadie cierra
+- **CUANDO** una transmision en vivo anotada no se cierra en 210 s
+- **ENTONCES** se considera huerfana y se descarta (red de seguridad, mayor que el limite de 180 s del coordinador)
+- **Test:** tests/RadioAficionado.Servicio.Tests/EstacionCompartida/RegresionesAuditoriaCodigoTests.cs
+
+### Escenario: Miembro sin indicativo
+- **CUANDO** un miembro no tiene indicativo
+- **ENTONCES** se rechaza con `licencia_no_comprobada` (antes se validaba con un indicativo de reserva)
+- **Test:** tests/RadioAficionado.Servicio.Tests/EstacionCompartida/RegresionesAuditoriaCodigoTests.cs
+
 ## Contrato de errores
 
 | Escenario | Codigo | Cuerpo |
@@ -256,4 +289,4 @@ El sistema DEBE ser el dueno de la tabla unica de invitaciones y del gestor unic
 
 - Escritorio (Avalonia): la aprobacion y el corte locales estan en la API del Servicio (`/api/estacion-compartida/*`); la vista de Escritorio no se ha construido (`DEUDA.md`).
 - Chat entre miembros, estacion de club, varios radios, escucha anonima por enlace publico, modo demo para invitados y textos legales traducidos por pais: pasan a futuros PRP (`ROADMAP.md`).
-- Opus y la medicion de subida real; el aviso push al movil; la aplicacion de la migracion en produccion; el escaneo real del QR (`PENDIENTES.md`).
+- Opus y la medicion de subida real; el aviso push al movil; el escaneo real del QR y la prueba con invitados reales por `ham.felcos.es` (`PENDIENTES.md`). La migracion de las 6 tablas se aplico en produccion el 2026-11-26 (`SCHEMA.md`).

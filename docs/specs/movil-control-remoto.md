@@ -3,7 +3,7 @@
 > **Spec viva del PRP `prp-movil-control-remoto`.** Describe el comportamiento ACTUAL de la autenticacion del movil en la Web y de la app movil (Avalonia, `RadioAficionado.Mobile`). Lo que exige un telefono o una cuenta externa esta marcado como NO verificado y figura en `PENDIENTES.md`.
 
 **Area:** Movil y relay remoto
-**Ultima actualizacion:** 2026-11-25 (PRP: prp-movil-control-remoto, fases construibles; sin probar en telefono real)
+**Ultima actualizacion:** 2026-11-27 (puesta al dia: migracion `dispositivos_movil` aplicada en produccion el 2026-11-26, API movil de estacion, emergencias e indicativos; antes 2026-11-25, PRP: prp-movil-control-remoto)
 
 ---
 
@@ -346,3 +346,22 @@ La app DEBE avisar dentro de la app de los eventos relevantes y dejar preparado 
 - La tasa de lineas por segundo del modo normal se aplica en el telefono (descarta lineas); el servidor envia 10 por segundo a todos los clientes de ese nivel.
 - El estado de tickets, revocados y limitador vive en memoria: vale para una sola instancia de la Web.
 - Las pestanas anteriores (Logbook, Mapa, Propagacion) siguen con textos solo en espanol.
+
+## Requisito: API movil de estacion, emergencias e indicativos
+
+El sistema DEBE ofrecer al movil los puntos `api/movil/estacion/*`, `api/movil/emergencias/mensajes` y `api/movil/servicios/indicativo/{x}` con el token Bearer del dispositivo, y NO DEBE devolver datos que la Web no tiene.
+
+### Escenario: Estacion compartida
+- **CUANDO** el movil usa `mis`, `unirse`, `{propietario}/estado`, `{propietario}/turno/pedir`, `{propietario}/turno/liberar` o `{propietario}/aviso-legal`
+- **ENTONCES** se aplican las reglas de `docs/specs/estacion-compartida.md` (aviso legal obligatorio, 404 uniforme, permisos por rol)
+- **Test:** tests/RadioAficionado.Web.Tests/Movil/ApiMovilEstacionIntegracionTests.cs
+
+### Escenario: Emergencias
+- **CUANDO** el movil envia un mensaje de emergencia a la Web
+- **ENTONCES** recibe 501 `emergencias_no_disponibles` y la app lo conserva en su cola como pendiente
+- **Test:** tests/RadioAficionado.Web.Tests/Movil/ApiMovilEstacionIntegracionTests.cs
+
+### Escenario: Indicativo
+- **CUANDO** el movil consulta un indicativo
+- **ENTONCES** recibe datos deducidos del prefijo marcados `aproximado`, sin direccion ni correo, con un limite de 120 consultas por minuto y persona
+- **Test:** tests/RadioAficionado.Web.Tests/Movil/ApiMovilEstacionIntegracionTests.cs

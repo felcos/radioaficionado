@@ -19,13 +19,22 @@
 
     @if (Model.Count == 0)
     {
-        <div class="est-vacio" role="status">
-            <p class="mb-1">@L["Est_Mis_Vacio"]</p>
-            <p class="small text-ra-suave mb-0">@L["Est_Mis_VacioAyuda"]</p>
+        <div class="ra-vacio" role="status">
+            <span class="ra-vacio__icono" aria-hidden="true"></span>
+            <p class="ra-vacio__titulo">@L["Est_Mis_Vacio"]</p>
+            <p class="ra-vacio__texto">@L["Est_Mis_VacioAyuda"]</p>
         </div>
     }
     else
     {
+        int activas = Model.Count(f => f.Autorizacion.Estado == EstadoMiembro.Activo && f.Autorizacion.EstacionDisponible);
+        int pendientes = Model.Count(f => f.Autorizacion.Estado == EstadoMiembro.Pendiente);
+        int noDisponibles = Model.Count(f => !f.Autorizacion.EstacionDisponible);
+        <div class="ra-resumen-estados" role="status">
+            <span class="ra-insignia ra-insignia--correcto">@L["Pul_Est_Mis_Activas", activas]</span>
+            <span class="ra-insignia ra-insignia--aviso">@L["Pul_Est_Mis_Pendientes", pendientes]</span>
+            <span class="ra-insignia ra-insignia--error">@L["Pul_Est_Mis_NoDisponibles", noDisponibles]</span>
+        </div>
         <div class="row g-3">
             @foreach (FilaMisEstacionesVm f in Model)
             {
@@ -44,6 +53,10 @@
                             @if (f.Autorizacion.Estado == EstadoMiembro.Pendiente)
                             {
                                 <p class="small text-ra-suave">@L["Est_Mis_PendienteAyuda"]</p>
+                            }
+                            else if (!f.Autorizacion.EstacionDisponible)
+                            {
+                                <p class="small text-ra-suave">@L["Est_Operar_NoDisponibleAyuda"]</p>
                             }
                             <a class="btn btn-ra-acento btn-sm" asp-action="Operar" asp-route-propietarioId="@f.Autorizacion.PropietarioId">@L["Est_Mis_Abrir"]</a>
                             <a class="btn btn-outline-secondary btn-sm" asp-action="Registro" asp-route-propietarioId="@f.Autorizacion.PropietarioId">@L["Est_Mis_MiActividad"]</a>

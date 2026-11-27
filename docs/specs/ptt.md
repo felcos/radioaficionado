@@ -3,7 +3,7 @@
 > **Spec viva del PRP `prp-ptt-gpio-cm108`.** Describe el comportamiento ACTUAL del PTT en la app de casa (Servicio y su pantalla de radio). La primera parte recoge la linea base (Fase 0) y esta protegida por pruebas de caracterizacion. Se actualiza al archivar un PRP con delta de PTT.
 
 **Area:** PTT (activar y liberar la transmision de la radio)
-**Ultima actualizacion:** 2026-11-25 (PRP: prp-ptt-gpio-cm108, fases construibles 0 a 6; lo que exige hardware real queda en `PENDIENTES.md`)
+**Ultima actualizacion:** 2026-11-27 (puesta al dia: liberacion pendiente, aviso y concesion explicita del PTT; antes 2026-11-25, PRP: prp-ptt-gpio-cm108)
 
 ---
 
@@ -233,6 +233,35 @@ El sistema DEBE leer los perfiles guardados antes de este PRP sin perdida.
 - **ENTONCES** `MetodoPtt` y `PuertoPtt` se conservan tal cual y los ajustes nuevos toman los valores por defecto (180 s, sin retardo ni cola, polaridad normal, salida 3, deteccion de pegado apagada)
 
 ---
+
+## Requisito: Liberacion pendiente, aviso y concesion explicita
+
+El sistema DEBE conservar al titular hasta confirmar que el radio solto, avisar de una liberacion pendiente y anunciar la concesion del PTT solo cuando se concede de verdad.
+
+### Escenario: La orden de soltar falla
+- **CUANDO** la orden de soltar falla (cancelacion del llamante, error del radio o del puerto)
+- **ENTONCES** el titular no se borra: queda `LiberacionPendiente`, el vigilante reintenta en cada tick (1 s) sin token del llamante y no se concede PTT nuevo hasta confirmar
+- **Test:** tests/RadioAficionado.Servicio.Tests/ControlRig/LiberacionGarantizadaPttTests.cs
+
+### Escenario: Aviso al usuario
+- **CUANDO** el coordinador entra en liberacion pendiente
+- **ENTONCES** emite `TipoAvisoPtt.LiberacionPendiente` una sola vez por transicion, con el texto `Rig_Ptt_Aviso_LiberacionPendiente` (es y en)
+- **Test:** tests/RadioAficionado.Servicio.Tests/ControlRig/RegresionesAuditoriaCodigoPttTests.cs
+
+### Escenario: Cambio de radio y cierre
+- **CUANDO** `Vincular` recibe otro control con titular o liberacion pendiente, o se cierra la conexion del radio
+- **ENTONCES** se suelta el PTT del control anterior (mejor esfuerzo, fuera del candado, 3 intentos al cerrar) y se avisa si no se confirma
+- **Test:** tests/RadioAficionado.Servicio.Tests/ControlRig/RegresionesAuditoriaCodigoPttTests.cs
+
+### Escenario: Concesion
+- **CUANDO** el coordinador concede el PTT (resultado `Hecho`)
+- **ENTONCES** dispara `ICoordinadorPtt.PttConcedido` (`ConcesionPtt`); un rechazo (`OcupadoPorOtro`) no lo dispara, y la implementacion por defecto de la interfaz no hace nada
+- **Test:** tests/RadioAficionado.Servicio.Tests/ControlRig/RegresionesAuditoriaCodigoPttTests.cs
+
+### Escenario: Transmision FT8
+- **CUANDO** termina o se cancela una transmision FT8
+- **ENTONCES** el PTT se suelta siempre en `finally` sin el token del llamante y detener la transmision corta el audio en curso
+- **Test:** tests/RadioAficionado.Servicio.Tests/ControlRig/LiberacionGarantizadaPttTests.cs
 
 ## No construido todavia
 

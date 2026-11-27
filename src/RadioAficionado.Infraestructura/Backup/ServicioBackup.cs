@@ -18,6 +18,7 @@ public sealed partial class ServicioBackup : IServicioBackup, IRestauradorBackup
     private readonly ILogger<ServicioBackup> _logger;
     private readonly IReadOnlyList<IFuenteBackup> _fuentes;
     private readonly IRegistroAuditoriaConfig? _auditoria;
+    private readonly TimeProvider _reloj;
 
     /// <summary>
     /// Crea una nueva instancia del servicio de backup.
@@ -25,8 +26,10 @@ public sealed partial class ServicioBackup : IServicioBackup, IRestauradorBackup
     /// <param name="logger">Logger para registrar operaciones.</param>
     /// <param name="fuentes">Fuentes adicionales opt-in para la copia (por ejemplo el buzon de correo de radio).</param>
     /// <param name="auditoria">Registro de cambios de configuracion (opcional).</param>
-    public ServicioBackup(ILogger<ServicioBackup> logger, IEnumerable<IFuenteBackup>? fuentes = null, IRegistroAuditoriaConfig? auditoria = null)
+    /// <param name="reloj">Reloj inyectable (por defecto el del sistema); permite tests con reloj fijo.</param>
+    public ServicioBackup(ILogger<ServicioBackup> logger, IEnumerable<IFuenteBackup>? fuentes = null, IRegistroAuditoriaConfig? auditoria = null, TimeProvider? reloj = null)
     {
+        _reloj = reloj ?? TimeProvider.System;
         _auditoria = auditoria;
         _fuentes = fuentes?.ToList() ?? [];
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
@@ -46,8 +49,10 @@ public sealed partial class ServicioBackup : IServicioBackup, IRestauradorBackup
     /// <param name="logger">Logger.</param>
     /// <param name="fuentes">Fuentes adicionales opt-in para la copia.</param>
     /// <param name="auditoria">Registro de cambios de configuracion (opcional).</param>
-    public ServicioBackup(string carpetaDatos, string carpetaBackups, ILogger<ServicioBackup> logger, IEnumerable<IFuenteBackup>? fuentes = null, IRegistroAuditoriaConfig? auditoria = null)
+    /// <param name="reloj">Reloj inyectable (por defecto el del sistema); permite tests con reloj fijo.</param>
+    public ServicioBackup(string carpetaDatos, string carpetaBackups, ILogger<ServicioBackup> logger, IEnumerable<IFuenteBackup>? fuentes = null, IRegistroAuditoriaConfig? auditoria = null, TimeProvider? reloj = null)
     {
+        _reloj = reloj ?? TimeProvider.System;
         _auditoria = auditoria;
         _fuentes = fuentes?.ToList() ?? [];
         if (string.IsNullOrWhiteSpace(carpetaDatos))
@@ -76,7 +81,7 @@ public sealed partial class ServicioBackup : IServicioBackup, IRestauradorBackup
                 _logger.LogInformation("Carpeta de backups creada: {Carpeta}.", _carpetaBackups);
             }
 
-            string marcaTiempo = DateTime.UtcNow.ToString("yyyyMMdd_HHmmss");
+            string marcaTiempo = _reloj.GetUtcNow().UtcDateTime.ToString("yyyyMMdd_HHmmss");
             string carpetaDestino = Path.Combine(_carpetaBackups, $"backup_{marcaTiempo}");
             Directory.CreateDirectory(carpetaDestino);
 

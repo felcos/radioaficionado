@@ -113,7 +113,22 @@ Las capas **Dominio** y **Aplicacion** son compartidas entre escritorio, mobile 
 
 ## Estado actual
 
-**Fases 0-18 completadas. Desplegado en produccion ham.felcos.es 2026-05-17. Merge a main 2026-05-26.**
+**Estado a 2026-11-27:** la rama `feature/plataforma-completa` (sin merge a `main`, sin commits nuevos tras `9b0dc26` salvo la documentacion) contiene la plataforma completa de los 20 PRP del ROADMAP. **Produccion: https://ham.felcos.es** (Ubuntu ARM64, `rivendel`, systemd `radioaficionado.service`, puerto 5700). Postgres de produccion con las migraciones aplicadas el 2026-11-26 (dispositivos moviles, estacion compartida, linea base EF, fechas a `timestamptz`, `usuarios.preferencias_ui`; ver `SCHEMA.md`) y despliegue de la Web del 2026-11-27 con la marca ETER, la demostracion para anonimos, la cuenta, la API movil y las cabeceras de seguridad (lo que falta comprobar tras desplegar esta en `PENDIENTES.md`). Fases 0-18 completadas antes (primer despliegue 2026-05-17, merge a main 2026-05-26).
+
+### Ultima ejecucion completa de tests (2026-11-27)
+Dominio 967, Compartido 620, Cli 42, IA 188, Aplicacion 1135, Mobile 426, Escritorio 404, Web 865, Servicio 2005, Hardware 257 (7 omitidos sin dispositivo), Infraestructura 2773 (4 omitidos): unos 9 680 pasan, 0 fallos propios. Test intermitente conocido, no es regresion: `IA.Tests.AnalizadorPropagacionMlNetTests.SfiAlto_BandaAlta_ProbabilidadAlta`.
+
+### Decisiones recientes (2026-11-26 y 2026-11-27)
+| Fecha | Decision | ADR |
+|---|---|---|
+| 2026-11-26 | Rediseno de marca ETER (Web y Servicio) con tokens de marca por tema, fuentes OFL locales y escalas de Primer | ADR-036 |
+| 2026-11-26 | Web: anonimo ve demostracion, con sesion ve sus datos propios, nunca se mezclan | ADR-039 |
+| 2026-11-26 | Migraciones Postgres aplicadas a mano tras `pg_dump`, historial propio `__ef_historial_radioaficionado` | ADR-012 |
+| 2026-11-27 | CSP con nonce y cabeceras de seguridad en Servicio y Web | ADR-037 |
+| 2026-11-27 | PTT: el titular no se borra hasta confirmar la liberacion; evento `PttConcedido` | ADR-038 |
+| 2026-11-27 | Catalogo DXCC renumerado con ADIF 3.1.4 | ADR-040 |
+| 2026-11-27 | La API de QSO solo la escribe un propietario del sitio (`Sitio:Propietarios`) | ADR-041 |
+| 2026-11-27 | Secretos en ficheros con permisos desde el primer byte (`ArchivoSecreto`) | ADR-042 |
 
 - **Fase 0** — Cimientos: estructura, dominio, EF Core, MediatR
 - **Fase 1** — Capa nativa: rig, audio, DSP, rotador, UI MVVM
@@ -136,8 +151,8 @@ Las capas **Dominio** y **Aplicacion** son compartidas entre escritorio, mobile 
 - **Fase 18** — Modos digitales adicionales: PSK250, MFSK128, THOR, DominoEX, FSQ
 
 ### Que funciona
-- Solucion completa: 19 proyectos fuente + 7 proyectos de test
-- **~1489 tests**, **todos pasando, 0 fallos propios**
+- Solucion completa: 24 proyectos en `src/`, 1 herramienta (`ra-pruebas`) y 11 proyectos de test (ver `ESTRUCTURA.md`)
+- **~9 680 tests pasan** (ultima ejecucion 2026-11-27, cifras por proyecto arriba), 0 fallos propios
 - Build limpio: 0 errores, 0 warnings propios
 - Modelo de dominio completo: objetos de valor, 5 entidades, compliance, contests, activaciones, DXCC, propagacion, foro, APRS, satelites, QSL, IA
 - 30 interfaces de dominio definidas, implementadas, registradas en DI y documentadas con XML completo
@@ -187,11 +202,13 @@ Las capas **Dominio** y **Aplicacion** son compartidas entre escritorio, mobile 
 - Warning NU1903: paquete transitivo Tmds.DBus.Protocol 0.20.0 tiene vulnerabilidad conocida (dependencia de Avalonia, no afecta funcionalidad)
 
 ### Que viene despues
-- **i18n**: internacionalizacion de RadioAficionado.Web
+- **Revision humana**: `PENDIENTES-RESUMEN.md` (revision visual de todas las pantallas, SMTP real, clave publica del actualizador, `Sitio:Propietarios`, textos legales)
+- **Commit, push y PR** de la rama `feature/plataforma-completa` (por orden del usuario, tras revisar `PENDIENTES.md`)
+- ~~i18n de RadioAficionado.Web~~ (hecho: es y en)
 - **Test end-to-end**: radio real conectada via rigctld + control remoto web
 - **SDR hardware testing**: probar con dispositivos RTL-SDR reales
 - **Mobile testing**: probar en emuladores Android/iOS
-- **Fix test IA**: ajustar umbral en SfiAlto_BandaAlta_ProbabilidadAlta
+- **Test IA intermitente**: `SfiAlto_BandaAlta_ProbabilidadAlta` sigue siendo no determinista (ver `ERRORES.md`)
 
 ## Calidad de decodificadores (2026-11-25, PRP `prp-calidad-decodificadores`)
 - `RadioAficionado.Benchmark` (consola) y la pantalla "Calidad" del Servicio miden los decodificadores contra el historial real de WSJT-X, `jt9` reejecutado y material sintetico con verdad conocida. Estado real: los decodificadores propios de FT8 y FT4 no decodifican sin `ft8_lib` y los de JT65, JT9, Q65, WSPR y FT2 solo detectan simbolos; el motor externo de WSJT-X (proceso aparte, GPL-3.0, opcional) es hoy la unica via de decodificar FT8 con texto. Ver ADR-017, `docs/specs/decodificadores.md` y `DEUDA.md`.

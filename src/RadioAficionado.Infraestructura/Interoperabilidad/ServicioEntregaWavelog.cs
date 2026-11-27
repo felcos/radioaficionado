@@ -304,7 +304,7 @@ public sealed class ServicioEntregaWavelog : IServicioEntregaWavelog
                 posicion += lote.Count;
             }
 
-            return Cerrar(enviados, duplicados, rechazados, 0, string.IsNullOrEmpty(mensaje) ? "Subida completada." : mensaje, detenido);
+            return Cerrar(enviados, duplicados, rechazados, 0, string.IsNullOrWhiteSpace(mensaje) ? "Subida completada." : mensaje, detenido);
         }
         finally
         {

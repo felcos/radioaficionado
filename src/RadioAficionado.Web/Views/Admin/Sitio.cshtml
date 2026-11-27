@@ -1,0 +1,120 @@
+@model SitioAdminViewModel
+@{
+    ViewData["Title"] = LA["Admin_Sitio_Titulo"].Value;
+}
+<div class="ra-pagina-contenido">
+    <header class="ra-pagina-cabecera">
+        <div class="ra-pagina-cabecera__texto">
+            <p class="ra-pagina-sobretitulo">@LA["Admin_Sobretitulo"]</p>
+            <h1 class="ra-pagina-titulo">@LA["Admin_Sitio_Titulo"]</h1>
+            <p class="ra-pagina-subtitulo">@LA["Admin_Sitio_Subtitulo"]</p>
+        </div>
+    </header>
+    <partial name="_AdminNav" />
+    <partial name="_Avisos" />
+
+    @if (Model.Propietarios.Count == 0)
+    {
+        <div class="alert alert-warning" role="alert">@LA["Admin_Sitio_SinPropietarios"]</div>
+    }
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6 col-lg-4">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body">
+                <h2 class="h6 text-ra-suave">@LA["Admin_Sitio_Version"]</h2>
+                <p class="mb-0 fs-5">@Model.Version</p>
+            </div></div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body">
+                <h2 class="h6 text-ra-suave">@LA["Admin_Sitio_Entorno"]</h2>
+                <p class="mb-0 fs-5">@Model.Entorno</p>
+            </div></div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body">
+                <h2 class="h6 text-ra-suave">@LA["Admin_Sitio_Hora"]</h2>
+                <p class="mb-0 fs-5"><time datetime="@Model.HoraUtc.ToString("O")">@Model.HoraUtc.ToString("yyyy-MM-dd HH:mm:ss") UTC</time></p>
+            </div></div>
+        </div>
+        <div class="col-md-6">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body">
+                <h2 class="h6 text-ra-suave">@LA["Admin_Sitio_Anillo"]</h2>
+                @if (Model.AnilloPersistente)
+                {
+                    <span class="ra-insignia ra-insignia--correcto">@LA["Admin_Si"]</span>
+                    <span class="ms-2 small text-ra-suave">@LA["Admin_Sitio_ClavesActivas", Model.ClavesActivas]</span>
+                }
+                else
+                {
+                    <span class="ra-insignia ra-insignia--aviso">@LA["Admin_No"]</span>
+                    <p class="small mt-2 mb-0">@LA["Admin_Sitio_AnilloAviso"]</p>
+                }
+            </div></div>
+        </div>
+        <div class="col-md-6">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body">
+                <h2 class="h6 text-ra-suave">@LA["Admin_Sitio_Smtp"]</h2>
+                @if (Model.SmtpConfigurado)
+                {
+                    <span class="ra-insignia ra-insignia--correcto">@LA["Admin_Si"]</span>
+                    <span class="ms-2 small text-ra-suave">@(Model.SmtpDelPanel ? LA["Admin_Sitio_SmtpPanel"] : LA["Admin_Sitio_SmtpConfig"])</span>
+                }
+                else
+                {
+                    <span class="ra-insignia ra-insignia--aviso">@LA["Admin_No"]</span>
+                    <p class="small mt-2 mb-0">@LA["Admin_Sitio_SmtpAviso"] <a asp-action="Correo">@LA["Admin_Nav_Correo"]</a></p>
+                }
+            </div></div>
+        </div>
+    </div>
+
+    <section class="mb-4" aria-labelledby="titulo-propietarios">
+        <h2 class="h5" id="titulo-propietarios">@LA["Admin_Sitio_Propietarios"]</h2>
+        <p class="small text-ra-suave">@LA["Admin_Sitio_PropietariosAyuda"]</p>
+        @if (Model.Propietarios.Count == 0)
+        {
+            <div class="ra-vacio"><p class="ra-vacio__titulo">@LA["Admin_Sitio_PropietariosVacio"]</p></div>
+        }
+        else
+        {
+            <ul class="list-group">
+                @foreach (string propietario in Model.Propietarios)
+                {
+                    <li class="list-group-item bg-ra-tarjeta">@propietario</li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section class="mb-4" aria-labelledby="titulo-envios">
+        <h2 class="h5" id="titulo-envios">@LA["Admin_Sitio_Envios"]</h2>
+        <p class="small text-ra-suave">@LA["Admin_Sitio_EnviosAyuda"]</p>
+        @if (Model.Envios.Count == 0)
+        {
+            <div class="ra-vacio"><p class="ra-vacio__titulo">@LA["Admin_Sitio_EnviosVacio"]</p></div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-sm align-middle">
+                    <caption class="visually-hidden">@LA["Admin_Sitio_Envios"]</caption>
+                    <thead><tr><th scope="col">@LA["Admin_Col_Fecha"]</th><th scope="col">@LA["Admin_Col_Destinatario"]</th><th scope="col">@LA["Admin_Col_Detalle"]</th><th scope="col">@LA["Admin_Col_Estado"]</th></tr></thead>
+                    <tbody>
+                        @foreach (EventoPanelAdmin envio in Model.Envios)
+                        {
+                            <tr>
+                                <td>@envio.Momento.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                                <td>@envio.Actor</td>
+                                <td>@envio.Detalle</td>
+                                <td><span class="ra-insignia @(envio.Correcto ? "ra-insignia--correcto" : "ra-insignia--error")">@(envio.Correcto ? LA["Admin_Estado_Ok"] : LA["Admin_Estado_Error"])</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+
+    <p class="small text-ra-suave">@LA["Admin_Sitio_RutaAjustes"]: <code>@Model.RutaAjustes</code></p>
+</div>

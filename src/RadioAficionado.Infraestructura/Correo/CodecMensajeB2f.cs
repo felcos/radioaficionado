@@ -27,7 +27,7 @@ public sealed class CodecMensajeB2f : ICodecMensajeB2f
     /// <summary>Indica si un identificador de mensaje es seguro: solo letras, digitos, guion y guion bajo, de 1 a 12 caracteres (M1: se usa como nombre de fichero).</summary>
     /// <param name="mid">Identificador.</param>
     /// <returns>Verdadero si es valido.</returns>
-    public static bool EsMidValido(string? mid) => !string.IsNullOrEmpty(mid) && _midValido.IsMatch(mid);
+    public static bool EsMidValido(string? mid) => !string.IsNullOrWhiteSpace(mid) && _midValido.IsMatch(mid);
 
     private static readonly Encoding _latin1 = Encoding.Latin1;
 

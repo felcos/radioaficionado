@@ -302,6 +302,7 @@ public static class CargadorDefinicionesPremio
 
     private sealed class Documento
     {
+        /// <summary>Premios definidos.</summary>
         public List<DefinicionPremio> Premios { get; set; } = [];
     }
 

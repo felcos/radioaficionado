@@ -1,6 +1,15 @@
 # Estructura — RadioAficionado
 
-## Solucion: 21 proyectos fuente + 9 proyectos de test
+> **Estado real a 2026-11-27:** 24 proyectos en `src/` (ver lista abajo), 1 herramienta en `tools/` (`RadioAficionado.PruebasHardware`) y 11 proyectos de test en `tests/`. Tests de la ultima ejecucion completa: Dominio 967, Compartido 620, Cli 42, IA 188, Aplicacion 1135, Mobile 426, Escritorio 404, Web 865, Servicio 2005, Hardware 257 (7 omitidos sin dispositivo), Infraestructura 2773 (4 omitidos): unos 9 680 pasan, 11 omitidos, 0 fallos propios (el test intermitente conocido de `IA.Tests` no cuenta como regresion). Las cifras por proyecto de la seccion "Tests" mas abajo son historicas.
+> **Produccion:** Web en https://ham.felcos.es (servidor `rivendel`, Ubuntu ARM64, systemd `radioaficionado.service`, puerto 5700). Postgres con las migraciones aplicadas el 2026-11-26 (`SCHEMA.md`); despliegue de la Web del 2026-11-27 (ver `PENDIENTES.md` para lo que falta comprobar tras desplegar).
+
+### Proyectos de `src/` (24)
+`Compartido`, `Dominio`, `Aplicacion`, `Infraestructura`, `Infraestructura.Sqlite`, `Infraestructura.Postgres`, `IA`, `Nativo.Audio`, `Nativo.Dsp`, `Nativo.ModosDigitales`, `Nativo.Packet`, `Nativo.Rig`, `Nativo.Rotador`, `Nativo.Sdr`, `Servicio`, `Web`, `Escritorio`, `Lanzador`, `Mobile`, `Mobile.Android`, `Mobile.iOS`, `Herramientas.Hamlib`, `Benchmark`, `Cli` (todos con el prefijo `RadioAficionado.`).
+
+### Tests (`tests/`, 11) y herramientas (`tools/`)
+`Dominio.Tests`, `Compartido.Tests`, `Cli.Tests`, `IA.Tests`, `Aplicacion.Tests`, `Mobile.Tests`, `Escritorio.Tests`, `Web.Tests`, `Servicio.Tests`, `Hardware.Tests`, `Infraestructura.Tests`; `tools/RadioAficionado.PruebasHardware` (`ra-pruebas`).
+
+## Solucion: 21 proyectos fuente + 9 proyectos de test (cifra historica, vease el estado real arriba)
 
 ### Capas de la arquitectura
 
@@ -272,6 +281,7 @@
   - Protocolo: EscritorMensajeWsjtxTests, LectorMensajeWsjtxTests
   - Dtos: LineaEspectroDtoTests
   - Integracion: OperacionIntegracionTests (WebApplicationFactory + InMemory DB, 25 tests)
+- Web panel de administracion (2026-11-27): `Web/Controllers/AdminController.cs`, `Web/Servicios/Admin/` (almacen cifrado de ajustes de correo, proveedor de opciones en caliente, validador, registro en memoria, filtro de acceso, decorador del enviador), `Web/ViewModels/Admin/AdminViewModels.cs`, `Web/Views/Admin/*`, `Web/Resources/RecursoAdminWeb.*`, `Web/wwwroot/js/admin.js`; tests en `Web.Tests/Admin/`
 - Web paridad con la app (2026-11-26): `Web/Controllers/{Dxcc,Satelites,Contest,Activaciones,Roster}Controller.cs` (base `ControladorParidadBase`), `Web/Servicios/Paridad/` (calculos de DXCC, ritmo y calendario de contest; servicios de activaciones, satelites y roster), `Web/ViewModels/ParidadViewModels.cs`, `Web/Views/{Dxcc,Satelites,Contest,Activaciones,Roster}/Index.cshtml` + `Shared/_AvisosParidad.cshtml`, `Web/wwwroot/js/paridadGraficos.js`, `Web/wwwroot/css/paridad.css`, `Web/Resources/RecursoParidadWeb.*`; tests en `Web.Tests/Paridad/`
 - Web.Tests (67):
   - Api: QsoApiControllerTests
@@ -674,8 +684,21 @@
 - Paneles ampliados (2026-11-26): `Escritorio/ServicioLocal/AccesoFicheros.cs` (`IAccesoFicheros`); `ViewModels/{AyudasPanelesServicio,PanelSdrServicioViewModel,PanelEmergenciasFormulariosViewModel,PanelEmergenciasRedViewModel,PanelCorreoRedactarViewModel,PanelMemoriasViewModel}.cs`; `Vistas/Panel{SdrServicio,EmergenciasFormularios,EmergenciasRed,CorreoRedactar,Memorias}.axaml(.cs)`; cinco pestanas mas en `VentanaPrincipal.axaml`. Tests: `Escritorio.Tests/ViewModels/PanelesServicioAmpliadosTests.cs`.
 
 ### Movil: pestana "Mas" (2026-11-26)
-- `Mobile/Remoto/{ApiMovil,EstacionMovil,EmergenciasMovil,ServiciosLineaMovil,TextosMasMovil}.cs` (cliente de la API movil, invitaciones, formularios y cola de emergencias, spots y calendario, textos nuevos); `Mobile/ViewModels/{MasMobile,PanelEstacionMobile,PanelEmergenciasMobile,PanelServiciosLineaMobile,ConsultaRapidaMobile}ViewModel.cs`; `Mobile/Vistas/{MasMobile,PanelEstacionMobile,PanelEmergenciasMobile,PanelServiciosLineaMobile,ConsultaRapidaMobile}.axaml(.cs)`; octava pestana en `VentanaPrincipalMobile.axaml`.
+- `Mobile/Remoto/{ApiMovil,EstacionMovil,EmergenciasMovil,ProtectorDatosMovil,ServiciosLineaMovil,TextosMasMovil}.cs` (cliente de la API movil, invitaciones, formularios y cola de emergencias, spots y calendario, textos nuevos); `Mobile/ViewModels/{MasMobile,PanelEstacionMobile,PanelEmergenciasMobile,PanelServiciosLineaMobile,ConsultaRapidaMobile}ViewModel.cs`; `Mobile/Vistas/{MasMobile,PanelEstacionMobile,PanelEmergenciasMobile,PanelServiciosLineaMobile,ConsultaRapidaMobile}.axaml(.cs)`; octava pestana en `VentanaPrincipalMobile.axaml`.
 - Tests: `Mobile.Tests/Remoto/MasMovilRemotoTests.cs`, `ViewModels/{MasViewModelsTests,VistasMasTests}.cs`.
 
 - **Rediseno de marca ETER del Servicio (2026-11-26):** `Servicio/wwwroot/css/marca.css` y `diseno.css` (se cargan con `Views/Shared/_LayoutApp.cshtml`; diseno.css la ultima), `Views/Shared/_Isotipo.cshtml`, `wwwroot/img/` (logo, insignia, isotipo, iconos), `wwwroot/lib/fonts/` (Oswald e Inter OFL), `wwwroot/favicon.svg|ico`; claves `Marca_*` en `RecursoCompartido.es|en.resx`; tests `Servicio.Tests/Apariencia/DisenoMarcaServicioTests.cs` y `MigracionPaginasServicioTests.cs` (migracion pagina a pagina: utilidades `ra-*` en diseno.css, radios por token, vistas sin estilos en linea con color ni `on*=`).
 - **Pulido de paginas de la Web (2026-11-27):** `Web/wwwroot/css/paginas.css` (componentes por pagina, tras `diseno.css`), `Web/Views/Shared/_MarcaAuth.cshtml`, `Shared/NoEncontrado.cshtml`, portada ampliada en `Views/Inicio/Index.cshtml` (incluye Acerca de y novedades), claves `Pul_*`/`Acerca_*` en `RecursoWeb.es|en.resx`; tests `Web.Tests/Diseno/PulidoPaginasTests.cs`.
+- **Pulido fase 2 de la Web (2026-11-27):** `Web/Views/Inicio/Acerca.cshtml` (+ accion `InicioController.Acerca`, ruta `/Inicio/Acerca`), clases de Control remoto, mapas, foro, perfil y estados en `paginas.css`, claves `Aca2_*` y `Pul_Disp_*`/`Pul_Est_*`/`Pul_Privacidad_*` en `RecursoWeb.es|en.resx`; tests `Web.Tests/Diseno/PulidoPaginasFase2Tests.cs`.
+
+## Web publica: seguridad HTTP, cuenta, API movil y paridad (2026-11-26 y 2026-11-27)
+
+- **Seguridad HTTP:** `Compartido/Seguridad/PoliticaCabecerasSeguridad.cs` y `ArchivoSecreto.cs`; `Web/Middleware/{CabecerasSeguridadMiddleware,ProxiesReenviados,RateLimitingMiddleware}.cs`; `Servicio/Seguridad/CabecerasSeguridadMiddleware.cs`; `Web/Hubs/ComprobadorOrigenHub.cs`; `Web/Autenticacion/PoliticaPropietarioDelSitio.cs` (politica `PropietarioDelSitio`). ADR-037, ADR-041, ADR-042. Tests: `Servicio.Tests/Seguridad/CabecerasSeguridadMiddlewareTests.cs`, `Compartido.Tests/Seguridad/ArchivoSecretoTests.cs`, `Web.Tests/Api/QsoApiAutorizacionTests.cs`, `Web.Tests/Cuenta/SeguridadMediumAuditoriaTests.cs`.
+- **Cuenta:** `Web/Controllers/CuentaController.cs` (cambiar contrasena, verificar correo, restablecer), `Web/Servicios/Mensajeria/` (`IEnviadorCorreo`, `EnviadorCorreoSmtp`, `EnviadorCorreoRegistro`, `SelectorEnviadorCorreo`, `LimitadorEnviosCorreo`, `EjecutorSegundoPlano`, `ServicioCorreosCuenta`, `OpcionesCorreo`); tests `Web.Tests/Cuenta/`.
+- **Datos con demostracion (ADR-039):** `Web/Servicios/Demo/` (`ProveedorDatosDemoWeb`, `ServicioDatosWeb`, `ConsultaQsosEnMemoria`), `Web/Servicios/Paridad/` (`ConstructorResumenDxccWeb`, `AnalizadorRitmoContestWeb`, `CalendarioConcursosWeb`, `ServicioActivacionesWeb`, `ServicioSatelitesWeb`, `ServicioRosterWeb`, `AgregarParidadWeb`), controladores `Operacion`, `Dxcc`, `Satelites`, `Contest`, `Activaciones`, `Roster` (base `ControladorParidadBase`); tests `Web.Tests/Demo/`, `Web.Tests/Paridad/`.
+- **API movil de la Web:** `Web/Controllers/{MovilAutenticacionController,DispositivosMovilController,EstacionMovilController,EmergenciasMovilController,ServiciosMovilController}.cs`, `Web/Servicios/Movil/` (`CacheEstadoEstacion`, `EmisorOrdenesEstacionMovil`, `ServicioDispositivosMovil`, `ConfiguracionDataProtectionWeb`); tests `Web.Tests/Movil/`.
+- **SDR de invitado:** `Web/Controllers/SdrController.cs`, `Views/Sdr/Invitado.cshtml`, `wwwroot/js/{sdrInvitado,sdrPanadapter}.js`, `wwwroot/css/{sdrInvitado,sdrPanadapter}.css`, `wwwroot/lib/signalr/`; `Servicio/wwwroot/js/sdrPanadapter.js` (copia identica); tests `Web.Tests/Sdr/SdrInvitadoPaginaTests.cs`, `Servicio.Tests/Sdr/SdrPanadapterTests.cs`.
+- **PTT:** `Dominio` (`ICoordinadorPtt.PttConcedido`, `ConcesionPtt`), `Servicio/ControlRig/CoordinadorPtt.cs` (liberacion pendiente), `Servicio/EstacionCompartida/GuardiaTerceros.cs`; ADR-038; tests `Servicio.Tests/ControlRig/{LiberacionGarantizadaPttTests,RegresionesAuditoriaCodigoPttTests}.cs`.
+- **DXCC:** `Dominio/Dxcc/CatalogoDxcc.cs` renumerado con ADIF 3.1.4 (ADR-040).
+- **Migraciones Postgres aplicadas el 2026-11-26:** `Infraestructura.Postgres/Migraciones/` (`20261124195536_LineaBaseContextoRadioAficionado`, `20261124195815_FechasATimestamptz`), `Web/Migrations/` (`20261125112548_AgregarDispositivosMovil`, `20261126002958_AgregarEstacionCompartida`), scripts en `docs/migraciones/`. Ver `SCHEMA.md`.
+- **Auditorias:** `docs/auditoria/seguridad-2026-11-26.md` y `docs/auditoria/codigo-2026-11-26.md`; analisis de paridad en `docs/analisis/paridad-web-app.md`.

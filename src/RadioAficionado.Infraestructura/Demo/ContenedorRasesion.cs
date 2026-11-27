@@ -80,6 +80,7 @@ public sealed class ContenidoZipSesion : IContenidoSesion, IDisposable
         _zip = ZipFile.OpenRead(ruta);
         foreach (ZipArchiveEntry entrada in _zip.Entries)
         {
+            // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
             if (string.IsNullOrEmpty(entrada.Name))
             {
                 continue; // Entrada de directorio.

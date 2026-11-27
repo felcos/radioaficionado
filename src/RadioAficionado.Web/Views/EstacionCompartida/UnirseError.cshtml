@@ -9,7 +9,10 @@
         <h1 class="ra-pagina-titulo">@L["Est_Unirse_Titulo"]</h1>
     </div>
 </header>
-    <div class="alert alert-danger" role="alert">@(error ?? L["Est_Unirse_NoValida"].Value)</div>
-    <p class="text-ra-suave">@L["Est_Unirse_PideOtra"]</p>
-    <a class="btn btn-outline-secondary" asp-action="Mis">@L["Est_Mis_Titulo"]</a>
+    <div class="ra-error" role="alert">
+        <span class="ra-error__icono" aria-hidden="true"></span>
+        <p class="ra-error__titulo">@(error ?? L["Est_Unirse_NoValida"].Value)</p>
+        <p class="ra-error__texto">@L["Est_Unirse_PideOtra"]</p>
+        <a class="btn btn-ra-secundario" asp-action="Mis">@L["Est_Mis_Titulo"]</a>
+    </div>
 </div>

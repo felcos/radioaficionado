@@ -23,10 +23,10 @@
                           AutomationProperties.Name="{Binding Textos[decod.filtro.cq]}" />
             <Button Content="{Binding Textos[decod.exportar]}" Command="{Binding ExportarCommand}" MinHeight="48" HorizontalAlignment="Stretch"
                     AutomationProperties.Name="{Binding Textos[decod.exportar]}" />
-            <TextBlock IsVisible="{Binding Mensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding Mensaje}"
+            <TextBlock IsVisible="{Binding Mensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding Mensaje, StringFormat='&#x2714; {0}'}"
                        Foreground="{DynamicResource TemaInfoTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
-            <TextBlock IsVisible="{Binding Vacio}" Text="{Binding Textos[decod.vacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
-            <TextBlock IsVisible="{Binding VacioPorFiltro}" Text="{Binding Textos[decod.vacioFiltro]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+            <TextBlock IsVisible="{Binding Vacio}" Text="{Binding Textos[decod.vacio], StringFormat='&#x2139; {0}'}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+            <TextBlock IsVisible="{Binding VacioPorFiltro}" Text="{Binding Textos[decod.vacioFiltro], StringFormat='&#x2139; {0}'}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
         </StackPanel>
 
         <ListBox Grid.Row="1" ItemsSource="{Binding Visibles}" Background="Transparent">

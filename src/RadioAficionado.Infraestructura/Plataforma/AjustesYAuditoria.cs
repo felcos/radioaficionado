@@ -32,7 +32,7 @@ internal static class FicheroJson
     internal static void Escribir<T>(string ruta, T valor)
     {
         string? carpeta = Path.GetDirectoryName(ruta);
-        if (!string.IsNullOrEmpty(carpeta))
+        if (!string.IsNullOrWhiteSpace(carpeta))
         {
             Directory.CreateDirectory(carpeta);
         }
@@ -195,7 +195,7 @@ public sealed class RegistroAuditoriaConfig : IRegistroAuditoriaConfig
         try
         {
             string? carpeta = Path.GetDirectoryName(_ruta);
-            if (!string.IsNullOrEmpty(carpeta))
+            if (!string.IsNullOrWhiteSpace(carpeta))
             {
                 Directory.CreateDirectory(carpeta);
             }

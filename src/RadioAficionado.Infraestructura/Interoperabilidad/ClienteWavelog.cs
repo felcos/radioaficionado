@@ -37,6 +37,7 @@ public sealed class ClienteWavelog : IClienteWavelog
             return null;
         }
 
+        // IsNullOrEmpty intencionado: UserInfo vacio es el unico caso valido; un valor con espacios debe rechazarse.
         if ((uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp) || !string.IsNullOrEmpty(uri.UserInfo) || !string.IsNullOrEmpty(uri.Query) || !string.IsNullOrEmpty(uri.Fragment))
         {
             return null;

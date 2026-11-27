@@ -322,18 +322,25 @@ public static class SobreIntercambioEmergencias
 
     private sealed class SobreDatos
     {
+        /// <summary>Version del formato del paquete.</summary>
         public int V { get; set; }
 
+        /// <summary>Identificador del mensaje.</summary>
         public string? Id { get; set; }
 
+        /// <summary>Identificador del incidente.</summary>
         public string? Incidente { get; set; }
 
+        /// <summary>Numero de mensaje.</summary>
         public string? Numero { get; set; }
 
+        /// <summary>Identificador del formulario usado.</summary>
         public string? Formulario { get; set; }
 
+        /// <summary>Indica si el mensaje es de ejercicio y no una emergencia real.</summary>
         public bool Ejercicio { get; set; }
 
+        /// <summary>Valores de los campos del formulario por identificador.</summary>
         public Dictionary<string, string>? Campos { get; set; }
     }
 }

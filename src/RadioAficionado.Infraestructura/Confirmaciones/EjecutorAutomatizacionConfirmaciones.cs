@@ -440,7 +440,7 @@ public sealed class BucleAutomatizacionConfirmaciones
         try
         {
             string? carpeta = Path.GetDirectoryName(_rutaBloqueo);
-            if (!string.IsNullOrEmpty(carpeta))
+            if (!string.IsNullOrWhiteSpace(carpeta))
             {
                 Directory.CreateDirectory(carpeta);
             }

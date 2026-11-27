@@ -67,6 +67,7 @@ public sealed class NotificadorWebhook : INotificador
     /// <returns>Uri o nulo.</returns>
     public static Uri? Validar(string? url)
     {
+        // IsNullOrEmpty intencionado: UserInfo vacio es el unico caso valido; un valor con espacios debe rechazarse.
         return Uri.TryCreate(url?.Trim(), UriKind.Absolute, out Uri? u) && (u.Scheme == Uri.UriSchemeHttps || u.Scheme == Uri.UriSchemeHttp) && string.IsNullOrEmpty(u.UserInfo) && string.IsNullOrEmpty(u.Fragment) ? u : null;
     }
 

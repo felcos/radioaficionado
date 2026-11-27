@@ -79,6 +79,7 @@ public sealed class PasarelaPat : IPasarelaCorreo
     private readonly VerificadorEjecutable _verificador;
     private readonly ILogger<PasarelaPat>? _logger;
     private readonly Func<string?> _huellaConfirmada;
+    private readonly TimeProvider _reloj;
 
     /// <summary>Crea la pasarela.</summary>
     /// <param name="rutaPasarela">Proveedor de la ruta del ejecutable (se lee en cada sesion).</param>
@@ -89,6 +90,7 @@ public sealed class PasarelaPat : IPasarelaCorreo
     /// <param name="logger">Registro (opcional).</param>
     /// <param name="huellaConfirmada">Proveedor de la huella SHA-256 que el usuario confirmo (nulo: ninguna confirmada, no se ejecuta nada).</param>
     /// <param name="carpetaCuarentena">Carpeta privada donde se guardan los mensajes recibidos que no se pueden leer (nulo: hermana <c>ilegibles</c> de la carpeta de sesiones; nunca dentro de ella, porque se limpia al arrancar).</param>
+    /// <param name="reloj">Reloj inyectable (por defecto el del sistema); permite tests con reloj fijo.</param>
     public PasarelaPat(
         Func<string> rutaPasarela,
         IEjecutorProceso ejecutor,
@@ -97,8 +99,10 @@ public sealed class PasarelaPat : IPasarelaCorreo
         VerificadorEjecutable verificador,
         ILogger<PasarelaPat>? logger = null,
         string? carpetaCuarentena = null,
-        Func<string?>? huellaConfirmada = null)
+        Func<string?>? huellaConfirmada = null,
+        TimeProvider? reloj = null)
     {
+        _reloj = reloj ?? TimeProvider.System;
         _huellaConfirmada = huellaConfirmada ?? (() => null);
         _rutaPasarela = rutaPasarela ?? throw new ArgumentNullException(nameof(rutaPasarela));
         _ejecutor = ejecutor ?? throw new ArgumentNullException(nameof(ejecutor));
@@ -385,7 +389,7 @@ public sealed class PasarelaPat : IPasarelaCorreo
             CarpetaPrivada.Crear(_carpetaCuarentena);
             string destino = Path.Combine(
                 _carpetaCuarentena,
-                DateTime.UtcNow.ToString("yyyyMMddHHmmss", CultureInfo.InvariantCulture) + "-" + Guid.NewGuid().ToString("N")[..8] + "-" + Path.GetFileName(fichero));
+                _reloj.GetUtcNow().UtcDateTime.ToString("yyyyMMddHHmmss", CultureInfo.InvariantCulture) + "-" + Guid.NewGuid().ToString("N")[..8] + "-" + Path.GetFileName(fichero));
             File.Copy(fichero, destino, overwrite: false);
             _logger?.LogWarning("Un mensaje recibido no se pudo leer y se guardo en la carpeta de cuarentena del buzon.");
             return true;
@@ -437,12 +441,14 @@ public sealed class PasarelaPat : IPasarelaCorreo
     /// <returns>Linea sin credenciales.</returns>
     public static string Limpiar(string linea, string contrasena)
     {
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (string.IsNullOrEmpty(linea))
         {
             return string.Empty;
         }
 
         string resultado = linea;
+        // IsNullOrEmpty intencionado: una contrasena o secreto puede ser legitimamente solo espacios; se rechaza solo la cadena vacia.
         if (!string.IsNullOrEmpty(contrasena))
         {
             resultado = resultado.Replace(contrasena, "***", StringComparison.Ordinal);

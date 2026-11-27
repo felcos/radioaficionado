@@ -80,6 +80,7 @@ public sealed class AlmacenCredencialesProtegido : IAlmacenCredenciales, IDispos
     public async Task GuardarAsync(ServicioExterno servicio, string cuenta, string nombreSecreto, string secreto, CancellationToken ct = default)
     {
         ValidarClave(cuenta, nombreSecreto);
+        // IsNullOrEmpty intencionado: una contrasena o secreto puede ser legitimamente solo espacios; se rechaza solo la cadena vacia.
         if (string.IsNullOrEmpty(secreto))
         {
             throw new ArgumentException("El secreto no puede estar vacío.", nameof(secreto));

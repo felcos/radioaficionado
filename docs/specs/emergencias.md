@@ -3,7 +3,7 @@
 > **Spec viva del PRP `prp-emergencias`.** Describe el comportamiento ACTUAL del modulo de emergencias: formularios definidos por datos, mensajes con cola y reenvio, canales de salida, registro de red, modo emergencia y ejercicio, acceso desde la red local con PIN, exportacion e importacion, proteccion y retencion de datos, y copia de seguridad. Se actualiza al archivar un PRP con delta de emergencias. La herramienta NO sustituye a los procedimientos oficiales ni a los avisos de proteccion civil.
 
 **Area:** Emergencias (EmComm): formularios, cola de mensajes, canales, registro de red, modos, acceso por PIN, intercambio y retencion
-**Ultima actualizacion:** 2026-11-26 (PRP: prp-emergencias, fases 0 a 6 construidas en codigo; las pruebas con tablet, impresora, usuarios de una organizacion y los canales Winlink y APRS reales estan en `PENDIENTES.md`)
+**Ultima actualizacion:** 2026-11-27 (puesta al dia: endurecimiento de acceso y de la cola tras la auditoria 2026-11; antes 2026-11-26, PRP prp-emergencias, fases 0 a 6)
 
 ---
 
@@ -276,3 +276,55 @@ El sistema DEBE guardar los datos de emergencia solo en un contexto SQLite del S
 
 ### Escenario: Web publica
 - **CUANDO** se consulta la web publica **ENTONCES** no existen rutas, hub, servicios ni contexto de emergencias (probado)
+
+## Requisito: Acceso remoto endurecido
+
+El sistema DEBE rechazar toda peticion remota cuando el acceso por red esta desactivado y DEBE limitar los intentos de PIN, y NO DEBE permitir a un dispositivo con PIN confirmar envios reales ni procesar la cola.
+
+### Escenario: Acceso por red desactivado
+- **CUANDO** el acceso por red esta desactivado y llega una peticion que no es de loopback, tambien a rutas ajenas a emergencias
+- **ENTONCES** se responde 403
+- **Test:** tests/RadioAficionado.Servicio.Tests/Emergencias/AccesoEmergenciasMiddlewareTests.cs
+
+### Escenario: Rutas solo locales
+- **CUANDO** un dispositivo con PIN llama a `confirmar-envio-real`, `cola/procesar` o `canales/{canal}/reanudar`
+- **ENTONCES** se responde 403 `solo_local`
+- **Test:** tests/RadioAficionado.Servicio.Tests/Emergencias/AccesoEmergenciasMiddlewareTests.cs
+
+### Escenario: PIN
+- **CUANDO** el PIN tiene mas de 12 o menos de 6 caracteres, o se superan 20 intentos por minuto en total
+- **ENTONCES** se rechaza sin derivar el PIN; el token queda ligado a la IP (`LigarTokenAIp`, por defecto si), los registros de intentos y tokens se purgan con tope, y las respuestas por HTTP llevan el aviso `X-Aviso-Sin-Cifrar` (con `ExigirHttpsParaPin`, por defecto no, se exige HTTPS)
+- **Test:** tests/RadioAficionado.Servicio.Tests/Emergencias/AccesoEmergenciasMiddlewareTests.cs
+
+## Requisito: Cola de salida robusta ante fallos del canal
+
+El sistema DEBE guardar la aceptacion de un canal antes de dar un mensaje por entregado, no reenviar un mensaje aceptado sin resolver y pasar a Fallido lo que el canal no resuelve.
+
+### Escenario: Aceptacion primero
+- **CUANDO** un canal real acepta un mensaje
+- **ENTONCES** se guarda primero la entrega `Aceptada` (con reintentos y sin la cancelacion del llamante) y, si no se puede, se recuerda en memoria y se completa despues; un mensaje con entrega `Aceptada` sin resolver nunca se reenvia
+- **Test:** tests/RadioAficionado.Infraestructura.Tests/Emergencias/ColaMensajesCarrerasTests.cs
+
+### Escenario: Referencia perdida
+- **CUANDO** un mensaje en `Enviando` pierde la referencia del canal o el canal real devuelve `Desconocido`
+- **ENTONCES** pasa a `Fallido` (`referencia_perdida`) para que decida el operador, en vez de volver a `Pendiente`
+- **Test:** tests/RadioAficionado.Infraestructura.Tests/Emergencias/ColaMensajesCarrerasTests.cs
+
+### Escenario: Tiempo maximo en Enviando
+- **CUANDO** un mensaje lleva mas de `TiempoMaximoEnviandoSegundos` (1800 s por defecto, de 60 a 86 400) en `Enviando`
+- **ENTONCES** pasa a `Fallido` (`enviando_caducado`) con aviso y sin reenviarse
+- **Test:** tests/RadioAficionado.Infraestructura.Tests/Emergencias/ColaMensajesCarrerasTests.cs
+
+### Escenario: Confirmacion manual y reintento
+- **CUANDO** el operador confirma a mano o reintenta mientras corre una pasada de la cola
+- **ENTONCES** la accion espera a que acabe la pasada en curso y no pierde la actualizacion; reanudar un canal no vuelve a pausarlo por fallos de una pasada anterior
+- **Test:** tests/RadioAficionado.Infraestructura.Tests/Emergencias/ColaMensajesCarrerasTests.cs
+
+## Requisito: Mensajes de emergencia desde el movil
+
+El sistema DEBE indicar al movil que la Web no almacena emergencias, y NO DEBE guardarlas en la Web.
+
+### Escenario: Envio desde la app
+- **CUANDO** el movil envia `api/movil/emergencias/mensajes` a la Web
+- **ENTONCES** recibe 501 con el codigo `emergencias_no_disponibles` y el mensaje se conserva en la cola del telefono como pendiente
+- **Test:** tests/RadioAficionado.Web.Tests/Movil/ApiMovilEstacionIntegracionTests.cs

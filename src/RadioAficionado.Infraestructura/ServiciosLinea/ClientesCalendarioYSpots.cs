@@ -11,6 +11,7 @@ namespace RadioAficionado.Infraestructura.ServiciosLinea;
 /// <summary>Convierte horas de concurso y construye identificadores estables.</summary>
 internal static class AyudaCalendario
 {
+    /// <summary>Genera un identificador estable para un evento a partir de su nombre y su inicio.</summary>
     public static string Identificador(string nombre, DateTimeOffset inicio)
     {
         byte[] h = SHA256.HashData(Encoding.UTF8.GetBytes(nombre.Trim().ToUpperInvariant() + "|" + inicio.UtcDateTime.ToString("O", CultureInfo.InvariantCulture)));
@@ -178,6 +179,7 @@ public sealed class ClienteCalendarioIcs : IClienteCalendarioConcursos
     /// <returns>Uri valida o nulo.</returns>
     public static Uri? Validar(string? url)
     {
+        // IsNullOrEmpty intencionado: UserInfo vacio es el unico caso valido; un valor con espacios debe rechazarse.
         return Uri.TryCreate(url?.Trim(), UriKind.Absolute, out Uri? u) && u.Scheme == Uri.UriSchemeHttps && string.IsNullOrEmpty(u.UserInfo) && string.IsNullOrEmpty(u.Query) ? u : null;
     }
 
@@ -261,6 +263,7 @@ public sealed class ClienteCalendarioIcs : IClienteCalendarioConcursos
 /// <summary>Lectura tolerante de JSON de spots (numeros y textos intercambiables).</summary>
 internal static class AyudaJson
 {
+    /// <summary>Lee una propiedad de texto del JSON; devuelve nulo si no existe o no es texto.</summary>
     public static string? Texto(JsonElement e, string nombre)
     {
         if (e.ValueKind != JsonValueKind.Object || !e.TryGetProperty(nombre, out JsonElement v))
@@ -277,12 +280,14 @@ internal static class AyudaJson
         return string.IsNullOrWhiteSpace(s) ? null : s.Trim();
     }
 
+    /// <summary>Intenta interpretar un texto como fecha y hora; devuelve falso si no es valido.</summary>
     public static bool TryHora(string? texto, out DateTimeOffset hora)
     {
         hora = default;
         return texto is not null && DateTimeOffset.TryParse(texto, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out hora);
     }
 
+    /// <summary>Intenta interpretar un texto como numero decimal (cultura invariante); devuelve falso si no es valido.</summary>
     public static bool TryDecimal(string? texto, out double valor)
     {
         valor = 0;

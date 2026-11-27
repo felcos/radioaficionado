@@ -186,6 +186,7 @@ public sealed class ReaccionEstacionVirtual
 
     private sealed class Contacto
     {
+        /// <summary>Crea el estado de un contacto con una estacion virtual.</summary>
         public Contacto(EstacionVirtual estacion, Etapa etapa, int errores, string ultimo, int snrRecibido)
         {
             Estacion = estacion;
@@ -195,16 +196,22 @@ public sealed class ReaccionEstacionVirtual
             SnrRecibido = snrRecibido;
         }
 
+        /// <summary>Estacion virtual con la que se mantiene el contacto.</summary>
         public EstacionVirtual Estacion { get; }
 
+        /// <summary>Etapa actual del intercambio.</summary>
         public Etapa Etapa { get; set; }
 
+        /// <summary>Errores acumulados en el intercambio.</summary>
         public int Errores { get; set; }
 
+        /// <summary>Ultimo mensaje intercambiado.</summary>
         public string UltimoMensaje { get; set; }
 
+        /// <summary>Relacion senal/ruido con la que se recibio a la estacion.</summary>
         public int SnrRecibido { get; }
 
+        /// <summary>Relacion senal/ruido enviada a la estacion, o nulo si aun no se ha informado.</summary>
         public int? SnrEnviado { get; set; }
     }
 }

@@ -12,12 +12,18 @@
 <link rel="stylesheet" href="~/css/estacionCompartida.css" asp-append-version="true" />
 
 <div class="container est-panel" id="est-operar" data-propietario="@Model.PropietarioId" data-permisos="@permisos" data-usuario="@a.UsuarioId">
-    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-        <h1 class="h3 text-ra-acento mb-0">@L["Est_Operar_Titulo"] @Model.IndicativoPropietario</h1>
-        <span class="est-pastilla">@TextosEstacion.Rol(L, a.Rol)</span>
-        <span class="est-pastilla @(a.Estado == EstadoMiembro.Activo ? "est-estado-ok" : "est-estado-aviso")">@TextosEstacion.Estado(L, a.Estado)</span>
-        <span id="est-conexion" class="est-pastilla" data-estado="desconocido">@L["Est_Estado_Comprobando"]</span>
-    </div>
+    <header class="ra-pagina-cabecera">
+        <div class="ra-pagina-cabecera__texto">
+            <h1 class="ra-pagina-titulo">@L["Est_Operar_Titulo"] @Model.IndicativoPropietario</h1>
+            <p class="ra-pagina-subtitulo">@L["Pul_Est_Operar_Subtitulo"]</p>
+        </div>
+        <div class="ra-pagina-acciones">
+            <span class="est-pastilla">@TextosEstacion.Rol(L, a.Rol)</span>
+            <span class="est-pastilla @(a.Estado == EstadoMiembro.Activo ? "est-estado-ok" : "est-estado-aviso")">@TextosEstacion.Estado(L, a.Estado)</span>
+            <span id="est-conexion" class="est-pastilla" data-estado="desconocido">@L["Est_Estado_Comprobando"]</span>
+            <a class="btn btn-ra-secundario btn-sm" asp-action="Mis">@L["Est_Mis_Titulo"]</a>
+        </div>
+    </header>
 
     @if (!string.IsNullOrWhiteSpace(error)) { <div class="alert alert-danger" role="alert">@error</div> }
     @if (!string.IsNullOrWhiteSpace(exito)) { <div class="alert alert-success" role="alert">@exito</div> }

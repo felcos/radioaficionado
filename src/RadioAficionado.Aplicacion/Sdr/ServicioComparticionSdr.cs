@@ -30,26 +30,37 @@ public sealed class ServicioComparticionSdr
 {
     private sealed class Sesion
     {
+        /// <summary>Identificador de la sesion compartida.</summary>
         public required string Id { get; init; }
 
+        /// <summary>Identificador de la invitacion usada.</summary>
         public required string IdInvitacion { get; init; }
 
+        /// <summary>Identificador de la conexion del invitado.</summary>
         public required string IdConexion { get; init; }
 
+        /// <summary>Instante de inicio de la sesion.</summary>
         public required DateTimeOffset Inicio { get; init; }
 
+        /// <summary>Limites aplicados a la sesion.</summary>
         public required LimitesComparticionSdr Limites { get; init; }
 
+        /// <summary>Instante en que caduca la invitacion.</summary>
         public required DateTimeOffset CaducaInvitacion { get; init; }
 
+        /// <summary>Indica si la sesion esta en modo de baja tasa.</summary>
         public bool BajaTasa { get; set; }
 
+        /// <summary>Identificador del canal del receptor asignado.</summary>
         public int CanalId { get; set; }
 
+        /// <summary>Bytes enviados al invitado (campo para incremento atomico).</summary>
         public long Bytes;
 
+        /// <summary>Instantes de los ultimos comandos, para limitar su frecuencia.</summary>
         public Queue<DateTimeOffset> Comandos { get; } = new();
 
+        /// <summary>Configuracion actual del canal, o nulo si aun no hay.</summary>
         public ConfiguracionCanalReceptor? Configuracion { get; set; }
     }
 

@@ -14,25 +14,33 @@
     </ol>
 </nav>
 
+<header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">
+            <span>@Model.IndicativoPropio</span>
+            <span class="ra-ficha-qso__flecha" aria-hidden="true">&rarr;</span>
+            <span class="visually-hidden">@L["Pul_Qso_Con"]</span>
+            <span class="ra-ficha-qso__contacto">@Model.IndicativoContacto</span>
+        </h1>
+        <p class="ra-pagina-subtitulo">@L["Pul_Qso_Subtitulo"]</p>
+    </div>
+    <div class="ra-pagina-acciones">
+        <a asp-controller="Logbook" asp-action="Index" class="btn btn-ra-secundario btn-sm">@L["Logbook_Detalle_VolverAlLogbook"]</a>
+    </div>
+</header>
+
 <div class="row">
-    <!-- Cabecera del QSO -->
+    <!-- Estado del QSO -->
     <div class="col-12 mb-4">
         <div class="card bg-ra-tarjeta border-ra-borde">
-            <div class="card-body text-center py-4">
-                <h1 class="h3 mb-3">
-                    <span class="fw-bold">@Model.IndicativoPropio</span>
-                    <span class="text-ra-suave mx-2">→</span>
-                    <span class="fw-bold text-ra-acento">@Model.IndicativoContacto</span>
-                </h1>
-                <div class="d-flex justify-content-center gap-3 flex-wrap">
-                    <span class="badge bg-ra-modo fs-6">@Model.Modo</span>
+            <div class="card-body ra-ficha-qso">
+                <div class="ra-ficha-qso__insignias">
+                    <span class="ra-insignia ra-insignia--info">@Model.Modo</span>
                     @if (!string.IsNullOrWhiteSpace(Model.Banda))
                     {
-                        <span class="badge bg-secondary fs-6">@Model.Banda</span>
+                        <span class="ra-insignia">@Model.Banda</span>
                     }
-                    <span class="badge @(Model.EstaCompletado ? "bg-success" : "bg-warning text-dark") fs-6">
-                        <span aria-hidden="true">@(Model.EstaCompletado ? "\u2713" : "\u2022")</span> @(Model.EstaCompletado ? L["Pul_Qso_Completado"] : L["Pul_Qso_EnCurso"])
-                    </span>
+                    <span class="ra-insignia @(Model.EstaCompletado ? "ra-insignia--correcto" : "ra-insignia--aviso")">@(Model.EstaCompletado ? L["Pul_Qso_Completado"] : L["Pul_Qso_EnCurso"])</span>
                 </div>
             </div>
         </div>
@@ -50,7 +58,7 @@
                     <dd class="col-sm-7">@Model.Frecuencia</dd>
 
                     <dt class="col-sm-5 text-ra-suave">@L["ControlRemoto_Index_Banda"]</dt>
-                    <dd class="col-sm-7">@(Model.Banda ?? "No identificada")</dd>
+                    <dd class="col-sm-7">@(Model.Banda ?? L["Pul_Qso_NoIdentificada"].Value)</dd>
 
                     <dt class="col-sm-5 text-ra-suave">@L["ControlRemoto_Index_Modo"]</dt>
                     <dd class="col-sm-7">@Model.Modo</dd>
@@ -99,11 +107,11 @@
                     <dd class="col-sm-7">
                         @if (!string.IsNullOrWhiteSpace(Model.SenalEnviada))
                         {
-                            <span class="badge bg-info text-dark fs-6">@Model.SenalEnviada</span>
+                            <span class="ra-insignia ra-insignia--info">@Model.SenalEnviada</span>
                         }
                         else
                         {
-                            <span class="text-ra-suave">—</span>
+                            <span class="ra-dato-vacio">—</span>
                         }
                     </dd>
 
@@ -111,11 +119,11 @@
                     <dd class="col-sm-7">
                         @if (!string.IsNullOrWhiteSpace(Model.SenalRecibida))
                         {
-                            <span class="badge bg-info text-dark fs-6">@Model.SenalRecibida</span>
+                            <span class="ra-insignia ra-insignia--info">@Model.SenalRecibida</span>
                         }
                         else
                         {
-                            <span class="text-ra-suave">—</span>
+                            <span class="ra-dato-vacio">—</span>
                         }
                     </dd>
 
@@ -127,7 +135,7 @@
                         }
                         else
                         {
-                            <span class="text-ra-suave">@L["Logbook_Detalle_NoRegistrada"]</span>
+                            <span class="ra-dato-vacio">@L["Logbook_Detalle_NoRegistrada"]</span>
                         }
                     </dd>
 
@@ -139,7 +147,7 @@
                         }
                         else
                         {
-                            <span class="text-ra-suave">@L["Logbook_Detalle_NoProporcionado"]</span>
+                            <span class="ra-dato-vacio">@L["Logbook_Detalle_NoProporcionado"]</span>
                         }
                     </dd>
                 </dl>
@@ -156,7 +164,7 @@
                     <h2 class="h5 text-ra-acento mb-0">@L["Logbook_Detalle_Notas"]</h2>
                 </div>
                 <div class="card-body">
-                    <p class="mb-0 text-ra-suave">@Model.Notas</p>
+                    <p class="mb-0 ra-texto-pre">@Model.Notas</p>
                 </div>
             </div>
         </div>
@@ -168,7 +176,7 @@
             <div class="card-body">
                 <div class="row text-ra-suave small">
                     <div class="col-md-4">
-                        <strong>ID:</strong> <code>@Model.Id</code>
+                        <strong>@L["Pul_Qso_Id"]</strong> <code class="ra-meta-id">@Model.Id</code>
                     </div>
                     <div class="col-md-4">
                         <strong>@L["Logbook_Detalle_Creado"]</strong> @Model.FechaCreacion.ToString("G", System.Globalization.CultureInfo.CurrentCulture) UTC

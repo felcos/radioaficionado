@@ -16,6 +16,7 @@ public static class CsvMemorias
     public static IReadOnlyList<RegistroCsv> Leer(string texto)
     {
         List<RegistroCsv> registros = new();
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (string.IsNullOrEmpty(texto))
         {
             return registros;
@@ -96,6 +97,7 @@ public static class CsvMemorias
     /// <returns>Campo listo para escribir.</returns>
     public static string Escapar(string? valor)
     {
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (string.IsNullOrEmpty(valor))
         {
             return string.Empty;

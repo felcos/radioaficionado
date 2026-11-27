@@ -660,17 +660,19 @@ public sealed class ServicioPanelConfirmaciones : IServicioPanelConfirmaciones
         ValidarLongitud("LoTWNombreUbicacion", g.LoTWNombreUbicacion, 100);
         ValidarLongitud("LoTWRutaTqsl", g.LoTWRutaTqsl, 260);
 
+        // IsNullOrEmpty intencionado: un valor solo con espacios debe llegar a la validacion de formato y rechazarse; no relajar.
         if (!string.IsNullOrEmpty(g.ClubLogEmail) &&
             (g.ClubLogEmail.Count(c => c == '@') != 1 || g.ClubLogEmail.StartsWith('@') || g.ClubLogEmail.EndsWith('@') || g.ClubLogEmail.Contains(' ')))
         {
             throw new ArgumentException("ClubLogEmail: no parece un correo válido.");
         }
 
-        if (!string.IsNullOrEmpty(g.LoTWRutaTqsl) && g.LoTWRutaTqsl.IndexOfAny(Path.GetInvalidPathChars()) >= 0)
+        if (!string.IsNullOrWhiteSpace(g.LoTWRutaTqsl) && g.LoTWRutaTqsl.IndexOfAny(Path.GetInvalidPathChars()) >= 0)
         {
             throw new ArgumentException("LoTWRutaTqsl: contiene caracteres no válidos.");
         }
 
+        // IsNullOrEmpty intencionado: un valor solo con espacios debe llegar a la validacion de formato y rechazarse; no relajar.
         if (!string.IsNullOrEmpty(g.LoTWPlantillaArgumentos) &&
             (!g.LoTWPlantillaArgumentos.Contains("{entrada}", StringComparison.Ordinal) ||
              !g.LoTWPlantillaArgumentos.Contains("{salida}", StringComparison.Ordinal)))

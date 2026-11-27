@@ -143,6 +143,7 @@ public static class ConstructorPaquetesAprs
     /// <returns>Texto limpio.</returns>
     public static string LimpiarTexto(string? texto)
     {
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (string.IsNullOrEmpty(texto))
         {
             return string.Empty;

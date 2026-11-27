@@ -9,6 +9,7 @@ namespace RadioAficionado.Infraestructura.Sdr;
 /// <summary>Opciones JSON compartidas por los almacenes del SDR (enumeraciones como texto).</summary>
 internal static class JsonSdr
 {
+    /// <summary>Opciones JSON compartidas por los almacenes SDR (camelCase, indentado, enumeraciones como texto).</summary>
     public static readonly JsonSerializerOptions Opciones = new()
     {
         WriteIndented = true,
@@ -180,7 +181,7 @@ public sealed class AlmacenMemoriasSdr
     private void Persistir()
     {
         string? carpeta = Path.GetDirectoryName(Path.GetFullPath(_ruta));
-        if (!string.IsNullOrEmpty(carpeta))
+        if (!string.IsNullOrWhiteSpace(carpeta))
         {
             Directory.CreateDirectory(carpeta);
         }
@@ -281,7 +282,7 @@ public sealed class RepositorioPerfilesSdr
     private void Persistir()
     {
         string? carpeta = Path.GetDirectoryName(Path.GetFullPath(_ruta));
-        if (!string.IsNullOrEmpty(carpeta))
+        if (!string.IsNullOrWhiteSpace(carpeta))
         {
             Directory.CreateDirectory(carpeta);
         }

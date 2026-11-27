@@ -1151,11 +1151,11 @@ Caduca en {2} horas y solo sirve una vez. Si no lo has pedido, ignora este mensa
   <data name="Pul_Calculadoras_Subtitulo" xml:space="preserve"><value>Calculos de antenas, cables, potencia y conversiones para el dia a dia.</value></data>
   <data name="Pul_Privacidad_Subtitulo" xml:space="preserve"><value>Que datos guardamos, para que y como los controlas.</value></data>
   <data name="Pul_Privacidad_DatosTitulo" xml:space="preserve"><value>Datos que guardamos</value></data>
-  <data name="Pul_Privacidad_DatosTexto" xml:space="preserve"><value>Tu cuenta (indicativo, nombre y correo), tus contactos del logbook y tus preferencias de interfaz. No usamos rastreadores ni publicidad.</value></data>
+  <data name="Pul_Privacidad_DatosTexto" xml:space="preserve"><value>Tu cuenta (correo, indicativo, nombre y, si los rellenas, localizador, region ITU y biografia), los QSO que registras en tu logbook, tus mensajes del foro, tus claves de API (solo un resumen y un prefijo, nunca la clave completa), los dispositivos moviles que enlazas (nombre, plataforma, fecha de alta y ultimo uso) y tus preferencias de idioma y tema. No usamos rastreadores ni publicidad.</value></data>
   <data name="Pul_Privacidad_ControlTitulo" xml:space="preserve"><value>Tu control</value></data>
-  <data name="Pul_Privacidad_ControlTexto" xml:space="preserve"><value>Puedes editar tu perfil, revocar claves de API y dispositivos moviles, y decidir que contactos son publicos o privados.</value></data>
+  <data name="Pul_Privacidad_ControlTexto" xml:space="preserve"><value>Puedes editar tu perfil, desactivar claves de API, revocar dispositivos moviles y decidir que contactos son publicos o privados.</value></data>
   <data name="Pul_Privacidad_SeguridadTitulo" xml:space="preserve"><value>Seguridad</value></data>
-  <data name="Pul_Privacidad_SeguridadTexto" xml:space="preserve"><value>Las contrasenas se guardan cifradas, las conexiones usan HTTPS y todos los recursos de la web se sirven desde este mismo sitio.</value></data>
+  <data name="Pul_Privacidad_SeguridadTexto" xml:space="preserve"><value>Las contrasenas no se guardan en claro, solo su resumen criptografico (hash). Las conexiones usan HTTPS, las cookies de sesion no son accesibles desde scripts y todos los recursos de la web se sirven desde este mismo sitio, sin CDN ni servicios de terceros.</value></data>
   <data name="Pul_Ini_Funciones_Sobretitulo" xml:space="preserve"><value>Funciones</value></data>
   <data name="Pul_Ini_QueEs_Sobretitulo" xml:space="preserve"><value>Que es ETER</value></data>
   <data name="Pul_Ini_QueEs_Titulo" xml:space="preserve"><value>Tu estacion de radioaficion, en un solo sitio</value></data>
@@ -1195,4 +1195,69 @@ Caduca en {2} horas y solo sirve una vez. Si no lo has pedido, ignora este mensa
   <data name="Pul_Ini_Paso3_Texto" xml:space="preserve"><value>Descarga la app de escritorio o enlaza el movil para operar con tu rig real.</value></data>
   <data name="Pul_Ini_Final_Titulo" xml:space="preserve"><value>Empieza hoy con ETER</value></data>
   <data name="Pul_Ini_Final_Texto" xml:space="preserve"><value>Gratis, sin publicidad y pensado para que cualquier radioaficionado lo pueda usar.</value></data>
+  <data name="Pul_Qso_Subtitulo" xml:space="preserve"><value>Todos los datos de este contacto: frecuencia, senales, potencia y notas.</value></data>
+  <data name="Pul_Qso_Con" xml:space="preserve"><value>con</value></data>
+  <data name="Pul_Qso_NoIdentificada" xml:space="preserve"><value>No identificada</value></data>
+  <data name="Pul_Qso_Id" xml:space="preserve"><value>ID:</value></data>
+  <data name="Pul_Foro_VolverAlForo" xml:space="preserve"><value>Volver al foro</value></data>
+  <data name="Pul_CR_Subtitulo" xml:space="preserve"><value>Controla tu radio desde el navegador: frecuencia, modo, potencia y PTT con parada de seguridad.</value></data>
+  <data name="Pul_CR_PttTransmitir" xml:space="preserve"><value>PTT - TRANSMITIR</value></data>
+  <data name="ApiKeys_Index_ConfirmarDesactivar" xml:space="preserve"><value>¿Desactivar esta clave? Los servicios que la usen dejaran de funcionar.</value></data>
+  <data name="ApiKeys_Index_Copiada" xml:space="preserve"><value>Copiada</value></data>
+  <data name="LogbookPrivado_ConfirmarEliminar" xml:space="preserve"><value>¿Seguro que deseas eliminar este QSO?</value></data>
+  <data name="Pul_Disp_Activos" xml:space="preserve"><value>{0} activos</value></data>
+  <data name="Pul_Disp_Nuevos" xml:space="preserve"><value>{0} nuevos sin confirmar</value></data>
+  <data name="Pul_Disp_Revocados" xml:space="preserve"><value>{0} revocados</value></data>
+  <data name="Pul_Disp_Leyenda" xml:space="preserve"><value>Activo: puede conectarse. Nuevo: se ha usado por primera vez y esta pendiente de que lo confirmes. Revocado: ya no puede conectarse y debe volver a enlazarse.</value></data>
+  <data name="Pul_Disp_ConfirmarRevocar" xml:space="preserve"><value>¿Revocar este dispositivo? Dejara de poder conectarse.</value></data>
+  <data name="Pul_Disp_ConfirmarRevocarTodos" xml:space="preserve"><value>¿Revocar TODOS los dispositivos? Habra que enlazarlos de nuevo.</value></data>
+  <data name="Pul_Est_Operar_Subtitulo" xml:space="preserve"><value>Radio compartida: espera tu turno, controla lo que tu rol permite y mira el estado de la estacion.</value></data>
+  <data name="Pul_Est_Unirse_Subtitulo" xml:space="preserve"><value>Lee las reglas, declara tu licencia y acepta el aviso legal para entrar en la estacion.</value></data>
+  <data name="Pul_Est_Mis_Activas" xml:space="preserve"><value>{0} activas</value></data>
+  <data name="Pul_Est_Mis_Pendientes" xml:space="preserve"><value>{0} pendientes de aprobar</value></data>
+  <data name="Pul_Est_Mis_NoDisponibles" xml:space="preserve"><value>{0} no disponibles</value></data>
+  <data name="Aca2_Titulo" xml:space="preserve"><value>Acerca de ETER y novedades</value></data>
+  <data name="Aca2_Subtitulo" xml:space="preserve"><value>Que es la plataforma y que ha cambiado, explicado sin jerga.</value></data>
+  <data name="Aca2_HistorialTitulo" xml:space="preserve"><value>Historial de cambios</value></data>
+  <data name="Aca2_Nota" xml:space="preserve"><value>Resumen legible del registro de cambios del proyecto; el detalle tecnico completo esta en el CHANGELOG del repositorio.</value></data>
+  <data name="Aca2_Volver" xml:space="preserve"><value>Volver al inicio</value></data>
+  <data name="Aca2_N1_Fecha" xml:space="preserve"><value>27 de noviembre de 2026</value></data>
+  <data name="Aca2_N1_Titulo" xml:space="preserve"><value>Pulido de la web, SDR de invitado y panadapter interactivo</value></data>
+  <data name="Aca2_N1_Texto" xml:space="preserve"><value>Cabeceras, estados vacios y de carga, tablas y formularios uniformes en todas las paginas. Nueva pagina de invitado para escuchar un SDR compartido y panadapter con clic para sintonizar.</value></data>
+  <data name="Aca2_N2_Fecha" xml:space="preserve"><value>27 de noviembre de 2026</value></data>
+  <data name="Aca2_N2_Titulo" xml:space="preserve"><value>Auditorias de seguridad y de codigo</value></data>
+  <data name="Aca2_N2_Texto" xml:space="preserve"><value>Politica de contenido con nonce, limites de registro y de uso por usuario, cabeceras de seguridad y varias correcciones del PTT para que la radio siempre se libere.</value></data>
+  <data name="Aca2_N3_Fecha" xml:space="preserve"><value>27 de noviembre de 2026</value></data>
+  <data name="Aca2_N3_Titulo" xml:space="preserve"><value>Catalogo DXCC oficial e idiomas completos</value></data>
+  <data name="Aca2_N3_Texto" xml:space="preserve"><value>Los numeros de entidad DXCC siguen ahora la lista oficial. Los nombres de banda y los mensajes de Escritorio y Movil estan en espanol e ingles.</value></data>
+  <data name="Aca2_N4_Fecha" xml:space="preserve"><value>26 de noviembre de 2026</value></data>
+  <data name="Aca2_N4_Titulo" xml:space="preserve"><value>La web y la app, con las mismas funciones</value></data>
+  <data name="Aca2_N4_Texto" xml:space="preserve"><value>DXCC y premios, satelites, contest, activaciones y roster tambien en la web, con modo demostracion para visitantes y tus datos propios al iniciar sesion.</value></data>
+  <data name="Aca2_N5_Fecha" xml:space="preserve"><value>26 de noviembre de 2026</value></data>
+  <data name="Aca2_N5_Titulo" xml:space="preserve"><value>Cuenta mas segura y app movil</value></data>
+  <data name="Aca2_N5_Texto" xml:space="preserve"><value>Cambio y recuperacion de contrasena, verificacion del correo, claves de API revocables y control de los dispositivos moviles enlazados.</value></data>
+  <data name="Aca2_N6_Fecha" xml:space="preserve"><value>26 de noviembre de 2026</value></data>
+  <data name="Aca2_N6_Titulo" xml:space="preserve"><value>Estacion compartida</value></data>
+  <data name="Aca2_N6_Texto" xml:space="preserve"><value>Invita a otros operadores a tu radio con roles, cuotas, turnos, corte de emergencia y registro de actividad.</value></data>
+  <data name="Aca2_N7_Fecha" xml:space="preserve"><value>25 y 26 de noviembre de 2026</value></data>
+  <data name="Aca2_N7_Titulo" xml:space="preserve"><value>Emergencias, correo de radio y herramientas</value></data>
+  <data name="Aca2_N7_Texto" xml:space="preserve"><value>Modo de emergencia EmComm, correo por radio con buzon propio, packet y APRS, calculadoras, memorias de radio y SDR avanzado.</value></data>
+  <data name="Aca2_N8_Fecha" xml:space="preserve"><value>25 de noviembre de 2026</value></data>
+  <data name="Aca2_N8_Titulo" xml:space="preserve"><value>Satelites, PTT y decodificadores</value></data>
+  <data name="Aca2_N8_Texto" xml:space="preserve"><value>Seguimiento automatico de satelites con Doppler y rotor, PTT por tarjeta CM108 o GPIO con liberacion garantizada y decodificadores digitales mas fiables.</value></data>
+  <data name="Aca2_N9_Fecha" xml:space="preserve"><value>25 de noviembre de 2026</value></data>
+  <data name="Aca2_N9_Titulo" xml:space="preserve"><value>Web en espanol e ingles</value></data>
+  <data name="Aca2_N9_Texto" xml:space="preserve"><value>Todos los textos de la web y de sus scripts se pueden cambiar de idioma al momento, con puertas de calidad que impiden textos sin traducir.</value></data>
+  <data name="Aca2_N10_Fecha" xml:space="preserve"><value>24 de noviembre de 2026</value></data>
+  <data name="Aca2_N10_Titulo" xml:space="preserve"><value>Interoperabilidad del log</value></data>
+  <data name="Aca2_N10_Texto" xml:space="preserve"><value>Roster, mapa en vivo, UDP de WSJT-X, Wavelog, N1MM+ e importacion y exportacion ADIF.</value></data>
+  <data name="Pul_Privacidad_PublicoTitulo" xml:space="preserve"><value>Que es visible para otros</value></data>
+  <data name="Pul_Privacidad_PublicoTexto" xml:space="preserve"><value>Tu perfil publico (indicativo, nombre, localizador, region ITU, biografia, fecha de alta y estadisticas), los contactos que marques como publicos y tus mensajes del foro. Tu correo y tus datos de cuenta no se muestran a otros usuarios.</value></data>
+  <data name="Pul_Privacidad_EstacionTitulo" xml:space="preserve"><value>Estacion compartida</value></data>
+  <data name="Pul_Privacidad_EstacionTexto" xml:space="preserve"><value>Si compartes tu estacion o te unes a la de otra persona se guardan los miembros y sus roles, la licencia que declaras (pais, nivel y caducidad), la version del aviso legal aceptada y un registro de actividad (turnos, ordenes y cortes). El propietario de la estacion puede ver ese registro.</value></data>
+  <data name="Pul_Privacidad_CookiesTitulo" xml:space="preserve"><value>Cookies</value></data>
+  <data name="Pul_Privacidad_CookiesTexto" xml:space="preserve"><value>Solo usamos cookies necesarias: la de sesion al iniciar sesion, las de proteccion de formularios y mensajes temporales, la del idioma elegido y la del tema visual. No hay cookies de publicidad ni de seguimiento.</value></data>
+  <data name="Pul_Privacidad_AnaliticaTitulo" xml:space="preserve"><value>Analitica</value></data>
+  <data name="Pul_Privacidad_AnaliticaTexto" xml:space="preserve"><value>Esta web no incluye analitica ni rastreo de terceros. El servidor guarda registros tecnicos (ruta, codigo de respuesta y direccion de red) solo para seguridad y diagnostico.</value></data>
+  <data name="Pul_Privacidad_RevisionLegal" xml:space="preserve"><value>Este texto es informativo y esta pendiente de revision legal. No sustituye al aviso legal ni a la normativa de proteccion de datos aplicable.</value></data>
 </root>

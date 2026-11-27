@@ -25,6 +25,7 @@ public static class ValidadorDestinoWebhook
             return MotivoDestinoWebhook.Formato;
         }
 
+        // IsNullOrEmpty intencionado: UserInfo vacio es el unico caso valido; un valor con espacios debe rechazarse.
         if (!string.IsNullOrEmpty(u.UserInfo))
         {
             return MotivoDestinoWebhook.ConCredenciales;
@@ -282,6 +283,7 @@ public sealed class EmisorWebhooks : IEmisorWebhooks
     /// <summary>Secretos de firma en claro, solo para que el saneador del diagnostico los oculte donde aparezcan. No se expone por la interfaz del servicio.</summary>
     /// <returns>Secretos.</returns>
     public IReadOnlyList<string> SecretosEnClaro() =>
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         Leer().Select(r => Descifrar(r)).Where(s => !string.IsNullOrEmpty(s)).Select(s => s!).ToList();
 
     private async Task<EntregaWebhook> EntregarAsync(Registro d, string evento, object datos, CancellationToken ct)
@@ -380,18 +382,25 @@ public sealed class EmisorWebhooks : IEmisorWebhooks
 
     private sealed class Registro
     {
+        /// <summary>Identificador unico del webhook.</summary>
         public string Id { get; set; } = string.Empty;
 
+        /// <summary>URL de destino del webhook.</summary>
         public string Url { get; set; } = string.Empty;
 
+        /// <summary>Eventos a los que esta suscrito el webhook.</summary>
         public List<string> Eventos { get; set; } = [];
 
+        /// <summary>Indica si el webhook esta activo.</summary>
         public bool Activo { get; set; }
 
+        /// <summary>Fallos consecutivos de entrega acumulados.</summary>
         public int Fallos { get; set; }
 
+        /// <summary>Instante hasta el que el webhook esta pausado por fallos, o nulo si no lo esta.</summary>
         public DateTimeOffset? PausadoHasta { get; set; }
 
+        /// <summary>Secreto de firma del webhook, protegido (cifrado) en disco.</summary>
         public string SecretoProtegido { get; set; } = string.Empty;
     }
 }

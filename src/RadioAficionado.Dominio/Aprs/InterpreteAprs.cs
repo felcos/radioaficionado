@@ -24,6 +24,7 @@ public static class InterpreteAprs
     /// <returns>El mensaje, o null si no tiene el formato de un mensaje.</returns>
     public static MensajeAprsInterpretado? ParsearMensaje(string? contenido)
     {
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (string.IsNullOrEmpty(contenido) || contenido.Length < 11 || contenido[0] != ':' || contenido[10] != ':')
         {
             return null;
@@ -80,6 +81,7 @@ public static class InterpreteAprs
     /// <returns>El informe, o null si no es meteorologia o no trae ningun valor.</returns>
     public static MeteorologiaAprs? ParsearMeteorologia(string? contenido)
     {
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (string.IsNullOrEmpty(contenido) || contenido.Length < 5)
         {
             return null;
@@ -232,6 +234,7 @@ public static class InterpreteAprs
     /// <returns>La telemetria, o null si el formato no es valido.</returns>
     public static TelemetriaAprs? ParsearTelemetria(string? contenido)
     {
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (string.IsNullOrEmpty(contenido) || !contenido.StartsWith("T#", StringComparison.Ordinal))
         {
             return null;
@@ -276,6 +279,7 @@ public static class InterpreteAprs
     /// <returns>El estado, o null si no empieza por <c>&gt;</c>.</returns>
     public static EstadoAprs? ParsearEstado(string? contenido)
     {
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (string.IsNullOrEmpty(contenido) || contenido[0] != '>')
         {
             return null;
@@ -298,6 +302,7 @@ public static class InterpreteAprs
     /// <returns>True si tiene la forma de Mic-E.</returns>
     public static bool EsMicE(string? destino, string? contenido)
     {
+        // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
         if (string.IsNullOrEmpty(destino) || destino.Length < 6 || string.IsNullOrEmpty(contenido) || contenido.Length < 9)
         {
             return false;

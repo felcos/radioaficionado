@@ -27,6 +27,7 @@ public sealed class FuenteIqArchivo : IFuenteIqReproducible
 {
     private readonly object _bloqueo = new();
     private readonly RitmoReproduccionIq _ritmo;
+    private readonly TimeProvider _reloj;
     private readonly int _muestrasPorBloque;
     private readonly double _velocidad;
     private readonly bool _bucle;
@@ -84,8 +85,10 @@ public sealed class FuenteIqArchivo : IFuenteIqReproducible
     /// <param name="muestrasPorBloque">Muestras por bloque.</param>
     /// <param name="velocidad">Factor de velocidad en tiempo real (1 = ritmo real).</param>
     /// <param name="bucle">True para reiniciar al llegar al final.</param>
-    public FuenteIqArchivo(RitmoReproduccionIq ritmo = RitmoReproduccionIq.TiempoReal, int muestrasPorBloque = 8192, double velocidad = 1.0, bool bucle = false)
+    /// <param name="reloj">Reloj inyectable (por defecto el del sistema); permite tests con reloj fijo.</param>
+    public FuenteIqArchivo(RitmoReproduccionIq ritmo = RitmoReproduccionIq.TiempoReal, int muestrasPorBloque = 8192, double velocidad = 1.0, bool bucle = false, TimeProvider? reloj = null)
     {
+        _reloj = reloj ?? TimeProvider.System;
         _ritmo = ritmo;
         _muestrasPorBloque = muestrasPorBloque;
         _velocidad = velocidad > 0 ? velocidad : 1.0;
@@ -250,7 +253,7 @@ public sealed class FuenteIqArchivo : IFuenteIqReproducible
             }
 
             Convertir(muestrasLeidas);
-            bloque = new BloqueIq(_floats.AsMemory(0, 2 * muestrasLeidas), fc, TasaHz, _secuencia++, DateTimeOffset.UtcNow);
+            bloque = new BloqueIq(_floats.AsMemory(0, 2 * muestrasLeidas), fc, TasaHz, _secuencia++, _reloj.GetUtcNow());
             _indice += muestrasLeidas;
         }
 

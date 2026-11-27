@@ -92,3 +92,6 @@ informes-calidad/
 # Resultados de las pruebas con hardware real (prp-pruebas-hardware-real): informes, capturas IQ y historial de latencias; no se versionan
 /pruebas-hardware/resultados/*
 !/pruebas-hardware/resultados/LEEME.md
+
+# Ajustes cifrados del panel de administracion (por defecto ./datos junto a la Web; en produccion van junto al anillo de claves)
+/src/RadioAficionado.Web/datos/

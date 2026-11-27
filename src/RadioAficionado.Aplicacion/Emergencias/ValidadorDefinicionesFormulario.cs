@@ -199,11 +199,13 @@ public static class ValidadorDefinicionesFormulario
                     escritor.WriteNumber("maximo", maximo);
                 }
 
+                // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
                 if (!string.IsNullOrEmpty(campo.Predeterminado))
                 {
                     escritor.WriteString("predeterminado", campo.Predeterminado);
                 }
 
+                // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
                 if (!string.IsNullOrEmpty(campo.Grupo))
                 {
                     escritor.WriteString("grupo", campo.Grupo);
@@ -272,7 +274,7 @@ public static class ValidadorDefinicionesFormulario
 
     private static bool IdCampoValido(string id)
     {
-        if (string.IsNullOrEmpty(id) || id.Length > 40 || id[0] is not (>= 'a' and <= 'z'))
+        if (string.IsNullOrWhiteSpace(id) || id.Length > 40 || id[0] is not (>= 'a' and <= 'z'))
         {
             return false;
         }

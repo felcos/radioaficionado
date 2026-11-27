@@ -281,8 +281,10 @@ public sealed class GestorExtensiones : IGestorExtensiones
 
     private sealed class EstadoExtension
     {
+        /// <summary>Permisos que la extension ha declarado y el usuario ha concedido.</summary>
         public List<string> Permisos { get; set; } = [];
 
+        /// <summary>Fecha de instalacion de la extension.</summary>
         public DateTimeOffset InstaladaEn { get; set; }
     }
 }

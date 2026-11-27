@@ -13,33 +13,37 @@
     </ol>
 </nav>
 
-<!-- Hilo principal -->
-<div class="card bg-ra-tarjeta border-ra-borde mb-4">
-    <div class="card-header bg-ra-tarjeta border-ra-borde d-flex justify-content-between align-items-start">
-        <div>
-            <h1 class="h4 mb-1">@Model.Titulo</h1>
-            <span class="badge bg-ra-modo">@ObtenerNombreCategoria(Model.Categoria)</span>
+<header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@Model.Titulo</h1>
+        <p class="ra-pagina-subtitulo">
+            <span class="ra-insignia ra-insignia--info">@ObtenerNombreCategoria(Model.Categoria)</span>
             @if (Model.Cerrado)
             {
-                <span class="badge bg-secondary ms-1">@L["Foro_Detalle_Cerrado"]</span>
+                <span class="ra-insignia ra-insignia--aviso">@L["Foro_Detalle_Cerrado"]</span>
             }
-        </div>
+        </p>
     </div>
+    <div class="ra-pagina-acciones">
+        <a asp-controller="Foro" asp-action="Index" class="btn btn-ra-secundario btn-sm">@L["Pul_Foro_VolverAlForo"]</a>
+    </div>
+</header>
+
+<!-- Hilo principal -->
+<article class="card bg-ra-tarjeta border-ra-borde mb-4">
     <div class="card-body">
-        <div class="d-flex gap-3">
-            <div class="text-center" style="min-width: 80px;">
-                <span class="d-block text-ra-acento fw-semibold">@Model.AutorIndicativo</span>
-                <small class="text-ra-suave">@Model.AutorNombre</small>
+        <div class="ra-mensaje">
+            <div class="ra-autor">
+                <span class="ra-autor__indicativo">@Model.AutorIndicativo</span>
+                <small class="ra-autor__nombre">@Model.AutorNombre</small>
             </div>
-            <div class="flex-grow-1">
-                <div class="mb-2">
-                    <small class="text-ra-suave">@Model.FechaCreacion.ToString("g", System.Globalization.CultureInfo.CurrentCulture) UTC</small>
-                </div>
-                <div class="text-ra-texto" style="white-space: pre-wrap;">@Model.Contenido</div>
+            <div class="ra-mensaje__cuerpo">
+                <div class="ra-mensaje__meta">@Model.FechaCreacion.ToString("g", System.Globalization.CultureInfo.CurrentCulture) UTC</div>
+                <div class="text-ra-texto ra-texto-pre">@Model.Contenido</div>
             </div>
         </div>
     </div>
-</div>
+</article>
 
 <!-- Respuestas -->
 @if (Model.Respuestas.Count > 0)
@@ -48,26 +52,26 @@
 
     @foreach (RespuestaViewModel respuesta in Model.Respuestas)
     {
-        <div class="card bg-ra-tarjeta border-ra-borde mb-3">
+        <article class="card bg-ra-tarjeta border-ra-borde mb-3">
             <div class="card-body">
-                <div class="d-flex gap-3">
-                    <div class="text-center" style="min-width: 80px;">
-                        <span class="d-block text-ra-acento fw-semibold">@respuesta.AutorIndicativo</span>
-                        <small class="text-ra-suave">@respuesta.AutorNombre</small>
+                <div class="ra-mensaje">
+                    <div class="ra-autor">
+                        <span class="ra-autor__indicativo">@respuesta.AutorIndicativo</span>
+                        <small class="ra-autor__nombre">@respuesta.AutorNombre</small>
                     </div>
-                    <div class="flex-grow-1">
-                        <div class="mb-2">
-                            <small class="text-ra-suave">@respuesta.FechaCreacion.ToString("g", System.Globalization.CultureInfo.CurrentCulture) UTC</small>
+                    <div class="ra-mensaje__cuerpo">
+                        <div class="ra-mensaje__meta">
+                            @respuesta.FechaCreacion.ToString("g", System.Globalization.CultureInfo.CurrentCulture) UTC
                             @if (respuesta.FechaEdicion.HasValue)
                             {
-                                <small class="text-ra-suave ms-2">@L["Foro_Detalle_Editado", respuesta.FechaEdicion!.Value.ToString("g", System.Globalization.CultureInfo.CurrentCulture)]</small>
+                                <span class="ms-2">@L["Foro_Detalle_Editado", respuesta.FechaEdicion!.Value.ToString("g", System.Globalization.CultureInfo.CurrentCulture)]</span>
                             }
                         </div>
-                        <div style="white-space: pre-wrap;">@respuesta.Contenido</div>
+                        <div class="ra-texto-pre">@respuesta.Contenido</div>
                     </div>
                 </div>
             </div>
-        </div>
+        </article>
     }
 
     <!-- Paginación de respuestas -->
@@ -132,15 +136,17 @@
 }
 else if (!User.Identity?.IsAuthenticated == true)
 {
-    <div class="card bg-ra-tarjeta border-ra-borde mt-4 p-4 text-center">
-        <p class="text-ra-suave mb-2">@L["Foro_Detalle_IniciaSesionParaResponderA"]</p>
-        <a asp-controller="Cuenta" asp-action="IniciarSesion" class="btn btn-outline-ra-acento">@L["Cuenta_IniciarSesion_IniciarSesion"]</a>
+    <div class="ra-vacio mt-4" role="status">
+        <span class="ra-vacio__icono" aria-hidden="true"></span>
+        <p class="ra-vacio__texto">@L["Foro_Detalle_IniciaSesionParaResponderA"]</p>
+        <a asp-controller="Cuenta" asp-action="IniciarSesion" class="btn btn-ra-acento">@L["Cuenta_IniciarSesion_IniciarSesion"]</a>
     </div>
 }
 else if (Model.Cerrado)
 {
-    <div class="card bg-ra-tarjeta border-ra-borde mt-4 p-4 text-center">
-        <p class="text-ra-suave mb-0">@L["Foro_Detalle_EsteHiloEstaCerradoY"]</p>
+    <div class="ra-vacio mt-4" role="status">
+        <span class="ra-vacio__icono" aria-hidden="true"></span>
+        <p class="ra-vacio__texto">@L["Foro_Detalle_EsteHiloEstaCerradoY"]</p>
     </div>
 }
 
