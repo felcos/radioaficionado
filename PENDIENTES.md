@@ -967,3 +967,8 @@
 - [ ] **nginx: `X-Forwarded-Proto`** - Se asume que nginx envia `proxy_set_header X-Forwarded-Proto $scheme;`. *Comprobar:* los enlaces de correo salen con `https://` y la cabecera HSTS aparece; si no, ajustar nginx o fijar `Email:UrlBase`.
 - [ ] **PIN: limite por origen** - 6 intentos/min por IP (los fallos siguen bloqueando segun `IntentosPinMaximos`). Un atacante distribuido sigue pudiendo agotar la cuota global (20/min). `LigarTokenAIp` sigue en true por defecto (pendiente ligar por subred). *Si molesta:* subir los limites o cambiar el valor por defecto.
 - [ ] **Borrar usuario con foro** - Se bloquea con mensaje claro (bloquear en su lugar); no se reasigna a "usuario eliminado". *Si prefieres reasignar:* crear usuario centinela y mover `AutorId`.
+
+## Despliegue pendiente otra vez (2026-11-27 tarde)
+- Rama `feature/plataforma-completa` subida hasta 99b6ec1. En produccion sigue la version de f75e78a + el cambio del propietario por Id en el servidor. FALTA desplegar: arreglos H2-H5 de la revision, CSP sin estilos en linea y `connect-src self`, SameSite Lax, limites de hubs y de login, buzon de emergencias movil (endpoint degrada a 503 sin tabla), job object, modo portable, refresco de paneles.
+- Motivo: el usuario esta en VPN y el SSH no conecta. El paquete publicado esta en `/tmp/radioaficionado-deploy.tar.gz` (rehacer con `dotnet publish` si la sesion cambio).
+- Tras desplegar comprobar: SignalR conecta bajo `connect-src self` (Safari antiguo), nginx ya envia `X-Forwarded-Proto`, /Admin sigue 404 anonimo y entra el propietario por Id, ningun cliente propio usa /api/qsos ni ADIF con cuenta no propietaria.

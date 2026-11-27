@@ -95,3 +95,6 @@ informes-calidad/
 
 # Ajustes cifrados del panel de administracion (por defecto ./datos junto a la Web; en produccion van junto al anillo de claves)
 /src/RadioAficionado.Web/datos/
+
+# Resultados de ejecuciones de test (blame, trx)
+TestResults/

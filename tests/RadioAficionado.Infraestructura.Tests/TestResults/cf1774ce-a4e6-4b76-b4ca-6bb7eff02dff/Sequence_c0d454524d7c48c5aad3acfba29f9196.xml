@@ -1,4 +1,0 @@
-<?xml version="1.0"?>
-<TestSequence>
-  <Test Name="RadioAficionado.Infraestructura.Tests.Emergencias.RevisionAuditoria20261127Tests.ReintentarAsync_ConLaPasadaEnCursoPorRed_FallaConColaOcupadaSinBloquearseEternamente" DisplayName="RadioAficionado.Infraestructura.Tests.Emergencias.RevisionAuditoria20261127Tests.ReintentarAsync_ConLaPasadaEnCursoPorRed_FallaConColaOcupadaSinBloquearseEternamente" Source="C:\edf\radioaficionado\tests\RadioAficionado.Infraestructura.Tests\bin\Debug\net10.0\RadioAficionado.Infraestructura.Tests.dll" Completed="False" />
-</TestSequence>
