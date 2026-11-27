@@ -30,6 +30,7 @@ public sealed class ServicioOperacionDigital : IServicioOperacionDigital
     private PeriodicTimer? _timerVentana;
     private CancellationTokenSource? _ctsVentana;
     private bool _disposed;
+    private CancellationTokenSource? _corteTxActual;
 
     /// <summary>Estado actual de la secuencia.</summary>
     public EstadoSecuencia EstadoActual => new(
@@ -236,25 +237,52 @@ public sealed class ServicioOperacionDigital : IServicioOperacionDigital
         return Task.CompletedTask;
     }
 
-    /// <summary>Detiene la transmision inmediatamente.</summary>
+    /// <summary>Detiene la transmision inmediatamente: corta el audio en curso y suelta el PTT.</summary>
     public async Task DetenerTxAsync(CancellationToken ct = default)
     {
         _txHabilitado = false;
         _transmitiendo = false;
 
+        // Primero se corta el audio que se esta enviando al dispositivo; despues se suelta el PTT.
+        CancelarAudioEnCurso();
+
         if (_estadoOperacion.Conectado && _estadoOperacion.ControlRig is not null)
         {
-            try
-            {
-                await _estadoOperacion.ControlRig.CambiarPttAsync(false, ct);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogWarning(ex, "Error al desactivar PTT.");
-            }
+            await SoltarPttGarantizadoAsync(_estadoOperacion.ControlRig).ConfigureAwait(false);
         }
 
         EmitirEstado();
+    }
+
+    private void CancelarAudioEnCurso()
+    {
+        CancellationTokenSource? corte = Interlocked.Exchange(ref _corteTxActual, null);
+        try
+        {
+            corte?.Cancel();
+        }
+        catch (ObjectDisposedException)
+        {
+            // La transmision acababa de terminar.
+        }
+    }
+
+    // La liberacion del PTT no usa el token del llamante (puede estar cancelado): lleva su propio limite y se reintenta una vez.
+    private async Task SoltarPttGarantizadoAsync(IControlRig radio)
+    {
+        for (int intento = 0; intento < 2; intento++)
+        {
+            try
+            {
+                using CancellationTokenSource limite = new(TimeSpan.FromSeconds(3));
+                await radio.CambiarPttAsync(false, limite.Token).ConfigureAwait(false);
+                return;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Intento {Intento} de desactivar el PTT fallido.", intento + 1);
+            }
+        }
     }
 
     /// <summary>Selecciona un mensaje TX especifico (Tx1-Tx6).</summary>
@@ -373,21 +401,12 @@ public sealed class ServicioOperacionDigital : IServicioOperacionDigital
                 return;
             }
 
-            // Activar PTT
-            if (_estadoOperacion.Conectado && _estadoOperacion.ControlRig is not null)
-            {
-                await _estadoOperacion.ControlRig.CambiarPttAsync(true, ct);
-            }
-
-            // Transmitir audio
-            ReadOnlyMemory<short> memoria = new(audioTx);
-            await _estadoOperacion.AudioPipeline.TransmitirAudioAsync(memoria, corteAudio.Token);
-
-            // Desactivar PTT
-            if (_estadoOperacion.Conectado && _estadoOperacion.ControlRig is not null)
-            {
-                await _estadoOperacion.ControlRig.CambiarPttAsync(false, ct);
-            }
+            IControlRig? radio = _estadoOperacion.Conectado ? _estadoOperacion.ControlRig : null;
+            await EjecutarTransmisionConPttAsync(
+                radio,
+                tokenAudio => _estadoOperacion.AudioPipeline.TransmitirAudioAsync(new ReadOnlyMemory<short>(audioTx), tokenAudio),
+                corteAudio,
+                ct);
 
             _logger.LogInformation("Transmision completada: {Mensaje}", _mensajeTxActual);
         }
@@ -399,6 +418,43 @@ public sealed class ServicioOperacionDigital : IServicioOperacionDigital
         {
             _transmitiendo = false;
             EmitirEstado();
+        }
+    }
+
+    /// <summary>
+    /// Activa el PTT, emite el audio y SIEMPRE suelta el PTT al terminar, falle el audio o se cancele (bloque <c>finally</c>).
+    /// </summary>
+    /// <param name="radio">Control del radio (null si no hay).</param>
+    /// <param name="emitirAudio">Emision del audio; recibe el token de corte.</param>
+    /// <param name="corteAudio">Fuente de cancelacion del audio (la usa <see cref="DetenerTxAsync"/>).</param>
+    /// <param name="ct">Token del llamante (solo para activar el PTT).</param>
+    public async Task EjecutarTransmisionConPttAsync(
+        IControlRig? radio,
+        Func<CancellationToken, Task> emitirAudio,
+        CancellationTokenSource corteAudio,
+        CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(emitirAudio);
+        ArgumentNullException.ThrowIfNull(corteAudio);
+
+        Interlocked.Exchange(ref _corteTxActual, corteAudio);
+        try
+        {
+            if (radio is not null)
+            {
+                await radio.CambiarPttAsync(true, ct).ConfigureAwait(false);
+            }
+
+            await emitirAudio(corteAudio.Token).ConfigureAwait(false);
+        }
+        finally
+        {
+            Interlocked.CompareExchange(ref _corteTxActual, null, corteAudio);
+            if (radio is not null)
+            {
+                // Tambien si la orden de activar quedo en vuelo y se cancelo: soltar es idempotente.
+                await SoltarPttGarantizadoAsync(radio).ConfigureAwait(false);
+            }
         }
     }
 

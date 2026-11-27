@@ -1,0 +1,158 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RadioAficionado.Escritorio.ViewModels"
+             x:Class="RadioAficionado.Escritorio.Vistas.PanelEmergenciasRed"
+             x:DataType="vm:PanelEmergenciasRedViewModel">
+
+    <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="4" Padding="10">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="8">
+                <!-- Cabecera -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0" Text="{Binding Textos[Ere_Titulo]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Content="{Binding Textos[Pan_Recargar]}" Command="{Binding CargarCommand}"
+                            Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,4" />
+                </Grid>
+                <TextBlock Text="{Binding Textos[Ere_Ayuda]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+
+                <!-- Estados de carga, error y accion -->
+                <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding EstaCargando}">
+                    <ProgressBar IsIndeterminate="True" Width="120" />
+                    <TextBlock Text="{Binding Textos[Pan_Cargando]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                </StackPanel>
+                <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaError}" BorderThickness="3,0,0,0" Padding="10,6" IsVisible="{Binding HayError}">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="{Binding TextoError, StringFormat=✖ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <Button Content="{Binding Textos[Pan_Reintentar]}" Command="{Binding CargarCommand}" Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaAcento}" BorderThickness="3,0,0,0" Padding="10,6" IsVisible="{Binding HayMensaje}">
+                    <TextBlock Text="{Binding MensajeEstado, StringFormat=ℹ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                </Border>
+
+                <StackPanel Spacing="6" IsVisible="{Binding ModuloListo}">
+                    <!-- Sesiones -->
+                    <TextBlock Text="{Binding Textos[Ere_Sesiones]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" />
+                    <Border Background="{DynamicResource TemaFondoHundido}" Padding="12" IsVisible="{Binding SinSesiones}">
+                        <TextBlock Text="{Binding Textos[Ere_SinSesiones]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    </Border>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <ComboBox Grid.Column="0" ItemsSource="{Binding Sesiones}" SelectedItem="{Binding SesionElegida}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                  AutomationProperties.Name="{Binding Textos[Ere_Sesiones]}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SesionRedVm">
+                                    <TextBlock Text="{Binding Texto}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button Grid.Column="1" Content="{Binding Textos[Ere_Cerrar]}" Command="{Binding CerrarSesionCommand}" IsVisible="{Binding SesionAbiertaElegida}" Margin="6,0,0,0"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="12,4" />
+                    </Grid>
+                    <TextBlock Text="{Binding TextoEstadisticas}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+
+                    <TextBlock Text="{Binding Textos[Ere_NuevaSesion]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" Margin="0,6,0,0" />
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,8,4" Width="200">
+                            <TextBlock Text="{Binding Textos[Ere_Nombre]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding NuevaNombre}" AutomationProperties.Name="{Binding Textos[Ere_Nombre]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="150">
+                            <TextBlock Text="{Binding Textos[Ere_Canal]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding NuevaCanal}" AutomationProperties.Name="{Binding Textos[Ere_Canal]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="90">
+                            <TextBlock Text="{Binding Textos[Ere_Modo]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding NuevaModo}" AutomationProperties.Name="{Binding Textos[Ere_Modo]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="130">
+                            <TextBlock Text="{Binding Textos[Ere_Control]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding NuevaControl}" AutomationProperties.Name="{Binding Textos[Ere_Control]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="150">
+                            <TextBlock Text="{Binding Textos[Ere_Incidente]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding NuevaIncidente}" AutomationProperties.Name="{Binding Textos[Ere_Incidente]}" />
+                        </StackPanel>
+                        <Button Content="{Binding Textos[Ere_Abrir]}" Command="{Binding AbrirSesionCommand}" VerticalAlignment="Bottom" Margin="0,0,0,4"
+                                Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" Padding="12,4" />
+                    </WrapPanel>
+
+                    <!-- Check-ins -->
+                    <TextBlock Text="{Binding Textos[Ere_CheckIns]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" Margin="0,8,0,0" />
+                    <Border Background="{DynamicResource TemaFondoHundido}" Padding="12" IsVisible="{Binding SinCheckIns}">
+                        <TextBlock Text="{Binding Textos[Ere_SinCheckIns]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    </Border>
+                    <Grid ColumnDefinitions="100,150,150,110,70,*" Margin="4,2,4,0">
+                        <TextBlock Grid.Column="0" Text="{Binding Textos[Ere_ColIndicativo]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                        <TextBlock Grid.Column="1" Text="{Binding Textos[Ere_ColNombre]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                        <TextBlock Grid.Column="2" Text="{Binding Textos[Ere_ColLugar]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                        <TextBlock Grid.Column="3" Text="{Binding Textos[Ere_ColEstado]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                        <TextBlock Grid.Column="4" Text="{Binding Textos[Ere_ColHora]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                        <TextBlock Grid.Column="5" Text="{Binding Textos[Ere_ColNotas]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding CheckIns}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CheckInVm">
+                                <Border BorderBrush="{DynamicResource TemaBordeSuave}" BorderThickness="0,0,0,1" Padding="4,3">
+                                    <Grid ColumnDefinitions="100,150,150,110,70,*">
+                                        <TextBlock Grid.Column="0" Text="{Binding Indicativo}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" FontFamily="Consolas,Courier New,monospace" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Nombre}" Foreground="{DynamicResource TemaTexto}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Lugar}" Foreground="{DynamicResource TemaTextoTenue}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="3" Text="{Binding Estado}" Foreground="{DynamicResource TemaTexto}" />
+                                        <TextBlock Grid.Column="4" Text="{Binding Hora}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                        <TextBlock Grid.Column="5" Foreground="{DynamicResource TemaTextoTenue}" TextTrimming="CharacterEllipsis">
+                                            <Run Text="{Binding Trafico}" /><Run Text=" " /><Run Text="{Binding Notas}" />
+                                        </TextBlock>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaInfo}" BorderThickness="3,0,0,0" Padding="10,6" IsVisible="{Binding HayPropuesta}">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="{Binding TextoPropuesta, StringFormat=ℹ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="{Binding Textos[Ere_AnotarLogbook]}" Command="{Binding ConfirmarLogbookCommand}" Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" Padding="10,3" />
+                                <Button Content="{Binding Textos[Ere_Descartar]}" Command="{Binding DescartarPropuestaCommand}" Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,3" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="{Binding Textos[Ere_NuevoCheckIn]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" Margin="0,6,0,0" />
+                    <TextBlock Text="{Binding Textos[Ere_ElijaAbierta]}" Foreground="{DynamicResource TemaTextoTenue}" IsVisible="{Binding !SesionAbiertaElegida}" />
+                    <WrapPanel IsVisible="{Binding SesionAbiertaElegida}">
+                        <StackPanel Margin="0,0,8,4" Width="120">
+                            <TextBlock Text="{Binding Textos[Ere_ColIndicativo]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding CheckInIndicativo}" AutomationProperties.Name="{Binding Textos[Ere_ColIndicativo]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="160">
+                            <TextBlock Text="{Binding Textos[Ere_ColNombre]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding CheckInNombre}" AutomationProperties.Name="{Binding Textos[Ere_ColNombre]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="160">
+                            <TextBlock Text="{Binding Textos[Ere_ColLugar]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding CheckInLugar}" AutomationProperties.Name="{Binding Textos[Ere_ColLugar]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="140">
+                            <TextBlock Text="{Binding Textos[Ere_ColEstado]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <ComboBox ItemsSource="{Binding Estados}" SelectedItem="{Binding EstadoElegido}" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Textos[Ere_ColEstado]}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:OpcionPanelVm">
+                                        <TextBlock Text="{Binding Texto}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="220">
+                            <TextBlock Text="{Binding Textos[Ere_ColNotas]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding CheckInNotas}" AutomationProperties.Name="{Binding Textos[Ere_ColNotas]}" />
+                        </StackPanel>
+                        <CheckBox IsChecked="{Binding CheckInTraeTrafico}" Content="{Binding Textos[Ere_TraeTrafico]}" VerticalAlignment="Bottom" Margin="0,0,8,4" Foreground="{DynamicResource TemaTexto}" />
+                        <Button Content="{Binding Textos[Ere_Registrar]}" Command="{Binding RegistrarCheckInCommand}" VerticalAlignment="Bottom" Margin="0,0,0,4"
+                                Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" Padding="12,4" />
+                    </WrapPanel>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

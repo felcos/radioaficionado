@@ -1,0 +1,196 @@
+@using System.Text.Json
+@using RadioAficionado.Web.Servicios.Demo
+@model OperacionViewModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoDemoWeb> LD
+@{
+    ViewData["Title"] = LD["Demo_Titulo_Operacion"].Value;
+    Dictionary<string, string> textosScript = ClavesDemoWebScript.Todas.ToDictionary(clave => clave, clave => LD[clave].Value);
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+    <div>
+        <h1 class="h3 text-ra-acento mb-1">@LD["Demo_Titulo_Operacion"]</h1>
+        <p class="text-ra-suave mb-0">@LD["Demo_Op_Subtitulo"]</p>
+    </div>
+    @if (Model.EsDemo)
+    {
+        <span class="opd-etiqueta-sim">@LD["Demo_Op_Simulado"]</span>
+    }
+</div>
+
+@if (Model.EsDemo)
+{
+    <div id="opd-raiz" data-url-datos="@Url.Action("DatosDemo", "Operacion")" data-escenario="@Model.EscenarioId">
+        <script type="application/json" id="opd-textos">@Html.Raw(JsonSerializer.Serialize(textosScript))</script>
+
+        <details class="mb-3">
+            <summary>@LD["Demo_Op_Escenario"]</summary>
+            <p class="text-ra-suave small mt-2 mb-0">@LD["Demo_Op_Ayuda"]</p>
+        </details>
+
+        <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+            <div>
+                <label for="opd-escenario" class="form-label small text-ra-suave mb-1">@LD["Demo_Op_Escenario"]</label>
+                <select id="opd-escenario" class="form-select form-select-sm">
+                    @foreach (EscenarioOperacionDemoWeb esc in Model.Escenarios)
+                    {
+                        <option value="@esc.Id" selected="@(esc.Id == Model.EscenarioId)">@LD[esc.ClaveNombre]</option>
+                    }
+                </select>
+            </div>
+            <button type="button" id="opd-pausa" class="btn btn-sm btn-outline-ra-acento" aria-pressed="false">@LD["Demo_Op_Pausar"]</button>
+            <span id="opd-estado" class="opd-estado" role="status" aria-live="polite">@LD["Demo_Op_Cargando"]</span>
+            <button type="button" id="opd-reintentar" class="btn btn-sm btn-outline-secondary" hidden>@LD["Demo_Op_Reintentar"]</button>
+        </div>
+
+        <section class="opd-panel mb-3" aria-label="@LD["Demo_Op_Estado"]">
+            <div class="opd-barra">
+                <div>
+                    <span class="opd-dato__etiqueta">@LD["Demo_Op_Frecuencia"]</span>
+                    <span class="opd-dato__valor opd-dato__valor--frecuencia" id="opd-frecuencia">--</span>
+                </div>
+                <div>
+                    <span class="opd-dato__etiqueta">@LD["Demo_Op_Modo"]</span>
+                    <span class="opd-dato__valor" id="opd-modo">--</span>
+                </div>
+                <div>
+                    <span class="opd-dato__etiqueta">@LD["Demo_Op_Banda"]</span>
+                    <span class="opd-dato__valor" id="opd-banda">--</span>
+                </div>
+                <div>
+                    <span class="opd-dato__etiqueta">@LD["Demo_Op_SMeter"]</span>
+                    <span class="opd-dato__valor" id="opd-smeter-texto">--</span>
+                    <div class="opd-smeter" role="meter" id="opd-smeter" aria-label="@LD["Demo_Op_SMeter"]" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="opd-smeter__nivel" id="opd-smeter-nivel"></div>
+                    </div>
+                </div>
+                <div>
+                    <span class="opd-dato__etiqueta">@LD["Demo_Op_Potencia"]</span>
+                    <span class="opd-dato__valor" id="opd-potencia">--</span>
+                </div>
+                <div>
+                    <span class="opd-dato__etiqueta">@LD["Demo_Op_Roe"]</span>
+                    <span class="opd-dato__valor" id="opd-roe">--</span>
+                </div>
+                <div>
+                    <span class="opd-dato__etiqueta">@LD["Demo_Op_Estado"]</span>
+                    <span class="opd-dato__valor" id="opd-ptt">@LD["Demo_Op_Recepcion"]</span>
+                </div>
+                <div>
+                    <span class="opd-dato__etiqueta">@LD["Demo_Op_Utc"]</span>
+                    <span class="opd-dato__valor" id="opd-utc">--</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-3" aria-labelledby="opd-h-waterfall">
+            <h2 class="h5 text-ra-suave" id="opd-h-waterfall">@LD["Demo_Op_Waterfall"]</h2>
+            <canvas id="opd-waterfall" class="opd-waterfall" width="640" height="160" role="img" aria-label="@LD["Demo_Op_WaterfallEtiqueta"]" aria-describedby="opd-waterfall-resumen"></canvas>
+            <p id="opd-waterfall-resumen" class="visually-hidden"></p>
+            <p id="opd-interferencia" class="opd-estado small mb-0" hidden>@LD["Demo_Op_Interferencia"]</p>
+        </section>
+
+        <div class="row g-3">
+            <section class="col-lg-7" aria-labelledby="opd-h-decod">
+                <h2 class="h5 text-ra-suave" id="opd-h-decod">@LD["Demo_Op_Decodificaciones"]</h2>
+                <div class="opd-panel opd-tabla-contenedor">
+                    <table class="opd-tabla">
+                        <thead>
+                            <tr>
+                                <th scope="col">@LD["Demo_Col_Hora"]</th>
+                                <th scope="col">@LD["Demo_Col_Snr"]</th>
+                                <th scope="col">@LD["Demo_Col_Dt"]</th>
+                                <th scope="col">@LD["Demo_Col_Audio"]</th>
+                                <th scope="col">@LD["Demo_Col_Mensaje"]</th>
+                            </tr>
+                        </thead>
+                        <tbody id="opd-decodificaciones"></tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="col-lg-5" aria-labelledby="opd-h-dx">
+                <h2 class="h5 text-ra-suave" id="opd-h-dx">@LD["Demo_Op_DxCluster"]</h2>
+                <div class="opd-panel opd-tabla-contenedor">
+                    <table class="opd-tabla">
+                        <thead>
+                            <tr>
+                                <th scope="col">@LD["Demo_Col_Hora"]</th>
+                                <th scope="col">@LD["Demo_Col_Dx"]</th>
+                                <th scope="col">@LD["Demo_Col_FrecuenciaKhz"]</th>
+                                <th scope="col">@LD["Demo_Col_Modo"]</th>
+                                <th scope="col">@LD["Demo_Col_Snr"]</th>
+                                <th scope="col">@LD["Demo_Col_Spotter"]</th>
+                            </tr>
+                        </thead>
+                        <tbody id="opd-spots"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+}
+else
+{
+    <section class="opd-panel mb-3" aria-labelledby="opd-h-mia">
+        <h2 class="h5 text-ra-suave" id="opd-h-mia">@LD["Demo_Op_MiEstacion"]@(string.IsNullOrWhiteSpace(Model.Indicativo) ? "" : " · " + Model.Indicativo)</h2>
+        @if (Model.SinIndicativo)
+        {
+            <p class="mb-2">@LD["Demo_Op_SinIndicativo"]</p>
+            <a class="btn btn-sm btn-ra-acento" asp-controller="Cuenta" asp-action="Perfil">@LD["Demo_Op_IrPerfil"]</a>
+        }
+        else
+        {
+            <p class="mb-2">@(Model.EstacionConectada ? LD["Demo_Op_EstacionConectada"] : LD["Demo_Op_EstacionNoConectada"])</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-sm btn-ra-acento" asp-controller="ControlRemoto" asp-action="Index">@LD["Demo_Op_IrControlRemoto"]</a>
+                <a class="btn btn-sm btn-outline-ra-acento" asp-controller="EstacionCompartida" asp-action="Index">@LD["Demo_Op_IrEstacionCompartida"]</a>
+                <a class="btn btn-sm btn-outline-secondary" asp-controller="Operacion" asp-action="Index" asp-route-demo="true">@LD["Demo_Op_VerDemo"]</a>
+            </div>
+        }
+    </section>
+
+    @if (!Model.SinIndicativo)
+    {
+        <section class="mb-3" aria-labelledby="opd-h-qsos">
+            <h2 class="h5 text-ra-suave" id="opd-h-qsos">@LD["Demo_Op_UltimosQsos"]</h2>
+            @if (Model.UltimosQsos.Count == 0)
+            {
+                <div class="opd-panel"><p class="text-ra-suave mb-0">@LD["Demo_Op_SinQsos"]</p></div>
+            }
+            else
+            {
+                <div class="opd-panel opd-tabla-contenedor">
+                    <table class="opd-tabla">
+                        <thead>
+                            <tr>
+                                <th scope="col">@LD["Demo_Col_Hora"]</th>
+                                <th scope="col">@LD["Demo_Col_Dx"]</th>
+                                <th scope="col">@LD["Demo_Op_Banda"]</th>
+                                <th scope="col">@LD["Demo_Col_Modo"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (QsoResumenViewModel qso in Model.UltimosQsos)
+                            {
+                                <tr>
+                                    <td>@qso.FechaHora.ToString("g", System.Globalization.CultureInfo.CurrentCulture)</td>
+                                    <td class="fw-bold text-ra-acento">@qso.IndicativoContacto</td>
+                                    <td>@(qso.Banda ?? "—")</td>
+                                    <td>@qso.Modo</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <a class="btn btn-sm btn-outline-ra-acento mt-2" asp-controller="Logbook" asp-action="Index">@LD["Demo_Op_VerLogbook"]</a>
+            }
+        </section>
+    }
+}
+
+@section Scripts {
+    @if (Model.EsDemo)
+    {
+        <script src="~/js/operacionDemo.js" asp-append-version="true"></script>
+    }
+}

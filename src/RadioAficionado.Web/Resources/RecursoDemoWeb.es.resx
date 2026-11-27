@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Demo_Banner_Etiqueta" xml:space="preserve"><value>DEMO</value></data>
+  <data name="Demo_Banner_Titulo" xml:space="preserve"><value>Datos de demostración</value></data>
+  <data name="Demo_Banner_Texto" xml:space="preserve"><value>Estás viendo datos simulados, generados sin tocar ninguna base de datos. Inicia sesión para ver tus propios datos.</value></data>
+  <data name="Demo_Banner_TextoExplicito" xml:space="preserve"><value>Has activado la demostración: estos datos son simulados y no son tuyos.</value></data>
+  <data name="Demo_Banner_IniciarSesion" xml:space="preserve"><value>Iniciar sesión</value></data>
+  <data name="Demo_Banner_Registrarse" xml:space="preserve"><value>Crear cuenta</value></data>
+  <data name="Demo_Banner_VolverAMisDatos" xml:space="preserve"><value>Volver a mis datos</value></data>
+  <data name="Demo_Titulo_Operacion" xml:space="preserve"><value>Operación</value></data>
+  <data name="Demo_Op_Subtitulo" xml:space="preserve"><value>Vista de solo lectura de la estación. La web no controla ninguna radio ni transmite.</value></data>
+  <data name="Demo_Op_Ayuda" xml:space="preserve"><value>La estación de demostración es simulada: la banda, las señales y los spots se generan con el mismo motor de escenarios que el modo demo de la aplicación. Cambia de escenario para ver otras bandas y condiciones.</value></data>
+  <data name="Demo_Op_Escenario" xml:space="preserve"><value>Escenario</value></data>
+  <data name="Demo_Op_Frecuencia" xml:space="preserve"><value>Frecuencia</value></data>
+  <data name="Demo_Op_Modo" xml:space="preserve"><value>Modo</value></data>
+  <data name="Demo_Op_Banda" xml:space="preserve"><value>Banda</value></data>
+  <data name="Demo_Op_SMeter" xml:space="preserve"><value>S-meter</value></data>
+  <data name="Demo_Op_Potencia" xml:space="preserve"><value>Potencia</value></data>
+  <data name="Demo_Op_Roe" xml:space="preserve"><value>ROE</value></data>
+  <data name="Demo_Op_Estado" xml:space="preserve"><value>Estado</value></data>
+  <data name="Demo_Op_Recepcion" xml:space="preserve"><value>Recepción</value></data>
+  <data name="Demo_Op_Simulado" xml:space="preserve"><value>Simulado</value></data>
+  <data name="Demo_Op_Utc" xml:space="preserve"><value>Hora UTC</value></data>
+  <data name="Demo_Op_Waterfall" xml:space="preserve"><value>Waterfall</value></data>
+  <data name="Demo_Op_WaterfallEtiqueta" xml:space="preserve"><value>Cascada de espectro simulada con las señales de las estaciones virtuales de la banda.</value></data>
+  <data name="Demo_Op_WaterfallResumen" xml:space="preserve"><value>Señales activas en el último periodo: {0}.</value></data>
+  <data name="Demo_Op_Decodificaciones" xml:space="preserve"><value>Decodificaciones</value></data>
+  <data name="Demo_Op_DxCluster" xml:space="preserve"><value>DX Cluster</value></data>
+  <data name="Demo_Op_Pausar" xml:space="preserve"><value>Pausar</value></data>
+  <data name="Demo_Op_Reanudar" xml:space="preserve"><value>Reanudar</value></data>
+  <data name="Demo_Op_EnPausa" xml:space="preserve"><value>En pausa</value></data>
+  <data name="Demo_Op_Cargando" xml:space="preserve"><value>Cargando datos de demostración...</value></data>
+  <data name="Demo_Op_ErrorCarga" xml:space="preserve"><value>No se pudieron cargar los datos de demostración.</value></data>
+  <data name="Demo_Op_Reintentar" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="Demo_Op_SinSenales" xml:space="preserve"><value>Sin señales en este periodo.</value></data>
+  <data name="Demo_Op_Interferencia" xml:space="preserve"><value>Interferencia en este periodo.</value></data>
+  <data name="Demo_Col_Hora" xml:space="preserve"><value>UTC</value></data>
+  <data name="Demo_Col_Snr" xml:space="preserve"><value>SNR</value></data>
+  <data name="Demo_Col_Dt" xml:space="preserve"><value>DT</value></data>
+  <data name="Demo_Col_Audio" xml:space="preserve"><value>Tono (Hz)</value></data>
+  <data name="Demo_Col_Mensaje" xml:space="preserve"><value>Mensaje</value></data>
+  <data name="Demo_Col_Dx" xml:space="preserve"><value>DX</value></data>
+  <data name="Demo_Col_Spotter" xml:space="preserve"><value>Spotter</value></data>
+  <data name="Demo_Col_FrecuenciaKhz" xml:space="preserve"><value>Frecuencia (kHz)</value></data>
+  <data name="Demo_Col_Modo" xml:space="preserve"><value>Modo</value></data>
+  <data name="Demo_Op_Esc_ft8-concurrida-20m" xml:space="preserve"><value>Banda FT8 concurrida en 20 m</value></data>
+  <data name="Demo_Op_Esc_primer-contacto" xml:space="preserve"><value>Primer contacto guiado</value></data>
+  <data name="Demo_Op_Esc_ft4-concurso" xml:space="preserve"><value>FT4 de concurso</value></data>
+  <data name="Demo_Op_Esc_llamada-general-avalancha" xml:space="preserve"><value>Llamada general con avalancha</value></data>
+  <data name="Demo_Op_Esc_banda-casi-vacia" xml:space="preserve"><value>Banda casi vacía con ruido</value></data>
+  <data name="Demo_Op_Esc_ruido-interferencias" xml:space="preserve"><value>Mucho ruido e interferencias</value></data>
+  <data name="Demo_Op_Esc_fallo-radio" xml:space="preserve"><value>Fallo del radio</value></data>
+  <data name="Demo_Op_MiEstacion" xml:space="preserve"><value>Tu estación</value></data>
+  <data name="Demo_Op_EstacionConectada" xml:space="preserve"><value>Tu servicio local está conectado a la web: puedes operar con el control remoto.</value></data>
+  <data name="Demo_Op_EstacionNoConectada" xml:space="preserve"><value>Tu servicio local no está conectado. Abre la aplicación de escritorio y activa el túnel con tu clave de API para verlo aquí.</value></data>
+  <data name="Demo_Op_IrControlRemoto" xml:space="preserve"><value>Ir al control remoto</value></data>
+  <data name="Demo_Op_IrEstacionCompartida" xml:space="preserve"><value>Estación compartida</value></data>
+  <data name="Demo_Op_VerDemo" xml:space="preserve"><value>Ver demostración</value></data>
+  <data name="Demo_Op_UltimosQsos" xml:space="preserve"><value>Tus últimos contactos</value></data>
+  <data name="Demo_Op_SinQsos" xml:space="preserve"><value>Aún no tienes contactos registrados.</value></data>
+  <data name="Demo_Op_SinIndicativo" xml:space="preserve"><value>Tu cuenta no tiene indicativo. Añádelo en tu perfil para ver tu logbook, tus estadísticas y tu mapa.</value></data>
+  <data name="Demo_Op_IrPerfil" xml:space="preserve"><value>Ir a mi perfil</value></data>
+  <data name="Demo_Op_VerLogbook" xml:space="preserve"><value>Ver mi logbook</value></data>
+  <data name="Demo_Aviso_SinIndicativo" xml:space="preserve"><value>Sin indicativo en tu perfil no hay datos propios que mostrar: no se sustituyen por datos de demostración.</value></data>
+  <data name="Demo_Logbook_Titulo" xml:space="preserve"><value>Logbook de demostración</value></data>
+  <data name="Demo_Logbook_TituloPropio" xml:space="preserve"><value>Mi logbook</value></data>
+  <data name="Demo_Estadisticas_TituloDemo" xml:space="preserve"><value>Estadísticas de demostración</value></data>
+  <data name="Demo_Mapa_TituloDemo" xml:space="preserve"><value>Mapa de contactos de demostración</value></data>
+  <data name="Demo_Nav_Operacion" xml:space="preserve"><value>Operación</value></data>
+</root>

@@ -1045,6 +1045,9 @@ public sealed class ServicioConexionRig : IAsyncDisposable
     // CIERRE Y SUPERVISION DEL MOTOR
     // ================================================================
 
+    /// <summary>Pausa entre reintentos de liberar el PTT antes de cerrar el puerto (ajustable en pruebas).</summary>
+    public TimeSpan PausaReintentoLiberacionAlCerrar { get; set; } = TimeSpan.FromMilliseconds(300);
+
     private async Task CerrarConexionActualAsync()
     {
         ConexionConstruida? conexion = _conexion;
@@ -1054,9 +1057,24 @@ public sealed class ServicioConexionRig : IAsyncDisposable
             // Si alguien transmite, se suelta el PTT antes de cerrar el puerto.
             try
             {
-                if (_coordinador.Transmitiendo)
+                bool liberacionPendiente = _coordinador is CoordinadorPtt concreto && concreto.LiberacionPendiente;
+                if (_coordinador.Transmitiendo || liberacionPendiente)
                 {
-                    await _coordinador.LiberarAsync("interno", true).ConfigureAwait(false);
+                    bool confirmado = false;
+                    for (int intento = 0; intento < 3 && !confirmado; intento++)
+                    {
+                        RespuestaPtt respuesta = await _coordinador.LiberarAsync("interno", true).ConfigureAwait(false);
+                        confirmado = respuesta.Resultado == ResultadoPtt.Hecho;
+                        if (!confirmado && intento < 2)
+                        {
+                            await Task.Delay(PausaReintentoLiberacionAlCerrar).ConfigureAwait(false);
+                        }
+                    }
+
+                    if (!confirmado)
+                    {
+                        _logger?.LogError("No se pudo confirmar la liberacion del PTT antes de cerrar el puerto: el radio puede seguir transmitiendo.");
+                    }
                 }
             }
             catch (Exception ex)

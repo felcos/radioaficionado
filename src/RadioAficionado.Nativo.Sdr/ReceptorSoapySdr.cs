@@ -433,20 +433,26 @@ public sealed class ReceptorSoapySdr : IReceptorSdr
 
         // Detener hilo de lectura
         _ctsLectura?.Cancel();
-        _hiloLectura?.Join(TimeSpan.FromSeconds(3));
+        bool hiloTerminado = EsperarFinDeHilo(_hiloLectura, TimeSpan.FromSeconds(3));
         _ctsLectura?.Dispose();
         _ctsLectura = null;
         _hiloLectura = null;
 
-        // Liberar recursos nativos
-        if (_stream != IntPtr.Zero)
+        // Liberar recursos nativos solo si el hilo ya no puede estar dentro de readStream
+        // (liberar con el hilo dentro seria un uso tras liberar en codigo nativo).
+        if (!hiloTerminado)
+        {
+            _logger.LogError(
+                "El hilo de lectura SDR no termino en 3 s: se abandona el dispositivo sin liberar la memoria nativa para evitar un uso tras liberar.");
+        }
+        else if (_stream != IntPtr.Zero)
         {
             SoapySdrNativo.SoapySDRDevice_deactivateStream(_dispositivo, _stream, 0, 0);
             SoapySdrNativo.SoapySDRDevice_closeStream(_dispositivo, _stream);
             _stream = IntPtr.Zero;
         }
 
-        if (_dispositivo != IntPtr.Zero)
+        if (hiloTerminado && _dispositivo != IntPtr.Zero)
         {
             SoapySdrNativo.SoapySDRDevice_unmake(_dispositivo);
             _dispositivo = IntPtr.Zero;
@@ -461,6 +467,15 @@ public sealed class ReceptorSoapySdr : IReceptorSdr
         TasaDeMuestreoHz = 0;
 
         _logger.LogInformation("Dispositivo SDR desconectado: {Dispositivo}.", dispositivoAnterior);
+    }
+
+    /// <summary>Espera a que termine un hilo e indica si lo hizo dentro del plazo (sin hilo cuenta como terminado).</summary>
+    /// <param name="hilo">Hilo a esperar.</param>
+    /// <param name="plazo">Tiempo maximo de espera.</param>
+    /// <returns>True si el hilo termino (o no habia).</returns>
+    internal static bool EsperarFinDeHilo(Thread? hilo, TimeSpan plazo)
+    {
+        return hilo is null || hilo.Join(plazo);
     }
 
     /// <summary>

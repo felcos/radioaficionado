@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RadioAficionado.Mobile.ViewModels"
+             x:Class="RadioAficionado.Mobile.Vistas.ConsultaRapidaMobile"
+             x:DataType="vm:ConsultaRapidaMobileViewModel"
+             Background="{DynamicResource TemaFondo}">
+
+    <ScrollViewer>
+        <StackPanel Margin="12" Spacing="12">
+            <TextBlock Text="{Binding Textos[consulta.titulo]}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TemaTexto}" />
+            <TextBlock Text="{Binding Textos[consulta.ayuda]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+
+            <TextBox Text="{Binding Indicativo}" PlaceholderText="{Binding Textos[consulta.indicativo.ph]}" MinHeight="48" MaxLength="20"
+                     AutomationProperties.Name="{Binding Textos[consulta.indicativo.ph]}" />
+            <Button Content="{Binding Textos[consulta.consultar]}" Command="{Binding ConsultarCommand}" MinHeight="48" HorizontalAlignment="Stretch" />
+
+            <TextBlock IsVisible="{Binding ErrorTexto, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding ErrorTexto, StringFormat='&#x26A0; {0}'}"
+                       Foreground="{DynamicResource TemaErrorTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive" />
+            <TextBlock IsVisible="{Binding Mensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding Mensaje, StringFormat='&#x2714; {0}'}"
+                       Foreground="{DynamicResource TemaCorrectoTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            <TextBlock IsVisible="{Binding Vacio}" Text="{Binding Textos[consulta.vacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+
+            <Border IsVisible="{Binding !Vacio}" Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding ResumenTexto}" FontWeight="SemiBold" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                    <TextBlock Text="{Binding EntidadTexto}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding RadioTexto}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    <TextBlock IsVisible="{Binding BandaActualTexto, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding BandaActualTexto}"
+                               Foreground="{DynamicResource TemaInfoTexto}" TextWrapping="Wrap" />
+                    <TextBox Text="{Binding SenalEnviada}" PlaceholderText="{Binding Textos[consulta.senal]}" MinHeight="48" MaxLength="4"
+                             AutomationProperties.Name="{Binding Textos[consulta.senal]}" />
+                    <ToggleButton IsChecked="{Binding PermitirDuplicado}" Content="{Binding Textos[consulta.permitirDuplicado]}" MinHeight="48" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+                    <Button Content="{Binding Textos[consulta.registrar]}" Command="{Binding RegistrarCommand}" IsEnabled="{Binding PuedeRegistrar}" MinHeight="48" HorizontalAlignment="Stretch" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock IsVisible="{Binding !Vacio}" Text="{Binding Textos[consulta.previos.titulo]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+            <ItemsControl ItemsSource="{Binding Previos}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ContactoPrevioItem">
+                        <StackPanel MinHeight="44" Margin="0,0,0,4">
+                            <TextBlock Text="{Binding Fecha}" FontFamily="monospace" Foreground="{DynamicResource TemaTexto}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="{Binding Banda}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                <TextBlock Text="{Binding Modo}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                <TextBlock Text="{Binding Senal}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,18 @@
+@model RadioAficionado.Web.ViewModels.PaginaParidadViewModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoDemoWeb> LD
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoParidadWeb> LP
+@* Avisos comunes de las paginas de paridad: falta de indicativo y enlace a la demostracion para usuarios con sesion. *@
+<link rel="stylesheet" href="~/css/paridad.css" asp-append-version="true" />
+@if (Model.SinIndicativo)
+{
+    <div class="alert alert-warning" role="alert">
+        @LD["Demo_Aviso_SinIndicativo"]
+        <a asp-controller="Cuenta" asp-action="Perfil" class="alert-link">@LD["Demo_Op_IrPerfil"]</a>
+    </div>
+}
+@if (Model.Autenticado && !Model.EsDemo)
+{
+    <p class="small text-ra-suave">
+        <a href="?demo=true">@LP["Par_Comun_VerDemo"]</a>
+    </p>
+}

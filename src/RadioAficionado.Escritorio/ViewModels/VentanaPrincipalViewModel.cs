@@ -66,6 +66,9 @@ public partial class VentanaPrincipalViewModel : ViewModelBase, IDisposable
     /// <summary>ViewModel del panel de roster (lista de llamadas con necesidades), si esta disponible.</summary>
     public PanelRosterViewModel? PanelRoster { get; }
 
+    /// <summary>Paneles que consumen la API local del Servicio (herramientas, emergencias, servicios en linea, correo, estacion compartida), si estan disponibles.</summary>
+    public PanelesServicioViewModel? PanelesServicio { get; }
+
     /// <summary>
     /// Panel de satelites amateur con tracking y prediccion de pasos.
     /// </summary>
@@ -135,6 +138,7 @@ public partial class VentanaPrincipalViewModel : ViewModelBase, IDisposable
     /// <param name="estadoSincronizacion">ViewModel del estado de sincronizacion.</param>
     /// <param name="panelConfirmaciones">ViewModel del panel de confirmaciones (opcional).</param>
     /// <param name="panelRoster">ViewModel del panel de roster (opcional).</param>
+    /// <param name="panelesServicio">Paneles de Herramientas, Emergencias, Servicios en linea, Correo y Estacion compartida (opcional).</param>
     public VentanaPrincipalViewModel(
         PanelRigViewModel panelRig,
         PanelMensajesViewModel panelMensajes,
@@ -151,8 +155,10 @@ public partial class VentanaPrincipalViewModel : ViewModelBase, IDisposable
         PanelWaterfallViewModel panelWaterfall,
         EstadoSincronizacionViewModel estadoSincronizacion,
         PanelConfirmacionesViewModel? panelConfirmaciones = null,
-        PanelRosterViewModel? panelRoster = null)
+        PanelRosterViewModel? panelRoster = null,
+        PanelesServicioViewModel? panelesServicio = null)
     {
+        PanelesServicio = panelesServicio;
         PanelConfirmaciones = panelConfirmaciones;
         PanelRoster = panelRoster;
         PanelRig = panelRig ?? throw new ArgumentNullException(nameof(panelRig));

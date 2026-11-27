@@ -66,4 +66,14 @@ public class LogbookIndexViewModel
     /// Lista de bandas disponibles para el filtro desplegable.
     /// </summary>
     public IReadOnlyList<BandaRadio> BandasDisponibles { get; set; } = [];
+
+    /// <summary>
+    /// True si los contactos son de demostración (visitante sin sesión).
+    /// </summary>
+    public bool EsDemo { get; set; }
+
+    /// <summary>
+    /// True si el usuario con sesión no tiene indicativo en su perfil (no hay contactos propios que mostrar).
+    /// </summary>
+    public bool SinIndicativo { get; set; }
 }

@@ -6,6 +6,11 @@
              x:DataType="vm:VentanaPrincipalMobileViewModel"
              Background="{DynamicResource TemaFondo}">
 
+    <!-- Tamano de la interfaz (ajuste de accesibilidad): escala todo el contenido -->
+    <LayoutTransformControl>
+    <LayoutTransformControl.LayoutTransform>
+        <ScaleTransform ScaleX="{Binding Remotos.Ajustes.EscalaInterfaz, FallbackValue=1}" ScaleY="{Binding Remotos.Ajustes.EscalaInterfaz, FallbackValue=1}" />
+    </LayoutTransformControl.LayoutTransform>
     <Grid>
         <!-- Pantalla de conexion: sin sesion no hay pestanas de radio -->
         <Border IsVisible="{Binding MostrarConexion}">
@@ -30,7 +35,7 @@
 
             <!-- Barra de pestanas inferior -->
             <Border DockPanel.Dock="Bottom" Background="{DynamicResource TemaFondoElevado}" Padding="0,2">
-                <Grid ColumnDefinitions="*,*,*,*,*,*,*">
+                <Grid ColumnDefinitions="*,*,*,*,*,*,*,*">
                     <Button Grid.Column="0" Command="{Binding NavegarARadioCommand}" Background="Transparent" HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Center" Padding="2,8" MinHeight="48" AutomationProperties.Name="{Binding Textos[nav.radio]}">
                         <StackPanel Spacing="2" HorizontalAlignment="Center">
@@ -73,7 +78,14 @@
                             <TextBlock Text="{Binding Textos[nav.propagacion]}" FontSize="10" Foreground="{DynamicResource TemaTextoTenue}" HorizontalAlignment="Center" />
                         </StackPanel>
                     </Button>
-                    <Button Grid.Column="6" Command="{Binding NavegarAConfiguracionCommand}" Background="Transparent" HorizontalAlignment="Stretch"
+                    <Button Grid.Column="6" Command="{Binding NavegarAMasCommand}" Background="Transparent" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" Padding="2,8" MinHeight="48" AutomationProperties.Name="{Binding Textos[nav.mas]}">
+                        <StackPanel Spacing="2" HorizontalAlignment="Center">
+                            <TextBlock Text="&#x2630;" FontSize="18" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding Textos[nav.mas]}" FontSize="10" Foreground="{DynamicResource TemaTextoTenue}" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="7" Command="{Binding NavegarAConfiguracionCommand}" Background="Transparent" HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Center" Padding="2,8" MinHeight="48" AutomationProperties.Name="{Binding Textos[nav.ajustes]}">
                         <StackPanel Spacing="2" HorizontalAlignment="Center">
                             <TextBlock Text="&#x2699;" FontSize="18" HorizontalAlignment="Center" />
@@ -140,7 +152,11 @@
                         </StackPanel>
                     </ScrollViewer>
                 </TabItem>
+                <TabItem>
+                    <vistas:MasMobile DataContext="{Binding Mas}" />
+                </TabItem>
             </TabControl>
         </DockPanel>
     </Grid>
+    </LayoutTransformControl>
 </UserControl>

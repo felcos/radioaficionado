@@ -172,3 +172,5 @@ PRP futuros adicionales citados por los PRP: `prp-concursos`, `prp-winlink-fase-
 | `prp-firma-integridad-sesiones` | demo | Firmar la integridad de una sesion como evidencia de operacion (concursos) |
 | `prp-compartir-sesion-enlace` | demo | Compartir una sesion por enlace desde la web con permisos de solo lectura |
 | `prp-seudonimizar-terceros` | demo | Seudonimizar indicativos de terceros al compartir sesiones publicamente |
+| `prp-paridad-web-dxcc-satelites` | web | DXCC/premios, pases de satelite, contest, activaciones y roster en la Web con demo y propios (ver `docs/analisis/paridad-web-app.md`) |
+| `prp-web-dxcluster-waterfall-real` | web | DX Cluster y waterfall reales del propietario en `/Operacion` (relay del servicio local, solo lectura) |

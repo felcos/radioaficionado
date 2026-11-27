@@ -1,5 +1,95 @@
 # Changelog — RadioAficionado
 
+## [Escritorio] — 2026-11-26 — Paneles ampliados del Servicio: SDR, formularios y red de emergencia, redactar correo y memorias
+
+### Anadido
+- `PanelSdrServicioViewModel` y `Vistas/PanelSdrServicio.axaml`: estado de la fuente IQ, elegir y conectar la fuente (red, SoapySDR, archivo, programa externo), frecuencia, ganancia y correccion, receptores virtuales, grabacion IQ (SigMF o WAV) con estimacion de espacio, historial circular e invitaciones con aviso legal al ampliar bandas y token mostrado una vez. Consume `/api/sdr/*`. Lanzar un programa externo y ampliar bandas piden doble pulsacion.
+- `PanelEmergenciasFormulariosViewModel`: elegir un formulario, rellenar sus campos (texto, largo, numero con rango, seleccion, casilla, fecha, hora), guardar borrador y enviar (guardar, marcar listo y procesar la cola). Fuera del modo ejercicio exige el aviso aceptado y doble pulsacion.
+- `PanelEmergenciasRedViewModel`: abrir y cerrar sesiones de red (cerrar pide doble pulsacion), registrar check-ins con validacion de indicativo y confirmar la propuesta de contacto para el logbook.
+- `PanelCorreoRedactarViewModel`: redactar con plantillas (campos con llaves dobles), libreta de contactos con busqueda, estimacion de tiempo por modo, borrador y cola de salida (segunda pulsacion si supera el umbral de tamano); guardar y borrar plantillas y contactos.
+- `PanelMemoriasViewModel`: alta y edicion completa (duplex, separacion, tonos, DTCS, potencia, notas), borrar y deshacer, subir y bajar, ordenar por nombre o frecuencia, importar con vista previa y exportar en CHIRP CSV o formato propio (sobrescribir pide doble pulsacion).
+- `ConfirmacionDoble` y `EntradaNumerica` (`ViewModels/AyudasPanelesServicio.cs`); `IClienteApiLocal.ObtenerTextoAsync` (implementacion por defecto: Servicio no disponible) y `ResultadoTexto`; `IAccesoFicheros` y `AccesoFicheros`.
+- Unas 310 claves es/en en `TextosPaneles` (prefijos `Sds_`, `Efo_`, `Ere_`, `Crd_`, `Mem_`, `Nav_*`) y los codigos de error de la API traducidos; cinco pestanas nuevas en `VentanaPrincipal`.
+- Tests: `Escritorio.Tests/ViewModels/PanelesServicioAmpliadosTests.cs` (paridad es/en, claves de vistas y ViewModels, estados vacio, carga y error, validaciones y dobles pulsaciones).
+
+### Cambiado
+- `PanelesServicioViewModel` recibe los cinco paneles nuevos; `PanelesServicioTests` y `ConfiguracionViewModelIdiomaTests` entran en la coleccion secuencial `IdiomaEscritorio` (el idioma global es compartido).
+
+## [Servicio/Infraestructura] — 2026-11-26 — Auditoria de codigo: SDR, emergencias, correo, webhooks, estacion compartida
+
+### Corregido
+- H-3 `ServicioSdr.AlRecibirBloque`: el aviso de "grabacion detenida" se envia una sola vez por grabacion (antes, uno por bloque IQ) y su tarea se observa.
+- M-6 `ServicioSdr`: el tick de 1 s protege cada paso (`EjecutarTickAsync`): un fallo del hub ya no mata el bucle ni impide caducar sesiones de invitados; `IniciarExploracion` registra y avisa cualquier excepcion.
+- H-4 `ColaMensajes`: tras la aceptacion por un canal real se guarda primero la entrega `Aceptada`, con reintentos y sin la cancelacion del llamante; si no se puede, se recuerda en memoria y se completa despues; un mensaje con entrega `Aceptada` sin resolver nunca se reenvia; `referencia_perdida` (y `Desconocido` en canal real) pasa a `Fallido` en vez de volver a `Pendiente`.
+- H-5 `PasarelaPat`: los mensajes recibidos ilegibles se copian a una cuarentena privada antes de borrar la sesion (ya no se destruyen); se capturan `InvalidDataException`/`ArgumentException`/`IOException`.
+- M-7 `GrabadorIqBase`: si `AlAbrir` lanza se cierra el flujo y el grabador queda libre; el WAV IQ se detiene a los 2 GB con cabecera valida; `GrabadorAudioDemodulado` cierra el anterior en un segundo `Iniciar` y respeta el limite de 2 GB.
+- M-7 `ReceptorSoapySdr`: si el hilo de lectura no termina en 3 s no se libera la memoria nativa (antes, uso tras liberar).
+- M-11 `EmisorWebhooks`: envio en paralelo con tope (4) y 30 s maximos por destino; un secreto corrupto solo invalida su destino.
+- M-3 `GuardiaTerceros`: un miembro sin indicativo se rechaza (`licencia_no_comprobada`) en vez de validarse con `EA0AAA`.
+- M-1 (parcial) `ContadoresCuotaEstacion`: una transmision en vivo que nadie cierra caduca a los 210 s. Arreglo completo pendiente (ver DEUDA).
+
+## [Web] — 2026-11-26 — API movil (estacion, emergencias, indicativos) y MEDIUM de la auditoria
+
+### Anadido
+- `api/movil/estacion/*` (`EstacionMovilController`, solo Bearer del movil): `mis`, `unirse` (aviso legal y reglas obligatorios, limite de 10 intentos por 10 min), `{propietario}/estado`, `{propietario}/turno/pedir`, `{propietario}/turno/liberar` y `{propietario}/aviso-legal`. Reutiliza `ServicioEstacionCompartida` y `RepositorioEstacionCompartidaEf`; 404 uniforme para no miembros y propietario; permisos segun `MatrizPermisos`; la estacion de casa sigue decidiendo el turno (`EmisorOrdenesEstacionMovil`, `CacheEstadoEstacion` alimentada desde `HubTunelServicio.ReportarEstadoEstacion`).
+- `api/movil/emergencias/mensajes`: 501 con codigo `emergencias_no_disponibles` (la Web no guarda emergencias, ADR-007/023; sin tablas ni migraciones).
+- `api/movil/servicios/indicativo/{x}`: datos deducidos del prefijo (marcados aproximados), sin direccion ni correo, 120 consultas por minuto y persona.
+- Tests: `Web.Tests/Movil/ApiMovilEstacionIntegracionTests.cs`, `Web.Tests/Cuenta/CuentaMediumsAuditoriaTests.cs`.
+
+### Corregido (auditoria codigo 2026-11-26, M-10)
+- `Program.cs`: eliminado el bloque duplicado de "Correo de cuenta"; ahora el selector `SelectorEnviadorCorreo` es el unico registro.
+- `LimitadorEnviosCorreo`: la purga usa el envio mas reciente (ya no borra colas con envios vigentes), cierra la carrera con `GetOrAdd` y falla cerrado al llegar a 50 000 claves.
+- `ServicioCorreosCuenta` / `EnviadorCorreoSmtp`: sin `Email!` ni `Remitente!`: excepcion clara; el texto del correo usa la misma caducidad acotada (1 a 72 h) que el token.
+- Enumeracion de cuentas por tiempo: el correo de restablecimiento se genera y envia en segundo plano (`IEjecutorSegundoPlano`) y el login de un correo inexistente calcula un hash ficticio.
+
+## [Web] — 2026-11-26 — Paridad Web/app: DXCC y premios, satelites, contest, activaciones y roster
+
+### Anadido
+- Cinco paginas nuevas con la regla de `ServicioDatosWeb` (anonimo = demo con banner; con sesion = datos propios; nunca se mezclan): `/Dxcc` (entidades, WAC/WAZ/WAS/VUCC, pendientes, graficos Chart.js locales), `/Satelites` (pases de 24 h con el localizador del perfil o una ubicacion demo, SGP4 de la app), `/Contest` (calendario orientativo de 15 concursos de HF + ritmo: mejor hora de 60 min, sesiones, QSO por hora y por dia, multiplicadores), `/Activaciones` (POTA/SOTA/WWFF/IOTA propias o demo, validez por minimo de contactos) y `/Roster` (senales y spots simulados con la necesidad: entidad nueva, banda nueva o ya trabajada; con sesion estado vacio que remite al control remoto).
+- `Servicios/Paridad/` (`ConstructorResumenDxccWeb`, `AnalizadorRitmoContestWeb`, `CalendarioConcursosWeb`, `ServicioActivacionesWeb`, `ServicioSatelitesWeb`, `ServicioRosterWeb`, `AgregarParidadWeb`), `Controllers/*Controller` (base `ControladorParidadBase`), `ViewModels/ParidadViewModels.cs` (`GraficoWeb`), `wwwroot/js/paridadGraficos.js` (sin textos: lee `data-ra-grafico`), `wwwroot/css/paridad.css` (solo tokens), recurso `RecursoParidadWeb` es/en y desplegable "Analisis" en el bloque de navegacion del layout.
+- Tests: `Web.Tests/Paridad/ParidadWebTests.cs` (calculos, servicios, controladores y paridad de claves es/en).
+## [Servicio] — 2026-11-26 — PTT: liberacion garantizada (auditoria codigo CR-1, H-1, H-2)
+
+### Corregido
+- `CoordinadorPtt.ActivarAsync`: si el llamante cancela con la orden en vuelo se envia la liberacion sin el token del llamante; si falla, se fija titular y limite de 180 s y el vigilante reintenta.
+- `CoordinadorPtt.LiberarInternoAsync`: el titular ya no se borra hasta confirmar la liberacion; si falla queda `LiberacionPendiente` (reintento en cada tick del vigilante, sin PTT nuevo hasta confirmar). `Configurar` ya no usa `Wait()` del candado.
+- `ServicioConexionRig.CerrarConexionActualAsync`: reintenta soltar el PTT (3 veces) y comprueba el resultado antes de cerrar el puerto.
+- `ServicioOperacionDigital`: la transmision FT8 suelta siempre el PTT en `finally` (sin token del llamante) y `DetenerTxAsync` corta el audio en curso.
+- Tests: `Servicio.Tests/ControlRig/LiberacionGarantizadaPttTests.cs`.
+
+## [Servicio] — 2026-11-26 — Rediseno de marca ETER en el Servicio local
+
+### Anadido
+- Misma identidad que la Web (ADR-036): `wwwroot/css/marca.css` (fuentes Oswald e Inter OFL locales, escalas Primer) y `wwwroot/css/diseno.css` (barra lateral de marca con isotipo y insignia EA4IPV, cabeceras de pagina con acento, tarjetas, tablas, formularios, botones, badges, barra de radio, paneles, graficos con paletas de datos por tema, estados vacio/carga/error, foco visible, movimiento reducido). Assets copiados a `wwwroot/img`, `wwwroot/lib/fonts` y favicon.
+- `Views/Shared/_Isotipo.cshtml`; `_LayoutApp.cshtml` carga las hojas y muestra la marca; claves `Marca_*` es/en en `RecursoCompartido`.
+- Tests: `Servicio.Tests/Apariencia/DisenoMarcaServicioTests.cs`.
+
+## [Escritorio] — 2026-11-26 — Paneles de Herramientas, Emergencias, Servicios en linea, Correo y Estacion compartida
+
+### Anadido
+- Cinco pestanas nuevas en Escritorio (MVVM, sin logica en code-behind, estados vacio/carga/error, tokens de tema, nombres accesibles): **Herramientas** (14 calculadoras con el motor `DespachadorCalculos` en local, libreta de memorias con buscar/grupo/nueva/borrar/deshacer/aplicar a la radio con confirmacion fuera de licencia), **Emergencias** (modos con aviso y doble pulsacion para emergencia, canales, cola por estado, mensajes con listo/reintentar/cancelar/leido, procesar cola, sesion y formularios), **Servicios en linea** (estado y topes de fuentes, consulta de indicativo, calendario de concursos, POTA/SOTA con actualizar), **Correo Winlink** (estado de pasarela y transportes, carpetas, bandeja/cola, archivar/borrar/recuperar, iniciar y cancelar sesion con aviso legal y doble pulsacion) y **Estacion compartida** (miembros, pendientes, bloqueados, turno, tomar/devolver radio, corte local con confirmacion, invitaciones del SDR compartido con token de un solo uso).
+- `ServicioLocal/ClienteApiLocal` (`IClienteApiLocal`, `ResultadoApi`, `JsonLector`): cliente generico de la API local del Servicio con sesion local automatica y la cabecera `X-Panel-Rig` en las ordenes; nunca lanza por fallo de red.
+- `TextosPaneles` (es/en, sigue el idioma de `TextosEscritorio` en caliente), `PanelServicioBase`, `PanelesServicioViewModel` (parametro opcional de `VentanaPrincipalViewModel`) y registro en DI.
+- Tests: `Escritorio.Tests/ViewModels/PanelesServicioTests.cs` (paridad de textos, claves de las vistas, cliente HTTP, y cada panel en vacio/carga/error/acciones). `TextosConfirmacionesTests` admite tambien las claves de `TextosPaneles`.
+
+## [Web] — 2026-11-26 — Paridad Web/app: demostracion para anonimos y datos propios con sesion
+
+### Anadido
+- `ProveedorDatosDemoWeb` (determinista, en memoria, sin BD; reutiliza `MotorEscenarioDemo`) y `ServicioDatosWeb`: sin sesion = demo, con sesion = contactos propios, sin indicativo = estado vacio (nunca se mezcla).
+- `/Operacion`: vista de solo lectura con frecuencia, modo, S-meter, waterfall (rampa del tema), decodificaciones y DX Cluster simulados, 7 escenarios; con sesion, estado del tunel, ultimos contactos y accesos a control remoto. `/Operacion/DatosDemo` (JSON).
+- Banner "Datos de demostracion" (`_BannerDemo`) en Operacion, Logbook, Detalle, Mapa y Estadisticas; enlace Operacion en la navegacion; `RecursoDemoWeb` es/en; `demo.css`; `operacionDemo.js`.
+- Tests: `Web.Tests/Demo/` (proveedor, servicio, controladores e integracion sin BD). Analisis: `docs/analisis/paridad-web-app.md`.
+
+### Cambiado
+- `LogbookController` y `EstadisticasController` (parametro opcional `IServicioDatosWeb`): ya no exponen los QSO de todos los usuarios; `Logbook/Detalle` solo abre contactos del visitante (demo o propios).
+
+## [Web] — 2026-11-26 — Seguridad de cuenta: cambiar contrasena, verificar correo y restablecer
+
+### Anadido
+- `CuentaController`: `MiCuenta`, `CambiarContrasena`, `EnviarVerificacion`, `ConfirmarEmail` (GET muestra boton, POST confirma), `OlvideContrasena` y `RestablecerContrasena`. Tokens de Identity (Base64Url, caducidad `Email:CaducidadEnlaceHoras`=24, un solo uso). Sin revelar si el correo existe. No se exige verificacion para entrar.
+- `IEnviadorCorreo` con `EnviadorCorreoSmtp` (`Email:Smtp`) y respaldo `EnviadorCorreoRegistro` (solo log del servidor). `LimitadorEnviosCorreo` por IP y por usuario/correo (por hora). El registro envia el enlace de verificacion de forma opcional (`Email:EnviarVerificacionAlRegistrar`).
+- Tests: `Web.Tests/Cuenta/` (unitarios e integracion con InMemory). Textos es/en en `RecursoWeb`. Sin cambios de BD.
+
 ## [Seguridad] — 2026-11-26 — Correcciones H2 y H3 de la auditoria de seguridad
 
 ### Corregido
@@ -1695,3 +1785,7 @@
 - Proveedores SQLite (escritorio) + PostgreSQL (web)
 
 ### test: 89 tests unitarios del dominio
+
+- feat(web): rediseno de marca ETER (cabecera, hero, pie con insignia EA4IPV, fuentes Oswald/Inter locales, variables --marca-* por tema, tema Eter, PWA basica). ADR-036.
+
+- feat(movil): pestana "Mas" con estacion compartida (unirse con codigo, enlace o QR, turno, radio en vivo de solo lectura), emergencias (5 formularios, borrador automatico, cola local sin conexion con reintentos), servicios en linea (indicativos, spots POTA/SOTA, calendario de concursos con copia local) y consulta rapida del logbook con registro de un toque; ajustes de accesibilidad (tamano de interfaz, reducir movimiento); `ClienteApiMovil`, textos es/en y 141 pruebas nuevas en Mobile.Tests.

@@ -1,0 +1,24 @@
+@* Hero de portada con la identidad ETER: isotipo, lema, llamadas a la accion e insignia. Colores solo desde tokens/marca. *@
+<section class="ra-hero" aria-labelledby="ra-hero-titulo">
+    <div class="container ra-hero__contenido">
+        <div class="ra-hero__texto">
+            <p class="ra-hero__sobretitulo">@L["Marca_Hero_Sobretitulo"]</p>
+            <h1 id="ra-hero-titulo" class="ra-hero__titulo">@L["Marca_Nombre"]</h1>
+            <p class="ra-hero__lema">@L["Marca_Lema"]</p>
+            <p class="ra-hero__descripcion">@L["Inicio_Index_SoftwareDeRadioAmateurTodo2"]</p>
+            <div class="ra-hero__acciones">
+                <a asp-controller="Operacion" asp-action="Index" class="btn btn-ra-acento btn-lg">@L["Marca_Hero_ProbarDemo"]</a>
+                <a asp-controller="Cuenta" asp-action="Registrar" class="btn btn-outline-ra-hero btn-lg">@L["Inicio_Index_CrearCuentaGratis"]</a>
+            </div>
+            <ul class="ra-hero__datos" aria-label="@L["Marca_Hero_DatosEtiqueta"]">
+                <li><strong>@L["Marca_Hero_Dato1Valor"]</strong><span>@L["Marca_Hero_Dato1Texto"]</span></li>
+                <li><strong>@L["Marca_Hero_Dato2Valor"]</strong><span>@L["Marca_Hero_Dato2Texto"]</span></li>
+                <li><strong>@L["Marca_Hero_Dato3Valor"]</strong><span>@L["Marca_Hero_Dato3Texto"]</span></li>
+            </ul>
+        </div>
+        <div class="ra-hero__visual" aria-hidden="true">
+            <partial name="_Isotipo" model="@("ra-hero__isotipo")" />
+            <img class="ra-hero__insignia" src="~/img/insignia-256.png" width="132" height="132" alt="" />
+        </div>
+    </div>
+</section>

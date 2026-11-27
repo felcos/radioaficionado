@@ -228,6 +228,20 @@ public class App : Application
         servicios.AddTransient<PanelSatelitesViewModel>();
         servicios.AddTransient<PanelAprsViewModel>();
         servicios.AddTransient<PanelSdrViewModel>();
+        servicios.AddSingleton<RadioAficionado.Escritorio.ServicioLocal.IClienteApiLocal>(sp => new RadioAficionado.Escritorio.ServicioLocal.ClienteApiLocal(
+            sp.GetRequiredService<RadioAficionado.Escritorio.Rig.OpcionesServicioLocal>()));
+        servicios.AddTransient<PanelHerramientasViewModel>();
+        servicios.AddTransient<PanelEmergenciasViewModel>();
+        servicios.AddTransient<PanelServiciosLineaViewModel>();
+        servicios.AddTransient<PanelCorreoViewModel>();
+        servicios.AddTransient<PanelEstacionCompartidaViewModel>();
+        servicios.AddSingleton<RadioAficionado.Escritorio.ServicioLocal.IAccesoFicheros, RadioAficionado.Escritorio.ServicioLocal.AccesoFicheros>();
+        servicios.AddTransient<PanelSdrServicioViewModel>();
+        servicios.AddTransient<PanelEmergenciasFormulariosViewModel>();
+        servicios.AddTransient<PanelEmergenciasRedViewModel>();
+        servicios.AddTransient<PanelCorreoRedactarViewModel>();
+        servicios.AddTransient<PanelMemoriasViewModel>();
+        servicios.AddTransient<PanelesServicioViewModel>();
         servicios.AddTransient<PanelWaterfallViewModel>();
         servicios.AddTransient<EstadoSincronizacionViewModel>();
         servicios.AddTransient<ConfiguracionViewModel>();

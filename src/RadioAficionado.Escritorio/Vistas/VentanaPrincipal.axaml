@@ -711,6 +711,36 @@
                 <TabItem Header="{Binding [Esc_Waterfall], Source={x:Static txt:TextosEscritorio.Instancia}}">
                     <vistas:PanelWaterfall DataContext="{Binding PanelWaterfall}" />
                 </TabItem>
+                <TabItem Header="{Binding PanelesServicio.Textos[Nav_Herramientas]}">
+                    <vistas:PanelHerramientas DataContext="{Binding PanelesServicio.Herramientas}" />
+                </TabItem>
+                <TabItem Header="{Binding PanelesServicio.Textos[Nav_Emergencias]}">
+                    <vistas:PanelEmergencias DataContext="{Binding PanelesServicio.Emergencias}" />
+                </TabItem>
+                <TabItem Header="{Binding PanelesServicio.Textos[Nav_ServiciosLinea]}">
+                    <vistas:PanelServiciosLinea DataContext="{Binding PanelesServicio.ServiciosLinea}" />
+                </TabItem>
+                <TabItem Header="{Binding PanelesServicio.Textos[Nav_Correo]}">
+                    <vistas:PanelCorreo DataContext="{Binding PanelesServicio.Correo}" />
+                </TabItem>
+                <TabItem Header="{Binding PanelesServicio.Textos[Nav_Estacion]}">
+                    <vistas:PanelEstacionCompartida DataContext="{Binding PanelesServicio.Estacion}" />
+                </TabItem>
+                <TabItem Header="{Binding PanelesServicio.Textos[Nav_Sdr]}">
+                    <vistas:PanelSdrServicio DataContext="{Binding PanelesServicio.Sdr}" />
+                </TabItem>
+                <TabItem Header="{Binding PanelesServicio.Textos[Nav_EmeFormularios]}">
+                    <vistas:PanelEmergenciasFormularios DataContext="{Binding PanelesServicio.FormulariosEmergencia}" />
+                </TabItem>
+                <TabItem Header="{Binding PanelesServicio.Textos[Nav_EmeRed]}">
+                    <vistas:PanelEmergenciasRed DataContext="{Binding PanelesServicio.RedEmergencia}" />
+                </TabItem>
+                <TabItem Header="{Binding PanelesServicio.Textos[Nav_CorreoRedactar]}">
+                    <vistas:PanelCorreoRedactar DataContext="{Binding PanelesServicio.RedactarCorreo}" />
+                </TabItem>
+                <TabItem Header="{Binding PanelesServicio.Textos[Nav_Memorias]}">
+                    <vistas:PanelMemorias DataContext="{Binding PanelesServicio.Memorias}" />
+                </TabItem>
             </TabControl>
         </Grid>
     </DockPanel>

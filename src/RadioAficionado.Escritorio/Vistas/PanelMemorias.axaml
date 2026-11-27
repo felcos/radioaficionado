@@ -1,0 +1,245 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RadioAficionado.Escritorio.ViewModels"
+             x:Class="RadioAficionado.Escritorio.Vistas.PanelMemorias"
+             x:DataType="vm:PanelMemoriasViewModel">
+
+    <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="4" Padding="10">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="8">
+                <!-- Cabecera -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0" Text="{Binding Textos[Mem_Titulo]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Content="{Binding Textos[Pan_Recargar]}" Command="{Binding CargarCommand}"
+                            Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,4" />
+                </Grid>
+                <TextBlock Text="{Binding Textos[Mem_Ayuda]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+
+                <!-- Estados de carga, error y accion -->
+                <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding EstaCargando}">
+                    <ProgressBar IsIndeterminate="True" Width="120" />
+                    <TextBlock Text="{Binding Textos[Pan_Cargando]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                </StackPanel>
+                <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaError}" BorderThickness="3,0,0,0" Padding="10,6" IsVisible="{Binding HayError}">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="{Binding TextoError, StringFormat=✖ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <Button Content="{Binding Textos[Pan_Reintentar]}" Command="{Binding CargarCommand}" Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaAcento}" BorderThickness="3,0,0,0" Padding="10,6" IsVisible="{Binding HayMensaje}">
+                    <TextBlock Text="{Binding MensajeEstado, StringFormat=ℹ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                </Border>
+
+                <StackPanel Spacing="6" IsVisible="{Binding !HayError}">
+                    <!-- Filtro y orden -->
+                    <Grid ColumnDefinitions="Auto,200,Auto,*,Auto,Auto">
+                        <TextBlock Grid.Column="0" Text="{Binding Textos[Her_MemGrupo]}" Foreground="{DynamicResource TemaTexto}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Grupos}" SelectedItem="{Binding GrupoSeleccionado}" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Textos[Her_MemGrupo]}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:GrupoMemoriasVm">
+                                    <TextBlock Text="{Binding Texto}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Grid.Column="2" Text="{Binding Textos[Her_MemBuscar]}" Foreground="{DynamicResource TemaTexto}" VerticalAlignment="Center" Margin="12,0,8,0" />
+                        <TextBox Grid.Column="3" Text="{Binding Busqueda}" AutomationProperties.Name="{Binding Textos[Her_MemBuscar]}" />
+                        <Button Grid.Column="4" Content="{Binding Textos[Her_MemBuscar]}" Command="{Binding CargarCommand}" Margin="6,0,0,0"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,4" />
+                        <Button Grid.Column="5" Content="{Binding Textos[Her_MemDeshacer]}" Command="{Binding DeshacerBorradoCommand}" IsVisible="{Binding PuedeDeshacer}" Margin="6,0,0,0"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,4" />
+                    </Grid>
+                    <WrapPanel>
+                        <TextBlock Text="{Binding Textos[Mem_Ordenar]}" Foreground="{DynamicResource TemaTexto}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <Button Content="{Binding Textos[Mem_OrdenarNombre]}" Command="{Binding OrdenarGrupoCommand}" CommandParameter="nombre" IsEnabled="{Binding HayGrupoElegido}" Margin="0,0,6,4"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,3" />
+                        <Button Content="{Binding Textos[Mem_OrdenarFrecuencia]}" Command="{Binding OrdenarGrupoCommand}" CommandParameter="frecuencia" IsEnabled="{Binding HayGrupoElegido}" Margin="0,0,6,4"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,3" />
+                        <TextBlock Text="{Binding Textos[Mem_ElijaGrupo]}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" IsVisible="{Binding !HayGrupoElegido}" />
+                    </WrapPanel>
+                    <TextBlock Text="{Binding TotalTexto}" Foreground="{DynamicResource TemaTextoTenue}" />
+                    <Border Background="{DynamicResource TemaFondoHundido}" Padding="12" IsVisible="{Binding MemoriasVacias}">
+                        <TextBlock Text="{Binding Textos[Her_MemVacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    </Border>
+                    <Border Background="{DynamicResource TemaFondoHundido}" Padding="12" IsVisible="{Binding MemoriasSinCoincidencias}">
+                        <TextBlock Text="{Binding Textos[Her_MemSinCoincidencias]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    </Border>
+
+                    <!-- Tabla -->
+                    <Grid ColumnDefinitions="170,100,60,110,90,60,*" Margin="4,4,4,0">
+                        <TextBlock Grid.Column="0" Text="{Binding Textos[Her_ColNombre]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                        <TextBlock Grid.Column="1" Text="{Binding Textos[Her_ColFrecuencia]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                        <TextBlock Grid.Column="2" Text="{Binding Textos[Her_ColModo]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                        <TextBlock Grid.Column="3" Text="{Binding Textos[Mem_ColDuplex]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                        <TextBlock Grid.Column="4" Text="{Binding Textos[Her_ColTono]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                        <TextBlock Grid.Column="5" Text="{Binding Textos[Mem_ColPotencia]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                        <TextBlock Grid.Column="6" Text="{Binding Textos[Her_ColGrupo]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Memorias}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:MemoriaFilaVm">
+                                <Border BorderBrush="{DynamicResource TemaBordeSuave}" BorderThickness="0,0,0,1" Padding="4,3">
+                                    <StackPanel>
+                                        <Grid ColumnDefinitions="170,100,60,110,90,60,*">
+                                            <TextBlock Grid.Column="0" Text="{Binding Nombre}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Frecuencia}" Foreground="{DynamicResource TemaTexto}" FontFamily="Consolas,Courier New,monospace" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Modo}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Duplex}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                            <TextBlock Grid.Column="4" Text="{Binding Tono}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                            <TextBlock Grid.Column="5" Text="{Binding Potencia}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                            <TextBlock Grid.Column="6" Text="{Binding Grupo}" Foreground="{DynamicResource TemaTextoTenue}" TextTrimming="CharacterEllipsis" />
+                                        </Grid>
+                                        <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,3,0,0">
+                                            <Button Content="{Binding $parent[UserControl].((vm:PanelMemoriasViewModel)DataContext).Textos[Mem_Editar]}"
+                                                    Command="{Binding $parent[UserControl].((vm:PanelMemoriasViewModel)DataContext).EditarMemoriaCommand}" CommandParameter="{Binding}"
+                                                    Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="8,2" />
+                                            <Button Content="{Binding $parent[UserControl].((vm:PanelMemoriasViewModel)DataContext).Textos[Her_MemBorrar]}"
+                                                    Command="{Binding $parent[UserControl].((vm:PanelMemoriasViewModel)DataContext).BorrarMemoriaCommand}" CommandParameter="{Binding}"
+                                                    Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="8,2" />
+                                            <Button Content="{Binding $parent[UserControl].((vm:PanelMemoriasViewModel)DataContext).Textos[Mem_Subir]}" IsEnabled="{Binding PuedeSubir}"
+                                                    Command="{Binding $parent[UserControl].((vm:PanelMemoriasViewModel)DataContext).SubirCommand}" CommandParameter="{Binding}"
+                                                    Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="8,2" />
+                                            <Button Content="{Binding $parent[UserControl].((vm:PanelMemoriasViewModel)DataContext).Textos[Mem_Bajar]}" IsEnabled="{Binding PuedeBajar}"
+                                                    Command="{Binding $parent[UserControl].((vm:PanelMemoriasViewModel)DataContext).BajarCommand}" CommandParameter="{Binding}"
+                                                    Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="8,2" />
+                                            <TextBlock Text="{Binding $parent[UserControl].((vm:PanelMemoriasViewModel)DataContext).Textos[Her_MemFuera]}" Foreground="{DynamicResource TemaAviso}" IsVisible="{Binding FueraDeBandas}" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Editor -->
+                    <TextBlock Text="{Binding TituloEditor}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" Margin="0,8,0,0" />
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,8,4" Width="190">
+                            <TextBlock Text="{Binding Textos[Her_MemNombre]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding EdNombre}" AutomationProperties.Name="{Binding Textos[Her_MemNombre]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="130">
+                            <TextBlock Text="{Binding Textos[Her_MemFrecuencia]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding EdFrecuenciaMhz}" AutomationProperties.Name="{Binding Textos[Her_MemFrecuencia]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="80">
+                            <TextBlock Text="{Binding Textos[Her_MemModo]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding EdModo}" AutomationProperties.Name="{Binding Textos[Her_MemModo]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="150">
+                            <TextBlock Text="{Binding Textos[Her_MemGrupo]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding EdGrupo}" AutomationProperties.Name="{Binding Textos[Her_MemGrupo]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="130">
+                            <TextBlock Text="{Binding Textos[Mem_Duplex]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <ComboBox ItemsSource="{Binding Duplexes}" SelectedItem="{Binding DuplexElegido}" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Textos[Mem_Duplex]}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:OpcionPanelVm">
+                                        <TextBlock Text="{Binding Texto}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="130">
+                            <TextBlock Text="{Binding Textos[Mem_Separacion]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding EdSeparacionMhz}" AutomationProperties.Name="{Binding Textos[Mem_Separacion]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="130">
+                            <TextBlock Text="{Binding Textos[Mem_TipoTono]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <ComboBox ItemsSource="{Binding Tonos}" SelectedItem="{Binding TonoElegido}" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Textos[Mem_TipoTono]}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:OpcionPanelVm">
+                                        <TextBlock Text="{Binding Texto}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="100">
+                            <TextBlock Text="{Binding Textos[Mem_TonoTx]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding EdTonoTxHz}" AutomationProperties.Name="{Binding Textos[Mem_TonoTx]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="100">
+                            <TextBlock Text="{Binding Textos[Mem_TonoRx]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding EdTonoRxHz}" AutomationProperties.Name="{Binding Textos[Mem_TonoRx]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="80">
+                            <TextBlock Text="{Binding Textos[Mem_Dtcs]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding EdDtcs}" AutomationProperties.Name="{Binding Textos[Mem_Dtcs]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="90">
+                            <TextBlock Text="{Binding Textos[Mem_ColPotencia]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding EdPotencia}" AutomationProperties.Name="{Binding Textos[Mem_ColPotencia]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="280">
+                            <TextBlock Text="{Binding Textos[Mem_Notas]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding EdNotas}" AutomationProperties.Name="{Binding Textos[Mem_Notas]}" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="{Binding Textos[Her_MemGuardar]}" Command="{Binding GuardarMemoriaCommand}" Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" Padding="12,4" />
+                        <Button Content="{Binding Textos[Mem_Nueva]}" Command="{Binding NuevaMemoriaCommand}" Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="12,4" />
+                    </StackPanel>
+
+                    <!-- Importar -->
+                    <TextBlock Text="{Binding Textos[Mem_ImportarTitulo]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" Margin="0,8,0,0" />
+                    <TextBlock Text="{Binding Textos[Mem_ImportarAyuda]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,8,4" Width="360">
+                            <TextBlock Text="{Binding Textos[Mem_Ruta]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding RutaImportar}" AutomationProperties.Name="{Binding Textos[Mem_Ruta]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="150">
+                            <TextBlock Text="{Binding Textos[Mem_Formato]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <ComboBox ItemsSource="{Binding FormatosImportar}" SelectedItem="{Binding FormatoImportarElegido}" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Textos[Mem_Formato]}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:OpcionPanelVm">
+                                        <TextBlock Text="{Binding Texto}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="190">
+                            <TextBlock Text="{Binding Textos[Mem_Politica]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <ComboBox ItemsSource="{Binding Politicas}" SelectedItem="{Binding PoliticaElegida}" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Textos[Mem_Politica]}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:OpcionPanelVm">
+                                        <TextBlock Text="{Binding Texto}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="150">
+                            <TextBlock Text="{Binding Textos[Mem_GrupoDestino]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding GrupoImportar}" AutomationProperties.Name="{Binding Textos[Mem_GrupoDestino]}" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="{Binding Textos[Mem_Previsualizar]}" Command="{Binding PrevisualizarCommand}" Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="12,4" />
+                        <Button Content="{Binding Textos[Mem_Importar]}" Command="{Binding ImportarCommand}" Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" Padding="12,4" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding TextoImportacion}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+
+                    <!-- Exportar -->
+                    <TextBlock Text="{Binding Textos[Mem_ExportarTitulo]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" Margin="0,8,0,0" />
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,8,4" Width="360">
+                            <TextBlock Text="{Binding Textos[Mem_Ruta]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding RutaExportar}" AutomationProperties.Name="{Binding Textos[Mem_Ruta]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="150">
+                            <TextBlock Text="{Binding Textos[Mem_Formato]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <ComboBox ItemsSource="{Binding FormatosExportar}" SelectedItem="{Binding FormatoExportarElegido}" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Textos[Mem_Formato]}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:OpcionPanelVm">
+                                        <TextBlock Text="{Binding Texto}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        <Button Content="{Binding Textos[Mem_Exportar]}" Command="{Binding ExportarCommand}" VerticalAlignment="Bottom" Margin="0,0,0,4"
+                                Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" Padding="12,4" />
+                    </WrapPanel>
+                    <TextBlock Text="{Binding TextoExportacion}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

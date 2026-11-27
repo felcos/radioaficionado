@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 90 320 270" role="img" aria-label="Éter">
+  <title>Éter</title>
+  <path d="M152 117 Q297 92 445 114" fill="none" stroke="#c49a30" stroke-width="9" stroke-dasharray="26 14" stroke-linecap="butt"/>
+  <path d="M297 104 L198 332 M297 104 L398 332" fill="none" stroke="#e3a92b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M160 338 Q290 316 436 338" fill="none" stroke="#f5e6c4" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="198" cy="332" r="11" fill="#f5e6c4"/>
+  <circle cx="398" cy="332" r="11" fill="#f5e6c4"/>
+</svg>

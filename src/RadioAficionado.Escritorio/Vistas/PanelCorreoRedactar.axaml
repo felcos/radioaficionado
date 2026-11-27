@@ -1,0 +1,148 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RadioAficionado.Escritorio.ViewModels"
+             x:Class="RadioAficionado.Escritorio.Vistas.PanelCorreoRedactar"
+             x:DataType="vm:PanelCorreoRedactarViewModel">
+
+    <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="4" Padding="10">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="8">
+                <!-- Cabecera -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0" Text="{Binding Textos[Crd_Titulo]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Content="{Binding Textos[Pan_Recargar]}" Command="{Binding CargarCommand}"
+                            Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,4" />
+                </Grid>
+                <TextBlock Text="{Binding Textos[Crd_Ayuda]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+
+                <!-- Estados de carga, error y accion -->
+                <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding EstaCargando}">
+                    <ProgressBar IsIndeterminate="True" Width="120" />
+                    <TextBlock Text="{Binding Textos[Pan_Cargando]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                </StackPanel>
+                <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaError}" BorderThickness="3,0,0,0" Padding="10,6" IsVisible="{Binding HayError}">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="{Binding TextoError, StringFormat=✖ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <Button Content="{Binding Textos[Pan_Reintentar]}" Command="{Binding CargarCommand}" Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaAcento}" BorderThickness="3,0,0,0" Padding="10,6" IsVisible="{Binding HayMensaje}">
+                    <TextBlock Text="{Binding MensajeEstado, StringFormat=ℹ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                </Border>
+
+                <StackPanel Spacing="6" IsVisible="{Binding ModuloListo}">
+                    <!-- Aviso: poner en cola no transmite -->
+                    <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaInfo}" BorderThickness="3,0,0,0" Padding="10,6">
+                        <TextBlock Text="{Binding Textos[Crd_AvisoNoTransmite], StringFormat=ℹ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                    </Border>
+
+                    <!-- Plantillas -->
+                    <TextBlock Text="{Binding Textos[Crd_Plantillas]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" />
+                    <Border Background="{DynamicResource TemaFondoHundido}" Padding="12" IsVisible="{Binding SinPlantillas}">
+                        <TextBlock Text="{Binding Textos[Crd_SinPlantillas]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    </Border>
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <ComboBox Grid.Column="0" ItemsSource="{Binding Plantillas}" SelectedItem="{Binding PlantillaElegida}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                  AutomationProperties.Name="{Binding Textos[Crd_Plantillas]}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:PlantillaCorreoVm">
+                                    <TextBlock Text="{Binding Texto}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button Grid.Column="1" Content="{Binding Textos[Crd_AplicarPlantilla]}" Command="{Binding AplicarPlantillaCommand}" Margin="6,0,0,0"
+                                Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" Padding="12,4" />
+                        <Button Grid.Column="2" Content="{Binding Textos[Crd_BorrarPlantilla]}" Command="{Binding BorrarPlantillaCommand}" CommandParameter="{Binding PlantillaElegida}" Margin="6,0,0,0"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="12,4" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding ValoresPlantilla}" IsVisible="{Binding HayCamposPlantilla}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ValorPlantillaVm">
+                                <StackPanel Margin="0,0,0,4" MaxWidth="420" HorizontalAlignment="Left">
+                                    <TextBlock Text="{Binding Campo}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                    <TextBox Text="{Binding Valor}" AutomationProperties.Name="{Binding Campo}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Mensaje -->
+                    <TextBlock Text="{Binding Textos[Crd_Mensaje]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" Margin="0,8,0,0" />
+                    <TextBlock Text="{Binding Textos[Crd_Para]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                    <TextBox Text="{Binding Destinos}" Watermark="{Binding Textos[Crd_ParaEjemplo]}" AutomationProperties.Name="{Binding Textos[Crd_Para]}" />
+                    <TextBlock Text="{Binding Textos[Crd_Copia]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                    <TextBox Text="{Binding Copia}" AutomationProperties.Name="{Binding Textos[Crd_Copia]}" />
+                    <TextBlock Text="{Binding Textos[Crd_Asunto]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                    <TextBox Text="{Binding Asunto}" AutomationProperties.Name="{Binding Textos[Crd_Asunto]}" />
+                    <TextBlock Text="{Binding Textos[Crd_Cuerpo]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                    <TextBox Text="{Binding Cuerpo}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="140" AutomationProperties.Name="{Binding Textos[Crd_Cuerpo]}" />
+                    <TextBlock Text="{Binding TextoBorrador}" Foreground="{DynamicResource TemaTextoTenue}" />
+                    <TextBlock Text="{Binding TextoEstimacion}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    <WrapPanel>
+                        <Button Content="{Binding Textos[Crd_GuardarBorrador]}" Command="{Binding GuardarBorradorCommand}" Margin="0,0,6,4"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="12,4" />
+                        <Button Content="{Binding Textos[Crd_Estimar]}" Command="{Binding EstimarCommand}" Margin="0,0,6,4"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="12,4" />
+                        <Button Content="{Binding Textos[Crd_PonerEnCola]}" Command="{Binding PonerEnColaCommand}" Margin="0,0,6,4"
+                                Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" Padding="12,4" />
+                        <Button Content="{Binding Textos[Crd_Limpiar]}" Command="{Binding LimpiarCommand}" Margin="0,0,6,4"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="12,4" />
+                    </WrapPanel>
+                    <TextBlock Text="{Binding Textos[Crd_GuardarComoPlantilla]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" Margin="0,6,0,0" />
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,8,4" Width="220">
+                            <TextBlock Text="{Binding Textos[Crd_NombrePlantilla]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding PlantillaNombre}" AutomationProperties.Name="{Binding Textos[Crd_NombrePlantilla]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="160">
+                            <TextBlock Text="{Binding Textos[Crd_CategoriaPlantilla]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding PlantillaCategoria}" AutomationProperties.Name="{Binding Textos[Crd_CategoriaPlantilla]}" />
+                        </StackPanel>
+                        <Button Content="{Binding Textos[Crd_GuardarPlantilla]}" Command="{Binding GuardarComoPlantillaCommand}" VerticalAlignment="Bottom" Margin="0,0,0,4"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="12,4" />
+                    </WrapPanel>
+
+                    <!-- Contactos -->
+                    <TextBlock Text="{Binding Textos[Crd_Contactos]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" Margin="0,8,0,0" />
+                    <Border Background="{DynamicResource TemaFondoHundido}" Padding="12" IsVisible="{Binding SinContactos}">
+                        <TextBlock Text="{Binding Textos[Crd_SinContactos]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    </Border>
+                    <Border Background="{DynamicResource TemaFondoHundido}" Padding="12" IsVisible="{Binding ContactosSinCoincidencias}">
+                        <TextBlock Text="{Binding Textos[Crd_ContactosSinCoincidencias]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    </Border>
+                    <TextBox Text="{Binding BusquedaContacto}" Watermark="{Binding Textos[Crd_BuscarContacto]}" AutomationProperties.Name="{Binding Textos[Crd_BuscarContacto]}" MaxWidth="360" HorizontalAlignment="Left" />
+                    <ItemsControl ItemsSource="{Binding Contactos}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ContactoCorreoVm">
+                                <Border BorderBrush="{DynamicResource TemaBordeSuave}" BorderThickness="0,0,0,1" Padding="4,3">
+                                    <Grid ColumnDefinitions="*,Auto,Auto">
+                                        <TextBlock Grid.Column="0" Text="{Binding Texto}" Foreground="{DynamicResource TemaTexto}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                        <Button Grid.Column="1" Content="{Binding $parent[UserControl].((vm:PanelCorreoRedactarViewModel)DataContext).Textos[Crd_AnadirDestino]}"
+                                                Command="{Binding $parent[UserControl].((vm:PanelCorreoRedactarViewModel)DataContext).AnadirDestinatarioCommand}" CommandParameter="{Binding}"
+                                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="8,2" Margin="0,0,6,0" />
+                                        <Button Grid.Column="2" Content="{Binding $parent[UserControl].((vm:PanelCorreoRedactarViewModel)DataContext).Textos[Crd_BorrarContacto]}"
+                                                Command="{Binding $parent[UserControl].((vm:PanelCorreoRedactarViewModel)DataContext).BorrarContactoCommand}" CommandParameter="{Binding}"
+                                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="8,2" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding Textos[Crd_NuevoContacto]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" Margin="0,6,0,0" />
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,8,4" Width="200">
+                            <TextBlock Text="{Binding Textos[Crd_NombreContacto]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding ContactoNombre}" AutomationProperties.Name="{Binding Textos[Crd_NombreContacto]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,8,4" Width="240">
+                            <TextBlock Text="{Binding Textos[Crd_DireccionContacto]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                            <TextBox Text="{Binding ContactoDireccion}" AutomationProperties.Name="{Binding Textos[Crd_DireccionContacto]}" />
+                        </StackPanel>
+                        <Button Content="{Binding Textos[Crd_GuardarContacto]}" Command="{Binding GuardarContactoCommand}" VerticalAlignment="Bottom" Margin="0,0,0,4"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="12,4" />
+                    </WrapPanel>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

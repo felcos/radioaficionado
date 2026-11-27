@@ -28,7 +28,8 @@ public class HubTunelServicio(
     IHubContext<HubRelaySdr, IClienteHubRelaySdr>? _hubSdr = null,
     RegistroEstacionesConectadas? _estaciones = null,
     ServicioEstacionCompartida? _servicioEstacion = null,
-    ServicioRegistroActividad? _registroActividad = null) : Hub<IClienteHubTunel>
+    ServicioRegistroActividad? _registroActividad = null,
+    CacheEstadoEstacion? _cacheEstado = null) : Hub<IClienteHubTunel>
 {
     /// <summary>
     /// Ultimo envio de linea de espectro por usuario (en ticks) para throttle a 10fps.
@@ -403,6 +404,8 @@ public class HubTunelServicio(
             return;
         }
 
+        // La API REST del movil contesta con el ultimo estado comunicado por la estacion.
+        _cacheEstado?.Guardar(propietario, estado);
         await _hubRelay.Clients.User(propietario).RecibirEstadoEstacion(estado);
         if (_estaciones is not null)
         {

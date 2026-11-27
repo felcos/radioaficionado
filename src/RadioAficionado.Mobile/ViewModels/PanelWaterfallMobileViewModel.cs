@@ -70,7 +70,7 @@ public partial class PanelWaterfallMobileViewModel : ViewModelBase
     }
 
     /// <summary>Lineas por segundo que se piden segun el modo.</summary>
-    public int LineasPorSegundoPedidas => BajoConsumo ? 1 : _ajustes.Actuales.LineasPorSegundo;
+    public int LineasPorSegundoPedidas => BajoConsumo || _ajustes.Actuales.ReducirMovimiento ? 1 : _ajustes.Actuales.LineasPorSegundo;
 
     private void ActualizarDatos()
         => DatosTexto = Textos.Formato("espectro.datos", FormatoDatos.Bytes(_consumo.RecibidosSesion), FormatoDatos.Bytes(_consumo.EnviadosSesion));

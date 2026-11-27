@@ -113,13 +113,36 @@ public sealed class ContadoresCuotaEstacion
         }
     }
 
+    /// <summary>
+    /// Tope del consumo en vivo de una sola transmision (210 s: el coordinador de PTT corta a los 180 s y la web a los 185 s). Una transmision
+    /// "en vivo" mas larga es en realidad una anotacion que nadie cerro (la orden se acepto pero el PTT no se concedio, por ejemplo por
+    /// <c>OcupadoPorOtro</c>): se descarta en vez de agotar la cuota de la persona sin haber emitido.
+    /// </summary>
+    public static readonly TimeSpan DuracionMaximaTransmisionViva = TimeSpan.FromSeconds(210);
+
     /// <summary>Anota que la persona empieza a transmitir (el consumo en vivo cuenta para las cuotas).</summary>
     /// <param name="actorId">Persona.</param>
     public void IniciarTransmision(string actorId)
     {
         lock (_bloqueo)
         {
+            DescartarSiCaducada(actorId);
             _transmitiendoDesde.TryAdd(actorId, _reloj.GetUtcNow());
+        }
+    }
+
+    /// <summary>Segundos de la transmision en curso; si supera el tope se descarta la anotacion huerfana y cuenta 0. Llamar bajo cerrojo.</summary>
+    private double SegundosVivos(string actorId)
+    {
+        DescartarSiCaducada(actorId);
+        return _transmitiendoDesde.TryGetValue(actorId, out DateTimeOffset d) ? Math.Max(0, (_reloj.GetUtcNow() - d).TotalSeconds) : 0;
+    }
+
+    private void DescartarSiCaducada(string actorId)
+    {
+        if (_transmitiendoDesde.TryGetValue(actorId, out DateTimeOffset d) && _reloj.GetUtcNow() - d > DuracionMaximaTransmisionViva)
+        {
+            _transmitiendoDesde.Remove(actorId);
         }
     }
 
@@ -132,7 +155,8 @@ public sealed class ContadoresCuotaEstacion
         {
             if (_transmitiendoDesde.Remove(actorId, out DateTimeOffset desde))
             {
-                SumarTransmision(actorId, _reloj.GetUtcNow() - desde, zona);
+                TimeSpan duracion = _reloj.GetUtcNow() - desde;
+                SumarTransmision(actorId, duracion > DuracionMaximaTransmisionViva ? DuracionMaximaTransmisionViva : duracion, zona);
             }
         }
     }
@@ -205,8 +229,7 @@ public sealed class ContadoresCuotaEstacion
         lock (_bloqueo)
         {
             Registro r = Obtener(actorId, zona);
-            double vivo = _transmitiendoDesde.TryGetValue(actorId, out DateTimeOffset d) ? (_reloj.GetUtcNow() - d).TotalSeconds : 0;
-            return r.Tx[(int)periodo] + Math.Max(0, vivo);
+            return r.Tx[(int)periodo] + SegundosVivos(actorId);
         }
     }
 
@@ -221,7 +244,7 @@ public sealed class ContadoresCuotaEstacion
         lock (_bloqueo)
         {
             Registro r = Obtener(actorId, zona);
-            double vivo = _transmitiendoDesde.TryGetValue(actorId, out DateTimeOffset d) ? Math.Max(0, (_reloj.GetUtcNow() - d).TotalSeconds) : 0;
+            double vivo = SegundosVivos(actorId);
             List<EstadoCuota> lista = new();
             void Anadir(TipoCuota tipo, PeriodoCuota periodo, int limiteMinutos, double consumidoSegundos)
             {

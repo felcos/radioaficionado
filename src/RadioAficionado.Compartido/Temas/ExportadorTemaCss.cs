@@ -118,6 +118,12 @@ public static partial class ExportadorTemaCss
             }
 
             css.AppendLine($"  {PrefijoVariable}mapa-filtro: {tema.Datos.FiltroTeselas};");
+            IReadOnlyList<string> marca = ColoresMarca.Para(tema);
+            for (int i = 0; i < ColoresMarca.Nombres.Count; i++)
+            {
+                css.AppendLine($"  --marca-{ColoresMarca.Nombres[i]}: {marca[i]};");
+            }
+
             if (Math.Abs(tema.EscalaTexto - 1.0) > 0.001)
             {
                 // Tema con texto propio mas grande (proyector). El tamano elegido por el usuario (estilo en la raiz) manda sobre este.

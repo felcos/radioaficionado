@@ -694,6 +694,12 @@ public sealed class GuardiaTerceros : IGuardiaTerceros
             return ResultadoValidacionOrden.No(MotivoDenegacion.ModoNoPermitido, "modo desconocido");
         }
 
+        if (string.IsNullOrWhiteSpace(m.Indicativo) && !(_politica.Politica?.PermiteSinLicenciaComprobada ?? false))
+        {
+            // Sin indicativo no se puede saber el pais ni la licencia: se falla cerrado (antes se validaba con un indicativo ficticio de Espana).
+            return ResultadoValidacionOrden.No(MotivoDenegacion.LicenciaNoComprobada, "miembro sin indicativo");
+        }
+
         return _calculador.Validar(
             new DatosOperador(string.IsNullOrWhiteSpace(m.Indicativo) ? "EA0AAA" : m.Indicativo, m.Pais, m.Nivel, RegionDeLaEstacion(), m.LicenciaCaducaEn, m.LicenciaComprobada),
             m.Limites,

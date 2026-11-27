@@ -1,0 +1,147 @@
+@using System.Globalization
+@using RadioAficionado.Web.Servicios.Paridad
+@model ContestViewModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoParidadWeb> LP
+@{
+    ViewData["Title"] = LP["Par_Contest_Titulo"].Value;
+    RitmoContestWeb ritmo = Model.Ritmo;
+    CultureInfo cultura = CultureInfo.CurrentCulture;
+}
+
+<div class="mb-4">
+    <h1 class="text-ra-acento mb-1">@(Model.EsDemo ? LP["Par_Contest_TituloDemo"] : LP["Par_Contest_Titulo"])</h1>
+    <p class="text-ra-suave mb-0">@LP["Par_Contest_Subtitulo"]</p>
+</div>
+
+<partial name="_AvisosParidad" model="Model" />
+
+<h2 class="h4 text-ra-acento mb-3">@LP["Par_Contest_Calendario"]</h2>
+<div class="table-responsive mb-2">
+    <table class="table table-dark table-striped table-hover tabla-ra">
+        <caption class="visually-hidden">@LP["Par_Contest_Calendario"]</caption>
+        <thead>
+            <tr>
+                <th scope="col">@LP["Par_Contest_Concurso"]</th>
+                <th scope="col">@LP["Par_Contest_Inicio"]</th>
+                <th scope="col">@LP["Par_Contest_Fin"]</th>
+                <th scope="col">@LP["Par_Contest_Modos"]</th>
+                <th scope="col" class="text-end">@LP["Par_Contest_Duracion"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (EdicionConcursoWeb edicion in Model.Calendario)
+            {
+                <tr>
+                    <td class="fw-bold text-ra-acento">
+                        @edicion.Nombre
+                        @if (edicion.EnCurso)
+                        {
+                            <span class="ra-par-etiqueta ra-par-etiqueta--correcto ms-1">● @LP["Par_Contest_EnCurso"]</span>
+                        }
+                    </td>
+                    <td>@edicion.InicioUtc.ToString("g", cultura) UTC</td>
+                    <td>@edicion.FinUtc.ToString("g", cultura) UTC</td>
+                    <td>@edicion.Modos</td>
+                    <td class="text-end">@LP["Par_Contest_Horas", edicion.DuracionHoras.ToString("0", cultura)]</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<p class="small text-ra-suave mb-4">@LP["Par_Contest_AvisoFechas"]</p>
+
+<h2 class="h4 text-ra-acento mb-3">@LP["Par_Contest_Ritmo"]</h2>
+@if (ritmo.TotalQsos == 0)
+{
+    <div class="ra-par-vacio" role="status">
+        @LP["Par_Contest_Vacio"]
+        <div class="mt-2"><a asp-controller="LogbookPrivado" asp-action="Index">@LP["Par_Dxcc_IrLogbook"]</a></div>
+    </div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body text-center">
+                <h3 class="h6 text-ra-suave">@LP["Par_Contest_TotalQsos"]</h3>
+                <p class="display-6 text-ra-acento mb-0">@ritmo.TotalQsos.ToString("N0", cultura)</p>
+                <small class="text-ra-suave">@LP["Par_Contest_DiasActivos", ritmo.DiasActivos]</small>
+            </div></div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body text-center">
+                <h3 class="h6 text-ra-suave">@LP["Par_Contest_MejorHora"]</h3>
+                <p class="display-6 text-ra-acento mb-0">@ritmo.MejorVentanaQsos</p>
+                @if (ritmo.MejorVentanaInicioUtc.HasValue)
+                {
+                    <small class="text-ra-suave">@ritmo.MejorVentanaInicioUtc.Value.ToString("g", cultura) UTC</small>
+                }
+            </div></div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body text-center">
+                <h3 class="h6 text-ra-suave">@LP["Par_Contest_RitmoMedio"]</h3>
+                <p class="display-6 text-ra-acento mb-0">@ritmo.RitmoMedioPorHora.ToString("0.#", cultura)</p>
+                <small class="text-ra-suave">@LP["Par_Contest_HoraActiva", (ritmo.HoraMasActiva ?? 0).ToString("00", cultura)]</small>
+            </div></div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body text-center">
+                <h3 class="h6 text-ra-suave">@LP["Par_Contest_Multiplicadores"]</h3>
+                <p class="display-6 text-ra-acento mb-0">@(ritmo.EntidadesTotales + ritmo.ZonasTotales)</p>
+                <small class="text-ra-suave">@LP["Par_Contest_DetalleMultiplicadores", ritmo.EntidadesTotales, ritmo.ZonasTotales]</small>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-lg-6">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body">
+                <h3 class="h5 text-ra-suave mb-3">@LP["Par_Contest_QsosPorHora"]</h3>
+                <div class="ra-par-grafico"><canvas role="img" aria-label="@LP["Par_Contest_QsosPorHora"]" data-ra-grafico="@Model.GraficoHoras"></canvas></div>
+            </div></div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body">
+                <h3 class="h5 text-ra-suave mb-3">@LP["Par_Contest_QsosPorDia"]</h3>
+                <div class="ra-par-grafico"><canvas role="img" aria-label="@LP["Par_Contest_QsosPorDia"]" data-ra-grafico="@Model.GraficoDias"></canvas></div>
+            </div></div>
+        </div>
+    </div>
+
+    <h3 class="h5 text-ra-acento mb-2">@LP["Par_Contest_Sesiones"]</h3>
+    <p class="small text-ra-suave">@LP["Par_Contest_SesionesAyuda"]</p>
+    <div class="table-responsive mb-4">
+        <table class="table table-dark table-striped table-hover tabla-ra">
+            <caption class="visually-hidden">@LP["Par_Contest_Sesiones"]</caption>
+            <thead>
+                <tr>
+                    <th scope="col">@LP["Par_Contest_Inicio"]</th>
+                    <th scope="col">@LP["Par_Contest_Fin"]</th>
+                    <th scope="col" class="text-end">@LP["Par_Contest_Qsos"]</th>
+                    <th scope="col" class="text-end">@LP["Par_Contest_RitmoHora"]</th>
+                    <th scope="col" class="text-end">@LP["Par_Contest_Entidades"]</th>
+                    <th scope="col" class="text-end">@LP["Par_Contest_Zonas"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (SesionContestWeb sesion in ritmo.Sesiones.Take(15))
+                {
+                    <tr>
+                        <td>@sesion.InicioUtc.ToString("g", cultura) UTC</td>
+                        <td>@sesion.FinUtc.ToString("g", cultura) UTC</td>
+                        <td class="text-end">@sesion.Qsos</td>
+                        <td class="text-end">@sesion.RitmoPorHora.ToString("0.#", cultura)</td>
+                        <td class="text-end">@sesion.Entidades</td>
+                        <td class="text-end">@sesion.Zonas</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/lib/chartjs/chart.min.js"></script>
+    <script src="~/js/paridadGraficos.js" asp-append-version="true"></script>
+}

@@ -1,9 +1,18 @@
 @model LogbookIndexViewModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoDemoWeb> LD
 @{
     ViewData["Title"] = L["Inicio_Index_Logbook"].Value;
 }
 
-<h1 class="h3 text-ra-acento mb-4">@L["Logbook_Index_LogbookPublico"]</h1>
+<h1 class="h3 text-ra-acento mb-4">@(Model.EsDemo ? LD["Demo_Logbook_Titulo"] : (User.Identity?.IsAuthenticated == true ? LD["Demo_Logbook_TituloPropio"] : L["Logbook_Index_LogbookPublico"]))</h1>
+
+@if (Model.SinIndicativo)
+{
+    <div class="alert alert-warning" role="alert">
+        @LD["Demo_Aviso_SinIndicativo"]
+        <a asp-controller="Cuenta" asp-action="Perfil" class="alert-link">@LD["Demo_Op_IrPerfil"]</a>
+    </div>
+}
 
 <!-- Filtros -->
 <div class="card bg-ra-tarjeta border-ra-borde mb-4">

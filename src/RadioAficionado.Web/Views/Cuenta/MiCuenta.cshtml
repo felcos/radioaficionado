@@ -1,0 +1,61 @@
+@model RadioAficionado.Web.ViewModels.MiCuentaViewModel
+@{
+    ViewData["Title"] = L["Cuenta_Seg_MiCuenta_Titulo"].Value;
+}
+
+@if (TempData["MensajeExito"] is string mensajeExito)
+{
+    <div class="alert alert-success" role="status">@mensajeExito</div>
+}
+
+@if (TempData["MensajeError"] is string mensajeError)
+{
+    <div class="alert alert-danger" role="alert">@mensajeError</div>
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card bg-ra-tarjeta border-ra-borde mb-3">
+            <div class="card-body p-4">
+                <h2 class="mb-1">@L["Cuenta_Seg_MiCuenta_Titulo"]</h2>
+                <p class="text-ra-suave mb-3"><span class="text-ra-acento">@Model.Indicativo</span></p>
+
+                <h3 class="h5">@L["Cuenta_Seg_Correo_Titulo"]</h3>
+                <p class="mb-2">
+                    @Model.Email
+                    @if (Model.EmailVerificado)
+                    {
+                        <span class="badge text-bg-success ms-2" data-estado-correo="verificado">&#10003; @L["Cuenta_Seg_Correo_Verificado"]</span>
+                    }
+                    else
+                    {
+                        <span class="badge text-bg-warning ms-2" data-estado-correo="no-verificado">&#9888; @L["Cuenta_Seg_Correo_NoVerificado"]</span>
+                    }
+                </p>
+                @if (!Model.EmailVerificado)
+                {
+                    <p class="text-ra-suave small">@L["Cuenta_Seg_Correo_AyudaNoVerificado"]</p>
+                    <form asp-action="EnviarVerificacion" method="post">
+                        <button type="submit" class="btn btn-outline-ra-acento btn-sm">@L["Cuenta_Seg_Correo_EnviarEnlace"]</button>
+                    </form>
+                }
+            </div>
+        </div>
+
+        <div class="card bg-ra-tarjeta border-ra-borde mb-3">
+            <div class="card-body p-4">
+                <h3 class="h5">@L["Cuenta_Seg_Contrasena_Titulo"]</h3>
+                <p class="text-ra-suave small">@L["Cuenta_Seg_Contrasena_Ayuda"]</p>
+                <a asp-action="CambiarContrasena" class="btn btn-outline-ra-acento btn-sm">@L["Cuenta_Seg_Contrasena_Cambiar"]</a>
+            </div>
+        </div>
+
+        <div class="card bg-ra-tarjeta border-ra-borde">
+            <div class="card-body p-4">
+                <h3 class="h5">@L["Cuenta_Seg_Perfil_Titulo"]</h3>
+                <a asp-action="Perfil" class="btn btn-outline-ra-acento btn-sm me-2">@L["Cuenta_Seg_Perfil_Ver"]</a>
+                <a asp-action="EditarPerfil" class="btn btn-outline-ra-acento btn-sm">@L["Cuenta_EditarPerfil_EditarPerfil"]</a>
+            </div>
+        </div>
+    </div>
+</div>

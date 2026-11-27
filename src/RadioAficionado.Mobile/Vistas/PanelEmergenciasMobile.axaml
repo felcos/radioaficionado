@@ -1,0 +1,102 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RadioAficionado.Mobile.ViewModels"
+             x:Class="RadioAficionado.Mobile.Vistas.PanelEmergenciasMobile"
+             x:DataType="vm:PanelEmergenciasMobileViewModel"
+             Background="{DynamicResource TemaFondo}">
+
+    <ScrollViewer>
+        <StackPanel Margin="12" Spacing="12">
+            <TextBlock Text="{Binding Textos[emerg.titulo]}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TemaTexto}" />
+            <TextBlock Text="{Binding Textos[emerg.ayuda]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+
+            <Border Background="{DynamicResource TemaAvisoFondo}" CornerRadius="8" Padding="12">
+                <TextBlock Text="{Binding Textos[emerg.aviso], StringFormat='&#x26A0; {0}'}" Foreground="{DynamicResource TemaAvisoTexto}" TextWrapping="Wrap" />
+            </Border>
+
+            <Border IsVisible="{Binding SinConexion}" Background="{DynamicResource TemaAvisoFondo}" CornerRadius="8" Padding="12">
+                <TextBlock Text="{Binding Textos[emerg.sinConexion], StringFormat='&#x26A1; {0}'}" Foreground="{DynamicResource TemaAvisoTexto}" TextWrapping="Wrap"
+                           AutomationProperties.LiveSetting="Polite" />
+            </Border>
+
+            <TextBlock IsVisible="{Binding ErrorTexto, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding ErrorTexto, StringFormat='&#x26A0; {0}'}"
+                       Foreground="{DynamicResource TemaErrorTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive" />
+            <TextBlock IsVisible="{Binding Mensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding Mensaje, StringFormat='&#x2714; {0}'}"
+                       Foreground="{DynamicResource TemaCorrectoTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+
+            <!-- Formulario -->
+            <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding Textos[emerg.formulario]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                    <ComboBox ItemsSource="{Binding Formularios}" SelectedItem="{Binding FormularioElegido}" HorizontalAlignment="Stretch" MinHeight="48"
+                              AutomationProperties.Name="{Binding Textos[emerg.formulario]}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FormularioItem">
+                                <TextBlock Text="{Binding Titulo}" TextWrapping="Wrap" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="{Binding FormularioElegido.Descripcion}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+
+                    <ItemsControl ItemsSource="{Binding Campos}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CampoItem">
+                                <StackPanel Spacing="4" Margin="0,0,0,8">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Text="{Binding Etiqueta}" Foreground="{DynamicResource TemaTexto}" />
+                                        <TextBlock Text="{Binding ObligatorioTexto}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" />
+                                    </StackPanel>
+                                    <TextBox IsVisible="{Binding EsTexto}" Text="{Binding Valor}" MaxLength="{Binding Maximo}" AcceptsReturn="{Binding Multilinea}"
+                                             TextWrapping="Wrap" MinHeight="48" AutomationProperties.Name="{Binding Etiqueta}" />
+                                    <ComboBox IsVisible="{Binding EsLista}" ItemsSource="{Binding Opciones}" SelectedItem="{Binding OpcionElegida}" HorizontalAlignment="Stretch" MinHeight="48"
+                                              AutomationProperties.Name="{Binding Etiqueta}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:OpcionCampo">
+                                                <TextBlock Text="{Binding Texto}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <TextBlock IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding Error, StringFormat='&#x26A0; {0}'}"
+                                               FontSize="12" Foreground="{DynamicResource TemaErrorTexto}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Button Content="{Binding Textos[emerg.enviar]}" Command="{Binding EnviarCommand}" MinHeight="48" HorizontalAlignment="Stretch" />
+                </StackPanel>
+            </Border>
+
+            <!-- Cola -->
+            <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding Textos[emerg.cola.titulo]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                    <TextBlock IsVisible="{Binding PendientesTexto, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding PendientesTexto}"
+                               Foreground="{DynamicResource TemaInfoTexto}" AutomationProperties.LiveSetting="Polite" />
+                    <TextBlock IsVisible="{Binding Enviando}" Text="{Binding Textos[emerg.enviando]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                    <Button Content="{Binding Textos[emerg.procesar]}" Command="{Binding ProcesarColaCommand}" MinHeight="48" HorizontalAlignment="Stretch" />
+                    <TextBlock IsVisible="{Binding ColaVacia}" Text="{Binding Textos[emerg.cola.vacia]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    <ItemsControl ItemsSource="{Binding Cola}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:MensajeColaItem">
+                                <Grid ColumnDefinitions="*,Auto,Auto" MinHeight="48" Margin="0,0,0,6">
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Resumen}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="{Binding Icono}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                            <TextBlock Text="{Binding EstadoTexto}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="&#x21BB;" Click="AlReintentar" IsVisible="{Binding PuedeReintentar}" MinHeight="44" MinWidth="44"
+                                            AutomationProperties.Name="{Binding AccionReintentar}" />
+                                    <Button Grid.Column="2" Content="&#x2715;" Click="AlCancelar" IsVisible="{Binding PuedeCancelar}" MinHeight="44" MinWidth="44"
+                                            AutomationProperties.Name="{Binding AccionCancelar}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

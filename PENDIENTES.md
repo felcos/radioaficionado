@@ -5,6 +5,34 @@
 > Formato: `[ ] PRP / fase — Que se asumio — Como comprobarlo — Si no es cierto`
 > Creado: 2026-11-23
 
+## API movil de la Web (2026-11-26)
+
+- [ ] **Movil / estacion compartida** — Se asume que al unirse el movil acepta la version vigente del aviso legal con un solo booleano (`aceptaAvisoLegal`) y que la Web fija `AvisosLegales.VersionActual`. *Comprobar:* la pantalla de union de la app muestra el aviso antes de enviar. *Si no:* anadir la version al DTO.
+- [ ] **Movil / turno** — Se asume aceptable que `turno/pedir|liberar|estado` devuelvan el ultimo estado conocido (o vacio) y que el resultado real llegue por el hub. *Comprobar:* con la estacion de casa conectada, pedir turno desde el movil y ver el titular. *Si no:* hacer que la estacion responda el estado en la propia orden.
+- [ ] **Movil / emergencias** — La Web contesta 501 (sin almacen). Se asume que la app conserva el mensaje en cola y lo muestra como pendiente. *Si no:* decidir tabla y retencion en servidor (ver DEUDA.md).
+- [ ] **Movil / indicativos** — La Web devuelve datos de prefijo marcados como aproximados, pero la app los etiqueta como exactos. *Si no es aceptable:* ajustar `ConsultaIndicativoMovil` en Mobile.
+- [ ] **Correo de cuenta** — El restablecimiento de contrasena se envia en segundo plano (hasta 32 envios simultaneos; el resto se descarta con aviso). *Comprobar:* con SMTP real llega el correo y la respuesta es inmediata. *Si no:* ajustar `EjecutorSegundoPlano.MaximoSimultaneos`.
+
+## Paneles ampliados de Escritorio (2026-11-26)
+
+- [ ] **Escritorio / aspecto** — Las cinco pestanas nuevas (SDR del Servicio, Formularios de emergencia, Red de emergencia, Redactar correo, Memorias) se construyeron sin abrir la aplicacion: se asume que el diseno por tokens `Tema*` se ve bien en los temas claro, oscuro, suave y alto contraste. *Comprobar:* abrir Escritorio, recorrer las pestanas y cambiar de tema. *Si no:* ajustar anchos y espaciados en `Vistas/Panel{SdrServicio,EmergenciasFormularios,EmergenciasRed,CorreoRedactar,Memorias}.axaml`.
+- [ ] **Escritorio / SDR** — Se asume que el JSON de `/api/sdr/estado` (modo del receptor como numero, `estado` como texto) es el que consume el panel. *Comprobar:* con la fuente sintetica y un receptor creado, ver que el modo sale como texto. *Si no:* `NombreModo` en `PanelSdrServicioViewModel` ya acepta numero o texto.
+- [ ] **Escritorio / emergencias** — Enviar un formulario fuera del modo ejercicio guarda, marca listo y procesa la cola tras una segunda pulsacion. Se asume que "listo + procesar cola" es el envio que se quiere. *Comprobar:* en modo ejercicio, enviar un ICS-213 y ver que sale marcado como ejercicio y no llega a canales reales. *Si no:* quitar la llamada a `cola/procesar` y dejar que la cola salga sola.
+- [ ] **Escritorio / correo** — "Poner en la cola" no transmite; la transmision sigue siendo el boton de iniciar sesion (doble pulsacion y aviso legal). Se asume que ese reparto es el deseado. *Comprobar:* redactar con el modo demostracion activo y ver el mensaje en la carpeta de salida.
+- [ ] **Escritorio / memorias** — Importar y exportar piden la ruta escrita (sin selector de ficheros). Se asume aceptable para una primera version. *Si no:* anadir `StorageProvider.OpenFilePickerAsync` en el code-behind de `PanelMemorias`.
+
+## Auditoria de codigo 2026-11-26 — PTT (CR-1, H-1, H-2)
+
+- [ ] **PTT / liberacion pendiente** — Se asume que reintentar la orden de soltar en cada tick del vigilante (1 s) y bloquear nuevas activaciones hasta confirmarla es el comportamiento deseado; si el radio nunca responde el PTT queda bloqueado hasta reconectar (`Vincular` reinicia el estado). *Comprobar:* con radio real, desenchufar el CAT en TX y ver el el registro de errores. *Si no:* ajustar numero de reintentos o la politica de bloqueo.
+- [ ] **PTT / cierre de puerto** — Tras 3 intentos fallidos de soltar al cerrar, el puerto se cierra igualmente (solo log de error). *Si no:* decidir si abortar el cierre.
+
+## Auditoria de codigo 2026-11-26 — SDR, emergencias, correo, webhooks (H-3, H-4, H-5)
+
+- [ ] **Emergencias / referencia perdida** — Se asume que un mensaje `Enviando` sin entrega `Aceptada` valida (o con referencia desconocida en canal real) debe pasar a `Fallido` para que decida el operador, en vez de volver a `Pendiente` y reenviarse solo (evita duplicados). *Si no:* volver al reintento automatico, aceptando el riesgo de duplicado.
+- [ ] **Correo / cuarentena** — Se asume que guardar los `.b2f` ilegibles sin cifrar en `<datos>/correo/ilegibles` (carpeta privada) es aceptable. *Comprobar:* que la carpeta se crea con permisos restringidos en Windows y Linux. *Si no:* cifrarlos con `IProtectorDatosLocales`.
+- [ ] **Webhooks** — Se asume 4 destinos a la vez y 30 s maximos por destino (con reintentos). *Si no:* ajustar `concurrenciaMaxima` y `tiempoMaximoPorDestino` en `ConfiguracionPlataformaServicio`.
+- [ ] **Estacion compartida / cuota** — Se asume que una anotacion de transmision en vivo mayor de 210 s es huerfana y se descarta. *Si no:* subir `DuracionMaximaTransmisionViva` (debe ser mayor que el limite del coordinador, 180 s).
+
 ## Auditoria de seguridad 2026-11-26 (H1, H4, H5)
 
 - [ ] **seguridad / H5** — Se asume que Direwolf no se usa por AGW: ahora se genera `AGWPORT 0` salvo `ConfiguracionDirewolf.UsarAgw = true`. Tras arrancar (3 s) se comprueba con `IPGlobalProperties.GetActiveTcpListeners` que KISS/AGW solo escuchan en loopback; si no, aviso (salida reciente, log, evento `PuertosExpuestosDetectados`, `AvisoExposicion`) y, con `AbortarSiPuertosExpuestos = true`, se detiene Direwolf. *Comprobar:* arrancar Direwolf real y `netstat -an | findstr 8001`; decidir si activar el aborto por defecto. *Si no:* ajustar valores por defecto.
@@ -12,6 +40,15 @@
 - [ ] **seguridad / H1** — Se asume que el propietario del sitio se define en `Sitio:Propietarios` (lista de indicativo/UserName o Id de usuario) en `appsettings.Production.json` (NO tocado). Por defecto la lista esta vacia: nadie puede crear, sincronizar ni borrar QSO por la API. *Comprobar:* anadir tu usuario a `Sitio:Propietarios` en el servidor y probar `POST /api/qsos` con tu cookie o clave de API. *Si no:* ajustar la politica `PropietarioDelSitio`. Nota: el cliente de sincronizacion del Servicio usa `Bearer`, no `X-Api-Key` (contrato roto ya en DEUDA); al alinearlo, la clave de API debe ser de un propietario.
 - [ ] **seguridad / H1** — La lectura anonima (`GET /api/qsos`) sigue publica pero sin `Notas`. Si prefieres cerrarla del todo, quitar `[AllowAnonymous]`.
 - [ ] **seguridad / H4** — El proxy rigctl cierra la conexion ante trafico con aspecto HTTP o tras 3 lineas invalidas. Sigue pendiente el opt-in explicito para PTT por el radio compartido y el token por aplicacion (`DEUDA.md`).
+
+## Paridad Web/app: DXCC, satelites, contest, activaciones, roster (2026-11-26)
+
+- [ ] **Pases de satelites en produccion:** se asume que el servidor puede descargar los TLE de CelesTrak (o tiene copia guardada). Comprobar `https://ham.felcos.es/Satelites`; si sale el estado de error, falta salida a la red o la copia de TLE. Tiempo maximo del calculo: 25 s.
+- [ ] **Ubicacion de demostracion de satelites:** se asumio el localizador IN80 (centro peninsular). Cambiar `ServicioSatelitesWeb.LocalizadorDemo` si se prefiere otra.
+- [ ] **Calendario de concursos:** fechas por regla de fin de semana, orientativas; revisar las 15 reglas de `CalendarioConcursosWeb` frente a los calendarios oficiales.
+- [ ] **Aspecto visual:** tablas, barras de progreso y etiquetas de las cinco paginas en los 8 temas (alto contraste y daltonismo incluidos); la Web no se ha abierto en un navegador en esta sesion.
+- [ ] **Activaciones propias:** comprobar con un usuario real que `activaciones` en Postgres tiene filas con su indicativo y que se listan.
+- [ ] **Roster con sesion:** se asumio que sin radio en la Web basta un estado vacio que remite al control remoto (no se muestra demo salvo `?demo=true`).
 
 ## Comprobaciones con hardware o cuentas reales
 
@@ -786,3 +823,37 @@
 - [ ] **H2 / confirmacion presencial y token de un solo uso** — No se implemento el dialogo del Escritorio para anadir la clave adicional ni el token de un solo uso para `preparar`/`aplicar` (parte del arreglo propuesto en la auditoria). Queda como PRP/deuda.
 - [ ] **H3 / lista cerrada de nombres** — Se asume que `satdump`, `satdump-ui`, `nec2c`, `nec2++`, `nec2dxs`, `nec2`, `xnec2c` (con o sin `.exe`) cubren las instalaciones reales. *Si no:* ampliar `_nombresEsperados` en `EjecutorHerramientaExterna`. Pendiente tambien la huella SHA-256 confirmada (como `VerificadorEjecutable`, ver M2).
 - [ ] **H3 / usuarios con rutas ya guardadas** — Una ruta guardada con otro nombre de fichero (por ejemplo un script contenedor) deja de ejecutarse (`NoEncontrada`). *Si pasa:* renombrar o enlazar el ejecutable a un nombre de la lista.
+
+## Migraciones Postgres aplicadas en produccion (2026-11-26)
+- Copia previa: `~/backups/radioaficionado_db_20261126_1841.dump` (servidor, usuario ubuntu). Orden aplicado: dispositivos-movil, estacion-compartida, linea base EF (registrar), fechas a timestamptz, columna `usuarios.preferencias_ui`. Tablas vacias (0 QSO, 0 activaciones, 1 usuario).
+- Se corrigio `postgres-baseline-ef-registrar.sql` (IF anidado: fallaba al consultar el historial inexistente). Se concedio `SELECT,INSERT,UPDATE,DELETE` sobre todas las tablas a `radioaficionado_app`.
+- `registros_confirmacion` ya existe: la sincronizacion de confirmaciones web puede activarse. Tras esto, `docs/migraciones/*.md` siguen diciendo NO APLICADO: actualizar su cabecera.
+
+
+## Seguridad de cuenta Web (2026-11-26)
+- Se asumio que hay SMTP real o que basta el respaldo (enlaces en el log del servidor). Configurar `Email:Smtp:Host/Puerto/Usuario/Contrasena/Remitente` (contrasena solo por entorno `Email__Smtp__Contrasena`) y `Email:UrlBase=https://ham.felcos.es` en el servidor (nunca sobreescribir appsettings.Production.json). Comprobar: pedir 'Olvide mi contrasena' y recibir el correo. Si no hay SMTP: leer el enlace en el log (`journalctl -u radioaficionado`).
+
+## Paridad Web/app: demostracion (2026-11-26)
+
+- **Asumido:** el logbook, las estadisticas y el mapa de la Web dejan de ser globales: anonimo = demo; con sesion = solo contactos propios (privacidad). **Donde:** `LogbookController`, `EstadisticasController`, `ServicioDatosWeb`. **Comprobar:** entrar sin sesion en https://ham.felcos.es/Logbook (banner de demo) y con sesion (solo tus QSO). **Si no es cierto:** se desea un logbook comunitario opt-in; abrir PRP y anadir un origen `Comunidad` en `ServicioDatosWeb`.
+- **Asumido:** el aspecto del banner, del waterfall y de la barra de operacion es correcto en todos los temas (usa tokens `--tema-*`). **Comprobar:** abrir `/Operacion` en azul claro, oscuro, alto contraste y daltonismo. **Si no:** ajustar `wwwroot/css/demo.css`.
+- **Asumido:** usuarios con sesion sin indicativo ven estado vacio con enlace al perfil, no demo. **Comprobar:** cuenta sin indicativo en `/Logbook`.
+- **Despliegue:** sin desplegar (por orden). Al desplegar, `RecursoDemoWeb.*.resx`, `demo.css` y `operacionDemo.js` viajan con el publish; no hay migraciones.
+
+- [Rediseno ETER, ADR-036] Se asumio que el aspecto visual es correcto (no se abrio en navegador). Comprobar: portada, cabecera y pie en azul claro, oscuro, Eter y alto contraste; icono PWA. Si no gusta: ajustar `wwwroot/css/diseno.css` o `ColoresMarca`. Pendiente tambien: logo completo vectorial (hoy PNG).
+
+## Paneles de Escritorio del Servicio (2026-11-26)
+- **Asumido:** el aspecto de las cinco pestanas nuevas (Herramientas, Emergencias, Servicios en linea, Correo, Estacion compartida) es correcto en todos los temas (solo usan tokens `Tema*`). **Donde:** `Escritorio/Vistas/Panel{Herramientas,Emergencias,ServiciosLinea,Correo,EstacionCompartida}.axaml`. **Comprobar:** abrir cada pestana con el Servicio en marcha, en azul claro, oscuro, alto contraste y daltonismo. **Si no:** ajustar el AXAML (no hay colores fijos).
+- **Asumido:** las formas de respuesta de `/api/emergencias`, `/api/correo`, `/api/servicios-linea`, `/api/estacion-compartida` y `/api/sdr/compartir` leidas de los controladores son las reales (lectura tolerante: un campo ausente se muestra vacio, nunca falla). **Comprobar:** con datos reales, que miembros, pendientes, cola y bandeja muestran lo esperado. **Si no:** corregir los nombres de campo en `Panel*ViewModel.cs`.
+- **Asumido:** las rutas protegidas con `RequiereTokenLocal` (aprobar, retirar, bloquear, corte, tomar/devolver radio) aceptan la credencial de sesion local automatica de `SesionLocal.CrearCliente`. **Comprobar:** aprobar una solicitud desde Escritorio. **Si no:** pasar el token de control del panel local en `ClienteApiLocal`.
+- **Asumido:** `POST /api/correo/sesion/iniciar` acepta un cuerpo `{}` vacio. **Comprobar:** iniciar una sesion en modo demostracion. **Si no:** enviar los campos que pida `IniciarSesionCorreoDto`.
+- **Pendiente de hardware:** "Poner en la radio" (memorias), iniciar sesion de Correo, tomar/devolver radio y procesar la cola de emergencias no se probaron contra una radio real.
+
+## Pantallas nuevas del movil: pestana "Mas" (2026-11-26)
+
+- **Asumido:** la Web publicara `api/movil/estacion/*`, `api/movil/emergencias/mensajes` y `api/movil/servicios/indicativo/{indicativo}` con los contratos de `Mobile/Remoto/EstacionMovil.cs` y `EmergenciasMovil.cs` (ver `DEUDA.md`). **Comprobar:** con un servidor que las ofrezca, unirse con una invitacion, pedir turno y enviar un mensaje de emergencia. **Si no:** ajustar rutas o DTO en `ClienteApiMovil`/`ServicioEstacionMovil`; sin ellas la app muestra "el servidor todavia no ofrece esta funcion" y guarda los mensajes.
+- **Asumido:** `{Binding Textos[clave.con.puntos]}`, el `LayoutTransformControl` del tamano de interfaz y los enlaces dentro de las plantillas de lista (cancelar, reintentar, sintonizar un spot) funcionan en ejecucion igual que en las pantallas anteriores (los tests de Mobile no arrancan Avalonia; solo comprueban el XAML por escaneo y la compilacion). **Comprobar:** abrir la pestana "Mas" en un emulador, cambiar el tamano en Ajustes y recorrer las cuatro secciones con un lector de pantalla. **Si no:** corregir el enlace afectado.
+- **Asumido:** POTA (`api.pota.app`), SOTA (`api2.sota.org.uk`) y el calendario de WA7BNM siguen con el formato que esperan los clientes de `Infraestructura/ServiciosLinea` (verificado solo con servidores falsos). **Comprobar:** abrir "Servicios en linea" con red real. **Si no:** actualizar el interprete de la fuente.
+- **Pendiente de dispositivo:** lector de QR (camara) y modo sin conexion real de emergencias (avion, recuperar red) no se probaron en un telefono.
+
+- **Asumido (rediseno ETER del Servicio):** el aspecto de la barra lateral de marca (isotipo, insignia, hojas `marca.css` y `diseno.css`) es correcto en todos los temas y anchos. **Comprobar:** abrir `http://localhost:5200` en azul claro, oscuro, alto contraste, Eter y sala nocturna, con la barra colapsada y expandida y en movil. **Si no:** ajustar `wwwroot/css/diseno.css` (solo tokens).

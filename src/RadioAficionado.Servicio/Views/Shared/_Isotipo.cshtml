@@ -1,0 +1,9 @@
+@model string
+@* Isotipo ETER en linea: los colores salen de las variables de marca del tema (--marca-*), sin colores fijos. Decorativo (aria-hidden). *@
+<svg class="@(string.IsNullOrWhiteSpace(Model) ? "ra-isotipo" : Model)" viewBox="140 90 320 270" aria-hidden="true" focusable="false">
+    <path class="ra-isotipo__arco" d="M152 117 Q297 92 445 114" />
+    <path class="ra-isotipo__triangulo" d="M297 104 L198 332 M297 104 L398 332" />
+    <path class="ra-isotipo__base" d="M160 338 Q290 316 436 338" />
+    <circle class="ra-isotipo__nodo" cx="198" cy="332" r="11" />
+    <circle class="ra-isotipo__nodo" cx="398" cy="332" r="11" />
+</svg>

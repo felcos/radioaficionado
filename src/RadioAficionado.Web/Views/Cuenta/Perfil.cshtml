@@ -22,7 +22,10 @@
                         </h2>
                         <p class="text-ra-suave mb-0">@Model.Nombre</p>
                     </div>
-                    <a asp-action="EditarPerfil" class="btn btn-outline-ra-acento btn-sm">@L["Cuenta_EditarPerfil_EditarPerfil"]</a>
+                    <div class="d-flex gap-2">
+                        <a asp-action="MiCuenta" class="btn btn-outline-ra-acento btn-sm">@L["Cuenta_Seg_MiCuenta_Titulo"]</a>
+                        <a asp-action="EditarPerfil" class="btn btn-outline-ra-acento btn-sm">@L["Cuenta_EditarPerfil_EditarPerfil"]</a>
+                    </div>
                 </div>
 
                 <hr class="border-secondary" />

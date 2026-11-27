@@ -272,6 +272,7 @@
   - Protocolo: EscritorMensajeWsjtxTests, LectorMensajeWsjtxTests
   - Dtos: LineaEspectroDtoTests
   - Integracion: OperacionIntegracionTests (WebApplicationFactory + InMemory DB, 25 tests)
+- Web paridad con la app (2026-11-26): `Web/Controllers/{Dxcc,Satelites,Contest,Activaciones,Roster}Controller.cs` (base `ControladorParidadBase`), `Web/Servicios/Paridad/` (calculos de DXCC, ritmo y calendario de contest; servicios de activaciones, satelites y roster), `Web/ViewModels/ParidadViewModels.cs`, `Web/Views/{Dxcc,Satelites,Contest,Activaciones,Roster}/Index.cshtml` + `Shared/_AvisosParidad.cshtml`, `Web/wwwroot/js/paridadGraficos.js`, `Web/wwwroot/css/paridad.css`, `Web/Resources/RecursoParidadWeb.*`; tests en `Web.Tests/Paridad/`
 - Web.Tests (67):
   - Api: QsoApiControllerTests
   - Controllers: InicioControllerTests, LogbookControllerTests, LogbookPrivadoControllerTests, OperadoresControllerTests
@@ -658,3 +659,21 @@
 - `docs/guias/`: `pruebas-hardware.md`, `radio-real.md`, `transmision-carga-artificial.md`, `sdr-real.md`, `emulador-android.md`, `simulador-ios.md`, `extremo-a-extremo.md`, `listas-de-comprobacion.md`, `estado-entorno.md`.
 - `pruebas-hardware/resultados/` (ignorada por git salvo `LEEME.md`): sesiones, informes, capturas e historial de latencias.
 - Documentacion: `docs/adr/ADR-020-*`, `docs/specs/pruebas-hardware.md`.
+
+## Web: demostracion y operacion de solo lectura (2026-11-26)
+
+- `src/RadioAficionado.Web/Servicios/Demo/` — `ProveedorDatosDemoWeb` (datos demo deterministas), `ServicioDatosWeb` (regla anonimo=demo / sesion=propios) y `ConsultaQsosEnMemoria`.
+- `Controllers/OperacionController.cs`, `ViewModels/OperacionViewModel.cs`, `Views/Operacion/Index.cshtml`, `Views/Shared/_BannerDemo.cshtml`.
+- `wwwroot/js/operacionDemo.js`, `wwwroot/css/demo.css`, `Resources/RecursoDemoWeb.*`.
+- `tests/RadioAficionado.Web.Tests/Demo/`. Analisis: `docs/analisis/paridad-web-app.md`.
+
+### Escritorio: paneles que consumen la API local del Servicio (2026-11-26)
+- `Escritorio/ServicioLocal/ClienteApiLocal.cs` (`IClienteApiLocal`, `ResultadoApi`, `JsonLector`); `ViewModels/{TextosPaneles,PanelServicioBase,PanelHerramientasViewModel,PanelEmergenciasViewModel,PanelServiciosLineaViewModel,PanelCorreoViewModel,PanelEstacionCompartidaViewModel,PanelesServicioViewModel}.cs`; `Vistas/Panel{Herramientas,Emergencias,ServiciosLinea,Correo,EstacionCompartida}.axaml(.cs)`; pestanas anadidas en `VentanaPrincipal.axaml`.
+- Tests: `Escritorio.Tests/ViewModels/PanelesServicioTests.cs`.
+- Paneles ampliados (2026-11-26): `Escritorio/ServicioLocal/AccesoFicheros.cs` (`IAccesoFicheros`); `ViewModels/{AyudasPanelesServicio,PanelSdrServicioViewModel,PanelEmergenciasFormulariosViewModel,PanelEmergenciasRedViewModel,PanelCorreoRedactarViewModel,PanelMemoriasViewModel}.cs`; `Vistas/Panel{SdrServicio,EmergenciasFormularios,EmergenciasRed,CorreoRedactar,Memorias}.axaml(.cs)`; cinco pestanas mas en `VentanaPrincipal.axaml`. Tests: `Escritorio.Tests/ViewModels/PanelesServicioAmpliadosTests.cs`.
+
+### Movil: pestana "Mas" (2026-11-26)
+- `Mobile/Remoto/{ApiMovil,EstacionMovil,EmergenciasMovil,ServiciosLineaMovil,TextosMasMovil}.cs` (cliente de la API movil, invitaciones, formularios y cola de emergencias, spots y calendario, textos nuevos); `Mobile/ViewModels/{MasMobile,PanelEstacionMobile,PanelEmergenciasMobile,PanelServiciosLineaMobile,ConsultaRapidaMobile}ViewModel.cs`; `Mobile/Vistas/{MasMobile,PanelEstacionMobile,PanelEmergenciasMobile,PanelServiciosLineaMobile,ConsultaRapidaMobile}.axaml(.cs)`; octava pestana en `VentanaPrincipalMobile.axaml`.
+- Tests: `Mobile.Tests/Remoto/MasMovilRemotoTests.cs`, `ViewModels/{MasViewModelsTests,VistasMasTests}.cs`.
+
+- **Rediseno de marca ETER del Servicio (2026-11-26):** `Servicio/wwwroot/css/marca.css` y `diseno.css` (se cargan con `Views/Shared/_LayoutApp.cshtml`; diseno.css la ultima), `Views/Shared/_Isotipo.cshtml`, `wwwroot/img/` (logo, insignia, isotipo, iconos), `wwwroot/lib/fonts/` (Oswald e Inter OFL), `wwwroot/favicon.svg|ico`; claves `Marca_*` en `RecursoCompartido.es|en.resx`; tests `Servicio.Tests/Apariencia/DisenoMarcaServicioTests.cs`.

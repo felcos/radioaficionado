@@ -260,6 +260,8 @@ public sealed class TextosMovil : ObservableObject
         T("prop.hora", "Hora:", "Time:");
         T("prop.regiones", "Regiones:", "Regions:");
 
+        TextosMasMovil.Agregar(d);
+
         return d;
     }
 }

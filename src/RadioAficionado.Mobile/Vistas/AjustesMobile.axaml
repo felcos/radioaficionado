@@ -88,6 +88,19 @@
             </StackPanel>
         </Border>
 
+        <!-- Accesibilidad -->
+        <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+            <StackPanel Spacing="8">
+                <TextBlock Text="{Binding Textos[ajustes.accesibilidad]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                <TextBlock Text="{Binding Textos[ajustes.escala]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                <ComboBox ItemsSource="{Binding OpcionesEscala}" SelectedItem="{Binding EscalaTexto}" HorizontalAlignment="Stretch" MinHeight="48"
+                          AutomationProperties.Name="{Binding Textos[ajustes.escala]}" />
+                <TextBlock Text="{Binding Textos[ajustes.escala.ayuda]}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                <ToggleButton IsChecked="{Binding ReducirMovimiento}" Content="{Binding Textos[ajustes.reducirMovimiento]}" MinHeight="48" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+                <TextBlock Text="{Binding Textos[ajustes.reducirMovimiento.ayuda]}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
         <!-- Notificaciones -->
         <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
             <StackPanel Spacing="8">

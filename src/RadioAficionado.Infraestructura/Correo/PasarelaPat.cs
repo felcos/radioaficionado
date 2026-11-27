@@ -75,6 +75,7 @@ public sealed class PasarelaPat : IPasarelaCorreo
     private readonly IEjecutorProceso _ejecutor;
     private readonly ICodecMensajeB2f _codec;
     private readonly string _carpetaSesiones;
+    private readonly string _carpetaCuarentena;
     private readonly VerificadorEjecutable _verificador;
     private readonly ILogger<PasarelaPat>? _logger;
 
@@ -85,13 +86,15 @@ public sealed class PasarelaPat : IPasarelaCorreo
     /// <param name="carpetaSesiones">Carpeta raiz de las carpetas de sesion (se crea privada).</param>
     /// <param name="verificador">Verificador del ejecutable.</param>
     /// <param name="logger">Registro (opcional).</param>
+    /// <param name="carpetaCuarentena">Carpeta privada donde se guardan los mensajes recibidos que no se pueden leer (nulo: hermana <c>ilegibles</c> de la carpeta de sesiones; nunca dentro de ella, porque se limpia al arrancar).</param>
     public PasarelaPat(
         Func<string> rutaPasarela,
         IEjecutorProceso ejecutor,
         ICodecMensajeB2f codec,
         string carpetaSesiones,
         VerificadorEjecutable verificador,
-        ILogger<PasarelaPat>? logger = null)
+        ILogger<PasarelaPat>? logger = null,
+        string? carpetaCuarentena = null)
     {
         _rutaPasarela = rutaPasarela ?? throw new ArgumentNullException(nameof(rutaPasarela));
         _ejecutor = ejecutor ?? throw new ArgumentNullException(nameof(ejecutor));
@@ -99,6 +102,10 @@ public sealed class PasarelaPat : IPasarelaCorreo
         _carpetaSesiones = string.IsNullOrWhiteSpace(carpetaSesiones) ? throw new ArgumentException("Falta la carpeta de sesiones.", nameof(carpetaSesiones)) : carpetaSesiones;
         _verificador = verificador ?? throw new ArgumentNullException(nameof(verificador));
         _logger = logger;
+        string raiz = Path.GetFullPath(_carpetaSesiones);
+        _carpetaCuarentena = string.IsNullOrWhiteSpace(carpetaCuarentena)
+            ? Path.Combine(Path.GetDirectoryName(raiz.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)) ?? raiz, "ilegibles")
+            : carpetaCuarentena;
     }
 
     /// <inheritdoc />
@@ -277,6 +284,7 @@ public sealed class PasarelaPat : IPasarelaCorreo
         List<MensajeCorreo> recibidos = [];
         long bytesRecibidos = 0;
         int ilegibles = 0;
+        int enCuarentena = 0;
         foreach (string fichero in Directory.EnumerateFiles(Path.Combine(buzon, "in"), "*.b2f"))
         {
             try
@@ -285,9 +293,14 @@ public sealed class PasarelaPat : IPasarelaCorreo
                 recibidos.Add(_codec.Leer(datos));
                 bytesRecibidos += datos.Length;
             }
-            catch (FormatException)
+            catch (Exception ex) when (ex is FormatException or InvalidDataException or ArgumentException or IOException or UnauthorizedAccessException)
             {
+                // Pat ya lo marco como recibido y el servidor Winlink lo borra del buzon: esta es la unica copia. Se guarda antes de borrar la sesion.
                 ilegibles++;
+                if (PonerEnCuarentena(fichero))
+                {
+                    enCuarentena++;
+                }
             }
         }
 
@@ -311,10 +324,35 @@ public sealed class PasarelaPat : IPasarelaCorreo
 
         if (ilegibles > 0)
         {
-            detalle = (detalle is null ? string.Empty : detalle + " ") + ilegibles.ToString(CultureInfo.InvariantCulture) + " mensaje(s) recibidos no se pudieron leer.";
+            detalle = (detalle is null ? string.Empty : detalle + " ") + ilegibles.ToString(CultureInfo.InvariantCulture) + " mensaje(s) recibidos no se pudieron leer";
+            detalle += enCuarentena == ilegibles
+                ? "; se guardaron en cuarentena para revisarlos."
+                : "; " + (ilegibles - enCuarentena).ToString(CultureInfo.InvariantCulture) + " no se pudieron guardar en cuarentena.";
         }
 
         return new ResultadoPasarela(causa, entregados, recibidos, bytesEnviados, bytesRecibidos, detalle);
+    }
+
+    /// <summary>Copia un mensaje ilegible a la carpeta privada de cuarentena (mejor esfuerzo; nunca lanza).</summary>
+    /// <param name="fichero">Fichero .b2f de la sesion.</param>
+    /// <returns>True si quedo guardado.</returns>
+    private bool PonerEnCuarentena(string fichero)
+    {
+        try
+        {
+            CarpetaPrivada.Crear(_carpetaCuarentena);
+            string destino = Path.Combine(
+                _carpetaCuarentena,
+                DateTime.UtcNow.ToString("yyyyMMddHHmmss", CultureInfo.InvariantCulture) + "-" + Guid.NewGuid().ToString("N")[..8] + "-" + Path.GetFileName(fichero));
+            File.Copy(fichero, destino, overwrite: false);
+            _logger?.LogWarning("Un mensaje recibido no se pudo leer y se guardo en la carpeta de cuarentena del buzon.");
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        {
+            _logger?.LogError(ex, "No se pudo guardar en cuarentena un mensaje recibido ilegible.");
+            return false;
+        }
     }
 
     private static string ClasificarSalida(IReadOnlyList<string> salida, TransporteCorreo transporte, string contrasena)

@@ -73,12 +73,18 @@
     <script>@Html.Raw(RecursosTemas.ScriptArranque)</script>
     <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
     <link rel="stylesheet" href="/temas/temas.css?v=@versionTemas" />
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="~/img/favicon-32.png" />
+    <link rel="apple-touch-icon" href="~/img/apple-touch-icon.png" />
+    <meta name="theme-color" content="@ColoresMarca.Para(temaInicial)[0]" />
+    <link rel="stylesheet" href="~/css/marca.css" />
     <link rel="stylesheet" href="~/css/sitio.css" />
     <link rel="stylesheet" href="~/css/operacion.css" />
     <link rel="stylesheet" href="~/css/paneles.css" />
     <link rel="stylesheet" href="~/css/demo.css" />
     <link rel="stylesheet" href="~/css/accesibilidad.css" />
     @await RenderSectionAsync("Estilos", required: false)
+    <link rel="stylesheet" href="~/css/diseno.css" />
 </head>
 <body>
     <!-- Accesibilidad: salto al contenido, regiones de anuncios para lector de pantalla y avisos visuales -->
@@ -95,6 +101,13 @@
         <!-- Sidebar de navegacion -->
         <nav class="sidebar" id="sidebar" aria-label="@LAcc["Acc_Navegacion_Principal"]">
             <button class="sidebar-toggle" id="btn-sidebar-toggle" title="@L["Nav_ExpandirMenu"]" aria-label="@L["Nav_ExpandirMenu"]" aria-controls="sidebar">&#9776;</button>
+            <a class="sidebar-marca" href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "Index" })" aria-label="@L["Marca_Nombre"] - @L["Marca_Lema"]">
+                <partial name="_Isotipo" model="@("sidebar-marca__isotipo")" />
+                <span class="sidebar-marca__texto texto-nav">
+                    <span class="sidebar-marca__nombre">@L["Marca_Nombre"]</span>
+                    <span class="sidebar-marca__lema">@L["Marca_Lema"]</span>
+                </span>
+            </a>
             <ul class="sidebar-nav">
                 <li>
                     <a href="@Url.RouteUrl("localizada", new { cultura = culturaActual, controller = "Operacion", action = "Index" })" class="@(ViewData["Seccion"]?.ToString() == "Operacion" ? "activa" : "")">
@@ -324,6 +337,14 @@
                     <small id="ra-tema-ayuda" class="tema-ayuda"></small>
                     <small id="ra-tema-estado" class="tema-estado" role="status" aria-live="polite"></small>
                 </div>
+            </div>
+            <!-- Pie de marca: insignia EA4IPV -->
+            <div class="sidebar-pie">
+                <img class="sidebar-pie__insignia" src="~/img/insignia-256.png" width="64" height="64" loading="lazy" alt="@L["Marca_InsigniaAlt"]" />
+                <span class="sidebar-pie__texto texto-nav">
+                    <strong>@L["Marca_Nombre"]</strong>
+                    <span>@L["Marca_Indicativo"]</span>
+                </span>
             </div>
         </nav>
 

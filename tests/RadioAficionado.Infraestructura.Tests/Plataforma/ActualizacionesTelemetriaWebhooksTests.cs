@@ -618,6 +618,73 @@ public sealed class EmisorWebhooksTests : PlataformaBase
         (await e.ListarAsync()).Should().BeEmpty();
     }
 
+    [Fact]
+    public async Task Emitir_UnDestinoLentoNoRetieneAlRestoYSeLimitaPorTiempo()
+    {
+        // Arrange
+        ManejadorLento manejador = new();
+        EmisorWebhooks e = new(
+            Datos,
+            CrearProtector(),
+            new HttpClient(manejador),
+            (_, _) => Task.CompletedTask,
+            (_, _) => Task.FromResult(Array.Empty<IPAddress>()),
+            () => _ahora,
+            concurrenciaMaxima: 4,
+            tiempoMaximoPorDestino: TimeSpan.FromMilliseconds(300));
+        await e.AnadirAsync("http://127.0.0.1/lento", []);
+        await e.AnadirAsync("http://127.0.0.2/rapido", []);
+
+        // Act
+        System.Diagnostics.Stopwatch reloj = System.Diagnostics.Stopwatch.StartNew();
+        IReadOnlyList<EntregaWebhook> entregas = await e.EmitirAsync("alerta", new { });
+        reloj.Stop();
+
+        // Assert
+        entregas.Should().HaveCount(2);
+        entregas.Count(x => x.Entregado).Should().Be(1);
+        entregas.Single(x => !x.Entregado).Codigo.Should().Be("fallo");
+        reloj.Elapsed.Should().BeLessThan(TimeSpan.FromSeconds(10));
+    }
+
+    [Fact]
+    public async Task Emitir_ConUnSecretoCorrupto_SoloFallaEseDestinoYElSaneadorNoLanza()
+    {
+        // Arrange
+        EmisorWebhooks e = Crear();
+        await e.AnadirAsync("http://127.0.0.1/uno", []);
+        await e.AnadirAsync("http://127.0.0.1/dos", []);
+        string ruta = Path.Combine(Datos, EmisorWebhooks.NombreFichero);
+        string json = File.ReadAllText(ruta);
+        System.Text.RegularExpressions.Regex patron = new(@"""secretoProtegido""\s*:\s*""[^""]*""", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        System.Text.RegularExpressions.Match primero = patron.Match(json);
+        primero.Success.Should().BeTrue();
+        File.WriteAllText(ruta, json.Remove(primero.Index, primero.Length).Insert(primero.Index, "\"secretoProtegido\":\"%%no-es-base64%%\""));
+
+        // Act
+        Func<IReadOnlyList<string>> secretos = () => e.SecretosEnClaro();
+        IReadOnlyList<EntregaWebhook> entregas = await e.EmitirAsync("alerta", new { });
+
+        // Assert
+        secretos.Should().NotThrow();
+        entregas.Should().HaveCount(2);
+        entregas.Count(x => x.Codigo == "destino_invalido").Should().Be(1);
+        entregas.Count(x => x.Entregado).Should().Be(1);
+    }
+
+    private sealed class ManejadorLento : HttpMessageHandler
+    {
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            if (request.RequestUri!.AbsolutePath == "/lento")
+            {
+                await Task.Delay(Timeout.Infinite, cancellationToken);
+            }
+
+            return new HttpResponseMessage(HttpStatusCode.OK);
+        }
+    }
+
     private sealed record PeticionRecibida(string Url, string Cuerpo, string Firma, string Marca);
 
     private sealed class ManejadorFalso : HttpMessageHandler

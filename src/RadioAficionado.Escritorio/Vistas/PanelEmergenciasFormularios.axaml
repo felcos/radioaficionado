@@ -1,0 +1,102 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RadioAficionado.Escritorio.ViewModels"
+             x:Class="RadioAficionado.Escritorio.Vistas.PanelEmergenciasFormularios"
+             x:DataType="vm:PanelEmergenciasFormulariosViewModel">
+
+    <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="4" Padding="10">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="8">
+                <!-- Cabecera -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0" Text="{Binding Textos[Efo_Titulo]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Content="{Binding Textos[Pan_Recargar]}" Command="{Binding CargarCommand}"
+                            Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,4" />
+                </Grid>
+                <TextBlock Text="{Binding Textos[Efo_Ayuda]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+
+                <!-- Estados de carga, error y accion -->
+                <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding EstaCargando}">
+                    <ProgressBar IsIndeterminate="True" Width="120" />
+                    <TextBlock Text="{Binding Textos[Pan_Cargando]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                </StackPanel>
+                <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaError}" BorderThickness="3,0,0,0" Padding="10,6" IsVisible="{Binding HayError}">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="{Binding TextoError, StringFormat=✖ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <Button Content="{Binding Textos[Pan_Reintentar]}" Command="{Binding CargarCommand}" Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaAcento}" BorderThickness="3,0,0,0" Padding="10,6" IsVisible="{Binding HayMensaje}">
+                    <TextBlock Text="{Binding MensajeEstado, StringFormat=ℹ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                </Border>
+                <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaAviso}" BorderThickness="3,0,0,0" Padding="10,6"
+                        IsVisible="{Binding TextoNoListo, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <TextBlock Text="{Binding TextoNoListo, StringFormat=⚠ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                </Border>
+
+                <StackPanel Spacing="6" IsVisible="{Binding ModuloListo}">
+                    <!-- Aviso permanente del modo (el estado nunca va solo por color) -->
+                    <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaAviso}" BorderThickness="3,0,0,0" Padding="10,6">
+                        <TextBlock Text="{Binding TextoModo, StringFormat=⚠ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" FontWeight="Bold" />
+                    </Border>
+                    <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaAviso}" BorderThickness="3,0,0,0" Padding="10,6" IsVisible="{Binding FaltaAviso}">
+                        <TextBlock Text="{Binding Textos[Eme_AvisoPendiente], StringFormat=⚠ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                    </Border>
+                    <Border Background="{DynamicResource TemaFondoHundido}" Padding="12" IsVisible="{Binding SinFormularios}">
+                        <TextBlock Text="{Binding Textos[Efo_SinFormularios]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    </Border>
+
+                    <TextBlock Text="{Binding Textos[Efo_Formulario]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                    <ComboBox ItemsSource="{Binding Formularios}" SelectedItem="{Binding FormularioElegido}" HorizontalAlignment="Stretch" MaxWidth="480" HorizontalContentAlignment="Left"
+                              AutomationProperties.Name="{Binding Textos[Efo_Formulario]}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FormularioEmergenciaOpcionVm">
+                                <TextBlock Text="{Binding Texto}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="{Binding Descripcion}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding CargandoDefinicion}">
+                        <ProgressBar IsIndeterminate="True" Width="120" />
+                        <TextBlock Text="{Binding Textos[Pan_Cargando]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                    </StackPanel>
+                    <Border Background="{DynamicResource TemaFondoHundido}" Padding="12" IsVisible="{Binding !HayCampos}">
+                        <TextBlock Text="{Binding Textos[Efo_ElijaParaRellenar]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    </Border>
+
+                    <!-- Campos del formulario -->
+                    <ItemsControl ItemsSource="{Binding Campos}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CampoFormularioVm">
+                                <StackPanel Margin="0,0,0,6" MaxWidth="560" HorizontalAlignment="Left">
+                                    <TextBlock Text="{Binding Etiqueta}" Foreground="{DynamicResource TemaTexto}" />
+                                    <TextBox Text="{Binding Valor}" Watermark="{Binding Marca}" IsVisible="{Binding EsTextoSimple}" AutomationProperties.Name="{Binding Etiqueta}" />
+                                    <TextBox Text="{Binding Valor}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70" IsVisible="{Binding EsTextoLargo}" AutomationProperties.Name="{Binding Etiqueta}" />
+                                    <ComboBox ItemsSource="{Binding Opciones}" SelectedItem="{Binding OpcionElegida}" HorizontalAlignment="Stretch" IsVisible="{Binding EsSeleccion}" AutomationProperties.Name="{Binding Etiqueta}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:OpcionPanelVm">
+                                                <TextBlock Text="{Binding Texto}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <CheckBox IsChecked="{Binding Marcado}" IsVisible="{Binding EsCasilla}" Content="{Binding Etiqueta}" Foreground="{DynamicResource TemaTexto}" />
+                                    <TextBlock Text="{Binding Ayuda}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" FontSize="12" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Text="{Binding TextoBorrador}" Foreground="{DynamicResource TemaTextoTenue}" />
+                    <WrapPanel IsVisible="{Binding HayCampos}">
+                        <Button Content="{Binding Textos[Efo_GuardarBorrador]}" Command="{Binding GuardarBorradorCommand}" Margin="0,0,6,4"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="12,4" />
+                        <Button Content="{Binding Textos[Efo_Enviar]}" Command="{Binding EnviarCommand}" Margin="0,0,6,4"
+                                Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" Padding="12,4" />
+                        <Button Content="{Binding Textos[Efo_Limpiar]}" Command="{Binding LimpiarCommand}" Margin="0,0,6,4"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="12,4" />
+                    </WrapPanel>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

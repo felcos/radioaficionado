@@ -7,6 +7,23 @@ Auditoría exhaustiva del 2026-06-12 (6 pistas en paralelo: backend, seguridad, 
 
 ---
 
+## API movil de la Web (2026-11-26)
+- **Emergencias en servidor (🟠):** `api/movil/emergencias/mensajes` contesta 501 porque la Web no tiene almacen de emergencias (ADR-007 y ADR-023). Los mensajes se quedan en la cola del telefono. Para guardarlos en servidor hace falta decidir tabla y retencion (migracion Postgres formal) y entonces implementar el endpoint idempotente por `Id` con validacion, tope de tamano y limite de ritmo.
+- **Indicativo exacto en el movil (🟡):** `api/movil/servicios/indicativo/{x}` solo devuelve datos de prefijo (`aproximado: true`); la Web no guarda credenciales de QRZ/HamQTH. `ConsultaIndicativoMovil` (Mobile) etiqueta toda respuesta correcta como `Exacto` sin mirar `Datos.Aproximado`: ajustar en Mobile (fuera de este alcance) o servir 501 hasta que haya servicios en linea en la Web.
+- **Estado de turno por cache (🟡):** la Web no guarda el turno; `estado`/`turno/*` contestan con el ultimo estado que la estacion comunico por el hub (espera hasta 2,5 s al siguiente) o un estado vacio si no llega. Una orden aceptada pero sin respuesta a tiempo se ve por el hub, no por el cuerpo REST.
+- **Codigo muerto a revisar (🟢):** `Web.Tests` mantiene `EjecutorEnLinea` solo para pruebas; ningun codigo de `src/` retirado (Art. 5).
+
+## Auditoria de codigo 2026-11-26 — PTT (CR-1, H-1, H-2) RESUELTOS 2026-11-26
+CR-1, H-1 y H-2 corregidos (ver CHANGELOG). Sync inevitable que queda, con comentario en el codigo: `CoordinadorPtt.Vincular` (`_candado.Wait()`, interfaz sincrona), `CoordinadorPtt.Dispose` (`GetResult()`, `IDisposable`), `ServiciosSeguridadPtt.AlSuspender` (`Wait(2 s)`, evento del SO sincrono; ahora en el pool). Pendiente: aviso a la interfaz (`TipoAvisoPtt.LiberacionPendiente` + clave i18n + `radioConfigUi.js` con su copia en Web; hoy solo log de error y `CoordinadorPtt.LiberacionPendiente`). Pendiente de proponer: `ICoordinadorPtt.VincularAsync` e `IAsyncDisposable`. Los otros `.Result/.Wait()` de la auditoria (Apariencia, Accesibilidad, Calidad, Sdr, Escritorio, Grabador, Hamlib) no se tocaron aqui.
+
+## Auditoria de codigo 2026-11-26 — SDR, emergencias, correo, webhooks, estacion compartida (H-3, H-4, H-5 y MEDIUM) RESUELTOS 2026-11-26
+H-3, H-4, H-5, M-1 (parcial), M-3, M-6, M-7 y M-11 corregidos con test de regresion (ver CHANGELOG). Queda:
+- **M-1 (cuota de tercero consumida sin transmitir), arreglo completo (🟠):** `GuardiaTerceros.ValidarPttAsync` sigue llamando a `IniciarTransmision` al ACEPTAR la orden, antes de que el coordinador conceda el PTT. Solo se mitigo: `ContadoresCuotaEstacion` descarta una anotacion en vivo que supere `DuracionMaximaTransmisionViva` (210 s) y la limita al cerrarla. El arreglo bueno exige tocar `CoordinadorPtt.cs` (otro agente): emitir un evento "PTT concedido" (o devolver el resultado al guardia) para iniciar el contador solo con `Hecho`/`YaEsTitular`; con ese evento se puede quitar la mitigacion.
+- **M-7 resto (🟡):** `FuenteIqConReintentos` (excepcion de un suscriptor mata el bucle; `IniciarAsync` sin sincronizar) y `FuentesIqRed` TCI (mensaje WebSocket sin tope, `_secuenciaControl++` entre hilos) no se tocaron: fuera del alcance pedido.
+- **M-8 (🟡):** `ColaMensajes.ConfirmarManualAsync`/`ReintentarAsync`/`ReanudarCanal` siguen sin tomar `_pasada`; falta tiempo maximo en `Enviando`. Con H-4 ya no hay duplicado por escrituras, pero la carrera manual-vs-pasada persiste.
+- **H-5 cuarentena (🟡):** los `.b2f` ilegibles se copian a `<datos>/correo/ilegibles` (carpeta privada con ACL/0700) SIN cifrar con la clave local; falta cifrarlos, una pantalla para verlos/reimportarlos y una politica de retencion.
+- **H-4 / persistencia (🟢):** `RegistrarEntregaAsync` y `ActualizarMensajeAsync` siguen siendo dos escrituras (el repositorio es EF, no ficheros; no hay tmp+rename que aplicar). Se resolvio por orden (entrega Aceptada primero), reintentos sin cancelacion, memoria de aceptaciones pendientes y reparacion desde la entrega Aceptada; una transaccion unica en `IRepositorioEmergencias` seria lo ideal.
+
 ## 🟠 Alta — resolver pronto
 
 | Fecha | Área | Archivo:línea | Problema | Fix propuesto |
@@ -49,6 +66,16 @@ Auditoría exhaustiva del 2026-06-12 (6 pistas en paralelo: backend, seguridad, 
 | 2026-11-23 | Confirmaciones | `Web` (ContextoRadioAficionado compartido) | **PREPARADO 2026-11-24:** `postgres-baseline-ef-registrar.sql` crea `registros_confirmacion`, `entregas_qso` y `campos_adif_qsos` (vacias); NO aplicado. El modelo compartido incluye `RegistrosConfirmacion` pero la tabla no existe en el Postgres de producción (la Web no la usa ni ejecuta `Migrate()`) | Fase 7 de `prp-confirmaciones-qso`, tras resolver la línea base de migraciones de Postgres (🟠) |
 
 ---
+
+## Paridad Web/app: pantallas anadidas 2026-11-26 (DXCC, satelites, contest, activaciones, roster)
+
+- 🟡 **Catalogo DXCC con numeros repetidos:** `Dominio/Dxcc/CatalogoDxcc.cs` repite 6 numeros de entidad (088, 230, 284, 354, 404, 514 segun el listado); la pagina `/Dxcc` los cuenta una sola vez, pero `EstadisticasDxcc` y `Estadisticas` pueden contar entidades de mas. Revisar los datos del catalogo.
+- 🟡 **DXCC confirmado en la Web:** `/Dxcc` cuenta trabajadas, no confirmadas (LoTW/eQSL/QSL estan en la app). Falta leer `ConfirmacionQso` en la Web para el estado "confirmada" por entidad y premio (`CalcularTodosConfirmados`).
+- 🟡 **Contest sin registro de concurso:** la Web calcula ritmo sobre todos los QSO; falta filtrar por concurso/intercambio (`MotorContest`) y puntuacion por reglas. El calendario es orientativo (reglas de fin de semana); falta fuente oficial (WA7BNM/ARRL) con fechas exactas.
+- 🟡 **Roster en vivo con sesion:** la Web no oye radio; con sesion hay estado vacio. Requiere relay del roster del Servicio (ADR-007/027) igual que el DX Cluster real.
+- 🟡 **Satelites en la Web:** solo pases (24 h, 12 satelites del catalogo, elevacion minima 5 grados). Faltan favoritos, filtros de elevacion/franja, traza en Leaflet, calendario .ics y TLE propios; con el servidor sin salida a CelesTrak la pagina muestra error.
+- 🟡 **Activaciones solo lectura:** sin crear/iniciar desde la Web ni QSO por activacion/exportacion ADIF POTA/SOTA. Las propias se leen de `activaciones` filtrando por indicativo (carga todas y filtra en memoria; paginar si crece).
+- 🟢 **Propagacion/solar:** ya cubierta por `/Utilidades/Propagacion` (datos NOAA); no se duplica. Falta enlazarla desde el desplegable "Analisis" si se quiere un acceso unico.
 
 ## 📋 Pendiente del PRP `control-rig-hamlib` (no cubierto)
 
@@ -528,3 +555,43 @@ La fila "Textos hardcoded en espanol en wwwroot/js (Art. 1)" de la tabla de arri
 | 2026-11-26 | Pruebas hardware / ficha | `Informe/FichaYSupuestos.cs` | La ficha de compatibilidad es un Markdown local por sesion; no hay formato comunitario ni importacion de fichas (la telemetria voluntaria es `prp-plataforma-accesibilidad`) | Esquema JSON de ficha y tabla comunitaria de adaptadores cuando exista el servicio de recogida |
 | 2026-11-26 | Pruebas hardware / guias | `docs/guias/*.md` | Las guias estan solo en espanol (la herramienta si es es/en) | Traducir las guias al ingles |
 | 2026-11-26 | Pruebas hardware / CI | `.github/workflows/ci.yml` | El job `ios-simulador` es manual y no se ha ejecutado; `dotnet test` de la solucion ejecuta las pruebas simuladas de `Hardware.Tests` (las `Hardware` se saltan solas) | Ejecutarlo una vez en un runner de macOS; valorar excluir las pruebas con reloj virtual de la compuerta si dieran intermitencias |
+
+## Seguridad de cuenta Web (2026-11-26)
+- 🟡 `LimitadorEnviosCorreo` es en memoria (se pierde al reiniciar y no se comparte entre instancias); la IP sale de `RemoteIpAddress` (detras de proxy sin `UseForwardedHeaders` seria la del proxy: afecta al limite por IP, igual que `MovilAutenticacionController`).
+- 🟡 `SmtpClient` es nativo pero esta marcado como no recomendado por Microsoft; valorar MailKit si hace falta mas control.
+- 🟡 Plantillas de correo solo es/en (resx ca/eu/gl/pt vacios en la Web).
+
+## Entradas anadidas por paridad-web-app (2026-11-26)
+
+- 🟡 DXCC/premios, satelites (pases), contest, activaciones y roster en la Web con demo y propios: sin pagina propia (ver `docs/analisis/paridad-web-app.md`, seccion 4).
+- 🟡 DX Cluster con sesion: el panel de `/Operacion` solo tiene spots en demo; falta relay del cluster del servicio local o cliente propio (decidir ADR-007 / ADR-027).
+- 🟡 Waterfall real del propietario en `/Operacion` (solo lectura) usando `HubRelaySdr`.
+- 🟢 Logbook/Estadisticas/Mapa con sesion filtran en memoria (`BuscarPorIndicativoAsync`); si un usuario acumula decenas de miles de QSO, pasar a consulta paginada en BD.
+- 🟢 `Views/Logbook/Index` y `Estadisticas` conservan textos con `RecursoWeb`; solo los nuevos usan `RecursoDemoWeb` (unificar al migrar el logbook al formato de la app).
+
+## Entradas anadidas por los paneles de Escritorio del Servicio (2026-11-26)
+- ✅ **RESUELTO 2026-11-26 (parcial):** panel `PanelSdrServicioViewModel` (`Vistas/PanelSdrServicio.axaml`): estado, fuente IQ, receptores, grabacion IQ y circular, invitaciones y expulsion. 🟡 Siguen sin panel: perfiles, memorias del SDR, exploracion de rango, reproduccion (pausa y salto), audio demodulado de un receptor y auditoria de compartir. Antes: SDR del Servicio sin panel de Escritorio.
+- 🟡 Los cinco paneles nuevos (Herramientas, Emergencias, Servicios en linea, Correo, Estacion compartida) se refrescan solo al abrirse o al pulsar Recargar; falta sondeo periodico o SignalR (`/hubs/estado`). La presencia del propietario de la estacion compartida se envia solo en cada carga, no cada pocos segundos.
+- 🟡 **Parcial 2026-11-26:** Escritorio ya rellena y envia formularios (`PanelEmergenciasFormulariosViewModel`), abre y cierra sesiones de red y registra check-ins con propuesta de logbook (`PanelEmergenciasRedViewModel`) y redacta correo con plantillas y libreta (`PanelCorreoRedactarViewModel`). Siguen pendientes: anotar trafico y registro de comunicaciones (ICS-309), importar y exportar paquetes, adaptar formularios, salidas manuales por canal, y no gestiona dispositivos, PIN, retencion ni claves; Correo no adjunta ficheros, no responde ni reenvia desde el panel, no edita plantillas propias y no configura la pasarela; Servicios en linea no guarda credenciales ni filtros, premios, referencias ni reglas de alerta; Estacion compartida no muestra auditoria ni sesiones de invitados con expulsion. Todo sigue en la pantalla web del Servicio.
+- 🟡 Nombres de pestanas y etiquetas de los paneles nuevos no se reordenan por idioma al cambiar de idioma en caliente en listas ya cargadas (nombres de calculo, etiquetas de datos, estados de filas): se refrescan al recargar el panel.
+- ✅ **RESUELTO 2026-11-26:** `PanelMemoriasViewModel` (`Vistas/PanelMemorias.axaml`): alta y edicion completa, borrar y deshacer, subir y bajar, ordenar por nombre o frecuencia, importar (con vista previa) y exportar CHIRP CSV o formato propio. 🟡 Sin selector grafico de ficheros (se escribe la ruta; `StorageProvider` de Avalonia queda para una segunda pasada) y sin arrastrar y soltar.
+- 🟡 Test intermitente observado al ejecutar `Escritorio.Tests` con `-m:1`: `PanelRigViewModelServicioTests.PanelDxCluster_SintonizarSpot_SinRadioSoloInforma` depende del idioma global (`TextosEscritorio.Instancia`), que `ConfiguracionViewModelIdiomaTests` deja en "en" segun el orden. No es regresion de los paneles nuevos.
+
+## Entradas anadidas por los paneles ampliados de Escritorio (2026-11-26)
+
+- 🟡 Los cinco paneles ampliados (SDR del Servicio, formularios y red de emergencia, redactar correo y memorias) se cargan al abrirse y al pulsar Recargar; sin sondeo ni SignalR (`/hubs/sdr`, `/hubs/emergencias`). El espectro y el audio de los receptores del SDR del Servicio no se ven en Escritorio (solo en la pantalla web local).
+- 🟡 Importar y exportar memorias usan una ruta escrita a mano (`IAccesoFicheros`, tope de 1 MB al leer); no hay `StorageProvider` ni pantalla de vista previa con las filas rechazadas completas (solo las cinco primeras).
+- 🟡 Redactar correo: sin adjuntos, sin responder ni reenviar, y la validacion de destinatarios es local y aproximada (indicativo o correo); el Servicio sigue siendo quien decide.
+- 🟡 Formularios de emergencia: los campos se validan en local (obligatorios, longitud y rango numerico); fecha, hora, indicativo y telefono los valida solo el Servicio. No se asocia el mensaje a una sesion de red (`sesionId`) desde Escritorio.
+- 🟡 Los mensajes que devuelve el Servicio como texto libre (por ejemplo los errores del SDR, `SdrException`) llegan en el idioma del Servicio: `ResultadoApi.Codigo` los usa como codigo y se muestran con "No se pudo completar: ...". Pedir al Servicio un `codigoMensaje` estable en `SdrApiController`.
+- 🟡 Pruebas de `Escritorio.Tests` que dependen del idioma global (`TextosEscritorio.Instancia`): `ConfiguracionViewModelIdiomaTests` lo deja en "en" segun el orden. Se agrupo con `PanelesServicioTests` y las nuevas en la coleccion `IdiomaEscritorio` (secuencial entre si), lo que elimino la intermitencia vista en 5 ejecuciones seguidas; `PanelRigViewModelServicioTests` y otros siguen fuera de la coleccion.
+
+## Entradas anadidas por las pantallas de la pestana "Mas" del movil (2026-11-26)
+
+- 🟠 **La API movil del servidor para estas pantallas NO existe en `Web` (no se toco):** el movil ya llama (con el token de acceso, solo rutas `api/movil/...`) a `GET api/movil/estacion/mis`, `POST api/movil/estacion/unirse`, `GET api/movil/estacion/{propietarioId}/estado`, `POST .../turno/pedir` y `.../turno/liberar`, `POST api/movil/emergencias/mensajes` (cuerpo `EnvioMensajeEmergenciaDto`, idempotente por `Id`: un 409 se toma como "ya recibido") y `GET api/movil/servicios/indicativo/{indicativo}` (devuelve `DatosIndicativo`). Hoy un 404 sin cuerpo de la API se muestra como "el servidor todavia no ofrece esta funcion" y los mensajes de emergencia quedan guardados en el telefono. Falta construir esos endpoints con `MovilBearerAuthenticationHandler` y los contratos de `Compartido/Contratos/EstacionCompartidaDtos.cs` | Controlador `Api/MovilEstacionController` + `MovilEmergenciasController` + `MovilServiciosController` y su prueba de contrato
+- 🟡 **Estacion compartida en el movil:** sin chat (no existe en la estacion), sin refresco automatico del turno (solo al abrir, al pulsar actualizar y tras pedir o liberar; falta suscribirse a un evento del hub), sin reservas de franja, sin aceptar un aviso legal nuevo desde el movil ni declarar pais/nivel al unirse (solo se aceptan el aviso y las reglas), y el propietario no gestiona invitaciones desde el telefono. La radio en vivo es de solo lectura y el PTT sigue unicamente en la pestana Radio (armado, mantener pulsado, latido y liberacion garantizada)
+- 🟡 **Lector de QR:** existe `IEscanerQr` y el boton "Escanear QR" solo aparece si la plataforma lo aporta; los heads de Android e iOS no tienen camara cableada (el usuario pega el enlace o el codigo). Registrar la implementacion en `App.RegistrarPlataforma`
+- 🟡 **Emergencias en el movil:** 5 formularios (ICS-213, check-in, bienestar, danos, ICS-213RR); faltan ICS-214, ICS-309, ICS-205 y radiograma, formularios definidos por datos, plantillas de rellenado, envio por canales alternativos (SMS, Winlink, voz) y el registro de red. La cola guarda los mensajes en el almacen local SIN cifrar (como los ajustes): no meter datos personales sensibles; cifrar con `IAlmacenSeguroCredencial` cuando haya
+- 🟡 **Servicios en linea en el movil:** POTA, SOTA y calendario de WA7BNM se piden directamente desde el telefono (fuentes publicas, sin cuenta) con intervalo minimo de 30 s y copia local; QRZ y HamQTH solo por el servidor de la cuenta (el telefono nunca guarda esas contrasenas). Faltan alertas push (FCM/APNs), filtros por distancia y necesidades (no hay logbook unificado en el telefono para `ContextoNecesidades`), favoritos de concursos y exportar el calendario a iCalendar. Los nombres de banda salen de `Dominio` (siempre en espanol)
+- 🟡 **Consulta rapida:** el registro con un toque usa frecuencia y modo de la radio en vivo (USB y LSB se guardan como SSB, los modos de datos de la radio como FT8, aproximacion); sin autocompletar con QRZ al anotar, sin confirmaciones (LoTW/eQSL) y sin notificar `IPublicadorQsoGuardado` (deuda conocida del bloque de interoperabilidad)
+- 🟡 **Accesibilidad del movil:** tamano de interfaz (100 a 150 %, con `LayoutTransformControl`) y "reducir movimiento" (el espectro pide 1 linea por segundo). Sin tamano de texto independiente de los controles, sin lector de pantalla probado en dispositivo ni modo de una mano real para las pantallas nuevas

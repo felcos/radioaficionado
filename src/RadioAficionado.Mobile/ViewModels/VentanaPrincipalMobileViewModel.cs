@@ -27,7 +27,7 @@ public partial class VentanaPrincipalMobileViewModel : ViewModelBase
 
     /// <summary>
     /// Índice de la pestaña seleccionada actualmente.
-    /// 0 = Radio, 1 = Espectro, 2 = Decodificaciones, 3 = Logbook, 4 = Mapa, 5 = Propagación, 6 = Ajustes.
+    /// 0 = Radio, 1 = Espectro, 2 = Decodificaciones, 3 = Logbook, 4 = Mapa, 5 = Propagación, 6 = Ajustes, 7 = Más.
     /// </summary>
     [ObservableProperty]
     private int _pestanaSeleccionada;
@@ -53,6 +53,11 @@ public partial class VentanaPrincipalMobileViewModel : ViewModelBase
     public PanelLogbookMobileViewModel PanelLogbook { get; }
 
     /// <summary>
+    /// Pestaña "Más" (7): estación compartida, emergencias, servicios en línea y consulta rápida (null si no se inyectó).
+    /// </summary>
+    public MasMobileViewModel? Mas { get; }
+
+    /// <summary>
     /// ViewModel del panel de Mapa móvil.
     /// </summary>
     public PanelMapaMobileViewModel PanelMapa { get; }
@@ -71,14 +76,17 @@ public partial class VentanaPrincipalMobileViewModel : ViewModelBase
     /// <param name="panelPropagacion">ViewModel de propagación móvil.</param>
     /// <param name="servicioTemas">Servicio de temas (opcional: sin él el selector no hace nada).</param>
     /// <param name="remotos">Servicios y paneles del control remoto (opcional: sin ellos solo están Logbook, Mapa y Propagación).</param>
+    /// <param name="mas">Pestaña "Más" con estación compartida, emergencias, servicios en línea y consulta rápida (opcional).</param>
     public VentanaPrincipalMobileViewModel(
         ILogger<VentanaPrincipalMobileViewModel> logger,
         PanelLogbookMobileViewModel panelLogbook,
         PanelMapaMobileViewModel panelMapa,
         PanelPropagacionMobileViewModel panelPropagacion,
         IServicioTemas? servicioTemas = null,
-        RemotosMovil? remotos = null)
+        RemotosMovil? remotos = null,
+        MasMobileViewModel? mas = null)
     {
+        Mas = mas;
         Remotos = remotos;
         Textos = remotos?.Textos ?? new TextosMovil();
         _mostrarConexion = remotos is not null;
@@ -209,5 +217,14 @@ public partial class VentanaPrincipalMobileViewModel : ViewModelBase
     private void NavegarAConfiguracion()
     {
         PestanaSeleccionada = 6;
+    }
+
+    /// <summary>
+    /// Navega a la pestaña "Más".
+    /// </summary>
+    [RelayCommand]
+    private void NavegarAMas()
+    {
+        PestanaSeleccionada = 7;
     }
 }

@@ -1,5 +1,8 @@
 # Runbook — Columna `usuarios.preferencias_ui` (PRP `prp-sistema-temas-ux`, Fase 2)
 
+> **Estado actualizado 2026-11-26: APLICADO en produccion** (pg_dump previo en el servidor, `~/backups/radioaficionado_db_20261126_1841.dump`). Ver `PENDIENTES.md`, seccion 'Migraciones Postgres aplicadas'.
+
+
 > **Estado:** PREPARADO, **NO APLICADO** en produccion (`ham.felcos.es`). Se aplica solo con orden expresa del usuario, tras `pg_dump` y fuera de la ventana de uso.
 > **Fecha:** 2026-11-24 · **Origen:** persistencia por usuario del tema y de los ajustes de apariencia de la Web publica.
 > **Alcance:** SOLO PostgreSQL (Web publica, contexto `ContextoIdentidadRadioAficionado`). No toca `qsos`, `activaciones` ni SQLite.

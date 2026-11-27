@@ -9,6 +9,7 @@ namespace RadioAficionado.Escritorio.Tests.ViewModels;
 /// <summary>
 /// Tests del selector real de idioma de la configuracion de escritorio (PRP i18n-web, Fase 7).
 /// </summary>
+[Collection("IdiomaEscritorio")]
 public class ConfiguracionViewModelIdiomaTests
 {
     private static async Task<(ConfiguracionViewModel ViewModel, Func<ConfiguracionCompleta?> Guardada)> CrearAsync(string idiomaGuardado)

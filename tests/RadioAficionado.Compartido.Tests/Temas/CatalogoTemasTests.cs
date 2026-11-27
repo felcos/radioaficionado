@@ -18,13 +18,13 @@ public class CatalogoTemasTests
     }
 
     [Fact]
-    public void Todos_Catalogo_TieneOchoTemasBaseMasDosEspeciales()
+    public void Todos_Catalogo_TieneOchoTemasBaseMasTresEspeciales()
     {
         // Assert
         CatalogoTemas.Todos.Select(t => t.Id).Should().Equal(
             "azul-claro", "oscuro", "suave-oscuro", "suave-calido",
             "contraste-claro", "contraste-oscuro", "daltonismo-claro", "daltonismo-oscuro",
-            "sala-nocturna", "proyector");
+            "sala-nocturna", "proyector", "eter");
     }
 
     [Fact]

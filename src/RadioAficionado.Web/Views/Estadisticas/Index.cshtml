@@ -1,12 +1,21 @@
 @model EstadisticasViewModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoDemoWeb> LD
 
 @{
     ViewData["Title"] = L["Estadisticas_Index_Estadisticas"].Value;
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h1 class="text-ra-acento mb-0">@L["Estadisticas_Index_EstadisticasDelLogbook"]</h1>
+    <h1 class="text-ra-acento mb-0">@(ViewData["EsDemo"] is true ? LD["Demo_Estadisticas_TituloDemo"] : L["Estadisticas_Index_EstadisticasDelLogbook"])</h1>
 </div>
+
+@if (ViewData["SinIndicativo"] is true)
+{
+    <div class="alert alert-warning" role="alert">
+        @LD["Demo_Aviso_SinIndicativo"]
+        <a asp-controller="Cuenta" asp-action="Perfil" class="alert-link">@LD["Demo_Op_IrPerfil"]</a>
+    </div>
+}
 
 <!-- Tarjetas resumen -->
 <div class="row g-3 mb-4">

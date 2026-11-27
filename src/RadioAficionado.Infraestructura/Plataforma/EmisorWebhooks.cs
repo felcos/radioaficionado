@@ -126,6 +126,8 @@ public sealed class EmisorWebhooks : IEmisorWebhooks
     private readonly IRegistroAuditoriaConfig? _auditoria;
     private readonly IServicioModoDemo? _demo;
     private readonly SemaphoreSlim _cerrojo = new(1, 1);
+    private readonly int _concurrenciaMaxima;
+    private readonly TimeSpan _tiempoMaximoPorDestino;
 
     /// <summary>Crea el emisor.</summary>
     /// <param name="carpetaDatos">Carpeta de datos.</param>
@@ -136,6 +138,8 @@ public sealed class EmisorWebhooks : IEmisorWebhooks
     /// <param name="reloj">Reloj (nulo: hora UTC).</param>
     /// <param name="auditoria">Registro de cambios (opcional).</param>
     /// <param name="demo">Modo demo (opcional): en demo o reproduccion no se envia nada a ningun destino.</param>
+    /// <param name="concurrenciaMaxima">Destinos a los que se envia a la vez (por defecto 4).</param>
+    /// <param name="tiempoMaximoPorDestino">Tiempo maximo total (con reintentos) por destino (nulo: 30 s).</param>
     public EmisorWebhooks(
         string carpetaDatos,
         IProtectorDatosLocales protector,
@@ -144,9 +148,13 @@ public sealed class EmisorWebhooks : IEmisorWebhooks
         Func<string, CancellationToken, Task<IPAddress[]>>? resolver = null,
         Func<DateTimeOffset>? reloj = null,
         IRegistroAuditoriaConfig? auditoria = null,
-        IServicioModoDemo? demo = null)
+        IServicioModoDemo? demo = null,
+        int concurrenciaMaxima = 4,
+        TimeSpan? tiempoMaximoPorDestino = null)
     {
         _demo = demo;
+        _concurrenciaMaxima = Math.Clamp(concurrenciaMaxima, 1, 32);
+        _tiempoMaximoPorDestino = tiempoMaximoPorDestino is { } t && t > TimeSpan.Zero ? t : TimeSpan.FromSeconds(30);
         ArgumentException.ThrowIfNullOrWhiteSpace(carpetaDatos);
         _ruta = Path.Combine(carpetaDatos, NombreFichero);
         _protector = protector ?? throw new ArgumentNullException(nameof(protector));
@@ -254,13 +262,21 @@ public sealed class EmisorWebhooks : IEmisorWebhooks
             _cerrojo.Release();
         }
 
-        List<EntregaWebhook> entregas = [];
-        foreach (Registro d in destinos)
+        // En paralelo con tope: un destino lento no retiene el envio a los demas; el orden del resultado es el de los destinos.
+        using SemaphoreSlim tope = new(_concurrenciaMaxima, _concurrenciaMaxima);
+        Task<EntregaWebhook>[] tareas = destinos.Select(async d =>
         {
-            entregas.Add(await EntregarAsync(d, evento, datos, ct).ConfigureAwait(false));
-        }
-
-        return entregas;
+            await tope.WaitAsync(ct).ConfigureAwait(false);
+            try
+            {
+                return await EntregarAsync(d, evento, datos, ct).ConfigureAwait(false);
+            }
+            finally
+            {
+                tope.Release();
+            }
+        }).ToArray();
+        return await Task.WhenAll(tareas).ConfigureAwait(false);
     }
 
     /// <summary>Secretos de firma en claro, solo para que el saneador del diagnostico los oculte donde aparezcan. No se expone por la interfaz del servicio.</summary>
@@ -286,7 +302,10 @@ public sealed class EmisorWebhooks : IEmisorWebhooks
         int intentos = 0;
         bool entregado = false;
         TimeSpan espera = TimeSpan.FromSeconds(1);
-        while (intentos < IntentosPorEnvio && !entregado)
+        using CancellationTokenSource limite = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        limite.CancelAfter(_tiempoMaximoPorDestino);
+        CancellationToken ctDestino = limite.Token;
+        while (intentos < IntentosPorEnvio && !entregado && !ctDestino.IsCancellationRequested)
         {
             intentos++;
             long marca = _reloj().ToUnixTimeSeconds();
@@ -295,7 +314,7 @@ public sealed class EmisorWebhooks : IEmisorWebhooks
             peticion.Headers.Add(FirmaWebhook.CabeceraFirma, FirmaWebhook.Firmar(secreto, marca, cuerpo));
             try
             {
-                using HttpResponseMessage r = await _http.SendAsync(peticion, ct).ConfigureAwait(false);
+                using HttpResponseMessage r = await _http.SendAsync(peticion, ctDestino).ConfigureAwait(false);
                 entregado = r.IsSuccessStatusCode;
             }
             catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested)
@@ -305,7 +324,16 @@ public sealed class EmisorWebhooks : IEmisorWebhooks
 
             if (!entregado && intentos < IntentosPorEnvio)
             {
-                await _esperar(espera, ct).ConfigureAwait(false);
+                try
+                {
+                    await _esperar(espera, ctDestino).ConfigureAwait(false);
+                }
+                catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+                {
+                    // Se agoto el tiempo maximo del destino: se da por fallido.
+                    break;
+                }
+
                 espera *= 2;
             }
         }
@@ -332,8 +360,16 @@ public sealed class EmisorWebhooks : IEmisorWebhooks
 
     private string? Descifrar(Registro r)
     {
-        byte[]? claro = _protector.Desproteger("webhooks.secreto", Convert.FromBase64String(r.SecretoProtegido));
-        return claro is null ? null : Encoding.UTF8.GetString(claro);
+        // Un registro danado (base64 invalido) solo invalida su propio destino; no tumba el resto ni el saneador del diagnostico.
+        try
+        {
+            byte[]? claro = _protector.Desproteger("webhooks.secreto", Convert.FromBase64String(r.SecretoProtegido));
+            return claro is null ? null : Encoding.UTF8.GetString(claro);
+        }
+        catch (FormatException)
+        {
+            return null;
+        }
     }
 
     private List<Registro> Leer() => FicheroJson.Leer<List<Registro>>(_ruta, () => []);

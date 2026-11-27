@@ -1,5 +1,8 @@
 # Runbook: linea base de migraciones EF de PostgreSQL
 
+> **Estado actualizado 2026-11-26: APLICADO en produccion** (pg_dump previo en el servidor, `~/backups/radioaficionado_db_20261126_1841.dump`). Ver `PENDIENTES.md`, seccion 'Migraciones Postgres aplicadas'.
+
+
 > **Estado:** NO EJECUTADO. Preparado el 2026-11-24 (PRP `saneamiento-tecnico`, Fases 2 y 3). Nada de esto se ha aplicado a produccion ni se aplica al arrancar la Web (la Web NO llama a `Migrate()`).
 > **Alcance:** solo PostgreSQL de produccion (`ham.felcos.es`). SQLite del escritorio no cambia.
 > **Quien lo ejecuta:** el usuario, a mano, en ventana de mantenimiento corta y con copia previa (Art. 15). El servidor es compartido con otras 11 aplicaciones.

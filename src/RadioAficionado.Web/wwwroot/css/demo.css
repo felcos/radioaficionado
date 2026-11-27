@@ -1,0 +1,142 @@
+/* Demostracion y vista de operacion de la Web. Solo tokens del tema (--tema-*), sin colores sueltos. */
+
+.ra-banner-demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.6rem 0.9rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--tema-aviso);
+    border-inline-start-width: 6px;
+    border-radius: 0.5rem;
+    background: var(--tema-fondo-elevado);
+    color: var(--tema-texto);
+}
+
+.ra-banner-demo__etiqueta {
+    padding: 0.1rem 0.5rem;
+    border: 2px solid var(--tema-aviso);
+    border-radius: 0.25rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--tema-aviso-texto, var(--tema-texto));
+}
+
+.ra-banner-demo__texto {
+    flex: 1 1 18rem;
+    color: var(--tema-texto-tenue);
+}
+
+.ra-banner-demo__acciones {
+    display: inline-flex;
+    gap: 0.5rem;
+}
+
+.opd-panel {
+    border: 1px solid var(--tema-borde-suave);
+    border-radius: 0.5rem;
+    background: var(--tema-fondo-elevado);
+    padding: 0.75rem 1rem;
+}
+
+.opd-barra {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: 0.75rem;
+}
+
+.opd-dato__etiqueta {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--tema-texto-tenue);
+}
+
+.opd-dato__valor {
+    font-size: 1.35rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--tema-texto);
+}
+
+.opd-dato__valor--frecuencia {
+    font-size: 1.75rem;
+    color: var(--tema-acento);
+}
+
+.opd-smeter {
+    height: 0.6rem;
+    margin-top: 0.35rem;
+    border-radius: 0.3rem;
+    background: var(--tema-fondo-hundido);
+    border: 1px solid var(--tema-borde-suave);
+    overflow: hidden;
+}
+
+.opd-smeter__nivel {
+    height: 100%;
+    width: 0;
+    background: var(--tema-acento);
+    transition: width 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .opd-smeter__nivel {
+        transition: none;
+    }
+}
+
+.opd-waterfall {
+    display: block;
+    width: 100%;
+    height: 14rem;
+    border: 1px solid var(--tema-borde);
+    border-radius: 0.4rem;
+    background: var(--tema-fondo-hundido);
+    image-rendering: pixelated;
+}
+
+.opd-tabla-contenedor {
+    max-height: 20rem;
+    overflow: auto;
+}
+
+.opd-tabla {
+    width: 100%;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--tema-texto);
+}
+
+.opd-tabla th {
+    position: sticky;
+    top: 0;
+    background: var(--tema-fondo-elevado);
+    color: var(--tema-texto-tenue);
+    font-weight: 600;
+    text-align: start;
+    padding: 0.25rem 0.5rem;
+}
+
+.opd-tabla td {
+    padding: 0.2rem 0.5rem;
+    border-top: 1px solid var(--tema-borde-suave);
+}
+
+.opd-estado {
+    color: var(--tema-texto-tenue);
+}
+
+.opd-estado--error {
+    color: var(--tema-error-texto, var(--tema-error));
+}
+
+.opd-etiqueta-sim {
+    display: inline-block;
+    padding: 0 0.4rem;
+    border: 1px solid var(--tema-aviso);
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--tema-aviso-texto, var(--tema-texto));
+}

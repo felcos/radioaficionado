@@ -1,0 +1,23 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<RadioAficionado.Web.Resources.RecursoDemoWeb> LDemo
+@{
+    // Banner visible en toda pagina con datos de demostracion: el estado nunca se indica solo con color (etiqueta y texto).
+    bool explicita = ViewData["DemoExplicita"] is true;
+    bool autenticado = User.Identity?.IsAuthenticated == true;
+}
+<div class="ra-banner-demo" role="status" aria-live="polite" data-demo-banner="true">
+    <span class="ra-banner-demo__etiqueta">@LDemo["Demo_Banner_Etiqueta"]</span>
+    <strong class="ra-banner-demo__titulo">@LDemo["Demo_Banner_Titulo"]</strong>
+    <span class="ra-banner-demo__texto">@(explicita ? LDemo["Demo_Banner_TextoExplicito"] : LDemo["Demo_Banner_Texto"])</span>
+    <span class="ra-banner-demo__acciones">
+        @if (!autenticado)
+        {
+            <a class="btn btn-sm btn-ra-acento" asp-controller="Cuenta" asp-action="IniciarSesion">@LDemo["Demo_Banner_IniciarSesion"]</a>
+            <a class="btn btn-sm btn-outline-ra-acento" asp-controller="Cuenta" asp-action="Registrar">@LDemo["Demo_Banner_Registrarse"]</a>
+        }
+        else
+        {
+            <a class="btn btn-sm btn-ra-acento" asp-controller="Operacion" asp-action="Index">@LDemo["Demo_Banner_VolverAMisDatos"]</a>
+        }
+    </span>
+</div>

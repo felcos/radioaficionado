@@ -55,6 +55,12 @@ public sealed class AjustesMovil
     /// <summary>Paso de sintonia en Hz.</summary>
     public int PasoHz { get; set; } = 1000;
 
+    /// <summary>Tamano de la interfaz en porcentaje (100, 115, 130 o 150).</summary>
+    public int EscalaPorcentaje { get; set; } = 100;
+
+    /// <summary>Reducir movimiento: el espectro se actualiza una vez por segundo y no hay animaciones.</summary>
+    public bool ReducirMovimiento { get; set; }
+
     /// <summary>Frecuencias favoritas.</summary>
     public List<FrecuenciaFavorita> Favoritas { get; set; } = new();
 
@@ -89,6 +95,9 @@ public sealed class ServicioAjustesMovil
         Actuales = Cargar();
     }
 
+    /// <summary>Tamanos de interfaz admitidos, en porcentaje.</summary>
+    public static readonly IReadOnlyList<int> EscalasPermitidas = new[] { 100, 115, 130, 150 };
+
     private AjustesMovil Cargar()
     {
         string? texto = _almacen.Leer(Clave);
@@ -114,6 +123,7 @@ public sealed class ServicioAjustesMovil
         a.UmbralSwr = a.UmbralSwr is >= 1.0 and <= 10.0 ? a.UmbralSwr : 3.0;
         a.UnaMano = a.UnaMano is "izquierda" or "derecha" ? a.UnaMano : "ninguno";
         a.Idioma = a.Idioma == "en" ? "en" : "es";
+        a.EscalaPorcentaje = EscalasPermitidas.Contains(a.EscalaPorcentaje) ? a.EscalaPorcentaje : 100;
         a.Favoritas ??= new List<FrecuenciaFavorita>();
         a.Servidor = string.IsNullOrWhiteSpace(a.Servidor) ? InformacionApp.ServidorPorDefecto : a.Servidor;
         a.NombreDispositivo = string.IsNullOrWhiteSpace(a.NombreDispositivo) ? "Mi movil" : a.NombreDispositivo;

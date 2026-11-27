@@ -1,5 +1,8 @@
 # Migracion Postgres: tabla `dispositivos_movil` (PRP `prp-movil-control-remoto`)
 
+> **Estado actualizado 2026-11-26: APLICADO en produccion** (pg_dump previo en el servidor, `~/backups/radioaficionado_db_20261126_1841.dump`). Ver `PENDIENTES.md`, seccion 'Migraciones Postgres aplicadas'.
+
+
 **Estado:** PREPARADA y **NO APLICADA** en produccion. Aplicar solo con orden expresa del usuario, tras `pg_dump` (Art. 15, ADR-012). La Web no llama a `Migrate()`.
 
 ## Que crea

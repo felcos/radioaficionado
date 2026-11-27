@@ -64,6 +64,8 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
     private long _pegadoDesde;
     private bool _hayPegado;
     private EstadoArranquePtt _estadoArranque = EstadoArranquePtt.Listo;
+    private bool _liberacionPendiente;
+    private MotivoLiberacionPtt _motivoPendiente = MotivoLiberacionPtt.Solicitada;
 
     /// <inheritdoc />
     public event EventHandler<LiberacionPtt>? PttLiberado;
@@ -107,6 +109,11 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
     /// <inheritdoc />
     public bool Bloqueado => Volatile.Read(ref _bloqueado);
 
+    /// <summary>
+    /// True si la ultima orden de liberacion fallo y el vigilante la sigue reintentando: hasta confirmarla no se concede ningun PTT nuevo.
+    /// </summary>
+    public bool LiberacionPendiente => Volatile.Read(ref _liberacionPendiente);
+
     /// <inheritdoc />
     public EstadoArranquePtt EstadoArranque => _estadoArranque;
 
@@ -114,17 +121,11 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
     public void Configurar(ConfiguracionPtt configuracion, MetodoPttPerfil metodo)
     {
         ArgumentNullException.ThrowIfNull(configuracion);
-        _candado.Wait();
-        try
-        {
-            _configuracion = configuracion;
-            _metodo = metodo;
-            _hayPegado = false;
-        }
-        finally
-        {
-            _candado.Release();
-        }
+        // Sin candado: el metodo es sincrono y el candado puede estar tomado hasta 4 s por una orden de radio. Son asignaciones
+        // atomicas (referencia y enum) y quien las lee las toma una sola vez por operacion.
+        Volatile.Write(ref _configuracion, configuracion);
+        _metodo = metodo;
+        Volatile.Write(ref _hayPegado, false);
     }
 
     /// <inheritdoc />
@@ -133,6 +134,8 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
         string? anterior;
         long inicio;
         IControlRig? previo;
+        // Wait sincrono inevitable: ICoordinadorPtt.Vincular es sincrono (ver DEUDA.md). La seccion es breve; solo espera si hay
+        // una orden de radio en curso (acotada por TiempoOrdenRadio).
         _candado.Wait();
         try
         {
@@ -143,6 +146,8 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
             _titular = null;
             _exigeLatido = false;
             _hayPegado = false;
+            // El radio anterior ya no esta bajo nuestro control: no se puede reintentar sobre el nuevo.
+            Volatile.Write(ref _liberacionPendiente, false);
         }
         finally
         {
@@ -209,6 +214,17 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
                 return new RespuestaPtt(ResultadoPtt.SinRadio, _titular, "Radio no disponible.");
             }
 
+            if (_liberacionPendiente)
+            {
+                // Una liberacion anterior no se pudo confirmar: se reintenta aqui antes de conceder nada nuevo.
+                bool soltado = await ReintentarLiberacionPendienteAsync().ConfigureAwait(false);
+                if (!soltado)
+                {
+                    return new RespuestaPtt(ResultadoPtt.Error, _titular,
+                        "Liberacion del PTT pendiente: el radio no confirmo la orden de soltar. Compruebe el radio.");
+                }
+            }
+
             if (_titular is not null)
             {
                 return string.Equals(_titular, clienteId, StringComparison.Ordinal)
@@ -223,11 +239,38 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
                 limite.CancelAfter(_opciones.TiempoOrdenRadio);
                 await control.CambiarPttAsync(true, limite.Token).ConfigureAwait(false);
             }
-            catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
+            catch (Exception ex)
             {
-                // Por si la orden llego a medias: se intenta soltar siempre.
-                await EnviarLiberacionAsync(control).ConfigureAwait(false);
+                // Por si la orden llego a medias: se intenta soltar siempre, tambien cuando cancela el llamante. La liberacion
+                // no usa el token del llamante (EnviarLiberacionAsync lleva su propio limite).
+                bool cancelacionDelLlamante = ex is OperationCanceledException && ct.IsCancellationRequested;
+                bool soltado = await EnviarLiberacionAsync(control).ConfigureAwait(false);
                 _logger?.LogWarning(ex, "No se pudo activar el PTT para {Cliente}.", clienteId);
+
+                if (!soltado)
+                {
+                    // El radio puede estar transmitiendo: se reintenta desde el vigilante.
+                    Volatile.Write(ref _liberacionPendiente, true);
+                    _motivoPendiente = MotivoLiberacionPtt.Solicitada;
+                    if (cancelacionDelLlamante)
+                    {
+                        // Con la orden en vuelo se asume que llego: se fija titular y limite de 180 s para que el vigilante actue.
+                        long ahoraCancelado = _reloj.GetTimestamp();
+                        _inicio = ahoraCancelado;
+                        _inicioUtc = _reloj.GetUtcNow();
+                        _ultimoLatido = ahoraCancelado;
+                        _exigeLatido = false;
+                        _avisadoLimite = false;
+                        Volatile.Write(ref _titular, clienteId);
+                    }
+
+                }
+
+                if (cancelacionDelLlamante)
+                {
+                    throw new OperationCanceledException(ct);
+                }
+
                 return new RespuestaPtt(ResultadoPtt.Error, null, ex.Message);
             }
 
@@ -420,7 +463,7 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
     /// <returns>True si se libero el PTT.</returns>
     public async Task<bool> VigilarAsync(CancellationToken ct = default)
     {
-        if (Titular is null && !Volatile.Read(ref _hayPegado))
+        if (Titular is null && !Volatile.Read(ref _hayPegado) && !LiberacionPendiente)
         {
             return false;
         }
@@ -428,6 +471,11 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
         await _candado.WaitAsync(ct).ConfigureAwait(false);
         try
         {
+            if (_liberacionPendiente)
+            {
+                return await ReintentarLiberacionPendienteAsync().ConfigureAwait(false);
+            }
+
             if (_titular is null)
             {
                 return await ComprobarPttPegadoAsync().ConfigureAwait(false);
@@ -486,13 +534,11 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
         return true;
     }
 
-    // Debe llamarse con el candado tomado.
+    // Debe llamarse con el candado tomado. El titular solo se borra cuando el radio confirma la liberacion: si la orden falla
+    // queda "liberacion pendiente" y el vigilante la reintenta en cada tick (y no se concede ningun PTT nuevo hasta confirmarla).
     private async Task<RespuestaPtt> LiberarInternoAsync(MotivoLiberacionPtt motivo)
     {
         string? titular = _titular;
-        long inicio = _inicio;
-        DateTimeOffset inicioUtc = _inicioUtc;
-        _titular = null;
         _exigeLatido = false;
 
         IControlRig? control = _control;
@@ -502,16 +548,50 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
             ordenOk = await EnviarLiberacionAsync(control).ConfigureAwait(false);
         }
 
+        if (!ordenOk)
+        {
+            Volatile.Write(ref _liberacionPendiente, true);
+            _motivoPendiente = motivo;
+            _logger?.LogError("No se pudo confirmar la liberacion del PTT (motivo {Motivo}): queda pendiente y se reintenta.", motivo);
+            return new RespuestaPtt(ResultadoPtt.Error, titular, "No se pudo confirmar la liberacion del PTT.");
+        }
+
+        Volatile.Write(ref _liberacionPendiente, false);
+        CompletarLiberacion(motivo);
+        return new RespuestaPtt(ResultadoPtt.Hecho, null, string.Empty);
+    }
+
+    // Debe llamarse con el candado tomado. Borra el titular (confirmada la liberacion), lo anota y avisa.
+    private void CompletarLiberacion(MotivoLiberacionPtt motivo)
+    {
+        string? titular = _titular;
+        long inicio = _inicio;
+        DateTimeOffset inicioUtc = _inicioUtc;
+        _titular = null;
+        _exigeLatido = false;
+
         if (titular is not null)
         {
             TimeSpan duracion = _reloj.GetElapsedTime(inicio);
             Registrar(inicioUtc, duracion, Etiqueta(titular), motivo);
             Avisar(new LiberacionPtt(titular, motivo, duracion));
         }
+    }
 
-        return ordenOk
-            ? new RespuestaPtt(ResultadoPtt.Hecho, null, string.Empty)
-            : new RespuestaPtt(ResultadoPtt.Error, null, "No se pudo confirmar la liberacion del PTT.");
+    // Debe llamarse con el candado tomado. Reintenta la orden de soltar pendiente.
+    private async Task<bool> ReintentarLiberacionPendienteAsync()
+    {
+        IControlRig? control = _control;
+        bool ordenOk = control is null || await EnviarLiberacionAsync(control).ConfigureAwait(false);
+        if (!ordenOk)
+        {
+            return false;
+        }
+
+        Volatile.Write(ref _liberacionPendiente, false);
+        _logger?.LogInformation("Liberacion de PTT pendiente confirmada.");
+        CompletarLiberacion(_motivoPendiente);
+        return true;
     }
 
     private async Task<bool> EnviarLiberacionAsync(IControlRig control)
@@ -625,7 +705,7 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
 
     private void AlTemporizador(object? estado)
     {
-        if (_liberado || (Titular is null && !Volatile.Read(ref _hayPegado)))
+        if (_liberado || (Titular is null && !Volatile.Read(ref _hayPegado) && !LiberacionPendiente))
         {
             return;
         }
@@ -676,11 +756,13 @@ public sealed class CoordinadorPtt : ICoordinadorPtt, IDisposable
                 _control.EstadoCambiado -= AlCambiarEstadoDelRadio;
             }
 
-            if (Titular is not null && _control is not null)
+            if ((Titular is not null || LiberacionPendiente) && _control is not null)
             {
                 string? titular = _titular;
                 DateTimeOffset inicioUtc = _inicioUtc;
                 TimeSpan duracion = _reloj.GetElapsedTime(_inicio);
+                // GetResult inevitable: IDisposable.Dispose es sincrono y la liberacion de seguridad al cerrar debe completarse
+                // (acotada: 2 intentos de TiempoOrdenRadio, sin contexto de sincronizacion por ConfigureAwait(false)). Ver DEUDA.md.
                 EnviarLiberacionAsync(_control).GetAwaiter().GetResult();
                 if (titular is not null)
                 {

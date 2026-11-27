@@ -1,5 +1,8 @@
 # Runbook: fechas de `qsos` y `activaciones` a `timestamptz` (PostgreSQL)
 
+> **Estado actualizado 2026-11-26: APLICADO en produccion** (pg_dump previo en el servidor, `~/backups/radioaficionado_db_20261126_1841.dump`). Ver `PENDIENTES.md`, seccion 'Migraciones Postgres aplicadas'.
+
+
 > **Estado:** NO EJECUTADO. Preparado el 2026-11-24 (PRP `saneamiento-tecnico`, Fase 3). Actualiza la decision de ADR-008 para las fechas solo en PostgreSQL.
 > **Alcance:** las 8 columnas `fecha_hora_inicio`, `fecha_hora_fin`, `fecha_creacion`, `fecha_modificacion` de `qsos` y `fecha_inicio`, `fecha_fin`, `fecha_creacion`, `fecha_modificacion` de `activaciones`. SQLite no cambia.
 

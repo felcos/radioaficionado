@@ -151,6 +151,26 @@ public sealed class PasarelaPatTests : IDisposable
     }
 
     [Fact]
+    public async Task EjecutarSesion_UnMensajeRecibidoIlegible_SeGuardaEnCuarentenaEnVezDeDestruirse()
+    {
+        // Arrange
+        byte[] basura = System.Text.Encoding.ASCII.GetBytes("esto no es un mensaje B2F valido\r\n\r\n\u0000\u0001");
+        _ejecutor.Entrante.Add(basura);
+        _ejecutor.Entrante.Add(Entrada("IN0000000009"));
+
+        // Act
+        ResultadoPasarela resultado = await Crear().EjecutarSesionAsync(Solicitud(0), null, CancellationToken.None);
+
+        // Assert
+        string cuarentena = Path.Combine(_carpeta, "ilegibles");
+        Directory.Exists(cuarentena).Should().BeTrue();
+        Directory.GetFiles(cuarentena, "*.b2f").Should().ContainSingle().Which.Should().Match(f => File.ReadAllBytes(f).SequenceEqual(basura));
+        resultado.Recibidos.Select(r => r.Mid).Should().BeEquivalentTo("IN0000000009");
+        resultado.Detalle.Should().Contain("cuarentena");
+        Directory.Exists(_ejecutor.CarpetaSesion!).Should().BeFalse("la sesion se sigue borrando");
+    }
+
+    [Fact]
     public async Task EjecutarSesion_LaContrasenaNoVaEnLaLineaDeComandosNiEnElProgreso()
     {
         // Arrange

@@ -56,6 +56,12 @@ public partial class AjustesMobileViewModel : ViewModelBase
     /// <summary>Idiomas disponibles.</summary>
     public IReadOnlyList<string> Idiomas { get; } = TextosMovil.IdiomasAdmitidos;
 
+    /// <summary>Tamanos de interfaz disponibles (porcentaje).</summary>
+    public IReadOnlyList<string> OpcionesEscala { get; } = ServicioAjustesMovil.EscalasPermitidas.Select(e => e.ToString(CultureInfo.InvariantCulture)).ToList();
+
+    /// <summary>Factor de escala de la interfaz (1.0 a 1.5) que aplica la ventana principal.</summary>
+    public double EscalaInterfaz => int.TryParse(EscalaTexto, NumberStyles.Integer, CultureInfo.InvariantCulture, out int pct) ? pct / 100.0 : 1.0;
+
     /// <summary>Opciones del modo de una mano.</summary>
     public IReadOnlyList<string> OpcionesUnaMano { get; } = new[] { "ninguno", "izquierda", "derecha" };
 
@@ -109,6 +115,13 @@ public partial class AjustesMobileViewModel : ViewModelBase
 
     [ObservableProperty]
     private string _unaMano = "ninguno";
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(EscalaInterfaz))]
+    private string _escalaTexto = "100";
+
+    [ObservableProperty]
+    private bool _reducirMovimiento;
 
     [ObservableProperty]
     private bool _modoPortatil;
@@ -189,6 +202,8 @@ public partial class AjustesMobileViewModel : ViewModelBase
         Vibracion = a.Vibracion;
         BiometriaParaArmar = a.BiometriaParaArmar;
         UnaMano = a.UnaMano;
+        EscalaTexto = a.EscalaPorcentaje.ToString(CultureInfo.InvariantCulture);
+        ReducirMovimiento = a.ReducirMovimiento;
         ModoPortatil = a.ModoPortatil;
         PantallaEncendida = a.PantallaEncendida;
         PushActivadas = a.NotificacionesPush;
@@ -253,6 +268,16 @@ public partial class AjustesMobileViewModel : ViewModelBase
     partial void OnBiometriaParaArmarChanged(bool value) => Guardar(a => a.BiometriaParaArmar = value);
 
     partial void OnUnaManoChanged(string value) => Guardar(a => a.UnaMano = value);
+
+    partial void OnEscalaTextoChanged(string value)
+    {
+        if (int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int pct))
+        {
+            Guardar(a => a.EscalaPorcentaje = pct);
+        }
+    }
+
+    partial void OnReducirMovimientoChanged(bool value) => Guardar(a => a.ReducirMovimiento = value);
 
     partial void OnModoPortatilChanged(bool value) => Guardar(a => a.ModoPortatil = value);
 

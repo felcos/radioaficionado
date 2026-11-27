@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Par_Comun_VerDemo" xml:space="preserve"><value>Ver con datos de demostración</value></data>
+  <data name="Par_Nav_Analisis" xml:space="preserve"><value>Análisis</value></data>
+  <data name="Par_Nav_Dxcc" xml:space="preserve"><value>DXCC y premios</value></data>
+  <data name="Par_Nav_Satelites" xml:space="preserve"><value>Pases de satélites</value></data>
+  <data name="Par_Nav_Contest" xml:space="preserve"><value>Contest</value></data>
+  <data name="Par_Nav_Activaciones" xml:space="preserve"><value>Activaciones POTA/SOTA</value></data>
+  <data name="Par_Nav_Roster" xml:space="preserve"><value>Roster</value></data>
+  <data name="Par_Dxcc_Titulo" xml:space="preserve"><value>DXCC y premios</value></data>
+  <data name="Par_Dxcc_TituloDemo" xml:space="preserve"><value>DXCC y premios de demostración</value></data>
+  <data name="Par_Dxcc_Subtitulo" xml:space="preserve"><value>Entidades trabajadas, progreso de WAC, WAZ, WAS y VUCC y lo que te falta.</value></data>
+  <data name="Par_Dxcc_Vacio" xml:space="preserve"><value>Todavía no hay contactos desde los que calcular el progreso. Registra contactos en tu logbook y volverán a calcularse aquí.</value></data>
+  <data name="Par_Dxcc_IrLogbook" xml:space="preserve"><value>Ir a mi logbook</value></data>
+  <data name="Par_Dxcc_Entidades" xml:space="preserve"><value>Entidades trabajadas</value></data>
+  <data name="Par_Dxcc_DeTotal" xml:space="preserve"><value>de {0} activas ({1} %)</value></data>
+  <data name="Par_Dxcc_Contactos" xml:space="preserve"><value>Contactos</value></data>
+  <data name="Par_Dxcc_Pendientes" xml:space="preserve"><value>Pendientes</value></data>
+  <data name="Par_Dxcc_Bandas" xml:space="preserve"><value>Bandas</value></data>
+  <data name="Par_Dxcc_Premios" xml:space="preserve"><value>Premios y diplomas</value></data>
+  <data name="Par_Premio_Wac" xml:space="preserve"><value>WAC: todos los continentes</value></data>
+  <data name="Par_Premio_Waz" xml:space="preserve"><value>WAZ: las 40 zonas CQ</value></data>
+  <data name="Par_Premio_Was" xml:space="preserve"><value>WAS: los 50 estados de EE. UU.</value></data>
+  <data name="Par_Premio_Vucc" xml:space="preserve"><value>VUCC: 100 cuadrículas en VHF y superiores</value></data>
+  <data name="Par_Dxcc_Completado" xml:space="preserve"><value>Completado</value></data>
+  <data name="Par_Dxcc_EnCurso" xml:space="preserve"><value>En progreso</value></data>
+  <data name="Par_Dxcc_Progreso" xml:space="preserve"><value>{0} de {1} ({2} %)</value></data>
+  <data name="Par_Dxcc_VerFaltantes" xml:space="preserve"><value>Ver lo que falta</value></data>
+  <data name="Par_Dxcc_EntidadesPorBanda" xml:space="preserve"><value>Entidades por banda</value></data>
+  <data name="Par_Dxcc_PorContinente" xml:space="preserve"><value>Progreso por continente</value></data>
+  <data name="Par_Dxcc_PorModo" xml:space="preserve"><value>Entidades por modo</value></data>
+  <data name="Par_Dxcc_Trabajadas" xml:space="preserve"><value>Entidades trabajadas</value></data>
+  <data name="Par_Dxcc_Entidad" xml:space="preserve"><value>Entidad</value></data>
+  <data name="Par_Dxcc_Prefijo" xml:space="preserve"><value>Prefijo</value></data>
+  <data name="Par_Dxcc_Continente" xml:space="preserve"><value>Continente</value></data>
+  <data name="Par_Dxcc_ZonaCq" xml:space="preserve"><value>Zona CQ</value></data>
+  <data name="Par_Dxcc_Qsos" xml:space="preserve"><value>Contactos</value></data>
+  <data name="Par_Dxcc_Primero" xml:space="preserve"><value>Primer contacto</value></data>
+  <data name="Par_Dxcc_Faltantes" xml:space="preserve"><value>Entidades pendientes</value></data>
+  <data name="Par_Dxcc_FaltantesAyuda" xml:space="preserve"><value>Entidades activas de la lista DXCC que aún no has trabajado, agrupadas por continente.</value></data>
+  <data name="Par_Dxcc_Ayuda" xml:space="preserve"><value>Se cuentan los contactos trabajados (no confirmados) y las entidades activas de la lista DXCC. La confirmación por LoTW o QSL se gestiona en la aplicación.</value></data>
+  <data name="Par_Contest_Titulo" xml:space="preserve"><value>Contest</value></data>
+  <data name="Par_Contest_TituloDemo" xml:space="preserve"><value>Contest de demostración</value></data>
+  <data name="Par_Contest_Subtitulo" xml:space="preserve"><value>Calendario de los grandes concursos de HF y estadísticas de ritmo sobre tus contactos.</value></data>
+  <data name="Par_Contest_Calendario" xml:space="preserve"><value>Próximos concursos</value></data>
+  <data name="Par_Contest_Concurso" xml:space="preserve"><value>Concurso</value></data>
+  <data name="Par_Contest_Inicio" xml:space="preserve"><value>Inicio</value></data>
+  <data name="Par_Contest_Fin" xml:space="preserve"><value>Fin</value></data>
+  <data name="Par_Contest_Modos" xml:space="preserve"><value>Modos</value></data>
+  <data name="Par_Contest_Duracion" xml:space="preserve"><value>Duración</value></data>
+  <data name="Par_Contest_Horas" xml:space="preserve"><value>{0} h</value></data>
+  <data name="Par_Contest_EnCurso" xml:space="preserve"><value>En curso</value></data>
+  <data name="Par_Contest_AvisoFechas" xml:space="preserve"><value>Fechas orientativas calculadas con la regla habitual de cada concurso (por ejemplo, último fin de semana completo del mes). Comprueba siempre las reglas oficiales de la edición.</value></data>
+  <data name="Par_Contest_Ritmo" xml:space="preserve"><value>Ritmo de operación</value></data>
+  <data name="Par_Contest_Vacio" xml:space="preserve"><value>No hay contactos para calcular el ritmo todavía.</value></data>
+  <data name="Par_Contest_TotalQsos" xml:space="preserve"><value>Contactos</value></data>
+  <data name="Par_Contest_DiasActivos" xml:space="preserve"><value>{0} días con actividad</value></data>
+  <data name="Par_Contest_MejorHora" xml:space="preserve"><value>Mejor hora (60 min)</value></data>
+  <data name="Par_Contest_RitmoMedio" xml:space="preserve"><value>Ritmo medio (QSO/h)</value></data>
+  <data name="Par_Contest_HoraActiva" xml:space="preserve"><value>Hora más activa: {0} UTC</value></data>
+  <data name="Par_Contest_Multiplicadores" xml:space="preserve"><value>Multiplicadores</value></data>
+  <data name="Par_Contest_DetalleMultiplicadores" xml:space="preserve"><value>{0} entidades + {1} zonas</value></data>
+  <data name="Par_Contest_QsosPorHora" xml:space="preserve"><value>Contactos por hora UTC</value></data>
+  <data name="Par_Contest_QsosPorDia" xml:space="preserve"><value>Contactos por día (últimos 30 días)</value></data>
+  <data name="Par_Contest_Sesiones" xml:space="preserve"><value>Sesiones de operación</value></data>
+  <data name="Par_Contest_SesionesAyuda" xml:space="preserve"><value>Una sesión agrupa contactos seguidos sin una pausa de más de 90 minutos.</value></data>
+  <data name="Par_Contest_Qsos" xml:space="preserve"><value>Contactos</value></data>
+  <data name="Par_Contest_RitmoHora" xml:space="preserve"><value>QSO por hora</value></data>
+  <data name="Par_Contest_Entidades" xml:space="preserve"><value>Entidades</value></data>
+  <data name="Par_Contest_Zonas" xml:space="preserve"><value>Zonas CQ</value></data>
+  <data name="Par_Act_Titulo" xml:space="preserve"><value>Activaciones POTA, SOTA y más</value></data>
+  <data name="Par_Act_TituloDemo" xml:space="preserve"><value>Activaciones de demostración</value></data>
+  <data name="Par_Act_Subtitulo" xml:space="preserve"><value>Tus salidas al campo: programa, referencia, contactos y si la activación es válida.</value></data>
+  <data name="Par_Act_Vacio" xml:space="preserve"><value>Todavía no tienes activaciones registradas. Se crean desde la aplicación al activar un parque o una cumbre.</value></data>
+  <data name="Par_Act_Error" xml:space="preserve"><value>No se pudieron leer tus activaciones. Inténtalo de nuevo más tarde.</value></data>
+  <data name="Par_Act_Activaciones" xml:space="preserve"><value>Activaciones</value></data>
+  <data name="Par_Act_Contactos" xml:space="preserve"><value>Contactos</value></data>
+  <data name="Par_Act_Validas" xml:space="preserve"><value>Activaciones válidas</value></data>
+  <data name="Par_Act_Reglas" xml:space="preserve"><value>POTA exige 10 contactos y SOTA 4.</value></data>
+  <data name="Par_Act_PorPrograma" xml:space="preserve"><value>Por programa</value></data>
+  <data name="Par_Act_ContactosPorActivacion" xml:space="preserve"><value>Contactos por activación (últimas 12)</value></data>
+  <data name="Par_Act_Programa" xml:space="preserve"><value>Programa</value></data>
+  <data name="Par_Act_Referencia" xml:space="preserve"><value>Referencia</value></data>
+  <data name="Par_Act_Fecha" xml:space="preserve"><value>Fecha</value></data>
+  <data name="Par_Act_Duracion" xml:space="preserve"><value>Duración</value></data>
+  <data name="Par_Act_Horas" xml:space="preserve"><value>{0} h</value></data>
+  <data name="Par_Act_Cuadricula" xml:space="preserve"><value>Cuadrícula</value></data>
+  <data name="Par_Act_Estado" xml:space="preserve"><value>Estado</value></data>
+  <data name="Par_Act_Estado_Planificada" xml:space="preserve"><value>Planificada</value></data>
+  <data name="Par_Act_Estado_EnCurso" xml:space="preserve"><value>En curso</value></data>
+  <data name="Par_Act_Estado_Completada" xml:space="preserve"><value>Completada</value></data>
+  <data name="Par_Act_Estado_Cancelada" xml:space="preserve"><value>Cancelada</value></data>
+  <data name="Par_Act_Valida" xml:space="preserve"><value>Validez</value></data>
+  <data name="Par_Act_SiValida" xml:space="preserve"><value>Válida</value></data>
+  <data name="Par_Act_Faltan" xml:space="preserve"><value>Faltan {0}</value></data>
+  <data name="Par_Act_SoloLectura" xml:space="preserve"><value>Vista de solo lectura: las activaciones se crean y se inician desde la aplicación.</value></data>
+  <data name="Par_Sat_Titulo" xml:space="preserve"><value>Pases de satélites</value></data>
+  <data name="Par_Sat_TituloDemo" xml:space="preserve"><value>Pases de satélites de demostración</value></data>
+  <data name="Par_Sat_Subtitulo" xml:space="preserve"><value>Próximos pases de los satélites de radioaficionado sobre tu ubicación.</value></data>
+  <data name="Par_Sat_SinLocalizador" xml:space="preserve"><value>Para calcular los pases necesitamos tu localizador Maidenhead. Añádelo a tu perfil.</value></data>
+  <data name="Par_Sat_Error" xml:space="preserve"><value>No se pudieron calcular los pases porque faltan los elementos orbitales del servidor. Inténtalo de nuevo más tarde.</value></data>
+  <data name="Par_Sat_Ubicacion" xml:space="preserve"><value>Ubicación: {0} ({1}, {2}).</value></data>
+  <data name="Par_Sat_Horizonte" xml:space="preserve"><value>Próximas {0} horas, horas en UTC.</value></data>
+  <data name="Par_Sat_SinPases" xml:space="preserve"><value>No hay pases en las próximas horas sobre esta ubicación.</value></data>
+  <data name="Par_Sat_ElevacionMaxima" xml:space="preserve"><value>Elevación máxima</value></data>
+  <data name="Par_Sat_Satelite" xml:space="preserve"><value>Satélite</value></data>
+  <data name="Par_Sat_Salida" xml:space="preserve"><value>Salida (AOS)</value></data>
+  <data name="Par_Sat_Puesta" xml:space="preserve"><value>Puesta (LOS)</value></data>
+  <data name="Par_Sat_Duracion" xml:space="preserve"><value>Duración</value></data>
+  <data name="Par_Sat_Rumbo" xml:space="preserve"><value>Rumbo</value></data>
+  <data name="Par_Sat_Alto" xml:space="preserve"><value>Pase alto</value></data>
+  <data name="Par_Sat_Pie" xml:space="preserve"><value>Cálculo orbital SGP4 con los mismos elementos que la aplicación; un pase alto supera los 45 grados.</value></data>
+  <data name="Par_Sat_VerCatalogo" xml:space="preserve"><value>Ver el catálogo de satélites</value></data>
+  <data name="Par_Roster_Titulo" xml:space="preserve"><value>Roster</value></data>
+  <data name="Par_Roster_TituloDemo" xml:space="preserve"><value>Roster de demostración</value></data>
+  <data name="Par_Roster_Subtitulo" xml:space="preserve"><value>Estaciones oídas y lo que aportan a tu colección: entidad nueva, banda nueva o ya trabajada.</value></data>
+  <data name="Par_Roster_SinRadio" xml:space="preserve"><value>La web no oye ninguna radio: tu roster en vivo está en la aplicación de escritorio. Desde aquí puedes usar el control remoto.</value></data>
+  <data name="Par_Roster_IrControlRemoto" xml:space="preserve"><value>Ir al control remoto</value></data>
+  <data name="Par_Roster_Aplicar" xml:space="preserve"><value>Aplicar</value></data>
+  <data name="Par_Roster_Vacio" xml:space="preserve"><value>No hay estaciones en el roster ahora mismo.</value></data>
+  <data name="Par_Roster_Indicativo" xml:space="preserve"><value>Indicativo</value></data>
+  <data name="Par_Roster_Entidad" xml:space="preserve"><value>Entidad</value></data>
+  <data name="Par_Roster_Banda" xml:space="preserve"><value>Banda</value></data>
+  <data name="Par_Roster_Modo" xml:space="preserve"><value>Modo</value></data>
+  <data name="Par_Roster_Snr" xml:space="preserve"><value>Relación señal/ruido (dB)</value></data>
+  <data name="Par_Roster_Origen" xml:space="preserve"><value>Origen</value></data>
+  <data name="Par_Roster_Origen_Senal" xml:space="preserve"><value>Señal decodificada</value></data>
+  <data name="Par_Roster_Origen_Spot" xml:space="preserve"><value>Spot del cluster</value></data>
+  <data name="Par_Roster_Necesidad" xml:space="preserve"><value>Lo que aporta</value></data>
+  <data name="Par_Roster_NuevaEntidad" xml:space="preserve"><value>Entidad nueva</value></data>
+  <data name="Par_Roster_NuevaBanda" xml:space="preserve"><value>Banda nueva</value></data>
+  <data name="Par_Roster_Trabajada" xml:space="preserve"><value>Ya trabajada</value></data>
+  <data name="Par_Roster_Desconocida" xml:space="preserve"><value>Sin identificar</value></data>
+  <data name="Par_Roster_Estaciones" xml:space="preserve"><value>Estaciones</value></data>
+  <data name="Par_Roster_Ayuda" xml:space="preserve"><value>Las señales y spots son simulados con el motor del modo demostración; las necesidades se calculan contra los contactos mostrados.</value></data>
+</root>

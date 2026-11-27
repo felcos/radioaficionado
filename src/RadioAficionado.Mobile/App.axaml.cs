@@ -207,6 +207,19 @@ public class App : Application
         servicios.AddSingleton<AjustesMobileViewModel>();
         servicios.AddSingleton<RemotosMovil>();
 
+        // Pestana "Mas": estacion compartida, emergencias, servicios en linea y consulta rapida
+        servicios.TryAddSingleton<IEscanerQr, EscanerQrNoDisponible>();
+        servicios.AddSingleton<IClienteApiMovil>(p => new ClienteApiMovil(new HttpClient(), p.GetRequiredService<IServicioSesion>()));
+        servicios.AddSingleton<IServicioEstacionMovil, ServicioEstacionMovil>();
+        servicios.AddSingleton<ColaEmergenciasMovil>();
+        servicios.AddSingleton<IConsultaIndicativoMovil, ConsultaIndicativoMovil>();
+        servicios.AddSingleton<IServiciosLineaMovil>(p => ServiciosLineaMovil.CrearReal(p.GetRequiredService<IAlmacenLocal>(), p.GetRequiredService<TimeProvider>()));
+        servicios.AddSingleton<PanelEstacionMobileViewModel>();
+        servicios.AddSingleton<PanelEmergenciasMobileViewModel>();
+        servicios.AddSingleton<PanelServiciosLineaMobileViewModel>();
+        servicios.AddTransient<ConsultaRapidaMobileViewModel>();
+        servicios.AddTransient<MasMobileViewModel>();
+
         // ViewModels móviles
         servicios.AddTransient<VentanaPrincipalMobileViewModel>();
         servicios.AddTransient<PanelLogbookMobileViewModel>();

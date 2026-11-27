@@ -1,0 +1,150 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RadioAficionado.Escritorio.ViewModels"
+             x:Class="RadioAficionado.Escritorio.Vistas.PanelServiciosLinea"
+             x:DataType="vm:PanelServiciosLineaViewModel">
+
+    <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="4" Padding="10">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="8">
+                <!-- Cabecera -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0" Text="{Binding Textos[Lin_Titulo]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Content="{Binding Textos[Pan_Recargar]}" Command="{Binding CargarCommand}"
+                            Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,4" />
+                </Grid>
+                <TextBlock Text="{Binding Textos[Lin_Ayuda]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+
+                <!-- Estados de carga, error y accion -->
+                <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding EstaCargando}">
+                    <ProgressBar IsIndeterminate="True" Width="120" />
+                    <TextBlock Text="{Binding Textos[Pan_Cargando]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                </StackPanel>
+                <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaError}" BorderThickness="3,0,0,0" Padding="10,6" IsVisible="{Binding HayError}">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="{Binding TextoError, StringFormat=✖ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <Button Content="{Binding Textos[Pan_Reintentar]}" Command="{Binding CargarCommand}" Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaAcento}" BorderThickness="3,0,0,0" Padding="10,6" IsVisible="{Binding HayMensaje}">
+                    <TextBlock Text="{Binding MensajeEstado, StringFormat=ℹ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                </Border>
+                <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaAviso}" BorderThickness="3,0,0,0" Padding="10,6" IsVisible="{Binding ModoSinConexion}">
+                    <TextBlock Text="{Binding Textos[Lin_SinConexion], StringFormat=⚠ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                </Border>
+
+                <!-- Fuentes -->
+                <TextBlock Text="{Binding Textos[Lin_Fuentes]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" Margin="0,6,0,0" />
+                <Border Background="{DynamicResource TemaFondoHundido}" Padding="12" IsVisible="{Binding FuentesVacias}">
+                    <TextBlock Text="{Binding Textos[Lin_FuentesVacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                </Border>
+                <ItemsControl ItemsSource="{Binding Fuentes}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:FuenteLineaVm">
+                            <Border BorderBrush="{DynamicResource TemaBordeSuave}" BorderThickness="0,0,0,1" Padding="4,3">
+                                <Grid ColumnDefinitions="140,190,200,*">
+                                    <TextBlock Grid.Column="0" Text="{Binding Nombre}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Estado}" Foreground="{DynamicResource TemaTexto}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Uso}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Detalle}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Consulta de indicativo -->
+                <TextBlock Text="{Binding Textos[Lin_Consulta]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" Margin="0,10,0,0" />
+                <Grid ColumnDefinitions="Auto,200,Auto,Auto">
+                    <TextBlock Grid.Column="0" Text="{Binding Textos[Lin_Indicativo]}" Foreground="{DynamicResource TemaTexto}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBox Grid.Column="1" Text="{Binding Indicativo}" AutomationProperties.Name="{Binding Textos[Lin_Indicativo]}">
+                        <TextBox.KeyBindings>
+                            <KeyBinding Gesture="Enter" Command="{Binding ConsultarCommand}" />
+                        </TextBox.KeyBindings>
+                    </TextBox>
+                    <CheckBox Grid.Column="2" IsChecked="{Binding IgnorarCache}" Content="{Binding Textos[Lin_IgnorarCache]}" Foreground="{DynamicResource TemaTexto}" Margin="12,0,0,0" />
+                    <Button Grid.Column="3" Content="{Binding Textos[Lin_Consultar]}" Command="{Binding ConsultarCommand}" Margin="6,0,0,0"
+                            Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" Padding="12,4" />
+                </Grid>
+                <TextBlock Text="{Binding Textos[Lin_ConsultaVacia]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" IsVisible="{Binding !HayDatosIndicativo}" />
+                <TextBlock Text="{Binding MensajeConsulta}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                <ItemsControl ItemsSource="{Binding DatosIndicativo}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ParDatoVm">
+                            <Grid ColumnDefinitions="220,*" Margin="0,1">
+                                <TextBlock Grid.Column="0" Text="{Binding Nombre}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Valor}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Calendario de concursos -->
+                <TextBlock Text="{Binding Textos[Lin_Calendario]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" Margin="0,10,0,0" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="{Binding Textos[Lin_Dias]}" Foreground="{DynamicResource TemaTexto}" VerticalAlignment="Center" />
+                    <TextBox Text="{Binding Dias}" Width="80" AutomationProperties.Name="{Binding Textos[Lin_Dias]}" />
+                    <Button Content="{Binding Textos[Pan_Recargar]}" Command="{Binding RecargarCalendarioCommand}" Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,4" />
+                    <Button Content="{Binding Textos[Lin_ActualizarCalendario]}" Command="{Binding ActualizarCalendarioCommand}" Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,4" />
+                </StackPanel>
+                <Border Background="{DynamicResource TemaFondoHundido}" Padding="12" IsVisible="{Binding CalendarioVacio}">
+                    <TextBlock Text="{Binding Textos[Lin_CalVacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                </Border>
+                <Grid ColumnDefinitions="260,140,140,*" Margin="4,2,4,0">
+                    <TextBlock Grid.Column="0" Text="{Binding Textos[Lin_ColNombre]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                    <TextBlock Grid.Column="1" Text="{Binding Textos[Lin_ColInicio]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                    <TextBlock Grid.Column="2" Text="{Binding Textos[Lin_ColFin]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                    <TextBlock Grid.Column="3" Text="{Binding Textos[Lin_ColBandas]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                </Grid>
+                <ItemsControl ItemsSource="{Binding Concursos}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ConcursoVm">
+                            <Border BorderBrush="{DynamicResource TemaBordeSuave}" BorderThickness="0,0,0,1" Padding="4,3">
+                                <Grid ColumnDefinitions="260,140,140,*">
+                                    <TextBlock Grid.Column="0" Text="{Binding Nombre}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Inicio}" Foreground="{DynamicResource TemaTexto}" FontFamily="Consolas,Courier New,monospace" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Fin}" Foreground="{DynamicResource TemaTextoTenue}" FontFamily="Consolas,Courier New,monospace" />
+                                    <TextBlock Grid.Column="3" Text="{Binding BandasModos}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- POTA y SOTA -->
+                <TextBlock Text="{Binding Textos[Lin_Spots]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" Margin="0,10,0,0" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <CheckBox IsChecked="{Binding SoloNuevos}" Content="{Binding Textos[Lin_SoloNuevos]}" Foreground="{DynamicResource TemaTexto}" />
+                    <Button Content="{Binding Textos[Pan_Recargar]}" Command="{Binding RecargarSpotsCommand}" Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,4" />
+                    <Button Content="{Binding Textos[Lin_ActualizarSpots]}" Command="{Binding ActualizarSpotsCommand}" Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,4" />
+                </StackPanel>
+                <Border Background="{DynamicResource TemaFondoHundido}" Padding="12" IsVisible="{Binding SpotsVacios}">
+                    <TextBlock Text="{Binding Textos[Lin_SpotsVacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                </Border>
+                <Grid ColumnDefinitions="110,110,70,70,*,90" Margin="4,2,4,0">
+                    <TextBlock Grid.Column="0" Text="{Binding Textos[Lin_ColIndicativo]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                    <TextBlock Grid.Column="1" Text="{Binding Textos[Lin_ColFrecuencia]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                    <TextBlock Grid.Column="2" Text="{Binding Textos[Lin_ColModo]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                    <TextBlock Grid.Column="4" Text="{Binding Textos[Lin_ColReferencia]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                    <TextBlock Grid.Column="5" Text="{Binding Textos[Lin_ColDistancia]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                </Grid>
+                <ItemsControl ItemsSource="{Binding Spots}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SpotLineaVm">
+                            <Border BorderBrush="{DynamicResource TemaBordeSuave}" BorderThickness="0,0,0,1" Padding="4,3">
+                                <Grid ColumnDefinitions="110,110,70,70,*,90">
+                                    <TextBlock Grid.Column="0" Text="{Binding Indicativo}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" FontFamily="Consolas,Courier New,monospace" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Frecuencia}" Foreground="{DynamicResource TemaTexto}" FontFamily="Consolas,Courier New,monospace" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Modo}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Origen}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                    <TextBlock Grid.Column="4" Text="{Binding Referencia}" Foreground="{DynamicResource TemaTexto}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="5" Text="{Binding Distancia}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

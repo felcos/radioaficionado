@@ -6,6 +6,7 @@ using RadioAficionado.Dominio.Dxcc;
 using RadioAficionado.Dominio.Entidades;
 using RadioAficionado.Dominio.Interfaces;
 using RadioAficionado.Dominio.ObjetosDeValor;
+using RadioAficionado.Web.Servicios.Demo;
 using RadioAficionado.Web.ViewModels;
 
 namespace RadioAficionado.Web.Controllers;
@@ -15,10 +16,30 @@ namespace RadioAficionado.Web.Controllers;
 /// Proporciona datos agregados y endpoints JSON para los graficos.
 /// Requiere autenticacion para acceder.
 /// </summary>
-public class EstadisticasController(IRepositorioQso repositorioQso, ILogger<EstadisticasController> logger) : Controller
+public class EstadisticasController(
+    IRepositorioQso repositorioQso,
+    ILogger<EstadisticasController> logger,
+    IServicioDatosWeb? servicioDatos = null) : Controller
 {
     private readonly IRepositorioQso _repositorioQso = repositorioQso;
     private readonly ILogger<EstadisticasController> _logger = logger;
+    private readonly IServicioDatosWeb? _servicioDatos = servicioDatos;
+
+    /// <summary>
+    /// Contactos que corresponden al visitante: demostración sin sesión, propios con sesión (o todos si no hay servicio de datos).
+    /// </summary>
+    private async Task<IReadOnlyList<Qso>> ObtenerQsosAsync(CancellationToken ct)
+    {
+        if (_servicioDatos is null)
+        {
+            return await _repositorioQso.ObtenerTodosAsync(ct);
+        }
+
+        ResultadoDatosWeb datos = await _servicioDatos.ObtenerQsosAsync(User, false, ct);
+        ViewData["EsDemo"] = datos.EsDemo;
+        ViewData["SinIndicativo"] = datos.Origen == OrigenDatosWeb.SinIndicativo;
+        return datos.Qsos;
+    }
 
     private static readonly Dictionary<string, string> NombresContinentes = new()
     {
@@ -41,7 +62,7 @@ public class EstadisticasController(IRepositorioQso repositorioQso, ILogger<Esta
     {
         _logger.LogDebug("Cargando dashboard de estadisticas.");
 
-        IReadOnlyList<Qso> todosLosQsos = await _repositorioQso.ObtenerTodosAsync(ct);
+        IReadOnlyList<Qso> todosLosQsos = await ObtenerQsosAsync(ct);
 
         EstadisticasViewModel viewModel = new()
         {
@@ -123,7 +144,7 @@ public class EstadisticasController(IRepositorioQso repositorioQso, ILogger<Esta
     {
         _logger.LogDebug("Obteniendo datos de QSOs por banda para graficos.");
 
-        IReadOnlyList<Qso> todosLosQsos = await _repositorioQso.ObtenerTodosAsync(ct);
+        IReadOnlyList<Qso> todosLosQsos = await ObtenerQsosAsync(ct);
 
         Dictionary<string, int> qsosPorBanda = todosLosQsos
             .Select(q => q.Frecuencia.ObtenerBanda())
@@ -153,7 +174,7 @@ public class EstadisticasController(IRepositorioQso repositorioQso, ILogger<Esta
     {
         _logger.LogDebug("Obteniendo datos de QSOs por modo para graficos.");
 
-        IReadOnlyList<Qso> todosLosQsos = await _repositorioQso.ObtenerTodosAsync(ct);
+        IReadOnlyList<Qso> todosLosQsos = await ObtenerQsosAsync(ct);
 
         Dictionary<string, int> qsosPorModo = todosLosQsos
             .GroupBy(q => q.Modo)
@@ -181,7 +202,7 @@ public class EstadisticasController(IRepositorioQso repositorioQso, ILogger<Esta
     {
         _logger.LogDebug("Obteniendo datos temporales de QSOs para graficos.");
 
-        IReadOnlyList<Qso> todosLosQsos = await _repositorioQso.ObtenerTodosAsync(ct);
+        IReadOnlyList<Qso> todosLosQsos = await ObtenerQsosAsync(ct);
 
         DateTimeOffset hace12Meses = DateTimeOffset.UtcNow.AddMonths(-12);
 
@@ -226,7 +247,7 @@ public class EstadisticasController(IRepositorioQso repositorioQso, ILogger<Esta
     {
         _logger.LogDebug("Obteniendo datos de QSOs por continente para graficos.");
 
-        IReadOnlyList<Qso> todosLosQsos = await _repositorioQso.ObtenerTodosAsync(ct);
+        IReadOnlyList<Qso> todosLosQsos = await ObtenerQsosAsync(ct);
 
         Dictionary<string, int> qsosPorContinente = new();
 

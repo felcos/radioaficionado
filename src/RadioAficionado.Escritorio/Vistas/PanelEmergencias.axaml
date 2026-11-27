@@ -1,0 +1,191 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RadioAficionado.Escritorio.ViewModels"
+             x:Class="RadioAficionado.Escritorio.Vistas.PanelEmergencias"
+             x:DataType="vm:PanelEmergenciasViewModel">
+
+    <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="4" Padding="10">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="8">
+                <!-- Cabecera -->
+                <Grid ColumnDefinitions="*,Auto,Auto">
+                    <TextBlock Grid.Column="0" Text="{Binding Textos[Eme_Titulo]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Content="{Binding Textos[Eme_ProcesarCola]}" Command="{Binding ProcesarColaCommand}" IsVisible="{Binding ModuloListo}"
+                            Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Margin="0,0,6,0" Padding="10,4" />
+                    <Button Grid.Column="2" Content="{Binding Textos[Pan_Recargar]}" Command="{Binding CargarCommand}"
+                            Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,4" />
+                </Grid>
+                <TextBlock Text="{Binding Textos[Eme_Ayuda]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+
+                <!-- Estados de carga, error y accion -->
+                <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding EstaCargando}">
+                    <ProgressBar IsIndeterminate="True" Width="120" />
+                    <TextBlock Text="{Binding Textos[Pan_Cargando]}" Foreground="{DynamicResource TemaTextoTenue}" />
+                </StackPanel>
+                <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaError}" BorderThickness="3,0,0,0" Padding="10,6" IsVisible="{Binding HayError}">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="{Binding TextoError, StringFormat=✖ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <Button Content="{Binding Textos[Pan_Reintentar]}" Command="{Binding CargarCommand}" Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaAcento}" BorderThickness="3,0,0,0" Padding="10,6" IsVisible="{Binding HayMensaje}">
+                    <TextBlock Text="{Binding MensajeEstado, StringFormat=ℹ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                </Border>
+                <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaAviso}" BorderThickness="3,0,0,0" Padding="10,6"
+                        IsVisible="{Binding TextoNoListo, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <TextBlock Text="{Binding TextoNoListo, StringFormat=⚠ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                </Border>
+
+                <!-- Modos -->
+                <StackPanel Spacing="6" IsVisible="{Binding ModuloListo}">
+                    <TextBlock Text="{Binding Textos[Eme_Modos]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" />
+                    <Border Background="{DynamicResource TemaFondoHundido}" BorderBrush="{DynamicResource TemaAviso}" BorderThickness="3,0,0,0" Padding="10,6" IsVisible="{Binding FaltaAviso}">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="{Binding Textos[Eme_AvisoPendiente], StringFormat=⚠ {0}}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            <Button Content="{Binding Textos[Eme_AceptarAviso]}" Command="{Binding AceptarAvisoCommand}" Background="{DynamicResource TemaAcento}" Foreground="{DynamicResource TemaSobreAcento}" />
+                        </StackPanel>
+                    </Border>
+                    <Grid ColumnDefinitions="200,140,Auto" RowDefinitions="Auto,Auto">
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Textos[Eme_ModoEmergencia]}" Foreground="{DynamicResource TemaTexto}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding TextoModoEmergencia}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" VerticalAlignment="Center" />
+                        <Button Grid.Row="0" Grid.Column="2" Content="{Binding TextoBotonEmergencia}" Command="{Binding AlternarEmergenciaCommand}" Margin="0,2"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,3" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Textos[Eme_ModoEjercicio]}" Foreground="{DynamicResource TemaTexto}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding TextoModoEjercicio}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" VerticalAlignment="Center" />
+                        <Button Grid.Row="1" Grid.Column="2" Content="{Binding TextoBotonEjercicio}" Command="{Binding AlternarEjercicioCommand}" Margin="0,2"
+                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="10,3" />
+                    </Grid>
+
+                    <!-- Canales -->
+                    <TextBlock Text="{Binding Textos[Eme_Canales]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" Margin="0,8,0,0" />
+                    <ItemsControl ItemsSource="{Binding Canales}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CanalEmergenciaVm">
+                                <Border BorderBrush="{DynamicResource TemaBordeSuave}" BorderThickness="0,0,0,1" Padding="4,3">
+                                    <Grid ColumnDefinitions="140,90,160,*,Auto">
+                                        <TextBlock Grid.Column="0" Text="{Binding Tipo}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Naturaleza}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Estado}" Foreground="{DynamicResource TemaTexto}" />
+                                        <TextBlock Grid.Column="3" Text="{Binding Causa}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                                        <Button Grid.Column="4" IsVisible="{Binding Pausado}"
+                                                Content="{Binding $parent[UserControl].((vm:PanelEmergenciasViewModel)DataContext).Textos[Eme_Reanudar]}"
+                                                Command="{Binding $parent[UserControl].((vm:PanelEmergenciasViewModel)DataContext).ReanudarCanalCommand}" CommandParameter="{Binding}"
+                                                Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="8,2" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Cola por estado -->
+                    <TextBlock Text="{Binding Textos[Eme_Cola]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" Margin="0,8,0,0" />
+                    <ItemsControl ItemsSource="{Binding Cola}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ConteoColaVm">
+                                <Border Background="{DynamicResource TemaFondoHundido}" CornerRadius="3" Padding="10,4" Margin="0,0,8,6">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Text="{Binding Estado}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                        <TextBlock Text="{Binding Cantidad}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Avisos de retencion -->
+                    <ItemsControl ItemsSource="{Binding AvisosRetencion}" IsVisible="{Binding HayRetencion}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <TextBlock Text="{Binding StringFormat=⚠ {0}}" Foreground="{DynamicResource TemaAviso}" TextWrapping="Wrap" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Sesion de red -->
+                    <TextBlock Text="{Binding Textos[Eme_Sesion]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" Margin="0,8,0,0" />
+                    <TextBlock Text="{Binding TextoSesion}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" IsVisible="{Binding HaySesion}" />
+                    <TextBlock Text="{Binding Textos[Eme_SinSesion]}" Foreground="{DynamicResource TemaTextoTenue}" IsVisible="{Binding !HaySesion}" />
+
+                    <!-- Mensajes -->
+                    <TextBlock Text="{Binding Textos[Eme_Mensajes]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" Margin="0,8,0,0" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="{Binding Textos[Eme_FiltroEstado]}" Foreground="{DynamicResource TemaTexto}" VerticalAlignment="Center" />
+                        <ComboBox ItemsSource="{Binding EstadosFiltro}" SelectedItem="{Binding FiltroEstado}" MinWidth="180" AutomationProperties.Name="{Binding Textos[Eme_FiltroEstado]}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:OpcionPanelVm">
+                                    <TextBlock Text="{Binding Texto}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Text="{Binding TotalTexto}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <Border Background="{DynamicResource TemaFondoHundido}" Padding="12" IsVisible="{Binding EstaVacio}">
+                        <TextBlock Text="{Binding Textos[Eme_Vacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    </Border>
+                    <Border Background="{DynamicResource TemaFondoHundido}" Padding="12" IsVisible="{Binding SinCoincidencias}">
+                        <TextBlock Text="{Binding Textos[Eme_SinMensajesFiltro]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    </Border>
+                    <Grid ColumnDefinitions="50,150,120,110,*" Margin="4,2,4,0">
+                        <TextBlock Grid.Column="0" Text="{Binding Textos[Eme_ColNumero]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                        <TextBlock Grid.Column="1" Text="{Binding Textos[Eme_ColFormulario]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                        <TextBlock Grid.Column="2" Text="{Binding Textos[Eme_ColEstado]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                        <TextBlock Grid.Column="3" Text="{Binding Textos[Eme_ColSentido]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                        <TextBlock Grid.Column="4" Text="{Binding Textos[Eme_ColIncidente]}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Mensajes}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:MensajeEmergenciaVm">
+                                <Border BorderBrush="{DynamicResource TemaBordeSuave}" BorderThickness="0,0,0,1" Padding="4,3">
+                                    <StackPanel>
+                                        <Grid ColumnDefinitions="50,150,120,110,*">
+                                            <TextBlock Grid.Column="0" Text="{Binding Numero}" Foreground="{DynamicResource TemaTexto}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Formulario}" Foreground="{DynamicResource TemaTexto}" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Estado}" Foreground="{DynamicResource TemaTexto}" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Sentido}" Foreground="{DynamicResource TemaTextoTenue}" />
+                                            <TextBlock Grid.Column="4" Text="{Binding Incidente}" Foreground="{DynamicResource TemaTextoTenue}" TextTrimming="CharacterEllipsis" />
+                                        </Grid>
+                                        <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,3,0,0">
+                                            <TextBlock Text="{Binding Actualizado}" Foreground="{DynamicResource TemaTextoTenue}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <Button IsVisible="{Binding PuedeMarcarseListo}"
+                                                    Content="{Binding $parent[UserControl].((vm:PanelEmergenciasViewModel)DataContext).Textos[Eme_Listo]}"
+                                                    Command="{Binding $parent[UserControl].((vm:PanelEmergenciasViewModel)DataContext).PonerListoCommand}" CommandParameter="{Binding}"
+                                                    Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="8,2" />
+                                            <Button IsVisible="{Binding PuedeReintentarse}"
+                                                    Content="{Binding $parent[UserControl].((vm:PanelEmergenciasViewModel)DataContext).Textos[Eme_Reintentar]}"
+                                                    Command="{Binding $parent[UserControl].((vm:PanelEmergenciasViewModel)DataContext).ReintentarCommand}" CommandParameter="{Binding}"
+                                                    Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="8,2" />
+                                            <Button IsVisible="{Binding PuedeCancelarse}"
+                                                    Content="{Binding $parent[UserControl].((vm:PanelEmergenciasViewModel)DataContext).Textos[Eme_CancelarMensaje]}"
+                                                    Command="{Binding $parent[UserControl].((vm:PanelEmergenciasViewModel)DataContext).CancelarMensajeCommand}" CommandParameter="{Binding}"
+                                                    Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="8,2" />
+                                            <Button IsVisible="{Binding NoLeido}"
+                                                    Content="{Binding $parent[UserControl].((vm:PanelEmergenciasViewModel)DataContext).Textos[Eme_Leido]}"
+                                                    Command="{Binding $parent[UserControl].((vm:PanelEmergenciasViewModel)DataContext).MarcarLeidoCommand}" CommandParameter="{Binding}"
+                                                    Background="{DynamicResource TemaFondoHundido}" Foreground="{DynamicResource TemaTexto}" Padding="8,2" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Formularios -->
+                    <TextBlock Text="{Binding Textos[Eme_Formularios]}" Foreground="{DynamicResource TemaAcento}" FontWeight="Bold" FontSize="14" Margin="0,8,0,0" />
+                    <TextBlock Text="{Binding Textos[Eme_SinFormularios]}" Foreground="{DynamicResource TemaTextoTenue}" IsVisible="{Binding !HayFormularios}" />
+                    <ItemsControl ItemsSource="{Binding Formularios}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <TextBlock Text="{Binding StringFormat=• {0}}" Foreground="{DynamicResource TemaTexto}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

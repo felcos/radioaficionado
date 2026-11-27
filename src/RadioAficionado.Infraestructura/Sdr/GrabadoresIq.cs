@@ -89,6 +89,9 @@ public abstract class GrabadorIqBase : IGrabadorIq
     /// <summary>Se llama al abrir el archivo (escribe cabeceras y metadatos).</summary>
     protected abstract void AlAbrir();
 
+    /// <summary>Tamano maximo del archivo de datos en bytes (por defecto sin limite).</summary>
+    protected virtual long LimiteBytesArchivo => long.MaxValue;
+
     /// <summary>Convierte y escribe un bloque.</summary>
     /// <param name="bloque">Bloque.</param>
     protected abstract void EscribirBloque(BloqueIq bloque);
@@ -136,7 +139,17 @@ public abstract class GrabadorIqBase : IGrabadorIq
             MotivoParada = null;
             _bytesDesdeComprobacion = 0;
             Flujo = new FileStream(RutaDatos, FileMode.Create, FileAccess.ReadWrite, FileShare.Read, 1 << 16);
-            AlAbrir();
+            try
+            {
+                AlAbrir();
+            }
+            catch
+            {
+                // Si la apertura falla (cabecera, metadatos) no se deja el archivo bloqueado ni el grabador "ocupado".
+                Flujo.Dispose();
+                Flujo = null;
+                throw;
+            }
         }
     }
 
@@ -154,6 +167,12 @@ public abstract class GrabadorIqBase : IGrabadorIq
             {
                 AlCambiarFrecuencia(bloque.FrecuenciaCentralHz);
                 UltimaFrecuenciaHz = bloque.FrecuenciaCentralHz;
+            }
+
+            if (Flujo.Length + ((long)bloque.Muestras * BytesPorMuestra) > LimiteBytesArchivo)
+            {
+                CerrarInterno("Limite de tamano del archivo alcanzado (2 GB): grabacion detenida y archivo cerrado.");
+                return;
             }
 
             try
@@ -327,17 +346,23 @@ public sealed class GrabadorIqSigMf : GrabadorIqBase
 public sealed class GrabadorIqWav : GrabadorIqBase
 {
     private readonly bool _esFlotante;
+    private readonly long _limiteBytes;
     private byte[] _buffer = new byte[1 << 16];
 
     /// <summary>Crea el grabador.</summary>
     /// <param name="esFlotante">True para float32; false para PCM de 16 bits.</param>
     /// <param name="espacioLibre">Funcion de espacio libre (null = disco real).</param>
     /// <param name="minimoLibreBytes">Minimo libre en bytes.</param>
-    public GrabadorIqWav(bool esFlotante = false, Func<string, long>? espacioLibre = null, long minimoLibreBytes = EstimadorEspacioGrabacion.MinimoLibreBytes)
+    /// <param name="limiteBytes">Tamano maximo del WAV (por defecto 2 GB, limite de las cabeceras RIFF de 32 bits).</param>
+    public GrabadorIqWav(bool esFlotante = false, Func<string, long>? espacioLibre = null, long minimoLibreBytes = EstimadorEspacioGrabacion.MinimoLibreBytes, long limiteBytes = int.MaxValue)
         : base(espacioLibre, minimoLibreBytes)
     {
         _esFlotante = esFlotante;
+        _limiteBytes = Math.Min(limiteBytes, int.MaxValue);
     }
+
+    /// <inheritdoc />
+    protected override long LimiteBytesArchivo => _limiteBytes;
 
     /// <inheritdoc />
     protected override int BytesPorMuestra => _esFlotante ? 8 : 4;
@@ -462,27 +487,43 @@ public sealed class GrabadorAudioDemodulado : IAsyncDisposable
         ArgumentException.ThrowIfNullOrWhiteSpace(ruta);
         lock (_bloqueo)
         {
+            if (_flujo is not null)
+            {
+                // Un segundo Iniciar sin Detener cierra antes el anterior (no se filtra el flujo).
+                DetenerInterno();
+            }
+
             string? carpeta = Path.GetDirectoryName(Path.GetFullPath(ruta));
             if (!string.IsNullOrEmpty(carpeta))
             {
                 Directory.CreateDirectory(carpeta);
             }
 
-            _flujo = new FileStream(ruta, FileMode.Create, FileAccess.ReadWrite, FileShare.Read);
+            FileStream flujo = new(ruta, FileMode.Create, FileAccess.ReadWrite, FileShare.Read);
+            try
+            {
+                using BinaryWriter w = new(flujo, Encoding.ASCII, true);
+                w.Write(Encoding.ASCII.GetBytes("RIFF"));
+                w.Write(0);
+                w.Write(Encoding.ASCII.GetBytes("WAVEfmt "));
+                w.Write(16);
+                w.Write((short)1);
+                w.Write((short)1);
+                w.Write(tasaHz);
+                w.Write(tasaHz * 2);
+                w.Write((short)2);
+                w.Write((short)16);
+                w.Write(Encoding.ASCII.GetBytes("data"));
+                w.Write(0);
+            }
+            catch
+            {
+                flujo.Dispose();
+                throw;
+            }
+
+            _flujo = flujo;
             _muestras = 0;
-            using BinaryWriter w = new(_flujo, Encoding.ASCII, true);
-            w.Write(Encoding.ASCII.GetBytes("RIFF"));
-            w.Write(0);
-            w.Write(Encoding.ASCII.GetBytes("WAVEfmt "));
-            w.Write(16);
-            w.Write((short)1);
-            w.Write((short)1);
-            w.Write(tasaHz);
-            w.Write(tasaHz * 2);
-            w.Write((short)2);
-            w.Write((short)16);
-            w.Write(Encoding.ASCII.GetBytes("data"));
-            w.Write(0);
         }
     }
 
@@ -494,6 +535,13 @@ public sealed class GrabadorAudioDemodulado : IAsyncDisposable
         {
             if (_flujo is null)
             {
+                return;
+            }
+
+            if (36 + ((_muestras + audio.Length) * 2) > int.MaxValue)
+            {
+                // Limite de 2 GB de la cabecera RIFF: se cierra con cabecera valida en vez de dejar un WAV truncado.
+                DetenerInterno();
                 return;
             }
 
@@ -515,22 +563,27 @@ public sealed class GrabadorAudioDemodulado : IAsyncDisposable
     {
         lock (_bloqueo)
         {
-            if (_flujo is null)
-            {
-                return _muestras;
-            }
+            return DetenerInterno();
+        }
+    }
 
-            byte[] cuatro = new byte[4];
-            BinaryPrimitives.WriteInt32LittleEndian(cuatro, (int)(36 + (_muestras * 2)));
-            _flujo.Position = 4;
-            _flujo.Write(cuatro);
-            BinaryPrimitives.WriteInt32LittleEndian(cuatro, (int)(_muestras * 2));
-            _flujo.Position = 40;
-            _flujo.Write(cuatro);
-            _flujo.Dispose();
-            _flujo = null;
+    private long DetenerInterno()
+    {
+        if (_flujo is null)
+        {
             return _muestras;
         }
+
+        byte[] cuatro = new byte[4];
+        BinaryPrimitives.WriteInt32LittleEndian(cuatro, (int)(36 + (_muestras * 2)));
+        _flujo.Position = 4;
+        _flujo.Write(cuatro);
+        BinaryPrimitives.WriteInt32LittleEndian(cuatro, (int)(_muestras * 2));
+        _flujo.Position = 40;
+        _flujo.Write(cuatro);
+        _flujo.Dispose();
+        _flujo = null;
+        return _muestras;
     }
 
     /// <inheritdoc />

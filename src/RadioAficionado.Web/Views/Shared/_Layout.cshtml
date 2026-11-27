@@ -1,6 +1,7 @@
 @using RadioAficionado.Compartido.Temas
 @inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoAccesibilidadWeb> LAccWeb
 @inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoTemasWeb> LTemWeb
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoDemoWeb> LDemoNav
 @using RadioAficionado.Web.Servicios
 @using RadioAficionado.Compartido.Idiomas
 @inject RegistroIdiomas RegistroDeIdiomas
@@ -29,20 +30,34 @@
     <title>@ViewData["Title"] - RadioAficionado</title>
     <meta name="description" content="@L["Shared_Layout_MetaDescripcion"]" />
     <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="~/img/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="~/img/icon-192.png" />
+    <link rel="apple-touch-icon" href="~/img/apple-touch-icon.png" />
+    <link rel="manifest" href="~/manifest.webmanifest" />
+    <meta name="theme-color" content="@ColoresMarca.Para(temaInicial)[0]" />
+    <link rel="preload" href="~/lib/fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="~/lib/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Arranque de temas: aplica el tema ANTES del primer pintado (sin parpadeo). Origen unico: Compartido. -->
     <script>@Html.Raw(RecursosTemas.ScriptArranque)</script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="/temas/temas.css?v=@versionTemas" />
+    <link rel="stylesheet" href="~/css/marca.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/sitio.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/accesibilidad.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/demo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/diseno.css" asp-append-version="true" />
 </head>
 <body>
     <a class="ra-salto-contenido" href="#contenido-principal">@LAccWeb["Acc_SaltarAlContenido"]</a>
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-ra-oscuro border-bottom border-ra-acento sticky-top" aria-label="@LAccWeb["Acc_Navegacion_Principal"]">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-ra-oscuro border-bottom border-ra-acento sticky-top ra-cabecera" aria-label="@LAccWeb["Acc_Navegacion_Principal"]">
             <div class="container">
-                <a class="navbar-brand fw-bold" asp-controller="Inicio" asp-action="Index">
-                    <span class="text-ra-acento">Radio</span>Aficionado
+                <a class="navbar-brand ra-marca" asp-controller="Inicio" asp-action="Index" aria-label="@L["Marca_Nombre"] - @L["Marca_Lema"]">
+                    <partial name="_Isotipo" model="@("ra-marca__isotipo")" />
+                    <span class="ra-marca__texto">
+                        <span class="ra-marca__nombre">@L["Marca_Nombre"]</span>
+                        <span class="ra-marca__lema d-none d-xl-block">@L["Marca_Lema"]</span>
+                    </span>
                 </a>
                 <button class="navbar-toggler" type="button"
                         data-bs-toggle="collapse"
@@ -53,9 +68,18 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarPrincipal">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    @* ============================================================================
+                       PUNTO DE EXTENSION: SECCIONES DE NAVEGACION
+                       Cada seccion es un <li class="nav-item"><a class="nav-link" ...></a></li> dentro de esta lista.
+                       Usa asp-controller/asp-action y un texto localizado (es/en). La marca de seccion activa la pone
+                       diseno.css con aria-current="page" (site.js lo asigna segun la ruta). No pongas colores en linea.
+                       ============================================================================ *@
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0" id="ra-nav-secciones">
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Inicio" asp-action="Index">@L["Shared_Layout_Inicio"]</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Operacion" asp-action="Index">@LDemoNav["Demo_Nav_Operacion"]</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Logbook" asp-action="Index">@L["Inicio_Index_Logbook"]</a>
@@ -78,6 +102,20 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Estadisticas" asp-action="Index">@L["Estadisticas_Index_Estadisticas"]</a>
+                        </li>
+                        @{
+                            Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoParidadWeb> lParidadNav =
+                                Context.RequestServices.GetRequiredService<Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoParidadWeb>>();
+                        }
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">@lParidadNav["Par_Nav_Analisis"]</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" asp-controller="Dxcc" asp-action="Index">@lParidadNav["Par_Nav_Dxcc"]</a></li>
+                                <li><a class="dropdown-item" asp-controller="Satelites" asp-action="Index">@lParidadNav["Par_Nav_Satelites"]</a></li>
+                                <li><a class="dropdown-item" asp-controller="Contest" asp-action="Index">@lParidadNav["Par_Nav_Contest"]</a></li>
+                                <li><a class="dropdown-item" asp-controller="Activaciones" asp-action="Index">@lParidadNav["Par_Nav_Activaciones"]</a></li>
+                                <li><a class="dropdown-item" asp-controller="Roster" asp-action="Index">@lParidadNav["Par_Nav_Roster"]</a></li>
+                            </ul>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Foro" asp-action="Index">@L["Foro_CrearHilo_Foro"]</a>
@@ -144,35 +182,51 @@
     </header>
 
     <main id="contenido-principal" tabindex="-1" class="@(ViewData["SinContainer"] is true ? "" : "container py-4")">
+        @if (ViewData["EsDemo"] is true)
+        {
+            <partial name="_BannerDemo" />
+        }
         @RenderBody()
     </main>
 
-    <footer class="bg-ra-oscuro border-top border-ra-acento mt-auto py-3">
-        <div class="container text-center text-ra-suave">
-            <p class="mb-0">&copy; @DateTime.UtcNow.Year - <span class="text-ra-acento">Radio</span>Aficionado - @L["Shared_Layout_PieLogbook"].Value</p>
-            <!-- Selector de idioma (pie) -->
-            <div class="mt-2">
-                @await Html.PartialAsync("_SelectorIdioma", new ViewDataDictionary(ViewData) { ["SufijoIdioma"] = "pie" })
+    <footer class="ra-pie mt-auto">
+        <div class="container">
+            <div class="ra-pie__rejilla">
+                <div class="ra-pie__marca">
+                    <img class="ra-pie__insignia" src="~/img/insignia-256.png" width="96" height="96" loading="lazy" alt="@L["Marca_InsigniaAlt"]" />
+                    <div>
+                        <p class="ra-pie__nombre">@L["Marca_Nombre"]</p>
+                        <p class="ra-pie__lema">@L["Marca_Lema"]</p>
+                        <p class="ra-pie__indicativo">@L["Marca_Indicativo"]</p>
+                    </div>
+                </div>
+                <div class="ra-pie__columna">
+                    <h2 class="ra-pie__titulo">@L["Marca_Pie_Idioma"]</h2>
+                    @await Html.PartialAsync("_SelectorIdioma", new ViewDataDictionary(ViewData) { ["SufijoIdioma"] = "pie" })
+                    <div class="mt-2"><a href="/temas/avisos-licencias" target="_blank" rel="noopener">@LTemWeb["Tem_AvisosLicencias"]</a></div>
+                </div>
+                <div class="ra-pie__columna">
+                    <h2 class="ra-pie__titulo">@L["Shared_Layout_Tema"]</h2>
+                    <!-- Selector de tema (Art. 12: ayuda y estado visibles) -->
+                    <div id="ra-selector-tema-contenedor"
+                         data-msg-guardado="@L["Shared_Layout_TemaGuardadoEnTuCuenta"]"
+                         data-msg-error="@L["Shared_Layout_NoSePudoGuardarEl"]"
+                         data-msg-solo-navegador="@L["Shared_Layout_TemaAplicadoEnEsteNavegador"]">
+                        <label for="ra-selector-tema" class="visually-hidden">@L["Shared_Layout_Tema"]</label>
+                        <select id="ra-selector-tema" class="form-select form-select-sm" aria-describedby="ra-tema-ayuda ra-tema-estado">
+                            <option value="" data-descripcion="@L["Shared_Layout_AzulClaroOContrasteAlto"]" selected="@(temaPreferido.Length == 0)">@L["Shared_Layout_PredeterminadoAzulClaro"]</option>
+                            <option value="automatico" data-descripcion="@L["Shared_Layout_CambiaSoloEntreClaroY"]" selected="@(temaPreferido == "automatico")">@L["Shared_Layout_AutomaticoSigueAlSistema"]</option>
+                            @foreach (DefinicionTema temaCatalogo in CatalogoTemas.Todos)
+                            {
+                                <option value="@temaCatalogo.Id" data-descripcion="@TextoTema(temaCatalogo.ClaveNombre + "_Descripcion", temaCatalogo.Descripcion)" selected="@(temaPreferido == temaCatalogo.Id)">@TextoTema(temaCatalogo.ClaveNombre, temaCatalogo.Nombre)</option>
+                            }
+                        </select>
+                        <small id="ra-tema-ayuda" class="d-block mt-1"></small>
+                        <small id="ra-tema-estado" class="d-block" role="status" aria-live="polite"></small>
+                    </div>
+                </div>
             </div>
-            <!-- Avisos de licencia de terceros (Acerca de) -->
-            <div class="mt-2"><a href="/temas/avisos-licencias" target="_blank" rel="noopener">@LTemWeb["Tem_AvisosLicencias"]</a></div>
-            <!-- Selector de tema (Art. 12: ayuda y estado visibles) -->
-            <div class="mt-2" id="ra-selector-tema-contenedor"
-                 data-msg-guardado="@L["Shared_Layout_TemaGuardadoEnTuCuenta"]"
-                 data-msg-error="@L["Shared_Layout_NoSePudoGuardarEl"]"
-                 data-msg-solo-navegador="@L["Shared_Layout_TemaAplicadoEnEsteNavegador"]">
-                <label for="ra-selector-tema" class="me-2">@L["Shared_Layout_Tema"]</label>
-                <select id="ra-selector-tema" class="form-select form-select-sm d-inline-block w-auto" aria-describedby="ra-tema-ayuda ra-tema-estado">
-                    <option value="" data-descripcion="@L["Shared_Layout_AzulClaroOContrasteAlto"]" selected="@(temaPreferido.Length == 0)">@L["Shared_Layout_PredeterminadoAzulClaro"]</option>
-                    <option value="automatico" data-descripcion="@L["Shared_Layout_CambiaSoloEntreClaroY"]" selected="@(temaPreferido == "automatico")">@L["Shared_Layout_AutomaticoSigueAlSistema"]</option>
-                    @foreach (DefinicionTema temaCatalogo in CatalogoTemas.Todos)
-                    {
-                        <option value="@temaCatalogo.Id" data-descripcion="@TextoTema(temaCatalogo.ClaveNombre + "_Descripcion", temaCatalogo.Descripcion)" selected="@(temaPreferido == temaCatalogo.Id)">@TextoTema(temaCatalogo.ClaveNombre, temaCatalogo.Nombre)</option>
-                    }
-                </select>
-                <small id="ra-tema-ayuda" class="d-block mt-1"></small>
-                <small id="ra-tema-estado" class="d-block" role="status" aria-live="polite"></small>
-            </div>
+            <p class="ra-pie__copyright">&copy; @DateTime.UtcNow.Year - @L["Marca_Nombre"] - @L["Shared_Layout_PieLogbook"].Value</p>
         </div>
     </footer>
 
@@ -200,6 +254,7 @@
     </script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/marca.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

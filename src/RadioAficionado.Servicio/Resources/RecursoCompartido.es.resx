@@ -2011,4 +2011,10 @@ EA1ABC&gt;APRS::EA4XYZ-9 :Hola desde la prueba{1</value></data>
   <data name="Tema_SalaNocturna_Descripcion" xml:space="preserve"><value>Solo tonos rojos tenues para conservar la visión nocturna en la estación o en campo. Sin blancos ni azules.</value></data>
   <data name="Tema_Proyector" xml:space="preserve"><value>Proyector</value></data>
   <data name="Tema_Proyector_Descripcion" xml:space="preserve"><value>Claro de brillo alto con texto un 25 % más grande, para demostraciones en clubes y pantallas lejanas.</value></data>
+  <data name="Tema_Eter" xml:space="preserve"><value>Éter</value></data>
+  <data name="Tema_Eter_Descripcion" xml:space="preserve"><value>Identidad de marca: azul marino, dorado y crema. Oscuro cálido con acento dorado.</value></data>
+  <data name="Marca_Nombre" xml:space="preserve"><value>ÉTER</value></data>
+  <data name="Marca_Lema" xml:space="preserve"><value>Toda la estación, un programa</value></data>
+  <data name="Marca_InsigniaAlt" xml:space="preserve"><value>Insignia EA4IPV, Ham Radio, España</value></data>
+  <data name="Marca_Indicativo" xml:space="preserve"><value>EA4IPV · Radioafición · España</value></data>
 </root>

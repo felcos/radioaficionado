@@ -1,0 +1,180 @@
+@using System.Globalization
+@using RadioAficionado.Compartido.Idiomas
+@using RadioAficionado.Dominio.Awards
+@using RadioAficionado.Dominio.Dxcc
+@using RadioAficionado.Dominio.ObjetosDeValor
+@using RadioAficionado.Web.Servicios.Paridad
+@model DxccViewModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoParidadWeb> LP
+@{
+    ViewData["Title"] = LP["Par_Dxcc_Titulo"].Value;
+    string idioma = CultureInfo.CurrentUICulture.Name;
+    ResumenDxccWeb resumen = Model.Resumen;
+    bool hayDatos = resumen.TotalContactos > 0;
+}
+
+<div class="mb-4">
+    <h1 class="text-ra-acento mb-1">@(Model.EsDemo ? LP["Par_Dxcc_TituloDemo"] : LP["Par_Dxcc_Titulo"])</h1>
+    <p class="text-ra-suave mb-0">@LP["Par_Dxcc_Subtitulo"]</p>
+</div>
+
+<partial name="_AvisosParidad" model="Model" />
+
+@if (!hayDatos)
+{
+    <div class="ra-par-vacio" role="status">
+        @LP["Par_Dxcc_Vacio"]
+        <div class="mt-2"><a asp-controller="LogbookPrivado" asp-action="Index">@LP["Par_Dxcc_IrLogbook"]</a></div>
+    </div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body text-center">
+                <h2 class="h6 text-ra-suave">@LP["Par_Dxcc_Entidades"]</h2>
+                <p class="display-6 text-ra-acento mb-0">@resumen.Trabajadas.Count</p>
+                <small class="text-ra-suave">@LP["Par_Dxcc_DeTotal", resumen.TotalActivas, resumen.PorcentajeDxcc.ToString("0.#", CultureInfo.CurrentCulture)]</small>
+            </div></div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body text-center">
+                <h2 class="h6 text-ra-suave">@LP["Par_Dxcc_Contactos"]</h2>
+                <p class="display-6 text-ra-acento mb-0">@resumen.TotalContactos.ToString("N0", CultureInfo.CurrentCulture)</p>
+            </div></div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body text-center">
+                <h2 class="h6 text-ra-suave">@LP["Par_Dxcc_Pendientes"]</h2>
+                <p class="display-6 text-ra-acento mb-0">@resumen.Faltantes.Count</p>
+            </div></div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body text-center">
+                <h2 class="h6 text-ra-suave">@LP["Par_Dxcc_Bandas"]</h2>
+                <p class="display-6 text-ra-acento mb-0">@resumen.PorBanda.Count</p>
+            </div></div>
+        </div>
+    </div>
+
+    <h2 class="h4 text-ra-acento mb-3">@LP["Par_Dxcc_Premios"]</h2>
+    <div class="row g-3 mb-4">
+        @foreach (ResumenDiploma diploma in resumen.Diplomas)
+        {
+            string claveNombre = "Par_Premio_" + diploma.Tipo;
+            string textoEstado = diploma.Trabajadas >= diploma.Total ? "✔ " + LP["Par_Dxcc_Completado"].Value : LP["Par_Dxcc_EnCurso"].Value;
+            string[] faltantes = diploma.Tipo == TipoDiploma.Vucc
+                ? Array.Empty<string>()
+                : diploma.ElementosFaltantes.Select(f => diploma.Tipo == TipoDiploma.Wac ? NombresRadio.Continente(f, idioma) : f).ToArray();
+            <div class="col-md-6">
+                <div class="card bg-ra-tarjeta border-ra-borde h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <h3 class="h6 mb-2">@LP[claveNombre]</h3>
+                            <span class="ra-par-etiqueta @(diploma.Trabajadas >= diploma.Total ? "ra-par-etiqueta--correcto" : "ra-par-etiqueta--tenue")">
+                                @textoEstado
+                            </span>
+                        </div>
+                        <div class="ra-par-barra mb-2" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                             aria-valuenow="@Math.Round(diploma.Porcentaje)" aria-label="@LP[claveNombre]">
+                            <span class="ra-par-barra__relleno" style="width: @(Math.Min(100, diploma.Porcentaje).ToString("0.#", CultureInfo.InvariantCulture))%"></span>
+                        </div>
+                        <small class="text-ra-suave">@LP["Par_Dxcc_Progreso", diploma.Trabajadas, diploma.Total, diploma.Porcentaje.ToString("0.#", CultureInfo.CurrentCulture)]</small>
+                        @if (faltantes.Length > 0)
+                        {
+                            <details class="ra-par-detalles mt-2">
+                                <summary>@LP["Par_Dxcc_VerFaltantes"] (@faltantes.Length)</summary>
+                                <p class="mt-2 mb-0 small text-ra-suave">@string.Join(", ", faltantes)</p>
+                            </details>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-lg-6">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body">
+                <h2 class="h5 text-ra-suave mb-3">@LP["Par_Dxcc_EntidadesPorBanda"]</h2>
+                <div class="ra-par-grafico"><canvas role="img" aria-label="@LP["Par_Dxcc_EntidadesPorBanda"]" data-ra-grafico="@Model.GraficoBandas"></canvas></div>
+            </div></div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body">
+                <h2 class="h5 text-ra-suave mb-3">@LP["Par_Dxcc_PorContinente"]</h2>
+                <div class="ra-par-grafico"><canvas role="img" aria-label="@LP["Par_Dxcc_PorContinente"]" data-ra-grafico="@Model.GraficoContinentes"></canvas></div>
+            </div></div>
+        </div>
+    </div>
+
+    @if (resumen.PorBanda.Count > 0)
+    {
+        <h2 class="h5 text-ra-acento mb-2">@LP["Par_Dxcc_PorModo"]</h2>
+        <p class="mb-4">
+            @foreach (KeyValuePair<ModoOperacion, int> modo in resumen.PorModo)
+            {
+                <span class="ra-par-etiqueta me-1 mb-1">@NombresRadio.Modo(modo.Key.ToString(), idioma): @modo.Value</span>
+            }
+        </p>
+    }
+
+    <h2 class="h4 text-ra-acento mb-3">@LP["Par_Dxcc_Trabajadas"]</h2>
+    <div class="table-responsive mb-4">
+        <table class="table table-dark table-striped table-hover tabla-ra">
+            <caption class="visually-hidden">@LP["Par_Dxcc_Trabajadas"]</caption>
+            <thead>
+                <tr>
+                    <th scope="col">@LP["Par_Dxcc_Entidad"]</th>
+                    <th scope="col">@LP["Par_Dxcc_Prefijo"]</th>
+                    <th scope="col">@LP["Par_Dxcc_Continente"]</th>
+                    <th scope="col">@LP["Par_Dxcc_ZonaCq"]</th>
+                    <th scope="col" class="text-end">@LP["Par_Dxcc_Qsos"]</th>
+                    <th scope="col">@LP["Par_Dxcc_Bandas"]</th>
+                    <th scope="col">@LP["Par_Dxcc_Primero"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (EntidadTrabajadaWeb entidad in resumen.Trabajadas)
+                {
+                    <tr>
+                        <td class="fw-bold text-ra-acento">@NombresRadio.Entidad(entidad.Nombre, idioma)</td>
+                        <td>@entidad.Prefijo</td>
+                        <td>@NombresRadio.Continente(entidad.Continente, idioma)</td>
+                        <td>@entidad.ZonaCq</td>
+                        <td class="text-end">@entidad.Qsos</td>
+                        <td>
+                            @foreach (BandaRadio banda in entidad.Bandas)
+                            {
+                                <span class="ra-par-etiqueta me-1">@banda.ToString().Replace("Banda", "")</span>
+                            }
+                        </td>
+                        <td>@entidad.PrimerContactoUtc.ToString("d", CultureInfo.CurrentCulture)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <details class="ra-par-detalles mb-4">
+        <summary class="h5">@LP["Par_Dxcc_Faltantes"] (@resumen.Faltantes.Count)</summary>
+        <p class="small text-ra-suave mt-2">@LP["Par_Dxcc_FaltantesAyuda"]</p>
+        @foreach (IGrouping<string, EntidadDxcc> grupo in resumen.Faltantes.GroupBy(e => e.Continente))
+        {
+            <h3 class="h6 mt-3">@NombresRadio.Continente(grupo.Key, idioma) (@grupo.Count())</h3>
+            <ul class="ra-par-lista-faltantes">
+                @foreach (EntidadDxcc entidad in grupo)
+                {
+                    <li>@NombresRadio.Entidad(entidad.Nombre, idioma) (@entidad.Prefijo)</li>
+                }
+            </ul>
+        }
+    </details>
+}
+
+<p class="small text-ra-suave">@LP["Par_Dxcc_Ayuda"]</p>
+
+@section Scripts {
+    <script src="~/lib/chartjs/chart.min.js"></script>
+    <script src="~/js/paridadGraficos.js" asp-append-version="true"></script>
+}

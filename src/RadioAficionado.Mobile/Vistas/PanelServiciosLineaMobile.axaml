@@ -1,0 +1,93 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RadioAficionado.Mobile.ViewModels"
+             x:Class="RadioAficionado.Mobile.Vistas.PanelServiciosLineaMobile"
+             x:DataType="vm:PanelServiciosLineaMobileViewModel"
+             Background="{DynamicResource TemaFondo}">
+
+    <ScrollViewer>
+        <StackPanel Margin="12" Spacing="12">
+            <TextBlock Text="{Binding Textos[servicios.titulo]}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TemaTexto}" />
+            <TextBlock Text="{Binding Textos[servicios.ayuda]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+
+            <TextBlock IsVisible="{Binding ErrorTexto, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding ErrorTexto, StringFormat='&#x26A0; {0}'}"
+                       Foreground="{DynamicResource TemaErrorTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive" />
+            <TextBlock IsVisible="{Binding Mensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding Mensaje, StringFormat='&#x2714; {0}'}"
+                       Foreground="{DynamicResource TemaCorrectoTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            <TextBlock IsVisible="{Binding Cargando}" Text="{Binding Textos[servicios.cargando]}" Foreground="{DynamicResource TemaTextoTenue}" AutomationProperties.LiveSetting="Polite" />
+
+            <!-- Indicativo -->
+            <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding Textos[servicios.indicativo.titulo]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                    <TextBox Text="{Binding Indicativo}" PlaceholderText="{Binding Textos[servicios.indicativo.ph]}" MinHeight="48" MaxLength="20"
+                             AutomationProperties.Name="{Binding Textos[servicios.indicativo.ph]}" />
+                    <Button Content="{Binding Textos[servicios.consultar]}" Command="{Binding ConsultarIndicativoCommand}" MinHeight="48" HorizontalAlignment="Stretch" />
+                    <TextBlock IsVisible="{Binding AvisoIndicativo, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding AvisoIndicativo, StringFormat='&#x2139; {0}'}"
+                               Foreground="{DynamicResource TemaInfoTexto}" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding ResultadoIndicativo}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
+            </Border>
+
+            <!-- Spots -->
+            <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding Textos[servicios.spots.titulo]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <ComboBox Grid.Column="0" ItemsSource="{Binding ProgramasDisponibles}" SelectedItem="{Binding ProgramaFiltro}" HorizontalAlignment="Stretch" MinHeight="48"
+                                  PlaceholderText="{Binding Textos[servicios.programa]}" AutomationProperties.Name="{Binding Textos[servicios.programa]}" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding BandasFiltro}" SelectedItem="{Binding BandaFiltro}" HorizontalAlignment="Stretch" MinHeight="48"
+                                  PlaceholderText="{Binding Textos[servicios.banda]}" AutomationProperties.Name="{Binding Textos[servicios.banda]}" />
+                    </Grid>
+                    <Button Content="{Binding Textos[servicios.actualizar]}" Command="{Binding ActualizarSpotsCommand}" MinHeight="48" HorizontalAlignment="Stretch" />
+                    <TextBlock Text="{Binding EstadoSpots}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    <TextBlock IsVisible="{Binding SpotsVacio}" Text="{Binding Textos[servicios.spots.vacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    <ItemsControl ItemsSource="{Binding Spots}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SpotItem">
+                                <Grid ColumnDefinitions="*,Auto" MinHeight="48" Margin="0,0,0,6">
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="{Binding Programa}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TemaAcento}" />
+                                            <TextBlock Text="{Binding Titulo}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding Detalle}" FontSize="12" FontFamily="monospace" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="&#x25B6;" Click="AlSintonizar" MinHeight="44" MinWidth="44"
+                                            AutomationProperties.Name="{Binding $parent[UserControl].((vm:PanelServiciosLineaMobileViewModel)DataContext).Textos[servicios.sintonizar]}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Concursos -->
+            <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding Textos[servicios.concursos.titulo]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                    <ComboBox ItemsSource="{Binding DiasDisponibles}" SelectedItem="{Binding Dias}" HorizontalAlignment="Stretch" MinHeight="48"
+                              PlaceholderText="{Binding Textos[servicios.concursos.dias]}" AutomationProperties.Name="{Binding Textos[servicios.concursos.dias]}" />
+                    <Button Content="{Binding Textos[servicios.actualizar]}" Command="{Binding ActualizarConcursosCommand}" MinHeight="48" HorizontalAlignment="Stretch" />
+                    <TextBlock Text="{Binding EstadoConcursos}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    <TextBlock IsVisible="{Binding ConcursosVacio}" Text="{Binding Textos[servicios.concursos.vacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    <ItemsControl ItemsSource="{Binding Concursos}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ConcursoItem">
+                                <StackPanel MinHeight="48" Margin="0,0,0,6">
+                                    <TextBlock Text="{Binding Titulo}" FontWeight="SemiBold" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Horario}" FontSize="12" FontFamily="monospace" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="{Binding Estado}" FontSize="12" Foreground="{DynamicResource TemaInfoTexto}" />
+                                        <TextBlock Text="{Binding Detalle}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding Textos[servicios.concursos.atribucion]}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

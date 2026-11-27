@@ -141,8 +141,8 @@ public sealed class TextosConfirmacionesTests : IDisposable
         // Assert
         usadas.Should().NotBeEmpty();
 
-        // VentanaPrincipal tambien usa los textos del panel de radio (TextosRig, Fase 6 de control-rig-hamlib) y del roster (TextosRoster).
-        usadas.Where(k => !TextosConfirmaciones.ClavesEs.Contains(k) && !RadioAficionado.Escritorio.Rig.TextosRig.ClavesEs.Contains(k) && !TextosRoster.ClavesEs.Contains(k)).Should().BeEmpty();
+        // VentanaPrincipal tambien usa los textos del panel de radio (TextosRig, Fase 6 de control-rig-hamlib), del roster (TextosRoster) y de los paneles del Servicio (TextosPaneles).
+        usadas.Where(k => !TextosConfirmaciones.ClavesEs.Contains(k) && !RadioAficionado.Escritorio.Rig.TextosRig.ClavesEs.Contains(k) && !TextosRoster.ClavesEs.Contains(k) && !TextosPaneles.ClavesEs.Contains(k)).Should().BeEmpty();
     }
 
     [Fact]

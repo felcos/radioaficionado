@@ -1,0 +1,34 @@
+@model RadioAficionado.Web.ViewModels.ConfirmarEmailViewModel
+@{
+    ViewData["Title"] = L["Cuenta_Seg_Confirmar_Titulo"].Value;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card bg-ra-tarjeta border-ra-borde">
+            <div class="card-body p-4 text-center">
+                <h2 class="card-title mb-3">@L["Cuenta_Seg_Confirmar_Titulo"]</h2>
+
+                @if (Model.Resultado == true)
+                {
+                    <div class="alert alert-success" role="status">&#10003; @L["Cuenta_Seg_Confirmar_Exito"]</div>
+                    <a asp-action="MiCuenta" class="btn btn-ra-acento">@L["Cuenta_Seg_MiCuenta_Titulo"]</a>
+                }
+                else if (Model.Resultado == false)
+                {
+                    <div class="alert alert-danger" role="alert">&#9888; @L["Cuenta_Seg_Confirmar_Invalido"]</div>
+                    <a asp-action="MiCuenta" class="btn btn-outline-ra-acento">@L["Cuenta_Seg_Confirmar_PedirOtro"]</a>
+                }
+                else
+                {
+                    <p class="text-ra-suave">@L["Cuenta_Seg_Confirmar_Pregunta"]</p>
+                    <form asp-action="ConfirmarEmail" method="post">
+                        <input type="hidden" name="UsuarioId" value="@Model.UsuarioId" />
+                        <input type="hidden" name="Token" value="@Model.Token" />
+                        <button type="submit" class="btn btn-ra-acento">@L["Cuenta_Seg_Confirmar_Boton"]</button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

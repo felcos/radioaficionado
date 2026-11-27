@@ -1,0 +1,66 @@
+/* Paginas de paridad Web / app (DXCC, satelites, contest, activaciones, roster). Solo tokens del tema (--tema-*). */
+
+.ra-par-barra {
+    height: 0.75rem;
+    border: 1px solid var(--tema-borde);
+    border-radius: 999px;
+    background: var(--tema-fondo-hundido);
+    overflow: hidden;
+}
+
+.ra-par-barra__relleno {
+    display: block;
+    height: 100%;
+    background: var(--tema-acento);
+}
+
+.ra-par-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--tema-borde);
+    border-radius: 999px;
+    background: var(--tema-fondo-elevado);
+    color: var(--tema-texto);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+/* El estado nunca se indica solo con el color: cada variante lleva un simbolo en su texto. */
+.ra-par-etiqueta--correcto { border-color: var(--tema-correcto); }
+.ra-par-etiqueta--aviso { border-color: var(--tema-aviso); }
+.ra-par-etiqueta--info { border-color: var(--tema-info, var(--tema-acento)); }
+.ra-par-etiqueta--tenue { color: var(--tema-texto-tenue); }
+
+.ra-par-grafico {
+    position: relative;
+    min-height: 14rem;
+}
+
+.ra-par-detalles > summary {
+    cursor: pointer;
+    color: var(--tema-acento);
+}
+
+.ra-par-detalles > summary:focus-visible {
+    outline: 2px solid var(--tema-foco, var(--tema-acento));
+    outline-offset: 2px;
+}
+
+.ra-par-lista-faltantes {
+    columns: 14rem;
+    margin: 0.5rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--tema-texto-tenue);
+    font-size: 0.9rem;
+}
+
+.ra-par-vacio {
+    padding: 1.5rem;
+    border: 1px dashed var(--tema-borde);
+    border-radius: 0.5rem;
+    background: var(--tema-fondo-elevado);
+    color: var(--tema-texto-tenue);
+    text-align: center;
+}

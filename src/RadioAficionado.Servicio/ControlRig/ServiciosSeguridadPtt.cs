@@ -254,7 +254,9 @@ public sealed class VigilanteEnergiaPtt : IHostedService, IDisposable
         try
         {
             // El sistema espera un instante a los manejadores: se suelta de forma sincrona.
-            AlSuspenderAsync().Wait(TimeSpan.FromSeconds(2));
+            // Wait inevitable: el evento del sistema es sincrono y el SO solo espera a sus manejadores un instante. Se lanza en el
+            // pool (sin contexto de sincronizacion) y el tope de 2 s acota el bloqueo. Ver DEUDA.md.
+            Task.Run(AlSuspenderAsync).Wait(TimeSpan.FromSeconds(2));
         }
         catch (Exception ex)
         {

@@ -1015,8 +1015,80 @@
   <data name="Tema_SalaNocturna_Descripcion" xml:space="preserve"><value>Solo tonos rojos tenues para conservar la visión nocturna en la estación o en campo. Sin blancos ni azules.</value></data>
   <data name="Tema_Proyector" xml:space="preserve"><value>Proyector</value></data>
   <data name="Tema_Proyector_Descripcion" xml:space="preserve"><value>Claro de brillo alto con texto un 25 % más grande, para demostraciones en clubes y pantallas lejanas.</value></data>
+  <data name="Tema_Eter" xml:space="preserve"><value>Éter</value></data>
+  <data name="Tema_Eter_Descripcion" xml:space="preserve"><value>Identidad de marca: azul marino, dorado y crema. Oscuro cálido con acento dorado.</value></data>
   <data name="Perfil_RegionItu_Detalle1" xml:space="preserve"><value>— Europa, África, Oriente Medio</value></data>
   <data name="Perfil_RegionItu_Detalle2" xml:space="preserve"><value>— América</value></data>
   <data name="Perfil_RegionItu_Detalle3" xml:space="preserve"><value>— Asia, Oceanía</value></data>
   <data name="Perfil_RegionItu_Etiqueta" xml:space="preserve"><value>ITU Región {0}</value></data>
+  <data name="Contraseña actual" xml:space="preserve"><value>Contraseña actual</value></data>
+  <data name="Contraseña nueva" xml:space="preserve"><value>Contraseña nueva</value></data>
+  <data name="Confirmar contraseña nueva" xml:space="preserve"><value>Confirmar contraseña nueva</value></data>
+  <data name="La contraseña actual es obligatoria." xml:space="preserve"><value>La contraseña actual es obligatoria.</value></data>
+  <data name="La contraseña nueva es obligatoria." xml:space="preserve"><value>La contraseña nueva es obligatoria.</value></data>
+  <data name="La contraseña actual no es correcta." xml:space="preserve"><value>La contraseña actual no es correcta.</value></data>
+  <data name="El enlace no es válido o ha caducado." xml:space="preserve"><value>El enlace no es válido o ha caducado.</value></data>
+  <data name="Demasiados intentos. Inténtalo de nuevo más tarde." xml:space="preserve"><value>Demasiados intentos. Inténtalo de nuevo más tarde.</value></data>
+  <data name="Contraseña cambiada correctamente." xml:space="preserve"><value>Contraseña cambiada correctamente.</value></data>
+  <data name="Tu correo ya está verificado." xml:space="preserve"><value>Tu correo ya está verificado.</value></data>
+  <data name="Demasiadas solicitudes. Inténtalo de nuevo más tarde." xml:space="preserve"><value>Demasiadas solicitudes. Inténtalo de nuevo más tarde.</value></data>
+  <data name="Te hemos enviado un enlace de verificación. Caduca y solo sirve una vez." xml:space="preserve"><value>Te hemos enviado un enlace de verificación. Caduca y solo sirve una vez.</value></data>
+  <data name="No se pudo enviar el correo ahora. Inténtalo más tarde." xml:space="preserve"><value>No se pudo enviar el correo ahora. Inténtalo más tarde.</value></data>
+  <data name="Cuenta_Seg_MiCuenta_Titulo" xml:space="preserve"><value>Mi cuenta</value></data>
+  <data name="Cuenta_Seg_Correo_Titulo" xml:space="preserve"><value>Correo electrónico</value></data>
+  <data name="Cuenta_Seg_Correo_Verificado" xml:space="preserve"><value>Verificado</value></data>
+  <data name="Cuenta_Seg_Correo_NoVerificado" xml:space="preserve"><value>No verificado</value></data>
+  <data name="Cuenta_Seg_Correo_AyudaNoVerificado" xml:space="preserve"><value>Verificar el correo no es obligatorio para entrar, pero permite recuperar la cuenta con seguridad.</value></data>
+  <data name="Cuenta_Seg_Correo_EnviarEnlace" xml:space="preserve"><value>Enviar enlace de verificación</value></data>
+  <data name="Cuenta_Seg_Contrasena_Titulo" xml:space="preserve"><value>Contraseña</value></data>
+  <data name="Cuenta_Seg_Contrasena_Ayuda" xml:space="preserve"><value>Cambia tu contraseña. Se cerrarán las demás sesiones abiertas.</value></data>
+  <data name="Cuenta_Seg_Contrasena_Cambiar" xml:space="preserve"><value>Cambiar contraseña</value></data>
+  <data name="Cuenta_Seg_Contrasena_Politica" xml:space="preserve"><value>Mínimo 8 caracteres, con mayúscula, minúscula y número.</value></data>
+  <data name="Cuenta_Seg_Contrasena_Guardar" xml:space="preserve"><value>Guardar contraseña</value></data>
+  <data name="Cuenta_Seg_Volver" xml:space="preserve"><value>Volver a Mi cuenta</value></data>
+  <data name="Cuenta_Seg_Perfil_Titulo" xml:space="preserve"><value>Perfil</value></data>
+  <data name="Cuenta_Seg_Perfil_Ver" xml:space="preserve"><value>Ver perfil</value></data>
+  <data name="Cuenta_Seg_Confirmar_Titulo" xml:space="preserve"><value>Verificar correo</value></data>
+  <data name="Cuenta_Seg_Confirmar_Exito" xml:space="preserve"><value>Tu correo ha sido verificado.</value></data>
+  <data name="Cuenta_Seg_Confirmar_Invalido" xml:space="preserve"><value>El enlace no es válido, ha caducado o ya se usó.</value></data>
+  <data name="Cuenta_Seg_Confirmar_PedirOtro" xml:space="preserve"><value>Pedir un enlace nuevo</value></data>
+  <data name="Cuenta_Seg_Confirmar_Pregunta" xml:space="preserve"><value>Pulsa el botón para confirmar tu dirección de correo.</value></data>
+  <data name="Cuenta_Seg_Confirmar_Boton" xml:space="preserve"><value>Confirmar correo</value></data>
+  <data name="Cuenta_Seg_Olvide_Titulo" xml:space="preserve"><value>¿Olvidaste tu contraseña?</value></data>
+  <data name="Cuenta_Seg_Olvide_Ayuda" xml:space="preserve"><value>Escribe el correo de tu cuenta y, si existe, te enviaremos un enlace para crear una contraseña nueva.</value></data>
+  <data name="Cuenta_Seg_Olvide_Enviar" xml:space="preserve"><value>Enviar enlace</value></data>
+  <data name="Cuenta_Seg_Olvide_Volver" xml:space="preserve"><value>Volver a iniciar sesión</value></data>
+  <data name="Cuenta_Seg_Olvide_Enviado" xml:space="preserve"><value>Si el correo corresponde a una cuenta, recibirás un enlace en unos minutos. Caduca y solo sirve una vez.</value></data>
+  <data name="Cuenta_Seg_Login_Olvide" xml:space="preserve"><value>¿Olvidaste tu contraseña?</value></data>
+  <data name="Cuenta_Seg_Restablecer_Titulo" xml:space="preserve"><value>Restablecer contraseña</value></data>
+  <data name="Cuenta_Seg_Restablecer_Guardar" xml:space="preserve"><value>Guardar contraseña nueva</value></data>
+  <data name="Cuenta_Seg_Restablecer_Exito" xml:space="preserve"><value>Contraseña restablecida. Ya puedes iniciar sesión.</value></data>
+  <data name="Correo_Verificar_Asunto" xml:space="preserve"><value>Verifica tu correo en RadioAficionado</value></data>
+  <data name="Correo_Verificar_Cuerpo" xml:space="preserve"><value>Hola {0},
+
+Para verificar tu correo abre este enlace:
+{1}
+
+Caduca en {2} horas y solo sirve una vez. Si no lo has pedido, ignora este mensaje.</value></data>
+  <data name="Correo_Restablecer_Asunto" xml:space="preserve"><value>Restablece tu contraseña de RadioAficionado</value></data>
+  <data name="Correo_Restablecer_Cuerpo" xml:space="preserve"><value>Hola {0},
+
+Para crear una contraseña nueva abre este enlace:
+{1}
+
+Caduca en {2} horas y solo sirve una vez. Si no lo has pedido, ignora este mensaje: tu contraseña no cambiará.</value></data>
+  <data name="Marca_Nombre" xml:space="preserve"><value>ÉTER</value></data>
+  <data name="Marca_Lema" xml:space="preserve"><value>Toda la estación, un programa</value></data>
+  <data name="Marca_InsigniaAlt" xml:space="preserve"><value>Insignia EA4IPV, Ham Radio, España</value></data>
+  <data name="Marca_Indicativo" xml:space="preserve"><value>EA4IPV · Radioafición · España</value></data>
+  <data name="Marca_Pie_Idioma" xml:space="preserve"><value>Idioma y avisos</value></data>
+  <data name="Marca_Hero_Sobretitulo" xml:space="preserve"><value>Plataforma de radioafición</value></data>
+  <data name="Marca_Hero_ProbarDemo" xml:space="preserve"><value>Probar la demostración</value></data>
+  <data name="Marca_Hero_DatosEtiqueta" xml:space="preserve"><value>Cifras de la plataforma</value></data>
+  <data name="Marca_Hero_Dato1Valor" xml:space="preserve"><value>18</value></data>
+  <data name="Marca_Hero_Dato1Texto" xml:space="preserve"><value>modos digitales decodificados</value></data>
+  <data name="Marca_Hero_Dato2Valor" xml:space="preserve"><value>11</value></data>
+  <data name="Marca_Hero_Dato2Texto" xml:space="preserve"><value>temas de interfaz, con alto contraste</value></data>
+  <data name="Marca_Hero_Dato3Valor" xml:space="preserve"><value>ES · EN</value></data>
+  <data name="Marca_Hero_Dato3Texto" xml:space="preserve"><value>multi-idioma de serie</value></data>
 </root>

@@ -45,6 +45,10 @@ public sealed class ColaMensajes
     private readonly object _cerrojo = new();
     private readonly Dictionary<string, (int Fallos, bool Pausado)> _circuitos = new(StringComparer.Ordinal);
     private readonly SemaphoreSlim _pasada = new(1, 1);
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, AceptacionSinPersistir> _aceptacionesSinPersistir = new();
+
+    /// <summary>Un mensaje que un canal real YA acepto pero cuyo registro en la base de datos no se pudo completar (se reintenta, nunca se reenvia).</summary>
+    private sealed record AceptacionSinPersistir(string Canal, string Referencia, DateTimeOffset Fecha, bool EntregaRegistrada);
 
     /// <summary>Crea la cola.</summary>
     /// <param name="repositorio">Repositorio.</param>
@@ -282,12 +286,20 @@ public sealed class ColaMensajes
             return (false, false);
         }
 
+        if (_aceptacionesSinPersistir.TryGetValue(id, out AceptacionSinPersistir? sinPersistir))
+        {
+            // El canal ya acepto este mensaje: se completa el registro pendiente, no se trata como referencia perdida.
+            await PersistirAceptacionAsync(mensaje, sinPersistir.Canal, sinPersistir.Referencia, sinPersistir.Fecha, config, sinPersistir.EntregaRegistrada).ConfigureAwait(false);
+            return (false, false);
+        }
+
         IReadOnlyList<EntregaMensaje> entregas = await _repositorio.ListarEntregasAsync(id, ct).ConfigureAwait(false);
         EntregaMensaje? aceptada = entregas.LastOrDefault(e => e.Estado == EntregaMensaje.EstadoAceptada);
         ICanalDeEnvio? canal = aceptada is null ? null : _canales.FirstOrDefault(c => c.Id == aceptada.Canal);
         if (aceptada is null || canal is null || string.IsNullOrEmpty(aceptada.Referencia))
         {
-            await RegistrarFalloAsync(mensaje, aceptada?.Canal ?? string.Empty, "referencia_perdida", entregas, config, pausados, ct).ConfigureAwait(false);
+            // El mensaje pudo haber salido ya: devolverlo a Pendiente lo reenviaria (duplicado de emergencia). Pasa a Fallido y decide el operador.
+            await MarcarParaRevisionAsync(mensaje, aceptada?.Canal ?? string.Empty, "referencia_perdida", ct).ConfigureAwait(false);
             return (false, true);
         }
 
@@ -313,6 +325,10 @@ public sealed class ColaMensajes
                 await _repositorio.RegistrarEntregaAsync(new EntregaMensaje { MensajeId = id, Canal = canal.Id, Estado = EntregaMensaje.EstadoConfirmada, Fecha = _reloj.GetUtcNow(), Referencia = aceptada.Referencia }, ct).ConfigureAwait(false);
                 Avisar(new AvisoCola("mensaje", id, canal.Id, "entregado"));
                 return (true, false);
+            case EstadoEntregaCanal.Desconocido when canal.EsReal:
+                // Mismo criterio: en un canal real no se reenvia sin que el operador lo decida.
+                await MarcarParaRevisionAsync(mensaje, canal.Id, "referencia_desconocida", ct).ConfigureAwait(false);
+                return (false, true);
             case EstadoEntregaCanal.Fallido:
             case EstadoEntregaCanal.Desconocido:
                 await RegistrarFalloAsync(mensaje, canal.Id, estado == EstadoEntregaCanal.Fallido ? "entrega_fallida" : "referencia_desconocida", entregas, config, pausados, ct).ConfigureAwait(false);
@@ -330,7 +346,21 @@ public sealed class ColaMensajes
             return (false, false);
         }
 
+        if (_aceptacionesSinPersistir.TryGetValue(id, out AceptacionSinPersistir? sinPersistir))
+        {
+            await PersistirAceptacionAsync(mensaje, sinPersistir.Canal, sinPersistir.Referencia, sinPersistir.Fecha, config, sinPersistir.EntregaRegistrada).ConfigureAwait(false);
+            return (false, false);
+        }
+
         IReadOnlyList<EntregaMensaje> entregas = await _repositorio.ListarEntregasAsync(id, ct).ConfigureAwait(false);
+        EntregaMensaje? aceptadaSinResolver = AceptadaSinResolver(entregas);
+        if (aceptadaSinResolver is not null)
+        {
+            // Un canal ya acepto este mensaje pero el cambio de estado no llego a guardarse: se repara el estado y NO se reenvia.
+            await PersistirAceptacionAsync(mensaje, aceptadaSinResolver.Canal, aceptadaSinResolver.Referencia ?? string.Empty, aceptadaSinResolver.Fecha, config, true).ConfigureAwait(false);
+            return (false, false);
+        }
+
         DateTimeOffset ahora = _reloj.GetUtcNow();
         foreach (ICanalDeEnvio canal in candidatos)
         {
@@ -370,12 +400,9 @@ public sealed class ColaMensajes
                     _circuitos[canal.Id] = (0, false);
                 }
 
-                mensaje.Estado = EstadoMensajeEmergencia.Enviando;
-                mensaje.Canal = canal.Id;
-                mensaje.Actualizado = ahora;
-                await _repositorio.ActualizarMensajeAsync(mensaje, config.CifrarContenido, ct).ConfigureAwait(false);
-                await _repositorio.RegistrarEntregaAsync(new EntregaMensaje { MensajeId = id, Canal = canal.Id, Estado = EntregaMensaje.EstadoAceptada, Fecha = ahora, Referencia = resultado.Referencia }, ct).ConfigureAwait(false);
-                Avisar(new AvisoCola("mensaje", id, canal.Id, "enviando"));
+                // El canal ya lo acepto: primero se registra la entrega Aceptada (con la referencia) y despues el estado, sin la cancelacion
+                // del llamante y con reintentos; si no se puede guardar, queda en memoria y se completa en la siguiente pasada. Nunca se reenvia.
+                await PersistirAceptacionAsync(mensaje, canal.Id, resultado.Referencia, ahora, config, false).ConfigureAwait(false);
                 return (true, false);
             }
 
@@ -384,6 +411,74 @@ public sealed class ColaMensajes
         }
 
         return (false, false);
+    }
+
+    /// <summary>Entrega Aceptada que ningun fallo, reinicio ni confirmacion posterior ha resuelto todavia (el canal lo acepto y nadie lo dio por entregado ni fallido).</summary>
+    private static EntregaMensaje? AceptadaSinResolver(IReadOnlyList<EntregaMensaje> entregas)
+    {
+        for (int i = entregas.Count - 1; i >= 0; i--)
+        {
+            string estado = entregas[i].Estado;
+            if (estado == EntregaMensaje.EstadoAceptada)
+            {
+                return entregas[i];
+            }
+
+            if (estado == EntregaMensaje.EstadoFallo || estado == EntregaMensaje.EstadoReinicio || estado == EntregaMensaje.EstadoConfirmada)
+            {
+                return null;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Guarda que un canal real acepto el mensaje: primero la entrega Aceptada y despues el estado Enviando, con reintentos y sin la cancelacion
+    /// del llamante (el mensaje ya salio). Si no se consigue, se recuerda en memoria para completarlo despues sin reenviar.
+    /// </summary>
+    private async Task<bool> PersistirAceptacionAsync(MensajeEmergencia mensaje, string canalId, string referencia, DateTimeOffset fecha, ConfiguracionEmergencias config, bool entregaRegistrada)
+    {
+        const int Intentos = 3;
+        bool entregaOk = entregaRegistrada;
+        for (int intento = 1; intento <= Intentos; intento++)
+        {
+            try
+            {
+                if (!entregaOk)
+                {
+                    await _repositorio.RegistrarEntregaAsync(new EntregaMensaje { MensajeId = mensaje.Id, Canal = canalId, Estado = EntregaMensaje.EstadoAceptada, Fecha = fecha, Referencia = referencia }, CancellationToken.None).ConfigureAwait(false);
+                    entregaOk = true;
+                }
+
+                mensaje.Estado = EstadoMensajeEmergencia.Enviando;
+                mensaje.Canal = canalId;
+                mensaje.Actualizado = fecha;
+                await _repositorio.ActualizarMensajeAsync(mensaje, config.CifrarContenido, CancellationToken.None).ConfigureAwait(false);
+                _aceptacionesSinPersistir.TryRemove(mensaje.Id, out _);
+                Avisar(new AvisoCola("mensaje", mensaje.Id, canalId, "enviando"));
+                return true;
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                _logger?.LogError("No se pudo registrar que el canal {Canal} acepto un mensaje (intento {Intento} de {Total}, {Tipo}).", canalId, intento, Intentos, ex.GetType().Name);
+            }
+        }
+
+        _aceptacionesSinPersistir[mensaje.Id] = new AceptacionSinPersistir(canalId, referencia, fecha, entregaOk);
+        return false;
+    }
+
+    /// <summary>Pasa a Fallido (sin devolverlo a la cola) un mensaje que pudo haber salido, para que lo decida el operador.</summary>
+    private async Task MarcarParaRevisionAsync(MensajeEmergencia mensaje, string canalId, string motivo, CancellationToken ct)
+    {
+        DateTimeOffset ahora = _reloj.GetUtcNow();
+        await _repositorio.RegistrarEntregaAsync(new EntregaMensaje { MensajeId = mensaje.Id, Canal = canalId, Estado = EntregaMensaje.EstadoFallo, Intentos = 1, Fecha = ahora, Motivo = motivo }, ct).ConfigureAwait(false);
+        mensaje.Estado = EstadoMensajeEmergencia.Fallido;
+        mensaje.Actualizado = ahora;
+        await _repositorio.ActualizarMensajeAsync(mensaje, _configuracion.Actual.CifrarContenido, ct).ConfigureAwait(false);
+        _logger?.LogWarning("Un mensaje en curso paso a Fallido ({Motivo}): pudo haber salido y no se reenvia solo.", motivo);
+        Avisar(new AvisoCola("mensaje", mensaje.Id, canalId, "fallido"));
     }
 
     private async Task RegistrarFalloAsync(MensajeEmergencia mensaje, string canalId, string motivo, IReadOnlyList<EntregaMensaje> entregas, ConfiguracionEmergencias config, List<string> pausados, CancellationToken ct)

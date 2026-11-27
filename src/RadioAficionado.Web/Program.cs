@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Serilog;
 using RadioAficionado.Aplicacion;
@@ -15,8 +16,10 @@ using RadioAficionado.Web.Data;
 using RadioAficionado.Web.Hubs;
 using RadioAficionado.Web.Middleware;
 using RadioAficionado.Web.Servicios;
+using RadioAficionado.Web.Servicios.Demo;
 using RadioAficionado.Web.Servicios.Idiomas;
 using RadioAficionado.Web.Servicios.Movil;
+using RadioAficionado.Web.Servicios.Paridad;
 using RadioAficionado.Dominio.Movil;
 
 // Configurar Serilog
@@ -81,10 +84,16 @@ try
     builder.Services.AddSingleton<MetricasConexion>();
     // Estacion compartida con roles, cuotas y turnos (PRP estacion-compartida-roles)
     builder.Services.AgregarEstacionCompartidaWeb();
+    // Demostracion para visitantes sin sesion y datos propios con sesion (PRP paridad web/app): proveedor demo en memoria.
+    builder.Services.AgregarDatosDemoWeb();
+    builder.Services.AgregarParidadWeb();
 
     // App movil (PRP movil-control-remoto): token por dispositivo, ticket del hub, revocacion inmediata y anillo de claves persistible.
     builder.Services.AgregarDataProtectionWeb(builder.Configuration);
     builder.Services.AgregarServiciosMovil(builder.Configuration);
+    // API REST del movil: estado de turno de la estacion compartida y emisor de ordenes (la estacion de casa decide).
+    builder.Services.AddSingleton<CacheEstadoEstacion>();
+    builder.Services.AddSingleton<EmisorOrdenesEstacionMovil>();
 
     // PostgreSQL — cadena de conexión desde configuración (obligatoria)
     string cadenaConexion = builder.Configuration.GetConnectionString("RadioAficionado")
@@ -134,6 +143,19 @@ try
     })
     .AddEntityFrameworkStores<ContextoIdentidadRadioAficionado>()
     .AddDefaultTokenProviders();
+
+    // Correo de cuenta (verificacion y restablecimiento): SMTP si Email:Smtp esta configurado; si no, solo se registra el enlace en el log.
+    builder.Services.Configure<RadioAficionado.Web.Servicios.Mensajeria.OpcionesCorreo>(builder.Configuration.GetSection(RadioAficionado.Web.Servicios.Mensajeria.OpcionesCorreo.Seccion));
+    builder.Services.Configure<DataProtectionTokenProviderOptions>(opciones =>
+    {
+        int horas = builder.Configuration.GetValue<int?>("Email:CaducidadEnlaceHoras") ?? 24;
+        opciones.TokenLifespan = TimeSpan.FromHours(Math.Clamp(horas, 1, 72));
+    });
+    builder.Services.TryAddSingleton(TimeProvider.System);
+    builder.Services.TryAddSingleton<RadioAficionado.Web.Servicios.Mensajeria.IEjecutorSegundoPlano, RadioAficionado.Web.Servicios.Mensajeria.EjecutorSegundoPlano>();
+    builder.Services.AddSingleton<RadioAficionado.Web.Servicios.Mensajeria.ILimitadorEnviosCorreo, RadioAficionado.Web.Servicios.Mensajeria.LimitadorEnviosCorreo>();
+    builder.Services.AddScoped<RadioAficionado.Web.Servicios.Mensajeria.IEnviadorCorreo>(RadioAficionado.Web.Servicios.Mensajeria.SelectorEnviadorCorreo.Crear);
+    builder.Services.AddScoped<RadioAficionado.Web.Servicios.Mensajeria.IServicioCorreosCuenta, RadioAficionado.Web.Servicios.Mensajeria.ServicioCorreosCuenta>();
 
     // Esquema de autenticacion por clave de API (para el servicio local)
     builder.Services.AddAuthentication()

@@ -155,4 +155,23 @@ public sealed class ReceptorSoapySdrTests : IDisposable
     {
         _receptor.Dispose();
     }
+
+    [Fact]
+    public void EsperarFinDeHilo_ConHiloBloqueado_DevuelveFalseYNoPermiteLiberar()
+    {
+        // Arrange
+        using ManualResetEventSlim liberar = new(false);
+        Thread hilo = new(() => liberar.Wait()) { IsBackground = true };
+        hilo.Start();
+
+        // Act
+        bool terminado = ReceptorSoapySdr.EsperarFinDeHilo(hilo, TimeSpan.FromMilliseconds(50));
+        liberar.Set();
+        bool trasLiberar = ReceptorSoapySdr.EsperarFinDeHilo(hilo, TimeSpan.FromSeconds(5));
+
+        // Assert
+        terminado.Should().BeFalse("con el hilo aun dentro de readStream no se debe liberar la memoria nativa");
+        trasLiberar.Should().BeTrue();
+        ReceptorSoapySdr.EsperarFinDeHilo(null, TimeSpan.Zero).Should().BeTrue();
+    }
 }

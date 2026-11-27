@@ -1,0 +1,120 @@
+@using System.Globalization
+@using RadioAficionado.Compartido.Idiomas
+@using RadioAficionado.Web.Servicios.Demo
+@using RadioAficionado.Web.Servicios.Paridad
+@model RosterViewModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoParidadWeb> LP
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoDemoWeb> LD
+@{
+    ViewData["Title"] = LP["Par_Roster_Titulo"].Value;
+    string idioma = CultureInfo.CurrentUICulture.Name;
+}
+
+<div class="mb-4">
+    <h1 class="text-ra-acento mb-1">@(Model.EsDemo ? LP["Par_Roster_TituloDemo"] : LP["Par_Roster_Titulo"])</h1>
+    <p class="text-ra-suave mb-0">@LP["Par_Roster_Subtitulo"]</p>
+</div>
+
+<partial name="_AvisosParidad" model="Model" />
+
+@if (!Model.EsDemo)
+{
+    @if (!Model.SinIndicativo)
+    {
+        <div class="ra-par-vacio" role="status">
+            @LP["Par_Roster_SinRadio"]
+            <div class="mt-2">
+                <a asp-controller="ControlRemoto" asp-action="Index">@LP["Par_Roster_IrControlRemoto"]</a>
+                &middot;
+                <a asp-controller="Roster" asp-action="Index" asp-route-demo="true">@LP["Par_Comun_VerDemo"]</a>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <form method="get" class="row g-2 align-items-end mb-4">
+        @if (Model.DemoExplicita)
+        {
+            <input type="hidden" name="demo" value="true" />
+        }
+        <div class="col-auto">
+            <label for="escenario" class="form-label text-ra-suave small">@LD["Demo_Op_Escenario"]</label>
+            <select id="escenario" name="escenario" class="form-select bg-ra-input border-ra-borde text-light">
+                @foreach (EscenarioOperacionDemoWeb escenario in Model.Escenarios)
+                {
+                    <option value="@escenario.Id" selected="@(escenario.Id == Model.EscenarioId)">@LD[escenario.ClaveNombre]</option>
+                }
+            </select>
+        </div>
+        <div class="col-auto"><button type="submit" class="btn btn-ra-acento">@LP["Par_Roster_Aplicar"]</button></div>
+    </form>
+
+    @if (Model.Entradas.Count == 0)
+    {
+        <div class="ra-par-vacio" role="status">@LP["Par_Roster_Vacio"]</div>
+    }
+    else
+    {
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body">
+                    <h2 class="h5 text-ra-suave mb-3">@LP["Par_Roster_Necesidad"]</h2>
+                    <div class="ra-par-grafico"><canvas role="img" aria-label="@LP["Par_Roster_Necesidad"]" data-ra-grafico="@Model.GraficoNecesidades"></canvas></div>
+                </div></div>
+            </div>
+            <div class="col-md-8">
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped table-hover tabla-ra">
+                        <caption class="visually-hidden">@LP["Par_Roster_Titulo"]</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">@LP["Par_Roster_Indicativo"]</th>
+                                <th scope="col">@LP["Par_Roster_Entidad"]</th>
+                                <th scope="col">@LP["Par_Roster_Banda"]</th>
+                                <th scope="col">@LP["Par_Roster_Modo"]</th>
+                                <th scope="col" class="text-end">@LP["Par_Roster_Snr"]</th>
+                                <th scope="col">@LP["Par_Roster_Origen"]</th>
+                                <th scope="col">@LP["Par_Roster_Necesidad"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (EntradaRosterWeb entrada in Model.Entradas)
+                            {
+                                string clase = entrada.Necesidad switch
+                                {
+                                    NecesidadRosterWeb.NuevaEntidad => "ra-par-etiqueta--correcto",
+                                    NecesidadRosterWeb.NuevaBanda => "ra-par-etiqueta--info",
+                                    _ => "ra-par-etiqueta--tenue"
+                                };
+                                string simbolo = entrada.Necesidad switch
+                                {
+                                    NecesidadRosterWeb.NuevaEntidad => "★",
+                                    NecesidadRosterWeb.NuevaBanda => "+",
+                                    NecesidadRosterWeb.Trabajada => "✔",
+                                    _ => "?"
+                                };
+                                <tr>
+                                    <td class="fw-bold text-ra-acento">@entrada.Indicativo</td>
+                                    <td>@(entrada.Entidad is null ? "-" : NombresRadio.Entidad(entrada.Entidad, idioma))</td>
+                                    <td>@entrada.Banda</td>
+                                    <td>@entrada.Modo</td>
+                                    <td class="text-end">@(entrada.Snr?.ToString(CultureInfo.CurrentCulture) ?? "-")</td>
+                                    <td>@LP["Par_Roster_Origen_" + entrada.Origen]</td>
+                                    <td><span class="ra-par-etiqueta @clase">@simbolo @LP["Par_Roster_" + entrada.Necesidad]</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+}
+
+<p class="small text-ra-suave">@LP["Par_Roster_Ayuda"]</p>
+
+@section Scripts {
+    <script src="~/lib/chartjs/chart.min.js"></script>
+    <script src="~/js/paridadGraficos.js" asp-append-version="true"></script>
+}

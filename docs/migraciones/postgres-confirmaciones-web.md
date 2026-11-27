@@ -1,5 +1,8 @@
 # Runbook Postgres: estado de confirmaciones en la Web (PRP `prp-confirmaciones-qso`, Fase 7)
 
+> **Estado actualizado 2026-11-26: APLICADO en produccion** (pg_dump previo en el servidor, `~/backups/radioaficionado_db_20261126_1841.dump`). Ver `PENDIENTES.md`, seccion 'Migraciones Postgres aplicadas'.
+
+
 **Estado:** PREPARADO y **NO APLICADO**. Aplicar solo con orden expresa del usuario, tras `pg_dump` (Art. 15, ADR-012). La Web no llama a `Migrate()`.
 
 ## Que cambia en la base de datos: nada nuevo

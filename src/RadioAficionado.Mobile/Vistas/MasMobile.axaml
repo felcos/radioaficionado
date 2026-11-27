@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RadioAficionado.Mobile.ViewModels"
+             xmlns:vistas="using:RadioAficionado.Mobile.Vistas"
+             x:Class="RadioAficionado.Mobile.Vistas.MasMobile"
+             x:DataType="vm:MasMobileViewModel"
+             Background="{DynamicResource TemaFondo}">
+
+    <DockPanel>
+        <!-- Barra con el boton de volver cuando se esta dentro de una seccion -->
+        <Border DockPanel.Dock="Top" IsVisible="{Binding !EnMenu}" Background="{DynamicResource TemaFondoElevado}" Padding="8,4">
+            <Grid ColumnDefinitions="Auto,*">
+                <Button Grid.Column="0" Content="&#x25C0;" Command="{Binding VolverCommand}" MinHeight="48" MinWidth="48"
+                        AutomationProperties.Name="{Binding Textos[mas.volver]}" />
+                <TextBlock Grid.Column="1" Text="{Binding TituloSeccion}" FontWeight="SemiBold" FontSize="16" VerticalAlignment="Center" Margin="8,0,0,0"
+                           Foreground="{DynamicResource TemaTexto}" />
+            </Grid>
+        </Border>
+
+        <Grid>
+            <!-- Menu -->
+            <ScrollViewer IsVisible="{Binding EnMenu}">
+                <StackPanel Margin="12" Spacing="12">
+                    <TextBlock Text="{Binding Textos[mas.titulo]}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TemaTexto}" />
+                    <TextBlock Text="{Binding Textos[mas.ayuda]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+
+                    <Button Command="{Binding AbrirEstacionCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" MinHeight="64"
+                            AutomationProperties.Name="{Binding Textos[mas.estacion]}">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="{Binding Textos[mas.estacion]}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Textos[mas.estacion.d]}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding AbrirEmergenciasCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" MinHeight="64"
+                            AutomationProperties.Name="{Binding Textos[mas.emergencias]}">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="{Binding Textos[mas.emergencias]}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Textos[mas.emergencias.d]}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding AbrirServiciosCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" MinHeight="64"
+                            AutomationProperties.Name="{Binding Textos[mas.servicios]}">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="{Binding Textos[mas.servicios]}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Textos[mas.servicios.d]}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding AbrirConsultaCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" MinHeight="64"
+                            AutomationProperties.Name="{Binding Textos[mas.consulta]}">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="{Binding Textos[mas.consulta]}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Textos[mas.consulta.d]}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Panel IsVisible="{Binding VerEstacion}">
+                <vistas:PanelEstacionMobile DataContext="{Binding Estacion}" />
+            </Panel>
+            <Panel IsVisible="{Binding VerEmergencias}">
+                <vistas:PanelEmergenciasMobile DataContext="{Binding Emergencias}" />
+            </Panel>
+            <Panel IsVisible="{Binding VerServicios}">
+                <vistas:PanelServiciosLineaMobile DataContext="{Binding Servicios}" />
+            </Panel>
+            <Panel IsVisible="{Binding VerConsulta}">
+                <vistas:ConsultaRapidaMobile DataContext="{Binding Consulta}" />
+            </Panel>
+        </Grid>
+    </DockPanel>
+</UserControl>

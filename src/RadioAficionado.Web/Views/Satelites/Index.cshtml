@@ -1,0 +1,93 @@
+@using System.Globalization
+@using RadioAficionado.Web.Servicios.Paridad
+@model SatelitesPasesViewModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoParidadWeb> LP
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoDemoWeb> LD
+@{
+    ViewData["Title"] = LP["Par_Sat_Titulo"].Value;
+    ResultadoSatelitesWeb resultado = Model.Resultado!;
+    CultureInfo cultura = CultureInfo.CurrentCulture;
+}
+
+<div class="mb-4">
+    <h1 class="text-ra-acento mb-1">@(Model.EsDemo ? LP["Par_Sat_TituloDemo"] : LP["Par_Sat_Titulo"])</h1>
+    <p class="text-ra-suave mb-0">@LP["Par_Sat_Subtitulo"]</p>
+</div>
+
+<partial name="_AvisosParidad" model="Model" />
+
+@if (resultado.Estado == EstadoSatelitesWeb.SinLocalizador)
+{
+    <div class="ra-par-vacio" role="status">
+        @LP["Par_Sat_SinLocalizador"]
+        <div class="mt-2"><a asp-controller="Cuenta" asp-action="Perfil">@LD["Demo_Op_IrPerfil"]</a></div>
+    </div>
+}
+else if (resultado.Estado == EstadoSatelitesWeb.Error)
+{
+    <div class="alert alert-danger" role="alert">@LP["Par_Sat_Error"]</div>
+}
+else
+{
+    <p class="text-ra-suave">
+        @LP["Par_Sat_Ubicacion", resultado.Localizador ?? string.Empty, (resultado.Latitud ?? 0).ToString("0.00", cultura), (resultado.Longitud ?? 0).ToString("0.00", cultura)]
+        @LP["Par_Sat_Horizonte", resultado.Horas]
+    </p>
+
+    @if (resultado.Estado == EstadoSatelitesWeb.SinPases)
+    {
+        <div class="ra-par-vacio" role="status">@LP["Par_Sat_SinPases"]</div>
+    }
+    else
+    {
+        <div class="card bg-ra-tarjeta border-ra-borde mb-4"><div class="card-body">
+            <h2 class="h5 text-ra-suave mb-3">@LP["Par_Sat_ElevacionMaxima"]</h2>
+            <div class="ra-par-grafico"><canvas role="img" aria-label="@LP["Par_Sat_ElevacionMaxima"]" data-ra-grafico="@Model.GraficoElevacion"></canvas></div>
+        </div></div>
+
+        <div class="table-responsive mb-4">
+            <table class="table table-dark table-striped table-hover tabla-ra">
+                <caption class="visually-hidden">@LP["Par_Sat_Titulo"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@LP["Par_Sat_Satelite"]</th>
+                        <th scope="col">@LP["Par_Sat_Salida"]</th>
+                        <th scope="col">@LP["Par_Sat_Puesta"]</th>
+                        <th scope="col" class="text-end">@LP["Par_Sat_Duracion"]</th>
+                        <th scope="col" class="text-end">@LP["Par_Sat_ElevacionMaxima"]</th>
+                        <th scope="col">@LP["Par_Sat_Rumbo"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (PaseWeb pase in resultado.Pases)
+                    {
+                        <tr>
+                            <td class="fw-bold text-ra-acento">@pase.Satelite</td>
+                            <td>@pase.AosUtc.ToString("g", cultura) UTC</td>
+                            <td>@pase.LosUtc.ToString("t", cultura) UTC</td>
+                            <td class="text-end">@pase.DuracionMinutos.ToString("0.#", cultura) min</td>
+                            <td class="text-end">
+                                @pase.ElevacionMaxima.ToString("0", cultura)&deg;
+                                @if (pase.EsAlto)
+                                {
+                                    <span class="ra-par-etiqueta ra-par-etiqueta--correcto ms-1">▲ @LP["Par_Sat_Alto"]</span>
+                                }
+                            </td>
+                            <td>@pase.RumboAos &rarr; @pase.RumboLos</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}
+
+<p class="small text-ra-suave">
+    @LP["Par_Sat_Pie"]
+    <a asp-controller="Utilidades" asp-action="Satelites">@LP["Par_Sat_VerCatalogo"]</a>
+</p>
+
+@section Scripts {
+    <script src="~/lib/chartjs/chart.min.js"></script>
+    <script src="~/js/paridadGraficos.js" asp-append-version="true"></script>
+}

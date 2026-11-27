@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:RadioAficionado.Mobile.ViewModels"
+             x:Class="RadioAficionado.Mobile.Vistas.PanelEstacionMobile"
+             x:DataType="vm:PanelEstacionMobileViewModel"
+             Background="{DynamicResource TemaFondo}">
+
+    <ScrollViewer>
+        <StackPanel Margin="12" Spacing="12">
+            <TextBlock Text="{Binding Textos[estacion.titulo]}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TemaTexto}" />
+            <TextBlock Text="{Binding Textos[estacion.ayuda]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+
+            <TextBlock IsVisible="{Binding ErrorTexto, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding ErrorTexto, StringFormat='&#x26A0; {0}'}"
+                       Foreground="{DynamicResource TemaErrorTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive" />
+            <TextBlock IsVisible="{Binding Mensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding Mensaje, StringFormat='&#x2714; {0}'}"
+                       Foreground="{DynamicResource TemaCorrectoTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            <TextBlock IsVisible="{Binding Cargando}" Text="{Binding Textos[estacion.cargando]}" Foreground="{DynamicResource TemaTextoTenue}" AutomationProperties.LiveSetting="Polite" />
+
+            <!-- Unirse con una invitacion -->
+            <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding Textos[estacion.unirse.titulo]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                    <TextBox Text="{Binding CodigoInvitacion}" PlaceholderText="{Binding Textos[estacion.codigo]}" MinHeight="48" MaxLength="600"
+                             AutomationProperties.Name="{Binding Textos[estacion.codigo]}" />
+                    <TextBlock Text="{Binding Textos[estacion.codigo.ayuda]}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    <ToggleButton IsChecked="{Binding AceptaAvisoLegal}" Content="{Binding Textos[estacion.aceptaAviso]}" MinHeight="48" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+                    <ToggleButton IsChecked="{Binding AceptaReglas}" Content="{Binding Textos[estacion.aceptaReglas]}" MinHeight="48" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+                    <Button Content="{Binding Textos[estacion.unirse]}" Command="{Binding UnirseCommand}" MinHeight="48" HorizontalAlignment="Stretch" />
+                    <Button Content="{Binding Textos[estacion.escanear]}" Command="{Binding EscanearCommand}" IsVisible="{Binding EscanerDisponible}" MinHeight="48" HorizontalAlignment="Stretch" />
+                </StackPanel>
+            </Border>
+
+            <!-- Mis estaciones -->
+            <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding Textos[estacion.mis]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                    <Button Content="{Binding Textos[estacion.actualizar]}" Command="{Binding ActualizarCommand}" MinHeight="48" HorizontalAlignment="Stretch" />
+                    <TextBlock IsVisible="{Binding Vacio}" Text="{Binding Textos[estacion.vacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    <ListBox ItemsSource="{Binding Estaciones}" SelectedItem="{Binding Seleccionada}" Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:EstacionItem">
+                                <StackPanel MinHeight="48" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Titulo}" FontWeight="SemiBold" Foreground="{DynamicResource TemaTexto}" />
+                                    <TextBlock Text="{Binding Descripcion}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+
+            <!-- Turno -->
+            <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16" IsVisible="{Binding Seleccionada, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding Textos[estacion.turno.titulo]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                    <TextBlock Text="{Binding TurnoTexto}" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                    <TextBlock Text="{Binding PosicionTexto}" IsVisible="{Binding PosicionTexto, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                               Foreground="{DynamicResource TemaInfoTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                    <Button Content="{Binding Textos[estacion.pedirTurno]}" Command="{Binding PedirTurnoCommand}" IsEnabled="{Binding PuedePedirTurno}" MinHeight="48" HorizontalAlignment="Stretch" />
+                    <Button Content="{Binding Textos[estacion.liberarTurno]}" Command="{Binding LiberarTurnoCommand}" IsEnabled="{Binding PuedeLiberarTurno}" MinHeight="48" HorizontalAlignment="Stretch" />
+                    <TextBlock Text="{Binding PttAyuda}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <!-- Radio en vivo, solo lectura -->
+            <Border Background="{DynamicResource TemaFondoElevado}" CornerRadius="10" Padding="16">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding Textos[estacion.vivo.titulo]}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource TemaTexto}" />
+                    <TextBlock IsVisible="{Binding VivoVacio}" Text="{Binding Textos[estacion.vivo.vacio]}" Foreground="{DynamicResource TemaTextoTenue}" TextWrapping="Wrap" />
+                    <TextBlock IsVisible="{Binding !VivoVacio}" Text="{Binding VivoTexto}" FontFamily="monospace" Foreground="{DynamicResource TemaTexto}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

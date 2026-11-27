@@ -89,3 +89,12 @@ El PTT por pin de una Raspberry Pi o placa similar usa **System.Device.Gpio 4.2.
 ## Referencias de formato consultadas para el PTT por CM108 (no se copia codigo)
 
 - `src/cm108.c` de Hamlib (LGPL-2.1) y `src/cm108.c` de Direwolf (GPL-2.0): solo para contrastar el formato del informe HID de salida (5 bytes: identificador, escritura de GPIO, valores, direccion, SPDIF) y los identificadores USB de las tarjetas compatibles. La aplicacion no incluye codigo de ninguno de los dos.
+
+
+## Primer primitives: escalas de diseno de la Web (ADR-036) — licencia MIT
+
+Para el rediseno de marca de la Web se toman de Primer primitives (Copyright (c) 2018 GitHub Inc., MIT; texto completo en la seccion anterior) los **valores numericos de escala** de `functional/size`: radios 3, 6 y 12 px, anchos de borde 1, 2 y 4 px, espaciado con base de 4 px y alturas de control 28, 32 y 40 px (ampliadas). No se copian colores.
+
+## Oswald e Inter (fuentes) — SIL Open Font License 1.1
+
+Fuentes variables servidas en local desde `src/RadioAficionado.Web/wwwroot/lib/fonts/` (obtenidas de Fontsource, subconjuntos latin y latin-ext). Oswald: Copyright 2016 The Oswald Project Authors. Inter: Copyright 2020 The Inter Project Authors. Textos de licencia: `OFL-Oswald.txt` y `OFL-Inter.txt` en esa carpeta. Se pueden usar, incrustar y redistribuir libremente sin vender las fuentes por separado.

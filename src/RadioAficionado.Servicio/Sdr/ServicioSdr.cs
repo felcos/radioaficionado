@@ -153,7 +153,11 @@ public sealed class ServicioSdr : IHostedService, IAsyncDisposable
     private Task? _tareaTick;
     private CancellationTokenSource? _paradaTick;
     private long _ultimoEspectroLocalTicks;
+    private int _avisoParadaGrabacionEnviado;
     private bool _activo;
+
+    /// <summary>Periodo del tick que expira sesiones de invitados y publica el estado (1 s; las pruebas lo acortan).</summary>
+    public TimeSpan IntervaloTick { get; set; } = TimeSpan.FromSeconds(1);
 
     /// <summary>Carpeta donde se guardan las grabaciones.</summary>
     public string CarpetaGrabaciones => _carpetaGrabaciones;
@@ -234,13 +238,12 @@ public sealed class ServicioSdr : IHostedService, IAsyncDisposable
         CancellationToken ct = _paradaTick.Token;
         _tareaTick = Task.Run(async () =>
         {
-            using PeriodicTimer reloj = new(TimeSpan.FromSeconds(1));
+            using PeriodicTimer reloj = new(IntervaloTick);
             try
             {
                 while (await reloj.WaitForNextTickAsync(ct).ConfigureAwait(false))
                 {
-                    _comparticion.Tick();
-                    await _hub.Clients.All.Estado(Estado()).ConfigureAwait(false);
+                    await EjecutarTickAsync().ConfigureAwait(false);
                 }
             }
             catch (OperationCanceledException)
@@ -249,6 +252,31 @@ public sealed class ServicioSdr : IHostedService, IAsyncDisposable
             }
         }, ct);
         return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Una pasada del tick. Cada paso se protege por separado: un fallo del hub no debe impedir que caduquen las sesiones y cuotas
+    /// de los invitados, ni matar el bucle (si la tarea termina, nadie la observa y el tick desaparece en silencio).
+    /// </summary>
+    public async Task EjecutarTickAsync()
+    {
+        try
+        {
+            _comparticion.Tick();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Fallo al caducar las sesiones de invitados del SDR; se reintenta en el siguiente tick.");
+        }
+
+        try
+        {
+            await _hub.Clients.All.Estado(Estado()).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "No se pudo publicar el estado del SDR; se reintenta en el siguiente tick.");
+        }
     }
 
     /// <inheritdoc />
@@ -510,6 +538,7 @@ public sealed class ServicioSdr : IHostedService, IAsyncDisposable
             }
 
             _grabador = grabador;
+            Interlocked.Exchange(ref _avisoParadaGrabacionEnviado, 0);
             _rutaGrabacion = formato == FormatoArchivoIq.SigMf ? Path.Combine(_carpetaGrabaciones, nombre + ".sigmf-meta") : Path.Combine(_carpetaGrabaciones, nombre + ".wav");
             return _rutaGrabacion;
         }
@@ -651,9 +680,15 @@ public sealed class ServicioSdr : IHostedService, IAsyncDisposable
             {
                 await explorador.EjecutarAsync(configuracion, cts.Token).ConfigureAwait(false);
             }
-            catch (Exception ex) when (ex is KeyNotFoundException or ArgumentException)
+            catch (OperationCanceledException)
             {
-                await _hub.Clients.All.Aviso(ex.Message).ConfigureAwait(false);
+                // Parada normal de la exploracion.
+            }
+            catch (Exception ex)
+            {
+                // Cualquier fallo (motor, fuente, argumentos) se registra y se avisa: antes el explorador desaparecia sin rastro.
+                _logger.LogWarning(ex, "La exploracion del SDR termino con error.");
+                await EnviarAvisoSeguroAsync(ex.Message).ConfigureAwait(false);
             }
         }, cts.Token);
     }
@@ -719,13 +754,28 @@ public sealed class ServicioSdr : IHostedService, IAsyncDisposable
         _ = _relay?.InvocarAsync("ReportarSesionCerradaSdr", new SesionCerradaSdrDto(cierre.IdConexion, cierre.Motivo));
     }
 
-    private void AlRecibirBloque(BloqueIq bloque)
+    private async Task EnviarAvisoSeguroAsync(string texto)
+    {
+        try
+        {
+            await _hub.Clients.All.Aviso(texto).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogDebug(ex, "No se pudo enviar un aviso del SDR a los clientes.");
+        }
+    }
+
+    /// <summary>Entrega un bloque IQ a la grabacion y al historial circular.</summary>
+    /// <param name="bloque">Bloque.</param>
+    public void AlRecibirBloque(BloqueIq bloque)
     {
         IGrabadorIq? g = _grabador;
         g?.Escribir(bloque);
-        if (g is { Grabando: false } && g.MotivoParada is not null)
+        if (g is { Grabando: false } && g.MotivoParada is not null && Interlocked.Exchange(ref _avisoParadaGrabacionEnviado, 1) == 0)
         {
-            _ = _hub.Clients.All.Aviso(g.MotivoParada);
+            // Una sola vez por grabacion: con el disco lleno llegan cientos de bloques por segundo hasta que el usuario pulse parar.
+            _ = EnviarAvisoSeguroAsync(g.MotivoParada);
         }
 
         _circular?.Alimentar(bloque);
@@ -921,6 +971,14 @@ public sealed class ServicioSdr : IHostedService, IAsyncDisposable
         }
 
         _circular = null;
+    }
+
+    /// <summary>Asigna un grabador ya iniciado (solo pruebas).</summary>
+    /// <param name="grabador">Grabador.</param>
+    public void AsignarGrabadorParaPruebas(IGrabadorIq grabador)
+    {
+        _grabador = grabador;
+        Interlocked.Exchange(ref _avisoParadaGrabacionEnviado, 0);
     }
 
     private ResultadoGrabacionIq? DetenerGrabacionInterna()

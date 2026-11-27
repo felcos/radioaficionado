@@ -3,25 +3,8 @@
     ViewData["SinContainer"] = true;
 }
 
-<!-- Hero Section -->
-<section class="landing-hero text-center py-5">
-    <div class="container">
-        <h1 class="display-3 fw-bold mb-3">
-            <span class="text-ra-verde">Radio</span>Aficionado
-        </h1>
-        <p class="lead text-ra-suave mx-auto mb-4" style="max-width: 700px;">
-            @L["Inicio_Index_SoftwareDeRadioAmateurTodo2"]
-        </p>
-        <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="#" class="btn btn-landing-verde btn-lg px-4">
-                @L["Inicio_Index_DescargarAppDeEscritorio"]
-            </a>
-            <a asp-controller="Cuenta" asp-action="Registrar" class="btn btn-outline-landing-verde btn-lg px-4">
-                @L["Inicio_Index_CrearCuentaGratis"]
-            </a>
-        </div>
-    </div>
-</section>
+<!-- Hero de marca ETER (partial _HeroMarca; estilos en diseno.css) -->
+<partial name="_HeroMarca" />
 
 <!-- Features -->
 <section class="py-5" id="features">

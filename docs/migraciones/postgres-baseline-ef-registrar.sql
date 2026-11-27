@@ -21,9 +21,11 @@ BEGIN
     IF to_regclass('public.qsos') IS NULL OR to_regclass('public.activaciones') IS NULL THEN
         RAISE EXCEPTION 'Faltan qsos o activaciones: no es el esquema esperado. Abortando sin cambios.';
     END IF;
-    IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name = '__ef_historial_radioaficionado' AND table_schema = 'public')
-       AND EXISTS (SELECT 1 FROM __ef_historial_radioaficionado WHERE migration_id = '20261124195536_LineaBaseContextoRadioAficionado') THEN
-        RAISE EXCEPTION 'La linea base ya esta registrada. Abortando sin cambios.';
+    -- Dos IF anidados: PostgreSQL no garantiza el cortocircuito de AND y fallaria al consultar una tabla que aun no existe.
+    IF to_regclass('public.__ef_historial_radioaficionado') IS NOT NULL THEN
+        IF EXISTS (SELECT 1 FROM __ef_historial_radioaficionado WHERE migration_id = '20261124195536_LineaBaseContextoRadioAficionado') THEN
+            RAISE EXCEPTION 'La linea base ya esta registrada. Abortando sin cambios.';
+        END IF;
     END IF;
 END
 $comprobacion$;

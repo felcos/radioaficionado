@@ -2011,4 +2011,10 @@ EA1ABC&gt;APRS::EA4XYZ-9 :Hello from the test{1</value></data>
   <data name="Tema_SalaNocturna_Descripcion" xml:space="preserve"><value>Only dim red tones to preserve night vision at the station or in the field. No whites or blues.</value></data>
   <data name="Tema_Proyector" xml:space="preserve"><value>Projector</value></data>
   <data name="Tema_Proyector_Descripcion" xml:space="preserve"><value>High-brightness light theme with 25 % larger text, for club demonstrations and distant screens.</value></data>
+  <data name="Tema_Eter" xml:space="preserve"><value>Eter</value></data>
+  <data name="Tema_Eter_Descripcion" xml:space="preserve"><value>Brand identity: navy, gold and cream. Warm dark theme with a gold accent.</value></data>
+  <data name="Marca_Nombre" xml:space="preserve"><value>ÉTER</value></data>
+  <data name="Marca_Lema" xml:space="preserve"><value>The whole station, one program</value></data>
+  <data name="Marca_InsigniaAlt" xml:space="preserve"><value>EA4IPV badge, Ham Radio, Spain</value></data>
+  <data name="Marca_Indicativo" xml:space="preserve"><value>EA4IPV · Ham Radio · Spain</value></data>
 </root>

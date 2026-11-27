@@ -36,6 +36,9 @@ public static class CatalogoTemas
     /// <summary>Tema de proyector: texto grande y brillo alto para demostraciones en clubes.</summary>
     public const string IdProyector = "proyector";
 
+    /// <summary>Tema de marca ETER: marino y dorado (solo datos; no cambia el tema por defecto).</summary>
+    public const string IdEter = "eter";
+
     /// <summary>
     /// Filtros de teselas permitidos por nombre (constantes del codigo; un tema importado solo elige uno por nombre, nunca aporta CSS).
     /// </summary>
@@ -120,7 +123,7 @@ public static class CatalogoTemas
         {
             AzulClaro(), Oscuro(), SuaveOscuro(), SuaveCalido(),
             ContrasteClaro(), ContrasteOscuro(), DaltonismoClaro(), DaltonismoOscuro(),
-            SalaNocturna(), Proyector()
+            SalaNocturna(), Proyector(), Eter()
         };
     }
 
@@ -352,5 +355,25 @@ public static class CatalogoTemas
                 ["#ffffff", "#b9d3f2", "#4f8fe0", "#7b3fb5", "#2a0a20"],
                 FiltroNinguno),
             1.25);
+    }
+
+    private static DefinicionTema Eter()
+    {
+        // Identidad de marca: fondo marino, texto crema y acento dorado. Estados tomados del oscuro neutro (contrastes validados por los tests).
+        return new DefinicionTema(
+            IdEter, "Tema_Eter", "Éter",
+            "Identidad de marca: azul marino, dorado y crema. Oscuro cálido con acento dorado.",
+            EsquemaColor.Oscuro, false, false, false, 1,
+            Tokens(ColoresMarca.Marino, ColoresMarca.MarinoElevado, "#091626", "#203a5e",
+                ColoresMarca.Crema, ColoresMarca.CremaTenue, ColoresMarca.BordeMarino, "#7f93ad",
+                ColoresMarca.Dorado, ColoresMarca.DoradoClaro, ColoresMarca.Marino, ColoresMarca.DoradoClaro,
+                ["#4cc36b", "#12301c", "#9be6ae", "#06210f"],
+                ["#ff7b72", "#3d1614", "#ffb4ae", "#2d0907"],
+                ["#e3b341", "#3a2c08", "#f2d182", "#2a1e02"],
+                ["#56d4e8", "#0d3340", "#9aeaf6", "#032028"]),
+            new PaletaDatos(
+                ["#e3a92b", "#56b4e9", "#009e73", "#f5e6c4", "#6c8ed6", "#d55e00", "#cc79a7", "#9aa5b5"],
+                ["#091626", "#1c3d6e", "#3f86c4", "#e3a92b", "#f5e6c4"],
+                FiltroOscuro));
     }
 }

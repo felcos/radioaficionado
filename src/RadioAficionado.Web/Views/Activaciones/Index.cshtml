@@ -1,0 +1,121 @@
+@using System.Globalization
+@using RadioAficionado.Dominio.ObjetosDeValor
+@using RadioAficionado.Web.Servicios.Paridad
+@model ActivacionesViewModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoParidadWeb> LP
+@{
+    ViewData["Title"] = LP["Par_Act_Titulo"].Value;
+    CultureInfo cultura = CultureInfo.CurrentCulture;
+    int totalQsos = Model.Activaciones.Sum(a => a.Qsos);
+    int validas = Model.Activaciones.Count(a => a.Valida);
+}
+
+<div class="mb-4">
+    <h1 class="text-ra-acento mb-1">@(Model.EsDemo ? LP["Par_Act_TituloDemo"] : LP["Par_Act_Titulo"])</h1>
+    <p class="text-ra-suave mb-0">@LP["Par_Act_Subtitulo"]</p>
+</div>
+
+<partial name="_AvisosParidad" model="Model" />
+
+@if (Model.Error)
+{
+    <div class="alert alert-danger" role="alert">@LP["Par_Act_Error"]</div>
+}
+else if (Model.Activaciones.Count == 0)
+{
+    @if (!Model.SinIndicativo)
+    {
+        <div class="ra-par-vacio" role="status">
+            @LP["Par_Act_Vacio"]
+            <div class="mt-2"><a asp-controller="Activaciones" asp-action="Index" asp-route-demo="true">@LP["Par_Comun_VerDemo"]</a></div>
+        </div>
+    }
+}
+else
+{
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body text-center">
+                <h2 class="h6 text-ra-suave">@LP["Par_Act_Activaciones"]</h2>
+                <p class="display-6 text-ra-acento mb-0">@Model.Activaciones.Count</p>
+            </div></div>
+        </div>
+        <div class="col-6 col-md-4">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body text-center">
+                <h2 class="h6 text-ra-suave">@LP["Par_Act_Contactos"]</h2>
+                <p class="display-6 text-ra-acento mb-0">@totalQsos.ToString("N0", cultura)</p>
+            </div></div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body text-center">
+                <h2 class="h6 text-ra-suave">@LP["Par_Act_Validas"]</h2>
+                <p class="display-6 text-ra-acento mb-0">@validas / @Model.Activaciones.Count</p>
+                <small class="text-ra-suave">@LP["Par_Act_Reglas"]</small>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-lg-4">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body">
+                <h2 class="h5 text-ra-suave mb-3">@LP["Par_Act_PorPrograma"]</h2>
+                <div class="ra-par-grafico"><canvas role="img" aria-label="@LP["Par_Act_PorPrograma"]" data-ra-grafico="@Model.GraficoProgramas"></canvas></div>
+            </div></div>
+        </div>
+        <div class="col-lg-8">
+            <div class="card bg-ra-tarjeta border-ra-borde h-100"><div class="card-body">
+                <h2 class="h5 text-ra-suave mb-3">@LP["Par_Act_ContactosPorActivacion"]</h2>
+                <div class="ra-par-grafico"><canvas role="img" aria-label="@LP["Par_Act_ContactosPorActivacion"]" data-ra-grafico="@Model.GraficoContactos"></canvas></div>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="table-responsive mb-4">
+        <table class="table table-dark table-striped table-hover tabla-ra">
+            <caption class="visually-hidden">@LP["Par_Act_Titulo"]</caption>
+            <thead>
+                <tr>
+                    <th scope="col">@LP["Par_Act_Programa"]</th>
+                    <th scope="col">@LP["Par_Act_Referencia"]</th>
+                    <th scope="col">@LP["Par_Act_Fecha"]</th>
+                    <th scope="col">@LP["Par_Act_Duracion"]</th>
+                    <th scope="col">@LP["Par_Act_Cuadricula"]</th>
+                    <th scope="col" class="text-end">@LP["Par_Act_Contactos"]</th>
+                    <th scope="col">@LP["Par_Act_Estado"]</th>
+                    <th scope="col">@LP["Par_Act_Valida"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (ActivacionWeb activacion in Model.Activaciones)
+                {
+                    <tr>
+                        <td><span class="ra-par-etiqueta">@activacion.Tipo.ToString().ToUpperInvariant()</span></td>
+                        <td class="fw-bold text-ra-acento">@activacion.Referencia</td>
+                        <td>@activacion.InicioUtc.ToString("g", cultura) UTC</td>
+                        <td>@(activacion.FinUtc.HasValue ? LP["Par_Act_Horas", (activacion.FinUtc.Value - activacion.InicioUtc).TotalHours.ToString("0.#", cultura)].Value : "-")</td>
+                        <td>@(activacion.Localizador ?? "-")</td>
+                        <td class="text-end">@activacion.Qsos</td>
+                        <td>@LP["Par_Act_Estado_" + activacion.Estado]</td>
+                        <td>
+                            @if (activacion.Valida)
+                            {
+                                <span class="ra-par-etiqueta ra-par-etiqueta--correcto">✔ @LP["Par_Act_SiValida"]</span>
+                            }
+                            else
+                            {
+                                <span class="ra-par-etiqueta ra-par-etiqueta--aviso">! @LP["Par_Act_Faltan", activacion.QsosMinimos - activacion.Qsos]</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<p class="small text-ra-suave">@LP["Par_Act_SoloLectura"]</p>
+
+@section Scripts {
+    <script src="~/lib/chartjs/chart.min.js"></script>
+    <script src="~/js/paridadGraficos.js" asp-append-version="true"></script>
+}

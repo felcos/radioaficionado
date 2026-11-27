@@ -1,0 +1,41 @@
+@model RadioAficionado.Web.ViewModels.CambiarContrasenaViewModel
+@{
+    ViewData["Title"] = L["Cuenta_Seg_Contrasena_Cambiar"].Value;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card bg-ra-tarjeta border-ra-borde">
+            <div class="card-body p-4">
+                <h2 class="card-title mb-3">@L["Cuenta_Seg_Contrasena_Cambiar"]</h2>
+                <p class="text-ra-suave small">@L["Cuenta_Seg_Contrasena_Politica"]</p>
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <form asp-action="CambiarContrasena" method="post">
+                    <div class="mb-3">
+                        <label asp-for="ContrasenaActual" class="form-label text-ra-suave"></label>
+                        <input asp-for="ContrasenaActual" class="form-control bg-ra-input text-light border-secondary" autocomplete="current-password" />
+                        <span asp-validation-for="ContrasenaActual" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ContrasenaNueva" class="form-label text-ra-suave"></label>
+                        <input asp-for="ContrasenaNueva" class="form-control bg-ra-input text-light border-secondary" autocomplete="new-password" />
+                        <span asp-validation-for="ContrasenaNueva" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="ConfirmarContrasenaNueva" class="form-label text-ra-suave"></label>
+                        <input asp-for="ConfirmarContrasenaNueva" class="form-control bg-ra-input text-light border-secondary" autocomplete="new-password" />
+                        <span asp-validation-for="ConfirmarContrasenaNueva" class="text-danger small"></span>
+                    </div>
+                    <button type="submit" class="btn btn-ra-acento w-100 mb-2">@L["Cuenta_Seg_Contrasena_Guardar"]</button>
+                    <a asp-action="MiCuenta" class="btn btn-link text-ra-suave w-100">@L["Cuenta_Seg_Volver"]</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
