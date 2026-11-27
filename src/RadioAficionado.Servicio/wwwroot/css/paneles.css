@@ -87,7 +87,7 @@
     overflow-y: auto;
     max-height: calc(100vh - 180px);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo-hundido);
 }
 
@@ -207,7 +207,7 @@
 .badge-confirmado {
     display: inline-block;
     padding: 2px 8px;
-    border-radius: 10px;
+    border-radius: var(--ra-radio-l);
     font-size: 0.65rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -233,7 +233,7 @@
     color: var(--color-acento);
     font-size: 0.8rem;
     padding: 4px 12px;
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     cursor: pointer;
     transition: all 0.15s;
 }
@@ -271,7 +271,7 @@
     inset: 0;
     background: color-mix(in srgb, var(--tema-acento) 8%, transparent);
     border: 2px dashed var(--color-acento);
-    border-radius: 8px;
+    border-radius: var(--ra-radio-m);
     z-index: 10;
     display: flex;
     align-items: center;
@@ -391,7 +391,7 @@
     background: color-mix(in srgb, var(--tema-error) 15%, transparent);
     border: 1px solid var(--tema-error);
     border-left: 4px solid var(--tema-error);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     padding: 8px 12px;
     margin-bottom: 6px;
     animation: dxcluster-alerta-entrada 0.3s ease-out;
@@ -487,7 +487,7 @@
     background: var(--tema-fondo-elevado);
     border: 1px solid var(--tema-borde-suave);
     color: var(--tema-texto-tenue);
-    border-radius: 12px;
+    border-radius: var(--ra-radio-l);
     cursor: pointer;
     transition: all 0.15s;
 }
@@ -515,14 +515,14 @@
     flex: 1;
     height: 8px;
     background: var(--tema-fondo-hover);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     overflow: hidden;
     border: 1px solid var(--tema-borde-suave);
 }
 
 .dxcc-progreso-relleno {
     height: 100%;
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: linear-gradient(90deg, var(--color-acento), var(--tema-correcto));
     transition: width 0.4s ease;
 }
@@ -609,7 +609,7 @@
 .propagacion-indices {
     background: var(--tema-fondo-hundido);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     padding: 12px;
 }
 
@@ -669,7 +669,7 @@
 .propagacion-bandas {
     background: var(--tema-fondo-hundido);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     padding: 12px;
 }
 
@@ -790,7 +790,7 @@
 .activacion-card {
     background: var(--tema-fondo-elevado);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     padding: 12px;
     transition: border-color 0.15s;
 }
@@ -817,7 +817,7 @@
 .badge-programa {
     display: inline-block;
     padding: 2px 8px;
-    border-radius: 10px;
+    border-radius: var(--ra-radio-l);
     font-size: 0.65rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -915,7 +915,7 @@
 .contest-stat {
     background: var(--tema-fondo-hundido);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     padding: 16px 12px;
     text-align: center;
 }
@@ -947,7 +947,7 @@
 .contest-rate {
     background: var(--tema-fondo-elevado);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     padding: 10px 16px;
     font-size: 0.85rem;
     color: var(--tema-texto-tenue);
@@ -967,7 +967,7 @@
     flex: 1;
     height: 6px;
     background: var(--tema-fondo-hover);
-    border-radius: 3px;
+    border-radius: var(--ra-radio-s);
     overflow: hidden;
     margin-left: 8px;
 }
@@ -975,7 +975,7 @@
 .contest-rate-relleno {
     height: 100%;
     background: linear-gradient(90deg, var(--tema-correcto), var(--tema-aviso), var(--tema-error));
-    border-radius: 3px;
+    border-radius: var(--ra-radio-s);
     transition: width 0.3s;
 }
 
@@ -1006,7 +1006,7 @@
 .satelites-pases {
     background: var(--tema-fondo-hundido);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     padding: 12px;
 }
 
@@ -1024,7 +1024,7 @@
 .satelites-info {
     background: var(--tema-fondo-hundido);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     padding: 12px;
 }
 
@@ -1118,14 +1118,14 @@
     flex: 1;
     height: 6px;
     background: var(--tema-fondo-hover);
-    border-radius: 3px;
+    border-radius: var(--ra-radio-s);
     overflow: hidden;
     max-width: 120px;
 }
 
 .satelite-elevacion-relleno {
     height: 100%;
-    border-radius: 3px;
+    border-radius: var(--ra-radio-s);
     transition: width 0.3s;
 }
 
@@ -1155,7 +1155,7 @@
 .badge-tipo-sat {
     display: inline-block;
     padding: 1px 6px;
-    border-radius: 8px;
+    border-radius: var(--ra-radio-m);
     font-size: 0.6rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -1223,7 +1223,7 @@
 .solar-card {
     background: var(--tema-fondo-elevado);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 8px;
+    border-radius: var(--ra-radio-m);
     padding: 16px;
 }
 
@@ -1271,7 +1271,7 @@
     height: 40px;
     line-height: 40px;
     text-align: center;
-    border-radius: 8px;
+    border-radius: var(--ra-radio-m);
     font-weight: 700;
     font-size: 0.9rem;
 }
@@ -1382,7 +1382,7 @@
 .herramienta-card {
     background: var(--tema-fondo-elevado);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 8px;
+    border-radius: var(--ra-radio-m);
     padding: 1.5rem;
     margin-bottom: 1.5rem;
 }
@@ -1467,7 +1467,7 @@
 .herramienta-campo input {
     background: var(--tema-fondo-hundido);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     color: var(--tema-texto);
     padding: 0.5rem 0.75rem;
     font-size: 0.95rem;
@@ -1494,7 +1494,7 @@
     background: var(--tema-correcto);
     color: var(--tema-sobre-correcto);
     border: 1px solid var(--tema-correcto);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     padding: 0.5rem 1.2rem;
     font-size: 0.9rem;
     cursor: pointer;
@@ -1519,7 +1519,7 @@
 .herramienta-resultado {
     background: var(--tema-fondo-hundido);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     padding: 0.75rem 1rem;
     margin-top: 0.75rem;
     color: var(--tema-texto);
@@ -1630,7 +1630,7 @@
 .espectro-leyenda-item {
     display: inline-block;
     padding: 3px 10px;
-    border-radius: 12px;
+    border-radius: var(--ra-radio-l);
     font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -1682,7 +1682,7 @@
     overflow-y: auto;
     max-height: calc(100vh - 260px);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo-hundido);
 }
 
@@ -1790,7 +1790,7 @@
 .espectro-badge {
     display: inline-block;
     padding: 1px 6px;
-    border-radius: 8px;
+    border-radius: var(--ra-radio-m);
     font-size: 0.6rem;
     font-weight: 700;
 }
@@ -1896,7 +1896,7 @@
 .conf-vista {
     background: var(--tema-fondo-elevado);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     padding: 10px 12px;
     margin-bottom: 12px;
 }
@@ -2022,7 +2022,7 @@
 .conf-estado {
     padding: 8px 12px;
     margin-bottom: 10px;
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     border: 1px solid var(--tema-borde);
     background: var(--tema-fondo-hundido);
     color: var(--tema-texto);
@@ -2047,7 +2047,7 @@
 .conf-etiqueta {
     font-size: 0.75rem;
     padding: 1px 6px;
-    border-radius: 10px;
+    border-radius: var(--ra-radio-l);
     border: 1px solid var(--tema-borde);
     color: var(--tema-texto);
 }
@@ -2063,7 +2063,7 @@
     gap: 4px;
     padding: 0 6px;
     margin: 1px 3px 1px 0;
-    border-radius: 10px;
+    border-radius: var(--ra-radio-l);
     border: 1px solid var(--tema-borde);
     background: var(--tema-fondo-hundido);
     color: var(--tema-texto);

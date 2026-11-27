@@ -7,12 +7,13 @@
     string? exito = TempData["Exito"]?.ToString();
 }
 
-<div class="container">
-    <h4 class="mb-4">@L["ApiKeys_Index_ClavesDeApi"]</h4>
-
-    <p class="text-secondary mb-4">
-        @L["ApiKeys_Index_LasClavesDeApiPermiten"]
-    </p>
+<div class="ra-pagina-contenido">
+    <header class="ra-pagina-cabecera">
+        <div class="ra-pagina-cabecera__texto">
+            <h1 class="ra-pagina-titulo">@L["ApiKeys_Index_ClavesDeApi"]</h1>
+            <p class="ra-pagina-subtitulo">@L["ApiKeys_Index_LasClavesDeApiPermiten"]</p>
+        </div>
+    </header>
 
     @if (!string.IsNullOrWhiteSpace(claveGenerada))
     {

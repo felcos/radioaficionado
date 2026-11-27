@@ -29,9 +29,15 @@
         </form>
     </div>
 
-    <h1 class="h3 text-ra-acento mb-2">@L["Est_Index_Titulo"]</h1>
-    <p class="text-ra-suave">@L["Est_Index_Intro"]</p>
-    <a class="btn btn-outline-secondary btn-sm mb-3" asp-action="Mis">@L["Est_Mis_Titulo"]</a>
+<header class="ra-pagina-cabecera">
+        <div class="ra-pagina-cabecera__texto">
+            <h1 class="ra-pagina-titulo">@L["Est_Index_Titulo"]</h1>
+            <p class="ra-pagina-subtitulo">@L["Est_Index_Intro"]</p>
+        </div>
+        <div class="ra-pagina-acciones">
+            <a class="btn btn-ra-secundario btn-sm" asp-action="Mis">@L["Est_Mis_Titulo"]</a>
+        </div>
+    </header>
 
     @if (!string.IsNullOrWhiteSpace(error)) { <div class="alert alert-danger" role="alert">@error</div> }
     @if (!string.IsNullOrWhiteSpace(exito)) { <div class="alert alert-success" role="alert">@exito</div> }

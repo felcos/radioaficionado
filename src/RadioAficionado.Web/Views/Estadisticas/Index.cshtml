@@ -5,9 +5,15 @@
     ViewData["Title"] = L["Estadisticas_Index_Estadisticas"].Value;
 }
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h1 class="text-ra-acento mb-0">@(ViewData["EsDemo"] is true ? LD["Demo_Estadisticas_TituloDemo"] : L["Estadisticas_Index_EstadisticasDelLogbook"])</h1>
-</div>
+<header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@(ViewData["EsDemo"] is true ? LD["Demo_Estadisticas_TituloDemo"] : L["Estadisticas_Index_EstadisticasDelLogbook"])</h1>
+        <p class="ra-pagina-subtitulo">@L["Pul_Estad_Subtitulo"]</p>
+    </div>
+    <div class="ra-pagina-acciones">
+        <a asp-controller="Logbook" asp-action="Index" class="btn btn-ra-secundario btn-sm">@L["Inicio_Index_Logbook"]</a>
+    </div>
+</header>
 
 @if (ViewData["SinIndicativo"] is true)
 {
@@ -130,16 +136,16 @@
     <div class="col-lg-8">
         <div class="card bg-ra-tarjeta border-ra-borde h-100">
             <div class="card-body">
-                <h5 class="card-title text-ra-suave mb-3">@L["Estadisticas_Index_QsosPorBanda"]</h5>
-                <canvas id="graficoBandas" role="img" aria-label="@L["Estadisticas_Index_QsosPorBanda"]"></canvas>
+                <h2 class="h5 card-title mb-3">@L["Estadisticas_Index_QsosPorBanda"]</h2>
+                <div class="ra-grafico"><canvas id="graficoBandas" role="img" aria-label="@L["Estadisticas_Index_QsosPorBanda"]"></canvas></div>
             </div>
         </div>
     </div>
     <div class="col-lg-4">
         <div class="card bg-ra-tarjeta border-ra-borde h-100">
             <div class="card-body">
-                <h5 class="card-title text-ra-suave mb-3">@L["Estadisticas_Index_QsosPorModo"]</h5>
-                <canvas id="graficoModos" role="img" aria-label="@L["Estadisticas_Index_QsosPorModo"]"></canvas>
+                <h2 class="h5 card-title mb-3">@L["Estadisticas_Index_QsosPorModo"]</h2>
+                <div class="ra-grafico"><canvas id="graficoModos" role="img" aria-label="@L["Estadisticas_Index_QsosPorModo"]"></canvas></div>
             </div>
         </div>
     </div>
@@ -149,16 +155,16 @@
     <div class="col-lg-8">
         <div class="card bg-ra-tarjeta border-ra-borde h-100">
             <div class="card-body">
-                <h5 class="card-title text-ra-suave mb-3">@L["Estadisticas_Index_ActividadMensualUltimos12Meses"]</h5>
-                <canvas id="graficoTemporal" role="img" aria-label="@L["Estadisticas_Index_ActividadMensualUltimos12Meses"]"></canvas>
+                <h2 class="h5 card-title mb-3">@L["Estadisticas_Index_ActividadMensualUltimos12Meses"]</h2>
+                <div class="ra-grafico"><canvas id="graficoTemporal" role="img" aria-label="@L["Estadisticas_Index_ActividadMensualUltimos12Meses"]"></canvas></div>
             </div>
         </div>
     </div>
     <div class="col-lg-4">
         <div class="card bg-ra-tarjeta border-ra-borde h-100">
             <div class="card-body">
-                <h5 class="card-title text-ra-suave mb-3">@L["Estadisticas_Index_QsosPorContinente"]</h5>
-                <canvas id="graficoContinentes" role="img" aria-label="@L["Estadisticas_Index_QsosPorContinente"]"></canvas>
+                <h2 class="h5 card-title mb-3">@L["Estadisticas_Index_QsosPorContinente"]</h2>
+                <div class="ra-grafico"><canvas id="graficoContinentes" role="img" aria-label="@L["Estadisticas_Index_QsosPorContinente"]"></canvas></div>
             </div>
         </div>
     </div>

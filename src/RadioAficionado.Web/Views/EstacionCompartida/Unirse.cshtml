@@ -9,7 +9,11 @@
 <link rel="stylesheet" href="~/css/estacionCompartida.css" asp-append-version="true" />
 
 <div class="container est-panel">
-    <h1 class="h3 text-ra-acento mb-3">@L["Est_Unirse_Titulo"]</h1>
+    <header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@L["Est_Unirse_Titulo"]</h1>
+    </div>
+</header>
     @if (!string.IsNullOrWhiteSpace(error)) { <div class="alert alert-danger" role="alert">@error</div> }
 
     <section class="card bg-ra-tarjeta border-ra-borde mb-3">

@@ -43,4 +43,21 @@ public class InicioController(ILogger<InicioController> logger) : Controller
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 
+    /// <summary>
+    /// Pagina 404 con la marca del sitio. La usa <c>UseStatusCodePagesWithReExecute</c> (solo para rutas que no son de API ni de hubs).
+    /// </summary>
+    /// <returns>Vista de "no encontrado" con el codigo 404.</returns>
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult NoEncontrado()
+    {
+        // La re-ejecucion conserva el codigo original: solo el 404 muestra la pagina con marca; el resto (400, 401, 403...) mantiene su respuesta.
+        int codigo = Response.StatusCode;
+        if (codigo != StatusCodes.Status404NotFound)
+        {
+            return new StatusCodeResult(codigo);
+        }
+
+        return View();
+    }
+
 }

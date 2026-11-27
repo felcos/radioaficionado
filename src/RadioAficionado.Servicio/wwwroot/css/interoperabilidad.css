@@ -23,7 +23,7 @@
     margin: 4px 0;
     padding: 3px 8px;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo-elevado);
 }
 
@@ -49,7 +49,7 @@
     padding: 12px;
     margin: 8px 0;
     border: 1px dashed var(--tema-borde);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     color: var(--tema-texto-tenue);
     background: var(--tema-fondo-hundido);
 }
@@ -144,7 +144,7 @@
     display: inline-block;
     padding: 1px 6px;
     border: 1px solid var(--tema-borde);
-    border-radius: 10px;
+    border-radius: var(--ra-radio-l);
     font-size: 0.75rem;
     white-space: nowrap;
     color: var(--tema-texto);
@@ -202,7 +202,7 @@
 .int-mapa-contenedor {
     height: calc(100vh - 260px);
     min-height: 320px;
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     border: 1px solid var(--tema-borde-suave);
     background: var(--tema-fondo-hundido);
 }
@@ -234,7 +234,7 @@
 .int-seccion {
     margin: 10px 0;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     background: var(--tema-fondo-elevado);
 }
 
@@ -282,7 +282,7 @@
 .int-contador {
     padding: 2px 8px;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo);
     font-size: 0.8rem;
 }
@@ -291,7 +291,7 @@
     max-height: 300px;
     overflow: auto;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo-hundido);
     font-family: 'Courier New', 'Consolas', monospace;
     font-size: 0.78rem;
@@ -323,7 +323,7 @@
     margin: 4px 0;
     padding: 4px 8px;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo);
 }
 

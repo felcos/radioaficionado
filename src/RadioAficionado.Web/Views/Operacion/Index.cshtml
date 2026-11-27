@@ -7,16 +7,16 @@
     Dictionary<string, string> textosScript = ClavesDemoWebScript.Todas.ToDictionary(clave => clave, clave => LD[clave].Value);
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-    <div>
-        <h1 class="h3 text-ra-acento mb-1">@LD["Demo_Titulo_Operacion"]</h1>
-        <p class="text-ra-suave mb-0">@LD["Demo_Op_Subtitulo"]</p>
+<header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@LD["Demo_Titulo_Operacion"]</h1>
+        <p class="ra-pagina-subtitulo">@LD["Demo_Op_Subtitulo"]</p>
     </div>
     @if (Model.EsDemo)
     {
-        <span class="opd-etiqueta-sim">@LD["Demo_Op_Simulado"]</span>
+        <div class="ra-pagina-acciones"><span class="opd-etiqueta-sim ra-insignia ra-insignia--info">@LD["Demo_Op_Simulado"]</span></div>
     }
-</div>
+</header>
 
 @if (Model.EsDemo)
 {

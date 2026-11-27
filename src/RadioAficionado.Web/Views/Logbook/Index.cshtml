@@ -4,7 +4,16 @@
     ViewData["Title"] = L["Inicio_Index_Logbook"].Value;
 }
 
-<h1 class="h3 text-ra-acento mb-4">@(Model.EsDemo ? LD["Demo_Logbook_Titulo"] : (User.Identity?.IsAuthenticated == true ? LD["Demo_Logbook_TituloPropio"] : L["Logbook_Index_LogbookPublico"]))</h1>
+<header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@(Model.EsDemo ? LD["Demo_Logbook_Titulo"] : (User.Identity?.IsAuthenticated == true ? LD["Demo_Logbook_TituloPropio"] : L["Logbook_Index_LogbookPublico"]))</h1>
+        <p class="ra-pagina-subtitulo">@L["Pul_Logbook_Subtitulo"]</p>
+    </div>
+    <div class="ra-pagina-acciones">
+        <a asp-controller="Logbook" asp-action="Mapa" class="btn btn-ra-secundario btn-sm">@L["Shared_Layout_Mapa"]</a>
+        <a asp-controller="Estadisticas" asp-action="Index" class="btn btn-ra-secundario btn-sm">@L["Estadisticas_Index_Estadisticas"]</a>
+    </div>
+</header>
 
 @if (Model.SinIndicativo)
 {
@@ -244,9 +253,9 @@
 }
 else
 {
-    <div class="card bg-ra-tarjeta border-ra-borde p-5 text-center">
-        <p class="text-ra-suave mb-0">
-            @L["Logbook_Index_NoSeEncontraronContactosCon"]
-        </p>
+    <div class="ra-vacio" role="status">
+        <span class="ra-vacio__icono" aria-hidden="true"></span>
+        <p class="ra-vacio__titulo">@L["Pul_Vacio_Titulo"]</p>
+        <p class="ra-vacio__texto">@L["Logbook_Index_NoSeEncontraronContactosCon"]</p>
     </div>
 }

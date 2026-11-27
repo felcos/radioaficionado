@@ -9,7 +9,7 @@
 .estl-pastilla {
     display: inline-block;
     padding: 0.15rem 0.6rem;
-    border-radius: 999px;
+    border-radius: var(--ra-radio-completo);
     border: 1px solid var(--ra-borde, currentColor);
     font-size: 0.8rem;
     font-weight: 600;
@@ -52,7 +52,7 @@
 .estl-vacio {
     padding: 0.75rem;
     border: 1px dashed var(--ra-borde, currentColor);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     opacity: 0.8;
 }
 

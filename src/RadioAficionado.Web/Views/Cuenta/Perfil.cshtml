@@ -16,11 +16,14 @@
         <div class="card bg-ra-tarjeta border-ra-borde">
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-start mb-4">
-                    <div>
-                        <h2 class="mb-1">
-                            <span class="text-ra-acento">@Model.Indicativo</span>
-                        </h2>
-                        <p class="text-ra-suave mb-0">@Model.Nombre</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="ra-cuenta-avatar" aria-hidden="true">@((Model.Indicativo ?? string.Empty).Length >= 2 ? (Model.Indicativo ?? string.Empty).Substring(0, 2) : (Model.Indicativo ?? string.Empty))</span>
+                        <div>
+                            <h1 class="h3 mb-1">
+                                <span class="text-ra-acento">@Model.Indicativo</span>
+                            </h1>
+                            <p class="text-ra-suave mb-0">@Model.Nombre</p>
+                        </div>
                     </div>
                     <div class="d-flex gap-2">
                         <a asp-action="MiCuenta" class="btn btn-outline-ra-acento btn-sm">@L["Cuenta_Seg_MiCuenta_Titulo"]</a>

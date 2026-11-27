@@ -31,7 +31,7 @@
                         <span class="badge bg-secondary fs-6">@Model.Banda</span>
                     }
                     <span class="badge @(Model.EstaCompletado ? "bg-success" : "bg-warning text-dark") fs-6">
-                        @(Model.EstaCompletado ? "Completado" : "En curso")
+                        <span aria-hidden="true">@(Model.EstaCompletado ? "\u2713" : "\u2022")</span> @(Model.EstaCompletado ? L["Pul_Qso_Completado"] : L["Pul_Qso_EnCurso"])
                     </span>
                 </div>
             </div>

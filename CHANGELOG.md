@@ -1,5 +1,36 @@
 # Changelog — RadioAficionado
 
+## [SDR] — 2026-11-27 — Panadapter interactivo y pagina de invitado
+
+### Anadido
+- `Servicio/wwwroot/js/sdrPanadapter.js` (copia identica en `Web/wwwroot/js/`): panadapter con espectro y waterfall que usa los tokens del tema y `RaTemas.rampaWaterfall`; clic para sintonizar, Ctrl+clic y clic derecho para crear receptor, arrastre para desplazar, rueda para zoom en el cursor, arrastre de los bordes del filtro, marcas de bandas, de memorias y de receptores (con texto), mantener picos, contraste del waterfall, paso de sintonia y teclado accesible con anuncios en `aria-live`.
+- Pagina SDR del Servicio: barra del panadapter (`sdrPanadapter.css`, `_SdrPanTextos.cshtml`, recurso `RecursoSdrPan` es/en con `ClavesSdrPan`); `sdr.js` lo usa y conserva el camino antiguo como respaldo.
+- Web: `/Sdr/Invitado?propietario=...&token=...` (`SdrController`, `Views/Sdr/Invitado.cshtml`, `sdrInvitado.js`, `sdrInvitado.css`, `RecursoSdrWeb` es/en): se une por `HubRelaySdr`, panadapter y waterfall de solo escucha, controles del receptor virtual limitados por la invitacion, audio G.711 del relay, baja tasa, comandos limitados a unos 14 por segundo, estados vacio, carga, error, caducada, revocada, expulsado, cuota, estacion completa y no disponible, marca ETER, sin script en linea (no hay nonce que gestionar), token solo en `sessionStorage` y retirado de la URL, `Cache-Control: no-store` y `Referrer-Policy: no-referrer`.
+- `Web/wwwroot/lib/signalr/` (cliente SignalR local que faltaba en la Web).
+- Tests: `Servicio.Tests/Sdr/SdrPanadapterTests.cs`, `Web.Tests/Sdr/SdrInvitadoPaginaTests.cs`.
+
+## [Web] — 2026-11-27 — Pulido pagina a pagina (componentes, portada, cuenta, errores)
+
+### Anadido
+- `wwwroot/css/paginas.css` (se carga tras `diseno.css`): cabecera de pagina (`ra-pagina-cabecera`), estados `ra-vacio`/`ra-cargando`/`ra-error`, insignias con icono y texto (`ra-insignia--correcto|aviso|error|info`), tarjetas KPI, tablas con cabecera fija, paginacion, botones `btn-ra-secundario`/`btn-ra-peligro`, validacion visible, tarjetas de cuenta (`ra-auth`), secciones de portada, capturas simuladas, pasos, novedades y paginas de error. Solo tokens; margen movil de 16 px; foco visible, movimiento reducido, `prefers-contrast` y `forced-colors`.
+- Portada (`Inicio/Index`): que es ETER, capturas simuladas con los componentes reales, como empezar, funciones, descarga (enlaces reales), comunidad, Acerca de y novedades (`#acerca`) y llamada final. Enlace "Acerca de y novedades" en el pie.
+- `Shared/_MarcaAuth.cshtml`, `Shared/NoEncontrado.cshtml` (404 con marca, lista para enlazar) y `Error.cshtml` (500) con marca; privacidad con secciones.
+- 103 claves `Pul_*`/`Acerca_*` en `RecursoWeb.es|en.resx`; tests `Web.Tests/Diseno/PulidoPaginasTests.cs`.
+
+### Cambiado
+- Cabecera de pagina uniforme (un solo `h1`, subtitulo y acciones) en Activaciones, Contest, DXCC, Roster, Satelites, Estadisticas, Logbook, Mapa, Logbook privado, Operadores, Foro, Operacion, Utilidades, Claves de API, Dispositivos moviles y Estacion compartida.
+- Estados vacios de Logbook, Logbook privado, Operadores, Foro y Dispositivos con `ra-vacio`; tarjetas de cuenta con marca y subtitulo; Mi cuenta y Perfil con avatar; "Completado/En curso" del detalle de QSO ahora localizado.
+
+## [Servicio CSS/Views] — 2026-11-27 — Migracion de paginas al sistema ETER (radios, utilidades, graficos, estados)
+
+### Cambiado
+- Hojas por pagina (`paneles`, `operacion`, `radioConfig`, `correo`, `emergencias`, ...): todos los `border-radius` en px pasan a la escala `--ra-radio-s/m/l/completo`.
+- `diseno.css`: utilidades comunes (`ra-campo-auto`, `ra-ancho-*`, `ra-mt-*`, `ra-subtitulo-seccion`, `ra-mapa*`, `ra-grafico--*`, `ra-dato-1..8`, `espectro-col-*`), objetivos tactiles minimos (`pointer: coarse`) y bordes gruesos en `prefers-contrast: more`; `.conf-vacio`, `.rig-vacio` y `.seg-vacio` comparten el estado vacio comun.
+- Vistas: estilos en linea sustituidos por clases (Espectro, Mapa de QSOs, Propagacion, DXCC, DX Cluster, Contest, Satelites, Activaciones, Plataforma, Apariencia, Accesibilidad); graficos y mapas usan `.ra-grafico` y `.ra-mapa`. Solo quedan `display:none` y `width:0%` dinamicos.
+
+### Anadido
+- Tests `Servicio.Tests/Apariencia/MigracionPaginasServicioTests.cs`: sin colores fijos ni radios sueltos en ninguna hoja, vistas sin `on*=`, scripts con nonce/externos/JSON, estilos en linea solo dinamicos y clases de utilidad definidas.
+
 ## [Dominio/Mobile/Escritorio/Web] — 2026-11-27 — Catalogo DXCC con numeros oficiales e i18n restante
 
 ### Corregido

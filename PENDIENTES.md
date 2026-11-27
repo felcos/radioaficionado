@@ -5,6 +5,16 @@
 > Formato: `[ ] PRP / fase — Que se asumio — Como comprobarlo — Si no es cierto`
 > Creado: 2026-11-23
 
+## SDR: panadapter interactivo y pagina de invitado (2026-11-27)
+- [ ] **Panadapter (Servicio)** — Se asume que el clic sobre el espectro sintoniza el receptor activo (Ctrl+clic y clic derecho crean uno nuevo), que arrastrar los bordes del filtro cambia su ancho (USB hacia arriba, LSB hacia abajo) y que la rueda hace zoom en el cursor. *Comprobar:* abrir `/es/Operacion/Sdr` con la fuente sintetica, crear un receptor, hacer clic, arrastrar y usar el teclado (flechas, +, -, 0, Inicio, corchetes). *Si no:* ajustar los gestos en `sdrPanadapter.js`.
+- [ ] **Tablas de bandas del panadapter** — Se asume correcta (aprox.) la tabla de aficion region 1 de `sdrPanadapter.js`. *Comprobar:* contrastar con la norma de tu pais. *Si no:* sustituir por los rangos de `BandasAficionSdr`.
+- [ ] **Anchos por defecto del filtro** — Se asume AM 6 kHz, FM estrecha 12 kHz, FM ancha 180 kHz, banda lateral 2,4 kHz y CW 500 Hz para dibujar la zona cuando el ancho es 0 (automatico). *Comprobar:* que el recuadro coincide con lo que oyes. *Si no:* corregir `ANCHO_POR_DEFECTO`.
+- [ ] **Pagina de invitado (Web)** — Se asume que el enlace es `/Sdr/Invitado?propietario=<id>&token=<token>` (o con `#token=`), que el invitado tiene sesion de Identity y que el hub del Servicio responde con el `Resultado` 200 y `idSesion`. *Comprobar:* con la Web y el Servicio conectados, abrir el enlace, pulsar Unirse y oir el audio. *Si no:* ajustar `alResultado` en `sdrInvitado.js`.
+- [ ] **Motivos de cierre** — La pagina distingue caducada, revocada, expulsado, cuota y no disponible buscando palabras en el texto en espanol que manda el Servicio (`caduc`, `revoc`, `expuls`, `cuota`, `no disponible`). *Si cambian esos textos:* pasar a un codigo estable en `SesionCerradaSdrDto`.
+- [ ] **Audio del invitado** — Se asume que el navegador reproduce G.711 mu-law a 8 kHz (decodificado en JS) con 120 ms de colchon. *Comprobar:* oir una emisora en Chrome, Firefox y Safari movil. *Si no:* ajustar `COLCHON_S` o adelantar WebRTC/Opus.
+- [ ] **Cliente SignalR en la Web** — Se copio `signalr.min.js` del Servicio a `Web/wwwroot/lib/signalr/` (y a `dist/browser/`) porque la Web no lo traia. *Comprobar:* que no hay otra copia o libman en el despliegue. *Si no:* retirar la copia.
+- [ ] **Tema y aspecto** — Se asume que la pagina de invitado y el panadapter se ven bien en los cinco temas. *Comprobar:* cambiar de tema con el panel de apariencia y en modo alto contraste. *Si no:* ajustar tokens en `sdrInvitado.css` y `sdrPanadapter.css`.
+
 ## Auditoria de seguridad MEDIUM (2026-11-27)
 - [ ] **CSP y nonces (M7)** — Se asume que ninguna vista del Servicio ni de la Web usa un script en linea ejecutable sin `nonce` ni un `on*=` (revisado por busqueda en `.cshtml`; la Web tiene prueba que lo comprueba en la pagina de registro). *Comprobar:* abrir cada pantalla en Servicio y Web con la consola del navegador y buscar "Refused to execute inline script". *Si no:* anadir `nonce` al script (o moverlo a un `.js`).
 - [ ] **Mapas bajo CSP (M7)** — Se asume que las teselas de CARTO (Servicio) y OpenStreetMap (Web) cargan con `img-src` ampliado. *Comprobar:* abrir los mapas. *Si no:* anadir el origen en `CabecerasSeguridadMiddleware.OrigenesImagen`.
@@ -885,3 +895,13 @@
 - La rama `feature/plataforma-completa` (commit 6cdee41) esta subida, pero la web de produccion sigue en la version del despliegue anterior (marca ETER, demo, cuenta, paginas de paridad). Falta desplegar lo posterior: CSP con nonce y cabeceras, reenvio de cabeceras (`Proxy:Confiables`), limitador por usuario, registro con limite, origen del hub, DXCC renumerado, i18n de bandas, endpoints moviles.
 - Motivo: el usuario esta en VPN y el SSH al servidor no conecta. Procedimiento: `dotnet publish src/RadioAficionado.Web -c Release -r linux-arm64 --self-contained`, copia previa en `~/backups`, conservar `appsettings.Production.json`.
 - Tras desplegar, comprobar: cabecera `Content-Security-Policy` con nonce, que los scripts en linea lleven nonce, que los mapas carguen bajo la CSP y que nginx envie `X-Forwarded-For` desde 127.0.0.1 (si no, anadir su IP a `Proxy:Confiables`).
+
+## Migracion visual del Servicio (2026-11-27)
+- **Asumido:** el aspecto visual de las paginas tras unificar radios, utilidades, mapas (`.ra-mapa`) y graficos (`.ra-grafico`, con padding) en los 7 temas. **Comprobar:** abrir Propagacion, DXCC, Mapa de QSOs y Espectro en Azul claro, Oscuro y Alto contraste; el canvas de Chart.js debe llenar su caja. **Si no:** ajustar `ra-grafico--250/200` en `diseno.css`.
+- **Asumido:** objetivos tactiles de 44 px en `pointer: coarse` no rompen las barras densas de Operacion (solo afecta a `.pagina-panel`).
+
+## Pulido de paginas de la Web (2026-11-27)
+- **Asumido:** el aspecto visual de las paginas pulidas (cabeceras, tarjetas de cuenta, KPI, tablas con cabecera fija, portada y capturas simuladas) en los 11 temas, en movil y con alto contraste. **Comprobar:** recorrer Inicio, Iniciar sesion, Estadisticas, Logbook, Foro y Claves de API con tema claro, oscuro, alto contraste y daltonismo; si algo no se lee, ajustar `wwwroot/css/paginas.css`.
+- **Pendiente (C# fuera de alcance):** la pagina 404 con marca (`Views/Shared/NoEncontrado.cshtml`) no tiene ruta: falta una accion `Inicio/NoEncontrado` (o `return View("NoEncontrado")`) y `app.UseStatusCodePagesWithReExecute("/Inicio/NoEncontrado")` en `Program.cs`. "Acerca de y novedades" se resolvio como seccion `#acerca` de la portada porque no se podia anadir una accion al controlador.
+- **Asumido:** el texto de las novedades (`Acerca_Nov*`) y de la privacidad (`Pul_Privacidad_*`) es descriptivo; revisar fechas y alcance legal antes de publicar.
+- **Incidencia ajena:** `CalculadorasWebTests.Scripts_DeLaWebSonIgualesALosDelServicioLocal` falla porque el pulido del Servicio cambio `herramientasExtra.css` y la copia de la Web debe ser identica; al terminar el pulido del Servicio, copiar el fichero a `Web/wwwroot/css/`.

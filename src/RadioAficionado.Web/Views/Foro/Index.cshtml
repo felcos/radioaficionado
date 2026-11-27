@@ -3,13 +3,22 @@
     ViewData["Title"] = L["Foro_CrearHilo_Foro"].Value;
 }
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h1 class="display-6 mb-0">@L["Foro_Index_ForoDeLaComunidad"]</h1>
-    @if (User.Identity?.IsAuthenticated == true)
-    {
-        <a asp-action="CrearHilo" class="btn btn-ra-acento">@L["Foro_CrearHilo_NuevoHilo"]</a>
-    }
-</div>
+<header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@L["Foro_Index_ForoDeLaComunidad"]</h1>
+        <p class="ra-pagina-subtitulo">@L["Pul_Foro_Subtitulo"]</p>
+    </div>
+    <div class="ra-pagina-acciones">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-action="CrearHilo" class="btn btn-ra-acento">@L["Foro_CrearHilo_NuevoHilo"]</a>
+        }
+        else
+        {
+            <a asp-controller="Cuenta" asp-action="IniciarSesion" class="btn btn-ra-secundario">@L["Pul_Foro_InicieParaParticipar"]</a>
+        }
+    </div>
+</header>
 
 <!-- Filtro por categoría -->
 <div class="mb-4">
@@ -30,8 +39,10 @@
 
 @if (Model.Hilos.Count == 0)
 {
-    <div class="card bg-ra-tarjeta border-ra-borde p-5 text-center">
-        <p class="text-ra-suave mb-0">@L["Foro_Index_NoHayHilosEnEsta"]</p>
+    <div class="ra-vacio" role="status">
+        <span class="ra-vacio__icono" aria-hidden="true"></span>
+        <p class="ra-vacio__titulo">@L["Pul_Vacio_Titulo"]</p>
+        <p class="ra-vacio__texto">@L["Foro_Index_NoHayHilosEnEsta"]</p>
     </div>
 }
 else
@@ -40,7 +51,7 @@ else
         <table class="table tabla-ra table-hover">
             <thead>
                 <tr>
-                    <th style="width: 50%">@L["Foro_Index_Hilo"]</th>
+                    <th class="ra-col-hilo">@L["Foro_Index_Hilo"]</th>
                     <th class="text-center">@L["Foro_Index_Respuestas"]</th>
                     <th>@L["Foro_Index_Autor"]</th>
                     <th>@L["Foro_Index_UltimaActividad"]</th>

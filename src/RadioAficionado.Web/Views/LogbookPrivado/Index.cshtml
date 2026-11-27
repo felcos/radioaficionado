@@ -3,12 +3,15 @@
     ViewData["Title"] = L["LogbookPrivado_Crear_MiLogbook"].Value;
 }
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h1 class="h3 text-ra-acento mb-0">@L["LogbookPrivado_Index_Titulo", Model.IndicativoUsuario]</h1>
-    <a asp-controller="LogbookPrivado" asp-action="Crear" class="btn btn-ra-acento">
-        @L["LogbookPrivado_Crear_NuevoQso"]
-    </a>
-</div>
+<header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@L["LogbookPrivado_Index_Titulo", Model.IndicativoUsuario]</h1>
+        <p class="ra-pagina-subtitulo">@L["Pul_LogbookPriv_Subtitulo"]</p>
+    </div>
+    <div class="ra-pagina-acciones">
+        <a asp-controller="LogbookPrivado" asp-action="Crear" class="btn btn-ra-acento">@L["LogbookPrivado_Crear_NuevoQso"]</a>
+    </div>
+</header>
 
 <!-- Filtros -->
 <div class="card bg-ra-tarjeta border-ra-borde mb-4">
@@ -251,10 +254,10 @@
 }
 else
 {
-    <div class="card bg-ra-tarjeta border-ra-borde p-5 text-center">
-        <p class="text-ra-suave mb-2">
-            @L["LogbookPrivado_Index_NoSeEncontraronContactosEn"]
-        </p>
+    <div class="ra-vacio" role="status">
+        <span class="ra-vacio__icono" aria-hidden="true"></span>
+        <p class="ra-vacio__titulo">@L["Pul_Vacio_Titulo"]</p>
+        <p class="ra-vacio__texto">@L["LogbookPrivado_Index_NoSeEncontraronContactosEn"]</p>
         <p class="mb-0">
             <a asp-controller="LogbookPrivado" asp-action="Crear" class="btn btn-ra-acento">
                 @L["LogbookPrivado_Index_RegistrarTuPrimerQso"]

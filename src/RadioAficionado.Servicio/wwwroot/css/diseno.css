@@ -626,7 +626,10 @@ label {
 .en-construccion,
 .logbook-estado-tabla,
 .emg-vacio,
-.estl-vacio {
+.estl-vacio,
+.conf-vacio,
+.rig-vacio,
+.seg-vacio {
     padding: var(--ra-esp-4) var(--ra-esp-3);
     text-align: center;
     border: var(--ra-borde-fino) dashed var(--tema-borde-suave);
@@ -733,5 +736,92 @@ html[data-movimiento="reducir"] .sidebar-marca__isotipo {
     .sidebar-marca,
     .sidebar-pie {
         display: none !important;
+    }
+}
+
+/* ---------- Utilidades comunes (sustituyen a los estilos en linea de las vistas) ---------- */
+.ra-ancho-auto { width: auto !important; }
+.ra-campo-auto { width: auto !important; display: inline-block !important; }
+.ra-ancho-5 { width: 5rem !important; }
+.ra-ancho-6 { width: 6rem !important; }
+.ra-ancho-8 { width: 8rem !important; }
+.ra-ancho-12 { width: 12rem !important; }
+.ra-ancho-13 { width: 13rem !important; max-width: 100%; }
+.ra-ancho-20 { width: 20rem !important; max-width: 100%; }
+.ra-mt-2 { margin-top: var(--ra-esp-2); }
+.ra-mt-3 { margin-top: var(--ra-esp-3); }
+.ra-tenue { color: var(--tema-texto-tenue); font-size: 0.8rem; }
+
+.ra-subtitulo-seccion {
+    margin-bottom: var(--ra-esp-2);
+    padding-bottom: 0.4rem;
+    border-bottom: var(--ra-borde-fino) solid var(--tema-borde-suave);
+    color: var(--tema-texto-tenue);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Mapas Leaflet: altura por variante, borde y radio comunes (el tema los colorea) */
+.ra-mapa {
+    height: 18rem;
+    border: var(--ra-borde-fino) solid var(--tema-borde-suave);
+    border-radius: var(--ra-radio-l);
+}
+
+.ra-mapa--alto { height: calc(100vh - 200px); min-height: 18rem; }
+.ra-mapa--dxcc { height: 300px; }
+
+/* Grafico con altura fija: el canvas rellena el contenedor y el fondo lo da .ra-grafico */
+.ra-grafico--250 { height: 250px; }
+.ra-grafico--200 { height: 200px; background: var(--tema-fondo-hundido); }
+
+/* Leyenda por categoria de datos (paleta de datos del tema; el texto acompana siempre al color) */
+.ra-dato-1, .ra-dato-2, .ra-dato-3, .ra-dato-4, .ra-dato-5, .ra-dato-6, .ra-dato-7, .ra-dato-8 {
+    --ra-dato: var(--tema-dato-1);
+    border-color: var(--ra-dato);
+    background: color-mix(in srgb, var(--ra-dato) 22%, var(--tema-fondo-elevado));
+}
+
+.ra-dato-2 { --ra-dato: var(--tema-dato-2); }
+.ra-dato-3 { --ra-dato: var(--tema-dato-3); }
+.ra-dato-4 { --ra-dato: var(--tema-dato-4); }
+.ra-dato-5 { --ra-dato: var(--tema-dato-5); }
+.ra-dato-6 { --ra-dato: var(--tema-dato-6); }
+.ra-dato-7 { --ra-dato: var(--tema-dato-7); }
+.ra-dato-8 { --ra-dato: var(--tema-dato-8); }
+
+.ra-texto-dato-1 { color: var(--tema-dato-1); font-weight: 600; }
+
+.espectro-col-15 { width: 15%; }
+.espectro-col-10 { width: 10%; }
+.espectro-col-8 { width: 8%; }
+.espectro-col-40 { width: 40%; }
+.espectro-col-5 { width: 5%; }
+.espectro-col-22 { width: 22%; }
+
+/* Objetivos tactiles minimos (WCAG 2.5.8) en las paginas de panel y en alto contraste */
+.pagina-panel .btn,
+.pagina-panel .form-check-input {
+    min-height: 1.5rem;
+}
+
+@media (pointer: coarse) {
+    .pagina-panel .btn,
+    .pagina-panel .form-select,
+    .pagina-panel .form-control {
+        min-height: 2.75rem;
+    }
+}
+
+@media (prefers-contrast: more) {
+    .ra-grafico,
+    .ra-mapa,
+    .ra-vacio,
+    .ra-cargando,
+    .ra-error {
+        border-width: var(--ra-borde-grueso);
+        border-color: var(--tema-texto);
     }
 }

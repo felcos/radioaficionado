@@ -15,7 +15,7 @@
 .rig-tarjeta {
     background: var(--tema-fondo-elevado);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 8px;
+    border-radius: var(--ra-radio-m);
     padding: 0.75rem 1rem;
 }
 
@@ -44,7 +44,7 @@
 .rig-estado-carga,
 .rig-estado-error {
     border: 1px solid var(--tema-borde);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     padding: 0.6rem 0.9rem;
     background: var(--tema-fondo-hundido);
 }
@@ -89,7 +89,7 @@
     margin: 0.5rem 0;
     padding: 0.75rem;
     border: 1px dashed var(--tema-borde);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     color: var(--tema-texto-tenue);
 }
 
@@ -123,7 +123,7 @@
 .rig-insignia {
     display: inline-block;
     border: 1px solid var(--tema-borde);
-    border-radius: 999px;
+    border-radius: var(--ra-radio-completo);
     padding: 0.1rem 0.6rem;
     font-size: 0.8rem;
     font-weight: 600;
@@ -178,7 +178,7 @@
 
 .rig-grupo {
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     padding: 0.6rem 0.9rem 0.9rem;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
@@ -209,7 +209,7 @@
     background: var(--tema-fondo-hundido);
     color: var(--tema-texto);
     border: 1px solid var(--tema-borde);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     padding: 0.35rem 0.6rem;
     width: 100%;
 }
@@ -242,7 +242,7 @@
 .rig-etiqueta-archivo {
     min-height: 44px;
     padding: 0.35rem 1rem;
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     border: 1px solid var(--tema-acento);
     background: var(--tema-acento);
     color: var(--tema-sobre-acento);
@@ -285,7 +285,7 @@
     overflow: auto;
     background: var(--tema-fondo-hundido);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     padding: 0.6rem;
     font-size: 0.8rem;
     white-space: pre-wrap;
@@ -322,7 +322,7 @@
     gap: 0.5rem 1rem;
     padding: 0.5rem 0.75rem;
     border: 1px dashed var(--tema-borde);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
 }
 
 .rig-casilla {

@@ -17,19 +17,24 @@
     <div class="col-md-8 col-lg-6">
         <div class="card bg-ra-tarjeta border-ra-borde mb-3">
             <div class="card-body p-4">
-                <h2 class="mb-1">@L["Cuenta_Seg_MiCuenta_Titulo"]</h2>
-                <p class="text-ra-suave mb-3"><span class="text-ra-acento">@Model.Indicativo</span></p>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <span class="ra-cuenta-avatar" aria-hidden="true">@((Model.Indicativo ?? string.Empty).Length >= 2 ? (Model.Indicativo ?? string.Empty).Substring(0, 2) : (Model.Indicativo ?? string.Empty))</span>
+                    <div>
+                        <h1 class="h3 mb-1">@L["Cuenta_Seg_MiCuenta_Titulo"]</h1>
+                        <p class="text-ra-suave mb-0"><span class="text-ra-acento fw-semibold">@Model.Indicativo</span></p>
+                    </div>
+                </div>
 
                 <h3 class="h5">@L["Cuenta_Seg_Correo_Titulo"]</h3>
                 <p class="mb-2">
                     @Model.Email
                     @if (Model.EmailVerificado)
                     {
-                        <span class="badge text-bg-success ms-2" data-estado-correo="verificado">&#10003; @L["Cuenta_Seg_Correo_Verificado"]</span>
+                        <span class="ra-insignia ra-insignia--correcto ms-2" data-estado-correo="verificado">@L["Cuenta_Seg_Correo_Verificado"]</span>
                     }
                     else
                     {
-                        <span class="badge text-bg-warning ms-2" data-estado-correo="no-verificado">&#9888; @L["Cuenta_Seg_Correo_NoVerificado"]</span>
+                        <span class="ra-insignia ra-insignia--aviso ms-2" data-estado-correo="no-verificado">@L["Cuenta_Seg_Correo_NoVerificado"]</span>
                     }
                 </p>
                 @if (!Model.EmailVerificado)

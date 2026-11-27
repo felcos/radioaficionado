@@ -1,0 +1,96 @@
+namespace RadioAficionado.Web.Resources;
+
+/// <summary>
+/// Marcador del recurso de textos de la pagina de invitado del SDR (RecursoSdrWeb.es.resx y RecursoSdrWeb.en.resx), en un fichero propio para no mezclarlo con RecursoWeb.
+/// </summary>
+public sealed class RecursoSdrWeb
+{
+}
+
+/// <summary>Claves de los textos de este recurso que se entregan al JavaScript. Un test comprueba que coinciden con las de los dos recursos.</summary>
+public static class ClavesSdrWeb
+{
+    /// <summary>Todas las claves del recurso.</summary>
+    public static readonly IReadOnlyList<string> Todas = new[]
+    {
+        "SdrPan_Acercar",
+        "SdrPan_Alejar",
+        "SdrPan_Alt_Invitado",
+        "SdrPan_Barra",
+        "SdrPan_Centrar",
+        "SdrPan_Cursor",
+        "SdrPan_Filtro",
+        "SdrPan_Paso",
+        "SdrPan_Picos",
+        "SdrPan_Piso",
+        "SdrPan_Reiniciar",
+        "SdrPan_SinCursor",
+        "SdrPan_Sintonizado",
+        "SdrPan_Techo",
+        "SdrPan_Vista",
+        "SdrWeb_Agc",
+        "SdrWeb_Ancho",
+        "SdrWeb_AudioActivar",
+        "SdrWeb_AudioActivo",
+        "SdrWeb_AudioNoDisponible",
+        "SdrWeb_AudioPendiente",
+        "SdrWeb_AudioQuitarSilencio",
+        "SdrWeb_AudioSilenciar",
+        "SdrWeb_Aviso",
+        "SdrWeb_Ayuda_Panadapter",
+        "SdrWeb_Ayuda_Texto",
+        "SdrWeb_Ayuda_Titulo",
+        "SdrWeb_BajaTasa",
+        "SdrWeb_Cerrada_Texto",
+        "SdrWeb_Cerrada_Titulo",
+        "SdrWeb_Contraste",
+        "SdrWeb_Controles",
+        "SdrWeb_Cuota_Texto",
+        "SdrWeb_Cuota_Titulo",
+        "SdrWeb_Error_Texto",
+        "SdrWeb_Error_Titulo",
+        "SdrWeb_Estado_Cargando",
+        "SdrWeb_Estado_Conectado",
+        "SdrWeb_Estado_Desconectado",
+        "SdrWeb_Estado_Espera",
+        "SdrWeb_Estado_Reconectando",
+        "SdrWeb_Expirada_Texto",
+        "SdrWeb_Expirada_Titulo",
+        "SdrWeb_Expulsado_Texto",
+        "SdrWeb_Expulsado_Titulo",
+        "SdrWeb_Frecuencia",
+        "SdrWeb_Info_Bandas",
+        "SdrWeb_Invalida_Texto",
+        "SdrWeb_Invalida_Titulo",
+        "SdrWeb_Limitado",
+        "SdrWeb_Limite_Texto",
+        "SdrWeb_Limite_Titulo",
+        "SdrWeb_Modo",
+        "SdrWeb_Modo_Am",
+        "SdrWeb_Modo_Cw",
+        "SdrWeb_Modo_FmAncha",
+        "SdrWeb_Modo_FmEstrecha",
+        "SdrWeb_Modo_Lsb",
+        "SdrWeb_Modo_Usb",
+        "SdrWeb_Nb",
+        "SdrWeb_NoDisponible_Texto",
+        "SdrWeb_NoDisponible_Titulo",
+        "SdrWeb_Notch",
+        "SdrWeb_Nr",
+        "SdrWeb_Rechazado",
+        "SdrWeb_Reintentar",
+        "SdrWeb_Revocada_Texto",
+        "SdrWeb_Revocada_Titulo",
+        "SdrWeb_Salir",
+        "SdrWeb_Silenciador",
+        "SdrWeb_SinSintonia",
+        "SdrWeb_Sintonizar",
+        "SdrWeb_SoloEscucha",
+        "SdrWeb_Subtitulo",
+        "SdrWeb_Titulo",
+        "SdrWeb_Unirse",
+        "SdrWeb_Vacio_Texto",
+        "SdrWeb_Vacio_Titulo",
+        "SdrWeb_Volumen"
+    };
+}

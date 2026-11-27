@@ -13,10 +13,12 @@
     bool hayDatos = resumen.TotalContactos > 0;
 }
 
-<div class="mb-4">
-    <h1 class="text-ra-acento mb-1">@(Model.EsDemo ? LP["Par_Dxcc_TituloDemo"] : LP["Par_Dxcc_Titulo"])</h1>
-    <p class="text-ra-suave mb-0">@LP["Par_Dxcc_Subtitulo"]</p>
-</div>
+<header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@(Model.EsDemo ? LP["Par_Dxcc_TituloDemo"] : LP["Par_Dxcc_Titulo"])</h1>
+        <p class="ra-pagina-subtitulo">@LP["Par_Dxcc_Subtitulo"]</p>
+    </div>
+</header>
 
 <partial name="_AvisosParidad" model="Model" />
 

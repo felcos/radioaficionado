@@ -5,7 +5,11 @@
 }
 <link rel="stylesheet" href="~/css/estacionCompartida.css" asp-append-version="true" />
 <div class="container est-panel">
-    <h1 class="h3 text-ra-acento mb-3">@L["Est_Stats_Titulo"] @Model.Miembro.Indicativo</h1>
+    <header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@L["Est_Stats_Titulo"] @Model.Miembro.Indicativo</h1>
+    </div>
+</header>
     <div class="row g-3 mb-3">
         <div class="col-6 col-md-3"><div class="est-dato"><div class="est-dato-valor">@Num(Model.Datos.HorasConectado)</div><div class="est-dato-etiqueta">@L["Est_Stats_HorasConectado"]</div></div></div>
         <div class="col-6 col-md-3"><div class="est-dato"><div class="est-dato-valor">@Num(Model.Datos.HorasTransmitidas)</div><div class="est-dato-etiqueta">@L["Est_Stats_HorasTransmitidas"]</div></div></div>

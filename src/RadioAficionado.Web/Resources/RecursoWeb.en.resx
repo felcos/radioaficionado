@@ -1092,4 +1092,107 @@ It expires in {2} hours and works only once. If you did not request it, ignore t
   <data name="Marca_Hero_Dato2Texto" xml:space="preserve"><value>interface themes, incl. high contrast</value></data>
   <data name="Marca_Hero_Dato3Valor" xml:space="preserve"><value>ES · EN</value></data>
   <data name="Marca_Hero_Dato3Texto" xml:space="preserve"><value>multilingual out of the box</value></data>
+  <data name="Acerca_Enlace" xml:space="preserve"><value>About and what is new</value></data>
+  <data name="Acerca_Sobretitulo" xml:space="preserve"><value>About</value></data>
+  <data name="Acerca_Titulo" xml:space="preserve"><value>About ETER and what is new</value></data>
+  <data name="Acerca_Subtitulo" xml:space="preserve"><value>What the platform is, where it stands and what has changed lately.</value></data>
+  <data name="Acerca_NovedadesTitulo" xml:space="preserve"><value>What is new</value></data>
+  <data name="Acerca_FichaTitulo" xml:space="preserve"><value>Platform fact sheet</value></data>
+  <data name="Acerca_Ficha_Plataforma" xml:space="preserve"><value>Platform</value></data>
+  <data name="Acerca_Ficha_PlataformaValor" xml:space="preserve"><value>Desktop, web and mobile</value></data>
+  <data name="Acerca_Ficha_Idiomas" xml:space="preserve"><value>Languages</value></data>
+  <data name="Acerca_Ficha_IdiomasValor" xml:space="preserve"><value>Spanish and English built in</value></data>
+  <data name="Acerca_Ficha_Temas" xml:space="preserve"><value>Themes</value></data>
+  <data name="Acerca_Ficha_TemasValor" xml:space="preserve"><value>11, with high contrast and color blindness</value></data>
+  <data name="Acerca_Ficha_Accesibilidad" xml:space="preserve"><value>Accessibility</value></data>
+  <data name="Acerca_Ficha_AccesibilidadValor" xml:space="preserve"><value>WCAG AA, AAA in high contrast</value></data>
+  <data name="Acerca_Ficha_Privacidad" xml:space="preserve"><value>Privacy</value></data>
+  <data name="Acerca_Ficha_PrivacidadValor" xml:space="preserve"><value>No trackers or external CDNs</value></data>
+  <data name="Acerca_Licencias" xml:space="preserve"><value>Notices and licenses</value></data>
+  <data name="Acerca_Nov1_Fecha" xml:space="preserve"><value>November 2026</value></data>
+  <data name="Acerca_Nov1_Titulo" xml:space="preserve"><value>New ETER identity and web polish</value></data>
+  <data name="Acerca_Nov1_Texto" xml:space="preserve"><value>Brand, typography and shared components on every page: headers, empty and loading states, sticky-header tables and forms with visible validation.</value></data>
+  <data name="Acerca_Nov2_Fecha" xml:space="preserve"><value>November 2026</value></data>
+  <data name="Acerca_Nov2_Titulo" xml:space="preserve"><value>Demo mode without hardware</value></data>
+  <data name="Acerca_Nov2_Texto" xml:space="preserve"><value>Try operation, logbook, statistics and the map with simulated data, with no radio and no account.</value></data>
+  <data name="Acerca_Nov3_Fecha" xml:space="preserve"><value>October 2026</value></data>
+  <data name="Acerca_Nov3_Titulo" xml:space="preserve"><value>Account, API keys and mobile devices</value></data>
+  <data name="Acerca_Nov3_Texto" xml:space="preserve"><value>Email verification, password recovery, revocable API keys and control of linked mobile devices.</value></data>
+  <data name="Acerca_Nov4_Fecha" xml:space="preserve"><value>September 2026</value></data>
+  <data name="Acerca_Nov4_Titulo" xml:space="preserve"><value>Shared station</value></data>
+  <data name="Acerca_Nov4_Texto" xml:space="preserve"><value>Share your station with guests: turns, bookings, usage limits, emergency cut-off and an activity log.</value></data>
+  <data name="Acerca_Nov5_Fecha" xml:space="preserve"><value>August 2026</value></data>
+  <data name="Acerca_Nov5_Titulo" xml:space="preserve"><value>Accessible themes and multi-language</value></data>
+  <data name="Acerca_Nov5_Texto" xml:space="preserve"><value>Eleven themes with high contrast and color-blind variants, and Spanish and English text across the whole site.</value></data>
+  <data name="Pul_404_Titulo" xml:space="preserve"><value>We could not find that page</value></data>
+  <data name="Pul_404_Texto" xml:space="preserve"><value>The address does not exist or has changed. Go back home or try one of the main sections.</value></data>
+  <data name="Pul_Error_Texto" xml:space="preserve"><value>The failure has been logged. You can go back home and try again in a few minutes.</value></data>
+  <data name="Pul_Error_VolverInicio" xml:space="preserve"><value>Back to home</value></data>
+  <data name="Pul_Vacio_Titulo" xml:space="preserve"><value>Nothing to show yet</value></data>
+  <data name="Pul_Auth_Login_Subtitulo" xml:space="preserve"><value>Access your logbook, your devices and the shared station.</value></data>
+  <data name="Pul_Auth_Registrar_Subtitulo" xml:space="preserve"><value>Create your free account and start logging contacts.</value></data>
+  <data name="Pul_Auth_Olvide_Subtitulo" xml:space="preserve"><value>We will send you a link to choose a new password.</value></data>
+  <data name="Pul_Auth_Restablecer_Subtitulo" xml:space="preserve"><value>Choose a new password for your account.</value></data>
+  <data name="Pul_Auth_Cambiar_Subtitulo" xml:space="preserve"><value>For security, confirm your current password before changing it.</value></data>
+  <data name="Pul_Auth_EditarPerfil_Subtitulo" xml:space="preserve"><value>This information appears on your public profile.</value></data>
+  <data name="Pul_Estad_Subtitulo" xml:space="preserve"><value>Activity summary: totals, bands, modes and continents.</value></data>
+  <data name="Pul_Logbook_Subtitulo" xml:space="preserve"><value>Logged contacts. Filter by callsign, mode or band.</value></data>
+  <data name="Pul_LogbookPriv_Subtitulo" xml:space="preserve"><value>Your private contacts: search, edit and export.</value></data>
+  <data name="Pul_Mapa_Subtitulo" xml:space="preserve"><value>Your contacts on the map, filtered by band and mode.</value></data>
+  <data name="Pul_Operadores_Subtitulo" xml:space="preserve"><value>Find other radio amateurs by callsign or name.</value></data>
+  <data name="Pul_Foro_Subtitulo" xml:space="preserve"><value>Questions, experiences and news from the radio amateur community.</value></data>
+  <data name="Pul_Foro_Nuevo_Subtitulo" xml:space="preserve"><value>Ask your question or share your experience. Be kind and cite sources when you can.</value></data>
+  <data name="Pul_Foro_InicieParaParticipar" xml:space="preserve"><value>Sign in to take part</value></data>
+  <data name="Pul_Qso_Crear_Subtitulo" xml:space="preserve"><value>Enter callsign, band, mode and signal reports. Everything else is optional.</value></data>
+  <data name="Pul_Qso_Editar_Subtitulo" xml:space="preserve"><value>Fix the contact details. Changes are saved when you submit the form.</value></data>
+  <data name="Pul_Qso_Completado" xml:space="preserve"><value>Completed</value></data>
+  <data name="Pul_Qso_EnCurso" xml:space="preserve"><value>In progress</value></data>
+  <data name="Pul_Herramientas_Subtitulo" xml:space="preserve"><value>QSL generator, contact map and everyday utilities.</value></data>
+  <data name="Pul_Calculadoras_Subtitulo" xml:space="preserve"><value>Antenna, cable, power and conversion calculators for everyday use.</value></data>
+  <data name="Pul_Privacidad_Subtitulo" xml:space="preserve"><value>What data we keep, why, and how you control it.</value></data>
+  <data name="Pul_Privacidad_DatosTitulo" xml:space="preserve"><value>Data we keep</value></data>
+  <data name="Pul_Privacidad_DatosTexto" xml:space="preserve"><value>Your account (callsign, name and email), your logbook contacts and your interface preferences. We use no trackers or advertising.</value></data>
+  <data name="Pul_Privacidad_ControlTitulo" xml:space="preserve"><value>Your control</value></data>
+  <data name="Pul_Privacidad_ControlTexto" xml:space="preserve"><value>You can edit your profile, revoke API keys and mobile devices, and choose which contacts are public or private.</value></data>
+  <data name="Pul_Privacidad_SeguridadTitulo" xml:space="preserve"><value>Security</value></data>
+  <data name="Pul_Privacidad_SeguridadTexto" xml:space="preserve"><value>Passwords are stored hashed, connections use HTTPS and every web resource is served from this same site.</value></data>
+  <data name="Pul_Ini_Funciones_Sobretitulo" xml:space="preserve"><value>Features</value></data>
+  <data name="Pul_Ini_QueEs_Sobretitulo" xml:space="preserve"><value>What ETER is</value></data>
+  <data name="Pul_Ini_QueEs_Titulo" xml:space="preserve"><value>Your amateur radio station, in one place</value></data>
+  <data name="Pul_Ini_QueEs_Texto" xml:space="preserve"><value>ETER brings the logbook, on-air operation and the community into one platform that runs on desktop, web and mobile.</value></data>
+  <data name="Pul_Ini_Pilar1_Titulo" xml:space="preserve"><value>Log and analyze</value></data>
+  <data name="Pul_Ini_Pilar1_Texto" xml:space="preserve"><value>Logbook with filters, statistics, DXCC, contests and activations, ready to export.</value></data>
+  <data name="Pul_Ini_Pilar2_Titulo" xml:space="preserve"><value>Operate your radio</value></data>
+  <data name="Pul_Ini_Pilar2_Texto" xml:space="preserve"><value>Rig control, waterfall, digital decoding and DX Cluster spots on a single screen.</value></data>
+  <data name="Pul_Ini_Pilar3_Titulo" xml:space="preserve"><value>Share and connect</value></data>
+  <data name="Pul_Ini_Pilar3_Texto" xml:space="preserve"><value>Public profile, forum, operator directory and a station shared with guests.</value></data>
+  <data name="Pul_Ini_Vista_Sobretitulo" xml:space="preserve"><value>Preview</value></data>
+  <data name="Pul_Ini_Vista_Titulo" xml:space="preserve"><value>This is what it looks like inside</value></data>
+  <data name="Pul_Ini_Vista_Texto" xml:space="preserve"><value>Simulated captures using the real components and sample data. Try them live in demo mode.</value></data>
+  <data name="Pul_Ini_Cap_Modo" xml:space="preserve"><value>Mode</value></data>
+  <data name="Pul_Ini_Cap_Banda" xml:space="preserve"><value>Band</value></data>
+  <data name="Pul_Ini_Cap_Frecuencia" xml:space="preserve"><value>Frequency (MHz)</value></data>
+  <data name="Pul_Ini_Cap_Estado" xml:space="preserve"><value>Status</value></data>
+  <data name="Pul_Ini_Cap_Senal" xml:space="preserve"><value>Sample signal level</value></data>
+  <data name="Pul_Ini_Cap_WaterfallAlt" xml:space="preserve"><value>Sample waterfall with several signals</value></data>
+  <data name="Pul_Ini_Cap_SpotsAlt" xml:space="preserve"><value>Sample DX Cluster spots</value></data>
+  <data name="Pul_Ini_Cap_BarrasAlt" xml:space="preserve"><value>Sample bar chart showing activity by band</value></data>
+  <data name="Pul_Ini_Cap_LogbookAlt" xml:space="preserve"><value>Sample logbook contacts</value></data>
+  <data name="Pul_Ini_Cap_Leyenda1" xml:space="preserve"><value>Operation: rig bar, waterfall and spots.</value></data>
+  <data name="Pul_Ini_Cap_Leyenda2" xml:space="preserve"><value>Statistics: cards and charts using the theme palette.</value></data>
+  <data name="Pul_Ini_Cap_Leyenda3" xml:space="preserve"><value>Logbook: table with statuses that combine icon and text.</value></data>
+  <data name="Pul_Ini_Estado_correcto" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="Pul_Ini_Estado_aviso" xml:space="preserve"><value>Pending</value></data>
+  <data name="Pul_Ini_Estado_info" xml:space="preserve"><value>New</value></data>
+  <data name="Pul_Ini_Empezar_Sobretitulo" xml:space="preserve"><value>Getting started</value></data>
+  <data name="Pul_Ini_Empezar_Titulo" xml:space="preserve"><value>Up and running in three steps</value></data>
+  <data name="Pul_Ini_Empezar_Texto" xml:space="preserve"><value>You do not need a radio to start: the demo works with simulated data.</value></data>
+  <data name="Pul_Ini_Paso1_Titulo" xml:space="preserve"><value>Try the demo</value></data>
+  <data name="Pul_Ini_Paso1_Texto" xml:space="preserve"><value>Open the sample operation, watch the waterfall and spots without creating an account.</value></data>
+  <data name="Pul_Ini_Paso2_Titulo" xml:space="preserve"><value>Create your account</value></data>
+  <data name="Pul_Ini_Paso2_Texto" xml:space="preserve"><value>Sign up for free with your callsign and start logging contacts in your logbook.</value></data>
+  <data name="Pul_Ini_Paso3_Titulo" xml:space="preserve"><value>Connect your radio</value></data>
+  <data name="Pul_Ini_Paso3_Texto" xml:space="preserve"><value>Download the desktop app or link your phone to operate your real rig.</value></data>
+  <data name="Pul_Ini_Final_Titulo" xml:space="preserve"><value>Start with ETER today</value></data>
+  <data name="Pul_Ini_Final_Texto" xml:space="preserve"><value>Free, ad-free and built so any radio amateur can use it.</value></data>
 </root>

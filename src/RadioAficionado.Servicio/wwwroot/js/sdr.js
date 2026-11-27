@@ -15,6 +15,8 @@ const Sdr = (function () {
     let proximoAudio = 0;
     let rampa = null;
     let tamanoRampaTema = '';
+    let panadapter = null;
+    let memoriasCache = [];
     const MODOS = ['Am', 'FmEstrecha', 'FmAncha', 'Usb', 'Lsb', 'Cw'];
     const TIPOS_FUENTE = ['Sintetica', 'Soapy', 'RtlTcp', 'ProcesoExterno', 'Tci', 'Hpsdr', 'Archivo'];
 
@@ -88,6 +90,7 @@ const Sdr = (function () {
             ? t('Sdr_Carga', Math.round((motor.carga || 0) * 100), motor.muestrasPerdidas || 0) + (motor.espectroReducido ? ' ' + t('Sdr_EspectroReducido') : '')
             : '';
         pintarReceptores();
+        actualizarPanadapter();
         el('sdr-grab-estado').textContent = nuevo.grabando ? t('Sdr_Grab_Grabando', nuevo.rutaGrabacion || '') : (nuevo.circularSegundos > 0 ? t('Sdr_Circular_Activo', Math.round(nuevo.circularSegundos)) : '');
         const repro = nuevo.reproduccion;
         el('sdr-repro').hidden = !repro;
@@ -179,11 +182,13 @@ const Sdr = (function () {
         c.getContext('2d').clearRect(0, 0, c.width, c.height);
         const e = el('sdr-espectro');
         e.getContext('2d').clearRect(0, 0, e.width, e.height);
+        if (panadapter) { panadapter.limpiar(); }
     }
 
     function alRecibirLinea(linea) {
         ultimaLinea = linea;
         el('sdr-espectro-vacio').hidden = true;
+        if (panadapter) { panadapter.linea(linea); return; }
         dibujarEspectro();
         dibujarWaterfall(linea);
     }
@@ -300,6 +305,82 @@ const Sdr = (function () {
         }
     }
 
+    // ------------------------------------------------------------------ panadapter interactivo (sdrPanadapter.js)
+
+    function anunciarPanadapter(texto) {
+        const nodo = el('sdrpan-anuncio');
+        if (nodo) { nodo.textContent = texto; }
+    }
+
+    function megahercios(f) { return (f / 1e6).toFixed(4); }
+
+    /** Pasa los receptores y las memorias al panadapter (marcas con texto, no solo color). */
+    function actualizarPanadapter() {
+        if (!panadapter) { return; }
+        const lista = (estado && estado.canales) || [];
+        const activoActual = canalActivo();
+        panadapter.establecerCanales(lista.map(function (c) {
+            return {
+                id: c.id,
+                frecuenciaHz: c.configuracion.frecuenciaHz,
+                anchoHz: c.configuracion.anchoFiltroHz,
+                modo: c.configuracion.modo,
+                activo: !!activoActual && c.id === activoActual.id,
+                etiqueta: t('Sdr_Modo_' + MODOS[c.configuracion.modo])
+            };
+        }));
+        panadapter.establecerMarcadores(memoriasCache.map(function (m) {
+            return { frecuenciaHz: m.frecuenciaHz, texto: m.nombre };
+        }));
+    }
+
+    /** Clic: sintoniza el receptor activo; con Ctrl, clic derecho o sin receptores, crea uno nuevo. */
+    function sintonizarDesdePanadapter(frecuencia, nuevo) {
+        const canal = canalActivo();
+        if (!canal || nuevo) {
+            crearReceptor(frecuencia);
+            return;
+        }
+        const cfg = Object.assign({}, canal.configuracion, { frecuenciaHz: Math.round(frecuencia) });
+        actualizarCanal(canal.id, cfg);
+        anunciarPanadapter(t('SdrPan_Sintonizado', megahercios(frecuencia)));
+    }
+
+    function ajustarDesdePanadapter(delta) {
+        const canal = canalActivo();
+        if (!canal) { return; }
+        const cfg = Object.assign({}, canal.configuracion, { frecuenciaHz: canal.configuracion.frecuenciaHz + delta });
+        actualizarCanal(canal.id, cfg);
+    }
+
+    function iniciarPanadapter() {
+        panadapter = SdrPanadapter.crear({
+            espectro: el('sdr-espectro'),
+            waterfall: el('sdr-waterfall'),
+            alSintonizar: sintonizarDesdePanadapter,
+            alAjustarFrecuencia: ajustarDesdePanadapter,
+            alFiltro: function (id, ancho) {
+                const canal = ((estado && estado.canales) || []).find(function (c) { return c.id === id; });
+                if (canal) { actualizarCanal(id, Object.assign({}, canal.configuracion, { anchoFiltroHz: ancho })); }
+            },
+            alSeleccionar: function (id) { activo = id; pintarReceptores(); actualizarPanadapter(); },
+            alActivar: function (centro) { if (estado && estado.conectado) { crearReceptor(centro || estado.frecuenciaCentralHz); } },
+            alAnunciar: anunciarPanadapter,
+            alCursor: function (f) {
+                el('sdrpan-cursor').textContent = f === null ? SdrPanadapter.t('SdrPan_SinCursor') : SdrPanadapter.t('SdrPan_Cursor', megahercios(f));
+            }
+        });
+        el('sdrpan-acercar').addEventListener('click', function () { panadapter.acercar(); });
+        el('sdrpan-alejar').addEventListener('click', function () { panadapter.alejar(); });
+        el('sdrpan-reiniciar').addEventListener('click', function () { panadapter.reiniciarZoom(); });
+        el('sdrpan-centrar').addEventListener('click', function () { panadapter.centrarEnCanal(); });
+        el('sdrpan-paso').addEventListener('change', function () { panadapter.establecerPaso(parseInt(el('sdrpan-paso').value, 10)); });
+        el('sdrpan-picos').addEventListener('change', function () { panadapter.mostrarPicos(el('sdrpan-picos').checked); });
+        const contraste = function () { panadapter.establecerContraste(parseInt(el('sdrpan-piso').value, 10), parseInt(el('sdrpan-techo').value, 10)); };
+        el('sdrpan-piso').addEventListener('input', contraste);
+        el('sdrpan-techo').addEventListener('input', contraste);
+    }
+
     // ------------------------------------------------------------------ receptores
 
     async function actualizarCanal(id, cfg) {
@@ -358,7 +439,7 @@ const Sdr = (function () {
         const titulo = document.createElement('h4');
         titulo.textContent = '#' + canal.id + ' ' + (cfg.nombre || 'Rx');
         titulo.tabIndex = 0;
-        titulo.addEventListener('click', function () { activo = canal.id; pintarReceptores(); });
+        titulo.addEventListener('click', function () { activo = canal.id; pintarReceptores(); actualizarPanadapter(); });
         caja.appendChild(titulo);
         const nivel = document.createElement('span');
         nivel.className = 'sdr-nivel';
@@ -491,6 +572,8 @@ const Sdr = (function () {
         const lista = el('sdr-memorias');
         lista.textContent = '';
         const datos = r.ok ? r.datos : [];
+        memoriasCache = datos;
+        actualizarPanadapter();
         el('sdr-mem-vacio').hidden = datos.length > 0;
         datos.forEach(function (m) {
             const li = document.createElement('li');
@@ -622,8 +705,12 @@ const Sdr = (function () {
         el('sdr-btn-conectar').addEventListener('click', conectar);
         el('sdr-btn-desconectar').addEventListener('click', desconectar);
         el('sdr-btn-aplicar').addEventListener('click', aplicarAjustes);
-        el('sdr-espectro').addEventListener('click', alClicEspectro);
-        el('sdr-espectro').addEventListener('keydown', alTeclaEspectro);
+        if (typeof SdrPanadapter !== 'undefined') {
+            iniciarPanadapter();
+        } else {
+            el('sdr-espectro').addEventListener('click', alClicEspectro);
+            el('sdr-espectro').addEventListener('keydown', alTeclaEspectro);
+        }
         el('sdr-btn-nuevo-rx').addEventListener('click', function () { if (estado && estado.conectado) { crearReceptor(estado.frecuenciaCentralHz); } });
         el('sdr-btn-estimar').addEventListener('click', estimar);
         el('sdr-btn-grabar').addEventListener('click', grabar);

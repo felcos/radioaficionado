@@ -8,10 +8,12 @@
     CultureInfo cultura = CultureInfo.CurrentCulture;
 }
 
-<div class="mb-4">
-    <h1 class="text-ra-acento mb-1">@(Model.EsDemo ? LP["Par_Contest_TituloDemo"] : LP["Par_Contest_Titulo"])</h1>
-    <p class="text-ra-suave mb-0">@LP["Par_Contest_Subtitulo"]</p>
-</div>
+<header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@(Model.EsDemo ? LP["Par_Contest_TituloDemo"] : LP["Par_Contest_Titulo"])</h1>
+        <p class="ra-pagina-subtitulo">@LP["Par_Contest_Subtitulo"]</p>
+    </div>
+</header>
 
 <partial name="_AvisosParidad" model="Model" />
 

@@ -45,14 +45,14 @@
             <p id="plat-secretos-ayuda" class="acc-ayuda">@LPlat["Plat_Paquete_SecretosAyuda"]</p>
             <div class="acc-fila">
                 <label for="plat-frase">@LPlat["Plat_Paquete_Frase"]</label>
-                <input type="password" id="plat-frase" class="form-control form-control-sm" style="width:auto" autocomplete="new-password" />
+                <input type="password" id="plat-frase" class="form-control form-control-sm ra-ancho-auto" autocomplete="new-password" />
                 <button type="button" class="btn btn-sm btn-primary" id="plat-exportar">@LPlat["Plat_Paquete_Exportar"]</button>
             </div>
             <div class="acc-fila">
                 <label for="plat-importar-fichero">@LPlat["Plat_Paquete_Fichero"]</label>
-                <input type="file" id="plat-importar-fichero" class="form-control form-control-sm" style="width:auto" accept=".rapaquete,.zip" />
+                <input type="file" id="plat-importar-fichero" class="form-control form-control-sm ra-ancho-auto" accept=".rapaquete,.zip" />
                 <label for="plat-frase-importar">@LPlat["Plat_Paquete_FraseImportar"]</label>
-                <input type="password" id="plat-frase-importar" class="form-control form-control-sm" style="width:auto" autocomplete="off" />
+                <input type="password" id="plat-frase-importar" class="form-control form-control-sm ra-ancho-auto" autocomplete="off" />
             </div>
             <div class="acc-fila">
                 <button type="button" class="btn btn-sm btn-outline-secondary" id="plat-previsualizar">@LPlat["Plat_Paquete_Previsualizar"]</button>
@@ -66,7 +66,7 @@
             <p class="acc-ayuda">@LPlat["Plat_Cred_Ayuda"]</p>
             <div class="acc-fila">
                 <label for="plat-cred-nombre">@LPlat["Plat_Cred_Nombre"]</label>
-                <input type="text" id="plat-cred-nombre" class="form-control form-control-sm" style="width:auto" maxlength="80" />
+                <input type="text" id="plat-cred-nombre" class="form-control form-control-sm ra-ancho-auto" maxlength="80" />
             </div>
             <fieldset>
                 <legend>@LPlat["Plat_Cred_Permisos"]</legend>
@@ -87,7 +87,7 @@
             <p class="acc-ayuda">@LPlat["Plat_Ajustes_Ayuda"]</p>
             <div class="acc-fila">
                 <label for="plat-seg-modo">@LPlat["Plat_Seg_Modo"]</label>
-                <select id="plat-seg-modo" class="form-select form-select-sm" style="width:auto">
+                <select id="plat-seg-modo" class="form-select form-select-sm ra-ancho-auto">
                     <option value="exigir">@LPlat["Plat_Seg_Exigir"]</option>
                     <option value="avisar">@LPlat["Plat_Seg_Avisar"]</option>
                     <option value="apagado">@LPlat["Plat_Seg_Apagado"]</option>
@@ -99,34 +99,34 @@
             </div>
             <div class="acc-fila">
                 <label for="plat-copias-frecuencia">@LPlat["Plat_Copias_Frecuencia"]</label>
-                <input type="number" id="plat-copias-frecuencia" class="form-control form-control-sm" style="width:6rem" min="1" max="720" />
+                <input type="number" id="plat-copias-frecuencia" class="form-control form-control-sm ra-ancho-6" min="1" max="720" />
                 <label for="plat-copias-diarias">@LPlat["Plat_Copias_Diarias"]</label>
-                <input type="number" id="plat-copias-diarias" class="form-control form-control-sm" style="width:5rem" min="0" max="60" />
+                <input type="number" id="plat-copias-diarias" class="form-control form-control-sm ra-ancho-5" min="0" max="60" />
                 <label for="plat-copias-semanales">@LPlat["Plat_Copias_Semanales"]</label>
-                <input type="number" id="plat-copias-semanales" class="form-control form-control-sm" style="width:5rem" min="0" max="52" />
+                <input type="number" id="plat-copias-semanales" class="form-control form-control-sm ra-ancho-5" min="0" max="52" />
                 <label for="plat-copias-mensuales">@LPlat["Plat_Copias_Mensuales"]</label>
-                <input type="number" id="plat-copias-mensuales" class="form-control form-control-sm" style="width:5rem" min="0" max="60" />
+                <input type="number" id="plat-copias-mensuales" class="form-control form-control-sm ra-ancho-5" min="0" max="60" />
             </div>
             <div class="acc-fila">
                 <label for="plat-act-modo">@LPlat["Plat_Act_Modo"]</label>
-                <select id="plat-act-modo" class="form-select form-select-sm" style="width:auto">
+                <select id="plat-act-modo" class="form-select form-select-sm ra-ancho-auto">
                     <option value="desactivado">@LPlat["Plat_Act_Desactivado"]</option>
                     <option value="avisar">@LPlat["Plat_Act_Avisar"]</option>
                     <option value="descargar">@LPlat["Plat_Act_Descargar"]</option>
                 </select>
                 <label for="plat-act-canal">@LPlat["Plat_Act_Canal"]</label>
-                <select id="plat-act-canal" class="form-select form-select-sm" style="width:auto">
+                <select id="plat-act-canal" class="form-select form-select-sm ra-ancho-auto">
                     <option value="estable">@LPlat["Plat_Act_Estable"]</option>
                     <option value="beta">@LPlat["Plat_Act_Beta"]</option>
                 </select>
             </div>
             <div class="acc-fila">
                 <label for="plat-act-url">@LPlat["Plat_Act_Url"]</label>
-                <input type="text" id="plat-act-url" class="form-control form-control-sm" style="width:20rem" />
+                <input type="text" id="plat-act-url" class="form-control form-control-sm ra-ancho-20" />
             </div>
             <div class="acc-fila">
                 <label for="plat-act-clave">@LPlat["Plat_Act_Clave"]</label>
-                <input type="text" id="plat-act-clave" class="form-control form-control-sm" style="width:20rem" />
+                <input type="text" id="plat-act-clave" class="form-control form-control-sm ra-ancho-20" />
             </div>
             <div class="acc-fila">
                 <button type="button" class="btn btn-sm btn-primary" id="plat-ajustes-guardar">@LPlat["Plat_Ajustes_Guardar"]</button>
@@ -153,7 +153,7 @@
             <p class="acc-ayuda">@LPlat["Plat_Ext_Ayuda"]</p>
             <div class="acc-fila">
                 <label for="plat-ext-carpeta">@LPlat["Plat_Ext_Carpeta"]</label>
-                <input type="text" id="plat-ext-carpeta" class="form-control form-control-sm" style="width:20rem" />
+                <input type="text" id="plat-ext-carpeta" class="form-control form-control-sm ra-ancho-20" />
                 <button type="button" class="btn btn-sm btn-outline-secondary" id="plat-ext-examinar">@LPlat["Plat_Ext_Examinar"]</button>
             </div>
             <ul id="plat-ext-permisos" class="list-unstyled" aria-label="@LPlat["Plat_Ext_PermisosPedidos"]"></ul>
@@ -169,7 +169,7 @@
             </div>
             <div class="acc-fila">
                 <label for="plat-tel-destino">@LPlat["Plat_Tel_Destino"]</label>
-                <input type="text" id="plat-tel-destino" class="form-control form-control-sm" style="width:20rem" />
+                <input type="text" id="plat-tel-destino" class="form-control form-control-sm ra-ancho-20" />
                 <button type="button" class="btn btn-sm btn-primary" id="plat-tel-guardar">@LPlat["Plat_Tel_Guardar"]</button>
                 <button type="button" class="btn btn-sm btn-outline-danger" id="plat-tel-borrar">@LPlat["Plat_Tel_Borrar"]</button>
             </div>
@@ -182,7 +182,7 @@
             <p class="acc-ayuda">@LPlat["Plat_Wh_Ayuda"]</p>
             <div class="acc-fila">
                 <label for="plat-wh-url">@LPlat["Plat_Wh_Url"]</label>
-                <input type="text" id="plat-wh-url" class="form-control form-control-sm" style="width:20rem" placeholder="http://192.168.1.10:8080/hook" />
+                <input type="text" id="plat-wh-url" class="form-control form-control-sm ra-ancho-20" placeholder="http://192.168.1.10:8080/hook" />
                 <button type="button" class="btn btn-sm btn-primary" id="plat-wh-anadir">@LPlat["Plat_Wh_Anadir"]</button>
             </div>
             <p id="plat-wh-secreto" class="acc-estado" role="status" aria-live="polite"></p>

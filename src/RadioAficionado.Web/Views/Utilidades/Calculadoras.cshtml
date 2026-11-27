@@ -7,7 +7,12 @@
 
 <link rel="stylesheet" href="~/css/herramientasExtra.css" asp-append-version="true" />
 
-<h2 class="mb-4">@LX["HX_Titulo_Calculadoras"]</h2>
+<header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@LX["HX_Titulo_Calculadoras"]</h1>
+        <p class="ra-pagina-subtitulo">@L["Pul_Calculadoras_Subtitulo"]</p>
+    </div>
+</header>
 
 <div class="panel-hx" id="hx-raiz" data-api="/api/calculadoras/">
     <script type="application/json" id="hx-textos">@Html.Raw(JsonSerializer.Serialize(textosHx))</script>

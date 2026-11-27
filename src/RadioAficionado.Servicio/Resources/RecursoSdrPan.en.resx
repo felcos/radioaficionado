@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="SdrPan_Acercar" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="SdrPan_Alejar" xml:space="preserve"><value>Zoom out</value></data>
+  <data name="SdrPan_Alt" xml:space="preserve"><value>Receiver panadapter. Click to tune, Ctrl+click or right-click to create a receiver, drag to pan, wheel to zoom. Keyboard: arrows change frequency, Ctrl+arrows pan the view, plus and minus zoom, zero resets, Home centres on the receiver, brackets change the filter width, Enter creates a receiver at the centre.</value></data>
+  <data name="SdrPan_Ayuda" xml:space="preserve"><value>The strips on top are amateur bands (green) and other services (blue); dashed lines are your memories. Click a memory to tune it. Ranges are indicative only.</value></data>
+  <data name="SdrPan_Barra" xml:space="preserve"><value>Panadapter controls</value></data>
+  <data name="SdrPan_Centrar" xml:space="preserve"><value>Centre on receiver</value></data>
+  <data name="SdrPan_Cursor" xml:space="preserve"><value>Cursor: {0} MHz</value></data>
+  <data name="SdrPan_Filtro" xml:space="preserve"><value>Filter width: {0} Hz</value></data>
+  <data name="SdrPan_Marca_Memoria" xml:space="preserve"><value>Memory {0}</value></data>
+  <data name="SdrPan_Paso" xml:space="preserve"><value>Tuning step</value></data>
+  <data name="SdrPan_Picos" xml:space="preserve"><value>Peak hold</value></data>
+  <data name="SdrPan_Piso" xml:space="preserve"><value>Waterfall floor</value></data>
+  <data name="SdrPan_Reiniciar" xml:space="preserve"><value>Full view</value></data>
+  <data name="SdrPan_SinCursor" xml:space="preserve"><value>Cursor: no position</value></data>
+  <data name="SdrPan_Sintonizado" xml:space="preserve"><value>Receiver tuned to {0} MHz</value></data>
+  <data name="SdrPan_Techo" xml:space="preserve"><value>Waterfall ceiling</value></data>
+  <data name="SdrPan_Vista" xml:space="preserve"><value>View x{0}: {1} to {2} MHz</value></data>
+</root>

@@ -3,14 +3,21 @@
     ViewData["Title"] = L["Shared_Error_Error"].Value;
 }
 
-<div class="text-center py-5">
-    <h1 class="text-danger">@L["Shared_Error_Error"]</h1>
-    <h2 class="text-ra-suave">@L["Shared_Error_OcurrioUnErrorAlProcesar"]</h2>
+<section class="ra-error-pagina" aria-labelledby="ra-error-titulo">
+    <partial name="_Isotipo" model="@("ra-error-pagina__isotipo")" />
+    <p class="ra-error-pagina__codigo" aria-hidden="true">500</p>
+    <h1 id="ra-error-titulo" class="ra-error-pagina__titulo">@L["Shared_Error_OcurrioUnErrorAlProcesar"]</h1>
+    <p class="ra-error-pagina__texto">@L["Pul_Error_Texto"]</p>
 
     @if (Model.ShowRequestId)
     {
-        <p class="mt-3">
+        <p class="ra-error-pagina__id">
             <strong>@L["Shared_Error_IdDeSolicitud"]</strong> <code>@Model.RequestId</code>
         </p>
     }
-</div>
+
+    <div class="ra-error-pagina__acciones">
+        <a asp-controller="Inicio" asp-action="Index" class="btn btn-ra-acento">@L["Pul_Error_VolverInicio"]</a>
+        <a asp-controller="Operacion" asp-action="Index" class="btn btn-ra-secundario">@L["Marca_Hero_ProbarDemo"]</a>
+    </div>
+</section>

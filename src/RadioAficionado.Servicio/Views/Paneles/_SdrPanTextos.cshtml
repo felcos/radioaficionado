@@ -1,0 +1,8 @@
+@using System.Text.Json
+@using RadioAficionado.Servicio.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RecursoSdrPan> LPan
+@{
+    // Textos del panadapter del SDR para el JavaScript (i18n es/en), de su recurso propio.
+    Dictionary<string, string> textosPan = ClavesSdrPan.Todas.ToDictionary(clave => clave, clave => LPan[clave].Value);
+}
+<script type="application/json" id="sdrpan-textos">@Html.Raw(JsonSerializer.Serialize(textosPan))</script>

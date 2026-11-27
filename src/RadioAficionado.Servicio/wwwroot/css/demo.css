@@ -19,7 +19,7 @@
     padding: 0.5rem 0.75rem;
     margin-bottom: 0.75rem;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     background: var(--tema-fondo-elevado);
 }
 
@@ -35,7 +35,7 @@
     margin-bottom: 1rem;
     padding: 0.75rem 1rem;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 8px;
+    border-radius: var(--ra-radio-m);
     background: var(--tema-fondo-elevado);
 }
 
@@ -122,7 +122,7 @@
     padding: 0.5rem 0.75rem;
     margin-bottom: 0.5rem;
     border: 2px solid var(--tema-acento);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     background: var(--tema-fondo-hundido);
 }
 
@@ -151,7 +151,7 @@
     margin-top: 0.75rem;
     padding: 0.75rem 1rem;
     border: 2px solid var(--tema-aviso);
-    border-radius: 8px;
+    border-radius: var(--ra-radio-m);
     background: var(--tema-fondo-hundido);
 }
 
@@ -183,7 +183,7 @@
     letter-spacing: 0.08em;
     padding: 0 0.4rem;
     border: 1px solid var(--tema-aviso-texto);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
 }
 
 @media (prefers-reduced-motion: no-preference) {

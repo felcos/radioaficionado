@@ -38,7 +38,7 @@
     padding: 2px 12px;
     background: var(--tema-fondo-hundido);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
 }
 
 /* Botones de banda */
@@ -53,7 +53,7 @@
     background: var(--tema-fondo-hover);
     color: var(--tema-texto-tenue);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 3px;
+    border-radius: var(--ra-radio-s);
     cursor: pointer;
     transition: all 0.1s;
 }
@@ -93,7 +93,7 @@
     height: 10px;
     background: var(--tema-fondo-hundido);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 2px;
+    border-radius: var(--ra-radio-s);
     overflow: hidden;
 }
 
@@ -136,7 +136,7 @@
     height: 10px;
     background: var(--tema-fondo-hundido);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 2px;
+    border-radius: var(--ra-radio-s);
     overflow: hidden;
 }
 
@@ -167,7 +167,7 @@
     background: var(--tema-fondo-hover);
     color: var(--tema-texto-tenue);
     border: 2px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     cursor: pointer;
     transition: all 0.1s;
 }
@@ -186,7 +186,7 @@
     background: var(--tema-fondo-hover);
     color: var(--tema-texto-tenue);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 3px;
+    border-radius: var(--ra-radio-s);
     cursor: pointer;
 }
 
@@ -227,7 +227,7 @@
     background: transparent;
     color: var(--tema-texto-tenue);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 3px;
+    border-radius: var(--ra-radio-s);
     cursor: pointer;
 }
 
@@ -372,7 +372,7 @@
     background: var(--tema-fondo);
     color: var(--tema-texto);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 3px;
+    border-radius: var(--ra-radio-s);
     cursor: pointer;
     text-align: left;
     font-size: 0.75rem;
@@ -431,7 +431,7 @@
     font-family: 'Courier New', monospace;
     font-size: 0.75rem;
     padding: 1px 4px;
-    border-radius: 3px;
+    border-radius: var(--ra-radio-s);
     text-align: right;
 }
 
@@ -464,7 +464,7 @@
     font-family: 'Courier New', monospace;
     font-size: 0.8rem;
     padding: 2px 4px;
-    border-radius: 3px;
+    border-radius: var(--ra-radio-s);
     text-transform: uppercase;
 }
 
@@ -479,7 +479,7 @@
     padding: 3px 6px;
     font-size: 0.7rem;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 3px;
+    border-radius: var(--ra-radio-s);
     cursor: pointer;
     background: var(--tema-fondo-hover);
     color: var(--tema-texto-tenue);
@@ -514,7 +514,7 @@
     background: var(--tema-acento);
     color: var(--tema-sobre-acento);
     border: 1px solid var(--tema-acento);
-    border-radius: 3px;
+    border-radius: var(--ra-radio-s);
     cursor: pointer;
 }
 
@@ -643,7 +643,7 @@
     top: 100%;
     background: var(--tema-fondo);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     max-height: 300px;
     overflow-y: auto;
     z-index: 1000;
@@ -885,7 +885,7 @@
         color: var(--tema-texto-tenue);
         font-size: 1.4rem;
         padding: 4px 10px;
-        border-radius: 4px;
+        border-radius: var(--ra-radio-s);
         cursor: pointer;
     }
 

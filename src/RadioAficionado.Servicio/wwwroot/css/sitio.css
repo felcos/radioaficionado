@@ -47,7 +47,7 @@ body {
 }
 ::-webkit-scrollbar-thumb {
     background: var(--tema-fondo-hover);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
 }
 
 /* En construccion */

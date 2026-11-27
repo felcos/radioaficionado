@@ -3,13 +3,15 @@
     ViewData["Title"] = L["Cuenta_EditarPerfil_EditarPerfil"].Value;
 }
 
-<div class="row justify-content-center">
+<div class="row justify-content-center ra-auth">
     <div class="col-md-6 col-lg-5">
         <div class="card bg-ra-tarjeta border-ra-borde">
             <div class="card-body p-4">
+                <partial name="_MarcaAuth" />
                 <h2 class="card-title text-center mb-4">
                     <span class="text-ra-acento">@L["Cuenta_EditarPerfil_Editar"]</span> @L["Cuenta_EditarPerfil_Perfil"]
                 </h2>
+                <p class="ra-auth__subtitulo">@L["Pul_Auth_EditarPerfil_Subtitulo"]</p>
 
                 <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 

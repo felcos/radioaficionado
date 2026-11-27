@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="SdrPan_Acercar" xml:space="preserve"><value>Acercar</value></data>
+  <data name="SdrPan_Alejar" xml:space="preserve"><value>Alejar</value></data>
+  <data name="SdrPan_Alt" xml:space="preserve"><value>Panadapter del receptor. Clic para sintonizar, Ctrl+clic o clic derecho para crear un receptor, arrastrar para desplazar, rueda para el zoom. Con el teclado: flechas cambian la frecuencia, Ctrl+flechas desplazan la vista, más y menos hacen zoom, cero restablece, Inicio centra en el receptor, corchetes cambian el ancho del filtro, Intro crea un receptor en el centro.</value></data>
+  <data name="SdrPan_Ayuda" xml:space="preserve"><value>Las franjas de arriba son las bandas de aficionado (verde) y otros servicios (azul); las líneas discontinuas son tus memorias. Pulsa una memoria para sintonizarla. Los rangos son orientativos.</value></data>
+  <data name="SdrPan_Barra" xml:space="preserve"><value>Controles del panadapter</value></data>
+  <data name="SdrPan_Centrar" xml:space="preserve"><value>Centrar en el receptor</value></data>
+  <data name="SdrPan_Cursor" xml:space="preserve"><value>Cursor en {0} MHz</value></data>
+  <data name="SdrPan_Filtro" xml:space="preserve"><value>Ancho del filtro: {0} Hz</value></data>
+  <data name="SdrPan_Marca_Memoria" xml:space="preserve"><value>Memoria {0}</value></data>
+  <data name="SdrPan_Paso" xml:space="preserve"><value>Paso de sintonía</value></data>
+  <data name="SdrPan_Picos" xml:space="preserve"><value>Mantener picos</value></data>
+  <data name="SdrPan_Piso" xml:space="preserve"><value>Piso del waterfall</value></data>
+  <data name="SdrPan_Reiniciar" xml:space="preserve"><value>Vista completa</value></data>
+  <data name="SdrPan_SinCursor" xml:space="preserve"><value>Cursor: sin posición</value></data>
+  <data name="SdrPan_Sintonizado" xml:space="preserve"><value>Receptor sintonizado a {0} MHz</value></data>
+  <data name="SdrPan_Techo" xml:space="preserve"><value>Techo del waterfall</value></data>
+  <data name="SdrPan_Vista" xml:space="preserve"><value>Vista x{0}: de {1} a {2} MHz</value></data>
+</root>

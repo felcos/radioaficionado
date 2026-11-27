@@ -12,7 +12,11 @@
 }
 <link rel="stylesheet" href="~/css/estacionCompartida.css" asp-append-version="true" />
 <div class="container est-panel">
-    <h1 class="h3 text-ra-acento mb-3">@L["Est_Registro_Titulo"]</h1>
+    <header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@L["Est_Registro_Titulo"]</h1>
+    </div>
+</header>
     <p class="text-ra-suave">@(Model.EsPropietario ? L["Est_Registro_IntroPropietario"] : L["Est_Registro_IntroMiembro"])</p>
     <a class="btn btn-outline-secondary btn-sm mb-3" asp-action="ExportarRegistro" asp-route-propietarioId="@Model.PropietarioId">@L["Est_Registro_ExportarCsv"]</a>
     @if (Model.Entradas.Count == 0)

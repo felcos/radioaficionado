@@ -1,0 +1,123 @@
+@model InvitadoSdrViewModel
+@using System.Text.Json
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoSdrWeb> LS
+@{
+    ViewData["Title"] = LS["SdrWeb_Titulo"].Value;
+    Dictionary<string, string> textosSdr = ClavesSdrWeb.Todas.ToDictionary(clave => clave, clave => LS[clave].Value);
+}
+<meta name="referrer" content="no-referrer" />
+<link rel="stylesheet" href="~/css/sdrInvitado.css" asp-append-version="true" />
+
+<header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@LS["SdrWeb_Titulo"]</h1>
+        <p class="ra-pagina-subtitulo">@LS["SdrWeb_Subtitulo"]</p>
+    </div>
+</header>
+
+@* Sin script en linea: la configuracion va en atributos data- y en un bloque JSON (no ejecutable), por lo que la CSP con nonce no hace falta aqui. *@
+<div class="sdrinv" id="sdrinv-raiz" data-propietario="@Model.PropietarioId" data-baja-tasa="@(Model.BajaTasa ? "true" : "false")" data-hub="/hubs/relay-sdr">
+    <script type="application/json" id="sdrpan-textos">@Html.Raw(JsonSerializer.Serialize(textosSdr))</script>
+
+    <noscript><p class="ra-estado ra-estado--error">@LS["SdrWeb_Error_Texto"]</p></noscript>
+
+    <p class="ra-estado ra-estado--info sdrinv-solo-escucha" role="note">@LS["SdrWeb_SoloEscucha"]</p>
+
+    <details class="sdrinv-ayuda">
+        <summary>@LS["SdrWeb_Ayuda_Titulo"]</summary>
+        <p>@LS["SdrWeb_Ayuda_Texto"]</p>
+    </details>
+
+    <p id="sdrinv-estado" class="ra-estado ra-estado--info" role="status" aria-live="polite">@LS["SdrWeb_Estado_Cargando"]</p>
+
+    <section id="sdrinv-bloque" class="sdrinv-bloque" role="alert" hidden>
+        <h2 id="sdrinv-bloque-titulo" class="h5"></h2>
+        <p id="sdrinv-bloque-texto"></p>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="sdrinv-reintentar" hidden>@LS["SdrWeb_Reintentar"]</button>
+    </section>
+
+    <section id="sdrinv-union" class="sdrinv-union" hidden>
+        <label class="sdrinv-casilla"><input type="checkbox" id="sdrinv-baja-tasa" /> @LS["SdrWeb_BajaTasa"]</label>
+        <button type="button" class="btn btn-primary" id="sdrinv-unirse">@LS["SdrWeb_Unirse"]</button>
+    </section>
+
+    <div id="sdrinv-panel" hidden>
+        <section class="sdrinv-seccion" aria-labelledby="sdrinv-h-espectro">
+            <h2 id="sdrinv-h-espectro" class="h5">@LS["SdrWeb_Titulo"]</h2>
+            <p id="sdrinv-info" class="sdrinv-nota" aria-live="polite"></p>
+            <div class="sdrpan-barra" role="toolbar" aria-label="@LS["SdrPan_Barra"]">
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="sdrpan-acercar">@LS["SdrPan_Acercar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="sdrpan-alejar">@LS["SdrPan_Alejar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="sdrpan-reiniciar">@LS["SdrPan_Reiniciar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="sdrpan-centrar">@LS["SdrPan_Centrar"]</button>
+                <label for="sdrpan-paso">@LS["SdrPan_Paso"]</label>
+                <select id="sdrpan-paso" class="form-select form-select-sm sdrpan-paso">
+                    <option value="10">10 Hz</option>
+                    <option value="100" selected>100 Hz</option>
+                    <option value="500">500 Hz</option>
+                    <option value="1000">1 kHz</option>
+                    <option value="5000">5 kHz</option>
+                    <option value="12500">12,5 kHz</option>
+                    <option value="25000">25 kHz</option>
+                </select>
+                <label class="sdrinv-casilla"><input type="checkbox" id="sdrpan-picos" checked /> @LS["SdrPan_Picos"]</label>
+                <label for="sdrpan-piso">@LS["SdrPan_Piso"]</label>
+                <input type="range" id="sdrpan-piso" min="0" max="200" value="0" />
+                <label for="sdrpan-techo">@LS["SdrPan_Techo"]</label>
+                <input type="range" id="sdrpan-techo" min="60" max="255" value="255" />
+                <span id="sdrpan-cursor" class="sdrpan-cursor" aria-hidden="true">@LS["SdrPan_SinCursor"]</span>
+            </div>
+            <p id="sdrpan-anuncio" class="sdrpan-oculto" role="status" aria-live="polite"></p>
+            <div class="sdrinv-lienzos">
+                <canvas id="sdrinv-espectro" class="sdrinv-canvas-espectro" tabindex="0" role="img" aria-label="@LS["SdrPan_Alt_Invitado"]" width="1024" height="180"></canvas>
+                <canvas id="sdrinv-waterfall" class="sdrinv-canvas-waterfall" aria-hidden="true" width="1024" height="220"></canvas>
+            </div>
+            <p id="sdrinv-espera" class="sdrinv-nota">@LS["SdrWeb_Estado_Espera"]</p>
+            <p id="sdrinv-sin-sintonia" class="sdrinv-nota" hidden>@LS["SdrWeb_SinSintonia"]</p>
+            <p class="sdrinv-nota">@LS["SdrWeb_Ayuda_Panadapter"]</p>
+        </section>
+
+        <section class="sdrinv-seccion" aria-labelledby="sdrinv-h-controles">
+            <h2 id="sdrinv-h-controles" class="h5">@LS["SdrWeb_Controles"]</h2>
+            <div class="sdrinv-formulario">
+                <label for="sdrinv-frecuencia">@LS["SdrWeb_Frecuencia"]</label>
+                <div class="sdrinv-fila">
+                    <input type="number" id="sdrinv-frecuencia" class="form-control form-control-sm" min="1" step="0.1" inputmode="decimal" />
+                    <button type="button" class="btn btn-sm btn-primary" id="sdrinv-sintonizar">@LS["SdrWeb_Sintonizar"]</button>
+                </div>
+                <label for="sdrinv-modo">@LS["SdrWeb_Modo"]</label>
+                <select id="sdrinv-modo" class="form-select form-select-sm">
+                    <option value="Am">@LS["SdrWeb_Modo_Am"]</option>
+                    <option value="FmEstrecha">@LS["SdrWeb_Modo_FmEstrecha"]</option>
+                    <option value="FmAncha">@LS["SdrWeb_Modo_FmAncha"]</option>
+                    <option value="Usb" selected>@LS["SdrWeb_Modo_Usb"]</option>
+                    <option value="Lsb">@LS["SdrWeb_Modo_Lsb"]</option>
+                    <option value="Cw">@LS["SdrWeb_Modo_Cw"]</option>
+                </select>
+                <label for="sdrinv-ancho">@LS["SdrWeb_Ancho"]</label>
+                <input type="number" id="sdrinv-ancho" class="form-control form-control-sm" min="0" max="200000" step="50" value="0" />
+                <label for="sdrinv-volumen">@LS["SdrWeb_Volumen"]</label>
+                <input type="range" id="sdrinv-volumen" min="-40" max="20" value="0" />
+                <label for="sdrinv-notch">@LS["SdrWeb_Notch"]</label>
+                <input type="number" id="sdrinv-notch" class="form-control form-control-sm" min="0" max="20000" step="10" value="0" />
+                <label class="sdrinv-casilla"><input type="checkbox" id="sdrinv-silenciador" /> @LS["SdrWeb_Silenciador"]</label>
+                <label class="sdrinv-casilla"><input type="checkbox" id="sdrinv-agc" checked /> @LS["SdrWeb_Agc"]</label>
+                <label class="sdrinv-casilla"><input type="checkbox" id="sdrinv-nr" /> @LS["SdrWeb_Nr"]</label>
+                <label class="sdrinv-casilla"><input type="checkbox" id="sdrinv-nb" /> @LS["SdrWeb_Nb"]</label>
+                <label class="sdrinv-casilla"><input type="checkbox" id="sdrinv-baja-tasa-vivo" /> @LS["SdrWeb_BajaTasa"]</label>
+            </div>
+            <div class="sdrinv-botones">
+                <button type="button" class="btn btn-sm btn-outline-primary" id="sdrinv-audio">@LS["SdrWeb_AudioActivar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="sdrinv-silenciar" hidden>@LS["SdrWeb_AudioSilenciar"]</button>
+                <span id="sdrinv-audio-estado" class="sdrinv-nota" role="status" aria-live="polite">@LS["SdrWeb_AudioPendiente"]</span>
+                <button type="button" class="btn btn-sm btn-outline-danger sdrinv-salir" id="sdrinv-salir">@LS["SdrWeb_Salir"]</button>
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/signalr/signalr.min.js"></script>
+    <script src="~/js/sdrPanadapter.js" asp-append-version="true"></script>
+    <script src="~/js/sdrInvitado.js" asp-append-version="true"></script>
+}

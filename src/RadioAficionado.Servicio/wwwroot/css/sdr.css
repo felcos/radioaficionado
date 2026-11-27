@@ -17,7 +17,7 @@
     margin-bottom: 1.25rem;
     padding: 0.75rem 1rem;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     background: var(--tema-fondo-elevado);
 }
 
@@ -55,7 +55,7 @@
 .sdr-vacio {
     padding: 0.75rem;
     border: 1px dashed var(--tema-borde);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     background: var(--tema-fondo-hundido);
 }
 
@@ -75,7 +75,7 @@
     width: 100%;
     border: 1px solid var(--tema-borde);
     background: var(--tema-fondo-hundido);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
 }
 
 .sdr-canvas-espectro {
@@ -98,7 +98,7 @@
     padding: 0.6rem;
     border: 1px solid var(--tema-borde);
     border-left: 4px solid var(--tema-acento);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     background: var(--tema-fondo);
 }
 
@@ -133,7 +133,7 @@
     margin: 0.3rem 0;
     border: 1px solid var(--tema-borde);
     background: var(--tema-fondo-hundido);
-    border-radius: 3px;
+    border-radius: var(--ra-radio-s);
     overflow: hidden;
 }
 

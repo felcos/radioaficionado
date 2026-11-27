@@ -21,7 +21,7 @@
     margin: 6px 0;
     padding: 6px 10px;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo-elevado);
 }
 
@@ -39,7 +39,7 @@
     margin: 14px 0;
     padding: 10px 12px;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     background: var(--tema-fondo-elevado);
 }
 
@@ -153,7 +153,7 @@
     margin-left: 6px;
     padding: 0 6px;
     border: 1px solid var(--tema-aviso);
-    border-radius: 3px;
+    border-radius: var(--ra-radio-s);
     color: var(--tema-aviso-texto, var(--tema-texto));
     font-size: 0.8rem;
 }
@@ -167,7 +167,7 @@
     font-family: Consolas, "Courier New", monospace;
     background: var(--tema-fondo-hundido);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     padding: 6px 8px;
     overflow-x: auto;
     white-space: pre-wrap;
@@ -198,7 +198,7 @@
     height: auto;
     background: var(--tema-fondo-hundido);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
 }
 
 .hx-svg-elemento {
@@ -245,7 +245,7 @@
     max-width: 240px;
     max-height: 240px;
     border: 1px solid var(--tema-borde);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
 }
 
 @media (max-width: 720px) {

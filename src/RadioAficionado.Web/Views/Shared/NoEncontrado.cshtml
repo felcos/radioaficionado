@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = L["Pul_404_Titulo"].Value;
+}
+
+<section class="ra-error-pagina" aria-labelledby="ra-404-titulo">
+    <partial name="_Isotipo" model="@("ra-error-pagina__isotipo")" />
+    <p class="ra-error-pagina__codigo" aria-hidden="true">404</p>
+    <h1 id="ra-404-titulo" class="ra-error-pagina__titulo">@L["Pul_404_Titulo"]</h1>
+    <p class="ra-error-pagina__texto">@L["Pul_404_Texto"]</p>
+
+    <div class="ra-error-pagina__acciones">
+        <a asp-controller="Inicio" asp-action="Index" class="btn btn-ra-acento">@L["Pul_Error_VolverInicio"]</a>
+        <a asp-controller="Logbook" asp-action="Index" class="btn btn-ra-secundario">@L["Inicio_Index_Logbook"]</a>
+        <a asp-controller="Foro" asp-action="Index" class="btn btn-ra-secundario">@L["Foro_CrearHilo_Foro"]</a>
+    </div>
+</section>

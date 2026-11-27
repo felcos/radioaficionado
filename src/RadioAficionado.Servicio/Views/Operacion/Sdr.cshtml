@@ -1,3 +1,4 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Servicio.Resources.RecursoSdrPan> LPan
 @{
     ViewData["Title"] = L["Titulo_Sdr"].Value;
     ViewData["Seccion"] = "Sdr";
@@ -9,6 +10,7 @@
     </div>
     <div class="pagina-panel-body panel-sdr" id="sdr-raiz">
         <partial name="~/Views/Paneles/_SdrTextos.cshtml" />
+        <partial name="~/Views/Paneles/_SdrPanTextos.cshtml" />
 
         <details class="sdr-ayuda">
             <summary>@L["Sdr_Ayuda_Titulo"]</summary>
@@ -68,11 +70,35 @@
         <section class="sdr-seccion" aria-labelledby="sdr-h-espectro">
             <h3 id="sdr-h-espectro">@L["Sdr_Sec_Espectro"]</h3>
             <p id="sdr-lectura" class="sdr-lectura" role="status" aria-live="polite"></p>
+            <div class="sdrpan-barra" role="toolbar" aria-label="@LPan["SdrPan_Barra"]" id="sdrpan-barra">
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="sdrpan-acercar">@LPan["SdrPan_Acercar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="sdrpan-alejar">@LPan["SdrPan_Alejar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="sdrpan-reiniciar">@LPan["SdrPan_Reiniciar"]</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="sdrpan-centrar">@LPan["SdrPan_Centrar"]</button>
+                <label for="sdrpan-paso">@LPan["SdrPan_Paso"]</label>
+                <select id="sdrpan-paso" class="form-select form-select-sm sdrpan-paso">
+                    <option value="10">10 Hz</option>
+                    <option value="100" selected>100 Hz</option>
+                    <option value="500">500 Hz</option>
+                    <option value="1000">1 kHz</option>
+                    <option value="5000">5 kHz</option>
+                    <option value="12500">12,5 kHz</option>
+                    <option value="25000">25 kHz</option>
+                </select>
+                <label class="sdr-casilla"><input type="checkbox" id="sdrpan-picos" checked /> @LPan["SdrPan_Picos"]</label>
+                <label for="sdrpan-piso">@LPan["SdrPan_Piso"]</label>
+                <input type="range" id="sdrpan-piso" min="0" max="200" value="0" />
+                <label for="sdrpan-techo">@LPan["SdrPan_Techo"]</label>
+                <input type="range" id="sdrpan-techo" min="60" max="255" value="255" />
+                <span id="sdrpan-cursor" class="sdrpan-cursor" aria-hidden="true">@LPan["SdrPan_SinCursor"]</span>
+            </div>
+            <p id="sdrpan-anuncio" class="sdrpan-oculto" role="status" aria-live="polite"></p>
             <div class="sdr-lienzos">
-                <canvas id="sdr-espectro" class="sdr-canvas-espectro" tabindex="0" role="img" aria-label="@L["Sdr_Espectro_Alt"]" width="1024" height="180"></canvas>
+                <canvas id="sdr-espectro" class="sdr-canvas-espectro" tabindex="0" role="img" aria-label="@LPan["SdrPan_Alt"]" width="1024" height="180"></canvas>
                 <canvas id="sdr-waterfall" class="sdr-canvas-waterfall" aria-hidden="true" width="1024" height="220"></canvas>
             </div>
             <p id="sdr-espectro-vacio" class="sdr-nota">@L["Sdr_Espectro_SinSenal"]</p>
+            <p class="sdr-nota">@LPan["SdrPan_Ayuda"]</p>
         </section>
 
         <section class="sdr-seccion" aria-labelledby="sdr-h-rx">
@@ -176,8 +202,10 @@
 
 @section Estilos {
     <link rel="stylesheet" href="~/css/sdr.css" />
+    <link rel="stylesheet" href="~/css/sdrPanadapter.css" />
 }
 
 @section Scripts {
+    <script src="~/js/sdrPanadapter.js"></script>
     <script src="~/js/sdr.js"></script>
 }

@@ -5,9 +5,13 @@
     int nuevos = Model.Count(d => !d.PrimerUsoAvisado && d.RevocadoEn is null);
 }
 
-<div class="container">
-    <h4 class="mb-3">@L["Movil_Dispositivos_Titulo"]</h4>
-    <p class="text-secondary mb-4">@L["Movil_Dispositivos_Ayuda"]</p>
+<div class="ra-pagina-contenido">
+    <header class="ra-pagina-cabecera">
+        <div class="ra-pagina-cabecera__texto">
+            <h1 class="ra-pagina-titulo">@L["Movil_Dispositivos_Titulo"]</h1>
+            <p class="ra-pagina-subtitulo">@L["Movil_Dispositivos_Ayuda"]</p>
+        </div>
+    </header>
 
     @if (resultado is not null)
     {
@@ -32,7 +36,11 @@
 
     @if (Model.Count == 0)
     {
-        <div class="alert alert-secondary" role="status">@L["Movil_Dispositivos_Vacio"]</div>
+        <div class="ra-vacio" role="status">
+            <span class="ra-vacio__icono" aria-hidden="true"></span>
+            <p class="ra-vacio__titulo">@L["Pul_Vacio_Titulo"]</p>
+            <p class="ra-vacio__texto">@L["Movil_Dispositivos_Vacio"]</p>
+        </div>
     }
     else
     {

@@ -2,16 +2,16 @@
     ViewData["Title"] = L["Inicio_Index_PropagacionSolar"].Value;
 }
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h2 class="mb-0">@L["Inicio_Index_PropagacionSolar"]</h2>
-        <p class="text-muted mb-0">@L["Utilidades_Propagacion_DatosEnTiempoRealDe"]</p>
+<header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@L["Inicio_Index_PropagacionSolar"]</h1>
+        <p class="ra-pagina-subtitulo">@L["Utilidades_Propagacion_DatosEnTiempoRealDe"]</p>
     </div>
-    <div>
-        <button class="btn btn-outline-light" id="btn-actualizar-solar">@L["Utilidades_Propagacion_ActualizarDatos"]</button>
-        <span class="ms-2 text-muted small" id="solar-actualizacion"></span>
+    <div class="ra-pagina-acciones">
+        <button class="btn btn-ra-secundario" id="btn-actualizar-solar">@L["Utilidades_Propagacion_ActualizarDatos"]</button>
+        <span class="text-ra-suave small" id="solar-actualizacion" role="status" aria-live="polite"></span>
     </div>
-</div>
+</header>
 
 <!-- Indices principales -->
 <div class="row g-3 mb-4">

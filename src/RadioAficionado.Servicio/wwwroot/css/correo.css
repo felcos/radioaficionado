@@ -22,7 +22,7 @@
     margin: 6px 0;
     padding: 6px 10px;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo-elevado);
 }
 
@@ -48,7 +48,7 @@
 .cor-etiqueta {
     padding: 2px 8px;
     border: 1px solid var(--tema-borde);
-    border-radius: 10px;
+    border-radius: var(--ra-radio-l);
     background: var(--tema-fondo-hundido);
     color: var(--tema-texto-tenue);
     font-size: 0.85em;
@@ -70,7 +70,7 @@
     padding: 6px 12px;
     border: 1px solid transparent;
     border-bottom: none;
-    border-radius: 4px 4px 0 0;
+    border-radius: var(--ra-radio-s) var(--ra-radio-s) 0 0;
     background: transparent;
     color: var(--tema-texto-tenue);
     cursor: pointer;
@@ -132,7 +132,7 @@
     gap: 6px;
     padding: 6px 10px;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo-elevado);
     color: var(--tema-texto);
     cursor: pointer;
@@ -160,7 +160,7 @@
 
 .cor-item {
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo-elevado);
 }
 
@@ -210,7 +210,7 @@
     min-height: 200px;
     padding: 10px;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo-hundido);
     overflow-wrap: anywhere;
 }
@@ -224,7 +224,7 @@
     margin: 8px 0;
     padding: 8px;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo);
     color: var(--tema-texto);
     white-space: pre-wrap;
@@ -279,7 +279,7 @@
     margin: 8px 0;
     padding: 8px 10px;
     border: 1px solid var(--tema-aviso);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo-elevado);
 }
 
@@ -290,7 +290,7 @@
     max-width: 320px;
     padding: 10px 14px;
     border: 1px solid var(--tema-acento);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     background: var(--tema-fondo-elevado);
     color: var(--tema-texto);
     z-index: 1080;

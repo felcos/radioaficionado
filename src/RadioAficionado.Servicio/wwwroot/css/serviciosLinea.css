@@ -21,7 +21,7 @@
     margin: 6px 0;
     padding: 6px 10px;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo-elevado);
 }
 
@@ -52,7 +52,7 @@
     padding: 6px 12px;
     border: 1px solid var(--tema-borde-suave);
     border-bottom: 0;
-    border-radius: 4px 4px 0 0;
+    border-radius: var(--ra-radio-s) var(--ra-radio-s) 0 0;
     background: var(--tema-fondo-elevado);
     color: var(--tema-texto);
     cursor: pointer;
@@ -87,7 +87,7 @@
 .sl-premio {
     padding: 10px;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     background: var(--tema-fondo-elevado);
 }
 
@@ -109,7 +109,7 @@
     display: inline-block;
     padding: 1px 8px;
     border: 1px solid var(--tema-borde);
-    border-radius: 10px;
+    border-radius: var(--ra-radio-l);
     font-size: 0.85em;
 }
 
@@ -169,7 +169,7 @@
 .sl-canales {
     grid-column: 1 / -1;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     padding: 6px 10px;
 }
 

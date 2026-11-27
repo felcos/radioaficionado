@@ -196,6 +196,13 @@ try
 
     app.UseForwardedHeaders();
     app.UseMiddleware<CabecerasSeguridadMiddleware>();
+
+    // 404 con la marca del sitio para paginas; las rutas de API, hubs y ficheros estaticos conservan su respuesta original.
+    app.UseWhen(
+        contexto => !contexto.Request.Path.StartsWithSegments("/api")
+            && !contexto.Request.Path.StartsWithSegments("/hubs")
+            && !Path.HasExtension(contexto.Request.Path.Value),
+        rama => rama.UseStatusCodePagesWithReExecute("/Inicio/NoEncontrado"));
     app.UseHttpsRedirection();
     app.UseStaticFiles();
     app.UseRouting();

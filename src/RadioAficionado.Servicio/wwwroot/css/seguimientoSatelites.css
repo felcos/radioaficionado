@@ -29,7 +29,7 @@
     margin: 6px 0;
     padding: 6px 10px;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo-elevado);
 }
 
@@ -44,7 +44,7 @@
     padding: 4px 8px;
     border: 1px solid var(--tema-aviso);
     border-left-width: 4px;
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo-elevado);
     color: var(--tema-texto);
 }
@@ -64,7 +64,7 @@
 .seg-emergencia {
     padding: 8px 18px;
     border: 2px solid var(--tema-error);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     background: var(--tema-error);
     color: var(--tema-sobre-acento);
     font-weight: 700;
@@ -82,7 +82,7 @@
     margin: 14px 0;
     padding: 10px 12px;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     background: var(--tema-fondo-hundido);
 }
 
@@ -146,7 +146,7 @@
 .seg-mapa {
     height: 320px;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo);
 }
 
@@ -173,7 +173,7 @@
     min-width: 120px;
     padding: 3px 6px;
     border: 1px solid var(--tema-borde);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo-elevado);
     color: var(--tema-texto);
 }
@@ -189,7 +189,7 @@
 .seg-check--importante {
     padding: 4px 8px;
     border: 1px solid var(--tema-aviso);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
 }
 
 .seg-tabla-contenedor {
@@ -218,7 +218,7 @@
     margin: 3px 0;
     padding: 4px 8px;
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     background: var(--tema-fondo-elevado);
 }
 

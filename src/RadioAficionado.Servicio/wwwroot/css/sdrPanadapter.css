@@ -1,0 +1,66 @@
+/* Panadapter interactivo del SDR. Solo tokens semanticos del tema (--tema-*), nunca colores sueltos.
+   El foco del teclado es visible y el estado nunca depende solo del color (las marcas llevan texto). */
+.sdrpan-barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    margin-bottom: 0.5rem;
+    color: var(--tema-texto);
+}
+
+.sdrpan-barra label {
+    color: var(--tema-texto-tenue);
+    font-size: 0.85rem;
+}
+
+.sdrpan-paso {
+    width: auto;
+}
+
+.sdrpan-barra input[type="range"] {
+    max-width: 8rem;
+    accent-color: var(--tema-acento);
+}
+
+.sdrpan-cursor {
+    margin-left: auto;
+    min-width: 11rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--tema-texto-tenue);
+}
+
+.sdrpan-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.sdr-canvas-espectro,
+.sdr-canvas-waterfall {
+    touch-action: none;
+    user-select: none;
+}
+
+.sdr-canvas-waterfall {
+    cursor: crosshair;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sdrpan-barra * {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .sdr-canvas-espectro:focus-visible {
+        outline: 3px solid Highlight;
+    }
+}

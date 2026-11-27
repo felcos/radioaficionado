@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="SdrPan_Acercar" xml:space="preserve"><value>Acercar</value></data>
+  <data name="SdrPan_Alejar" xml:space="preserve"><value>Alejar</value></data>
+  <data name="SdrPan_Alt_Invitado" xml:space="preserve"><value>Panadapter del receptor compartido. Clic para sintonizar, arrastrar para desplazar, rueda para el zoom. Con el teclado: flechas cambian la frecuencia, Ctrl+flechas desplazan la vista, más y menos hacen zoom, cero restablece, Inicio centra en el receptor, corchetes cambian el ancho del filtro.</value></data>
+  <data name="SdrPan_Barra" xml:space="preserve"><value>Controles del panadapter</value></data>
+  <data name="SdrPan_Centrar" xml:space="preserve"><value>Centrar en el receptor</value></data>
+  <data name="SdrPan_Cursor" xml:space="preserve"><value>Cursor en {0} MHz</value></data>
+  <data name="SdrPan_Filtro" xml:space="preserve"><value>Ancho del filtro: {0} Hz</value></data>
+  <data name="SdrPan_Paso" xml:space="preserve"><value>Paso de sintonía</value></data>
+  <data name="SdrPan_Picos" xml:space="preserve"><value>Mantener picos</value></data>
+  <data name="SdrPan_Piso" xml:space="preserve"><value>Piso del waterfall</value></data>
+  <data name="SdrPan_Reiniciar" xml:space="preserve"><value>Vista completa</value></data>
+  <data name="SdrPan_SinCursor" xml:space="preserve"><value>Cursor: sin posición</value></data>
+  <data name="SdrPan_Sintonizado" xml:space="preserve"><value>Receptor sintonizado a {0} MHz</value></data>
+  <data name="SdrPan_Techo" xml:space="preserve"><value>Techo del waterfall</value></data>
+  <data name="SdrPan_Vista" xml:space="preserve"><value>Vista x{0}: de {1} a {2} MHz</value></data>
+  <data name="SdrWeb_Agc" xml:space="preserve"><value>Control automático de ganancia</value></data>
+  <data name="SdrWeb_Ancho" xml:space="preserve"><value>Ancho del filtro (Hz, 0 = automático)</value></data>
+  <data name="SdrWeb_AudioActivar" xml:space="preserve"><value>Activar audio</value></data>
+  <data name="SdrWeb_AudioActivo" xml:space="preserve"><value>Audio activo</value></data>
+  <data name="SdrWeb_AudioNoDisponible" xml:space="preserve"><value>Este navegador no puede reproducir el audio de la estación.</value></data>
+  <data name="SdrWeb_AudioPendiente" xml:space="preserve"><value>Audio apagado: pulsa Activar audio.</value></data>
+  <data name="SdrWeb_AudioQuitarSilencio" xml:space="preserve"><value>Quitar el silencio</value></data>
+  <data name="SdrWeb_AudioSilenciar" xml:space="preserve"><value>Silenciar audio</value></data>
+  <data name="SdrWeb_Aviso" xml:space="preserve"><value>Aviso de la estación: {0}</value></data>
+  <data name="SdrWeb_Ayuda_Panadapter" xml:space="preserve"><value>Clic para sintonizar, arrastrar para desplazar, rueda para el zoom y arrastrar los bordes del filtro para cambiar su ancho. Con el teclado: flechas, más y menos, cero, Inicio y corchetes.</value></data>
+  <data name="SdrWeb_Ayuda_Texto" xml:space="preserve"><value>Tu invitación fija las bandas, el número de oyentes y el tiempo. La estación de casa valida la invitación y puede revocarla o expulsarte en cualquier momento. El panadapter solo muestra las bandas que te permite la invitación. Si el audio no suena, pulsa Activar audio: el navegador exige un gesto tuyo.</value></data>
+  <data name="SdrWeb_Ayuda_Titulo" xml:space="preserve"><value>Cómo funciona</value></data>
+  <data name="SdrWeb_BajaTasa" xml:space="preserve"><value>Baja tasa de datos (menos espectro y audio de menor calidad)</value></data>
+  <data name="SdrWeb_Cerrada_Texto" xml:space="preserve"><value>La sesión de escucha ha terminado.</value></data>
+  <data name="SdrWeb_Cerrada_Titulo" xml:space="preserve"><value>Sesión terminada</value></data>
+  <data name="SdrWeb_Contraste" xml:space="preserve"><value>Contraste del waterfall</value></data>
+  <data name="SdrWeb_Controles" xml:space="preserve"><value>Receptor</value></data>
+  <data name="SdrWeb_Cuota_Texto" xml:space="preserve"><value>Has agotado el tiempo o los datos permitidos por la invitación. Prueba el modo de baja tasa o pide otra invitación.</value></data>
+  <data name="SdrWeb_Cuota_Titulo" xml:space="preserve"><value>Cuota agotada</value></data>
+  <data name="SdrWeb_Error_Texto" xml:space="preserve"><value>No hay conexión con el servidor. Comprueba tu red e inténtalo de nuevo.</value></data>
+  <data name="SdrWeb_Error_Titulo" xml:space="preserve"><value>No se pudo conectar</value></data>
+  <data name="SdrWeb_Estado_Cargando" xml:space="preserve"><value>Conectando con la estación...</value></data>
+  <data name="SdrWeb_Estado_Conectado" xml:space="preserve"><value>Escuchando</value></data>
+  <data name="SdrWeb_Estado_Desconectado" xml:space="preserve"><value>Desconectado</value></data>
+  <data name="SdrWeb_Estado_Espera" xml:space="preserve"><value>Esperando el espectro de la estación...</value></data>
+  <data name="SdrWeb_Estado_Reconectando" xml:space="preserve"><value>Reconectando...</value></data>
+  <data name="SdrWeb_Expirada_Texto" xml:space="preserve"><value>El tiempo de esta invitación se ha agotado. Pide una nueva al propietario.</value></data>
+  <data name="SdrWeb_Expirada_Titulo" xml:space="preserve"><value>Invitación caducada</value></data>
+  <data name="SdrWeb_Expulsado_Texto" xml:space="preserve"><value>El propietario ha cerrado tu sesión de escucha.</value></data>
+  <data name="SdrWeb_Expulsado_Titulo" xml:space="preserve"><value>Sesión cerrada por el propietario</value></data>
+  <data name="SdrWeb_Frecuencia" xml:space="preserve"><value>Frecuencia (kHz)</value></data>
+  <data name="SdrWeb_Info_Bandas" xml:space="preserve"><value>Espectro visible: de {0} a {1} MHz</value></data>
+  <data name="SdrWeb_Invalida_Texto" xml:space="preserve"><value>La invitación no es válida, está caducada o ha sido revocada. Pide un enlace nuevo al propietario.</value></data>
+  <data name="SdrWeb_Invalida_Titulo" xml:space="preserve"><value>Invitación no válida</value></data>
+  <data name="SdrWeb_Limitado" xml:space="preserve"><value>Demasiados cambios seguidos: espera un momento.</value></data>
+  <data name="SdrWeb_Limite_Texto" xml:space="preserve"><value>Se ha alcanzado el número de oyentes permitido. Inténtalo de nuevo en unos minutos.</value></data>
+  <data name="SdrWeb_Limite_Titulo" xml:space="preserve"><value>Estación completa</value></data>
+  <data name="SdrWeb_Modo" xml:space="preserve"><value>Modo</value></data>
+  <data name="SdrWeb_Modo_Am" xml:space="preserve"><value>AM</value></data>
+  <data name="SdrWeb_Modo_Cw" xml:space="preserve"><value>CW (telegrafía)</value></data>
+  <data name="SdrWeb_Modo_FmAncha" xml:space="preserve"><value>FM ancha</value></data>
+  <data name="SdrWeb_Modo_FmEstrecha" xml:space="preserve"><value>FM estrecha</value></data>
+  <data name="SdrWeb_Modo_Lsb" xml:space="preserve"><value>LSB (banda lateral inferior)</value></data>
+  <data name="SdrWeb_Modo_Usb" xml:space="preserve"><value>USB (banda lateral superior)</value></data>
+  <data name="SdrWeb_Nb" xml:space="preserve"><value>Supresor de impulsos</value></data>
+  <data name="SdrWeb_NoDisponible_Texto" xml:space="preserve"><value>La estación de casa no está conectada ahora mismo. Vuelve a intentarlo más tarde.</value></data>
+  <data name="SdrWeb_NoDisponible_Titulo" xml:space="preserve"><value>Estación no disponible</value></data>
+  <data name="SdrWeb_Notch" xml:space="preserve"><value>Filtro de muesca (Hz, 0 = apagado)</value></data>
+  <data name="SdrWeb_Nr" xml:space="preserve"><value>Reductor de ruido</value></data>
+  <data name="SdrWeb_Rechazado" xml:space="preserve"><value>La estación ha rechazado la orden: {0}</value></data>
+  <data name="SdrWeb_Reintentar" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="SdrWeb_Revocada_Texto" xml:space="preserve"><value>El propietario ha retirado esta invitación. Ya no puedes escuchar esta estación con ella.</value></data>
+  <data name="SdrWeb_Revocada_Titulo" xml:space="preserve"><value>Invitación revocada</value></data>
+  <data name="SdrWeb_Salir" xml:space="preserve"><value>Salir de la estación</value></data>
+  <data name="SdrWeb_Silenciador" xml:space="preserve"><value>Silenciador</value></data>
+  <data name="SdrWeb_SinSintonia" xml:space="preserve"><value>Haz clic en el espectro para sintonizar una frecuencia.</value></data>
+  <data name="SdrWeb_Sintonizar" xml:space="preserve"><value>Sintonizar</value></data>
+  <data name="SdrWeb_SoloEscucha" xml:space="preserve"><value>Solo escucha. Esta página nunca transmite y no tiene PTT.</value></data>
+  <data name="SdrWeb_Subtitulo" xml:space="preserve"><value>Escucha el receptor SDR que un compañero comparte contigo. Solo escucha: desde aquí no se transmite nunca.</value></data>
+  <data name="SdrWeb_Titulo" xml:space="preserve"><value>Escucha SDR</value></data>
+  <data name="SdrWeb_Unirse" xml:space="preserve"><value>Unirse y escuchar</value></data>
+  <data name="SdrWeb_Vacio_Texto" xml:space="preserve"><value>Abre el enlace que te envió el propietario de la estación. Debe incluir la invitación y la identificación de la estación.</value></data>
+  <data name="SdrWeb_Vacio_Titulo" xml:space="preserve"><value>Falta la invitación</value></data>
+  <data name="SdrWeb_Volumen" xml:space="preserve"><value>Volumen (dB)</value></data>
+</root>

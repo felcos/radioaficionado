@@ -4,7 +4,11 @@
 }
 <link rel="stylesheet" href="~/css/estacionCompartida.css" asp-append-version="true" />
 <div class="container est-panel">
-    <h1 class="h3 text-ra-acento mb-3">@L["Est_Unirse_Titulo"]</h1>
+    <header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@L["Est_Unirse_Titulo"]</h1>
+    </div>
+</header>
     <div class="alert alert-danger" role="alert">@(error ?? L["Est_Unirse_NoValida"].Value)</div>
     <p class="text-ra-suave">@L["Est_Unirse_PideOtra"]</p>
     <a class="btn btn-outline-secondary" asp-action="Mis">@L["Est_Mis_Titulo"]</a>

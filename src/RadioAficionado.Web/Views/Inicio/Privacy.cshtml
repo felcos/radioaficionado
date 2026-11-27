@@ -2,8 +2,22 @@
     ViewData["Title"] = L["Inicio_Privacy_PoliticaDePrivacidad"].Value;
 }
 
-<h1>@ViewData["Title"]</h1>
+<header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@ViewData["Title"]</h1>
+        <p class="ra-pagina-subtitulo">@L["Pul_Privacidad_Subtitulo"]</p>
+    </div>
+</header>
 
-<p>
-    @L["Inicio_Privacy_EstaPaginaDescribeLaPolitica"]
-</p>
+<div class="ra-prosa">
+    <p>@L["Inicio_Privacy_EstaPaginaDescribeLaPolitica"]</p>
+
+    <h2>@L["Pul_Privacidad_DatosTitulo"]</h2>
+    <p>@L["Pul_Privacidad_DatosTexto"]</p>
+
+    <h2>@L["Pul_Privacidad_ControlTitulo"]</h2>
+    <p>@L["Pul_Privacidad_ControlTexto"]</p>
+
+    <h2>@L["Pul_Privacidad_SeguridadTitulo"]</h2>
+    <p>@L["Pul_Privacidad_SeguridadTexto"]</p>
+</div>

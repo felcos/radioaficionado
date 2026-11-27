@@ -8,7 +8,11 @@
 }
 <link rel="stylesheet" href="~/css/estacionCompartida.css" asp-append-version="true" />
 <div class="container est-panel">
-    <h1 class="h3 text-ra-acento mb-3">@L["Est_Mis_Titulo"]</h1>
+    <header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@L["Est_Mis_Titulo"]</h1>
+    </div>
+</header>
     <p class="text-ra-suave">@L["Est_Mis_Intro"]</p>
     @if (!string.IsNullOrWhiteSpace(error)) { <div class="alert alert-danger" role="alert">@error</div> }
     @if (!string.IsNullOrWhiteSpace(exito)) { <div class="alert alert-success" role="alert">@exito</div> }

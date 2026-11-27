@@ -31,7 +31,7 @@
             <p class="acc-ayuda">@LAp["Apa_Tema_Ayuda"]</p>
             <div class="acc-fila">
                 <label for="apa-tema">@LAp["Apa_Tema_Etiqueta"]</label>
-                <select id="apa-tema" class="form-select form-select-sm" style="width:auto">
+                <select id="apa-tema" class="form-select form-select-sm ra-ancho-auto">
                     @foreach (OpcionTema opcion in Model.Temas)
                     {
                         <option value="@opcion.Id">@NombreTema(opcion)</option>
@@ -49,7 +49,7 @@
             <p class="acc-ayuda">@LAp["Apa_Prog_Ayuda"]</p>
             <div class="acc-fila">
                 <label for="apa-prog-modo">@LAp["Apa_Prog_Modo"]</label>
-                <select id="apa-prog-modo" class="form-select form-select-sm" style="width:auto">
+                <select id="apa-prog-modo" class="form-select form-select-sm ra-ancho-auto">
                     <option value="desactivada" selected="@(Model.Programacion.Modo == ProgramacionTema.ModoDesactivada)">@LAp["Apa_Prog_Desactivada"]</option>
                     <option value="hora" selected="@(Model.Programacion.Modo == ProgramacionTema.ModoHora)">@LAp["Apa_Prog_Hora"]</option>
                     <option value="sol" selected="@(Model.Programacion.Modo == ProgramacionTema.ModoSol)">@LAp["Apa_Prog_Sol"]</option>
@@ -57,14 +57,14 @@
             </div>
             <div class="acc-fila">
                 <label for="apa-prog-dia">@LAp["Apa_Prog_Dia"]</label>
-                <select id="apa-prog-dia" class="form-select form-select-sm" style="width:auto">
+                <select id="apa-prog-dia" class="form-select form-select-sm ra-ancho-auto">
                     @foreach (OpcionTema opcion in Model.Temas.Where(o => o.Id != CatalogoTemas.IdAutomatico))
                     {
                         <option value="@opcion.Id" selected="@(opcion.Id == Model.Programacion.TemaDia)">@NombreTema(opcion)</option>
                     }
                 </select>
                 <label for="apa-prog-noche">@LAp["Apa_Prog_Noche"]</label>
-                <select id="apa-prog-noche" class="form-select form-select-sm" style="width:auto">
+                <select id="apa-prog-noche" class="form-select form-select-sm ra-ancho-auto">
                     @foreach (OpcionTema opcion in Model.Temas.Where(o => o.Id != CatalogoTemas.IdAutomatico))
                     {
                         <option value="@opcion.Id" selected="@(opcion.Id == Model.Programacion.TemaNoche)">@NombreTema(opcion)</option>
@@ -73,13 +73,13 @@
             </div>
             <div class="acc-fila">
                 <label for="apa-prog-inicio">@LAp["Apa_Prog_Inicio"]</label>
-                <input type="time" id="apa-prog-inicio" class="form-control form-control-sm" style="width:auto" value="@Model.Programacion.InicioNoche" />
+                <input type="time" id="apa-prog-inicio" class="form-control form-control-sm ra-ancho-auto" value="@Model.Programacion.InicioNoche" />
                 <label for="apa-prog-fin">@LAp["Apa_Prog_Fin"]</label>
-                <input type="time" id="apa-prog-fin" class="form-control form-control-sm" style="width:auto" value="@Model.Programacion.FinNoche" />
+                <input type="time" id="apa-prog-fin" class="form-control form-control-sm ra-ancho-auto" value="@Model.Programacion.FinNoche" />
             </div>
             <div class="acc-fila">
                 <label for="apa-prog-desplazamiento">@LAp["Apa_Prog_Desplazamiento"]</label>
-                <input type="number" id="apa-prog-desplazamiento" class="form-control form-control-sm" style="width:6rem" min="-180" max="180" step="5" value="@Model.Programacion.DesplazamientoMinutos" />
+                <input type="number" id="apa-prog-desplazamiento" class="form-control form-control-sm ra-ancho-6" min="-180" max="180" step="5" value="@Model.Programacion.DesplazamientoMinutos" />
             </div>
             <p class="acc-ayuda">@LAp["Apa_Prog_SolAyuda"]</p>
             <div class="acc-fila">
@@ -94,7 +94,7 @@
             <p class="acc-ayuda">@LAp["Apa_Sim_Ayuda"]</p>
             <div class="acc-fila">
                 <label for="apa-sim">@LAp["Apa_Sim_Etiqueta"]</label>
-                <select id="apa-sim" class="form-select form-select-sm" style="width:auto">
+                <select id="apa-sim" class="form-select form-select-sm ra-ancho-auto">
                     <option value="">@LAp["Apa_Sim_Ninguno"]</option>
                     <option value="protanopia">@LAp["Apa_Sim_Protanopia"]</option>
                     <option value="deuteranopia">@LAp["Apa_Sim_Deuteranopia"]</option>
@@ -110,7 +110,7 @@
             <div class="acc-fila">
                 <button type="button" class="btn btn-sm btn-outline-light" id="apa-exportar">@LAp["Apa_Propios_Exportar"]</button>
                 <label for="apa-fichero">@LAp["Apa_Propios_Fichero"]</label>
-                <input type="file" id="apa-fichero" accept=".json,application/json" class="form-control form-control-sm" style="width:auto" />
+                <input type="file" id="apa-fichero" accept=".json,application/json" class="form-control form-control-sm ra-ancho-auto" />
                 <button type="button" class="btn btn-sm btn-outline-light" id="apa-importar">@LAp["Apa_Propios_Importar"]</button>
             </div>
             <ul id="apa-errores-importar" class="acc-conflictos" aria-label="@LAp["Apa_Propios_Importar"]" hidden></ul>

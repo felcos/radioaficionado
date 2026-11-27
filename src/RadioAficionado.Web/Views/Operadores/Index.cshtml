@@ -3,7 +3,12 @@
     ViewData["Title"] = L["Operadores_Index_Operadores"].Value;
 }
 
-<h1 class="h3 text-ra-acento mb-4">@L["Operadores_Index_DirectorioDeOperadores"]</h1>
+<header class="ra-pagina-cabecera">
+    <div class="ra-pagina-cabecera__texto">
+        <h1 class="ra-pagina-titulo">@L["Operadores_Index_DirectorioDeOperadores"]</h1>
+        <p class="ra-pagina-subtitulo">@L["Pul_Operadores_Subtitulo"]</p>
+    </div>
+</header>
 
 <!-- Búsqueda -->
 <div class="card bg-ra-tarjeta border-ra-borde mb-4">
@@ -185,8 +190,10 @@
 }
 else
 {
-    <div class="card bg-ra-tarjeta border-ra-borde p-5 text-center">
-        <p class="text-ra-suave mb-0">
+    <div class="ra-vacio" role="status">
+        <span class="ra-vacio__icono" aria-hidden="true"></span>
+        <p class="ra-vacio__titulo">@L["Pul_Vacio_Titulo"]</p>
+        <p class="ra-vacio__texto">
             @if (!string.IsNullOrWhiteSpace(Model.Busqueda))
             {
                 @L["Operadores_Index_SinCoincidencias", Model.Busqueda!]

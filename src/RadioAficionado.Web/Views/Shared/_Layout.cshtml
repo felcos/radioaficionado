@@ -46,6 +46,7 @@
     <link rel="stylesheet" href="~/css/accesibilidad.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/demo.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/diseno.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/paginas.css" asp-append-version="true" />
 </head>
 <body>
     <a class="ra-salto-contenido" href="#contenido-principal">@LAccWeb["Acc_SaltarAlContenido"]</a>
@@ -203,7 +204,9 @@
                 <div class="ra-pie__columna">
                     <h2 class="ra-pie__titulo">@L["Marca_Pie_Idioma"]</h2>
                     @await Html.PartialAsync("_SelectorIdioma", new ViewDataDictionary(ViewData) { ["SufijoIdioma"] = "pie" })
-                    <div class="mt-2"><a href="/temas/avisos-licencias" target="_blank" rel="noopener">@LTemWeb["Tem_AvisosLicencias"]</a></div>
+                    <div class="mt-2"><a asp-controller="Inicio" asp-action="Index" asp-fragment="acerca">@L["Acerca_Enlace"]</a></div>
+                    <div class="mt-1"><a asp-controller="Inicio" asp-action="Privacy">@L["Inicio_Privacy_PoliticaDePrivacidad"]</a></div>
+                    <div class="mt-1"><a href="/temas/avisos-licencias" target="_blank" rel="noopener">@LTemWeb["Tem_AvisosLicencias"]</a></div>
                 </div>
                 <div class="ra-pie__columna">
                     <h2 class="ra-pie__titulo">@L["Shared_Layout_Tema"]</h2>

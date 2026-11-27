@@ -11,7 +11,7 @@
     background: var(--tema-fondo-elevado);
     color: var(--tema-texto);
     border: 2px solid var(--tema-foco);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     font-weight: 600;
     text-decoration: underline;
 }
@@ -57,7 +57,7 @@ main[tabindex="-1"]:focus {
     background: var(--tema-info-fondo);
     color: var(--tema-info-texto);
     border: 1px solid var(--tema-info);
-    border-radius: 6px;
+    border-radius: var(--ra-radio-m);
     font-weight: 600;
 }
 
@@ -73,7 +73,7 @@ main[tabindex="-1"]:focus {
     background: var(--tema-fondo-elevado);
     color: var(--tema-texto);
     border: 2px solid var(--tema-borde);
-    border-radius: 8px;
+    border-radius: var(--ra-radio-m);
     overflow: auto;
 }
 
@@ -128,7 +128,7 @@ kbd {
     background: var(--tema-fondo-hundido);
     color: var(--tema-texto);
     border: 1px solid var(--tema-borde);
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     font-family: inherit;
     font-size: 0.9em;
 }
@@ -144,7 +144,7 @@ kbd {
 .ra-paleta-opcion {
     padding: 0.5rem 0.75rem;
     border: 1px solid transparent;
-    border-radius: 4px;
+    border-radius: var(--ra-radio-s);
     cursor: pointer;
 }
 
@@ -194,7 +194,7 @@ kbd {
     padding: 1rem 1.25rem;
     background: var(--tema-fondo-elevado);
     border: 1px solid var(--tema-borde-suave);
-    border-radius: 8px;
+    border-radius: var(--ra-radio-m);
 }
 
 .acc-seccion h3 {
