@@ -120,4 +120,83 @@ public sealed class RevisionAuditoria20261127Tests : IDisposable
         await Task.CompletedTask;
         GestorPinDispositivos.IntentosPorOrigenPorMinuto.Should().BeLessThan(GestorPinDispositivos.IntentosGlobalesPorMinuto);
     }
+
+    [Fact]
+    public async Task Token_MismaSubred_ConservaLaSesionAunqueCambieLaIp()
+    {
+        // Arrange
+        GestorPinDispositivos gestor = Gestor();
+        (DispositivoAutorizado d, _) = await gestor.CrearAsync("Tablet");
+        string token = await gestor.EmitirTokenAsync(d.Id, default, "192.168.1.50");
+
+        // Act
+        Guid? mismaSubred = await gestor.ValidarTokenAsync(token, default, "192.168.1.99");
+
+        // Assert
+        mismaSubred.Should().Be(d.Id);
+    }
+
+    [Theory]
+    [InlineData("192.168.1.5", "192.168.1.200", true)]
+    [InlineData("192.168.1.5", "192.168.2.5", false)]
+    [InlineData("2001:db8:1:2::10", "2001:db8:1:2:aaaa::1", true)]
+    [InlineData("2001:db8:1:2::10", "2001:db8:1:3::10", false)]
+    [InlineData("192.168.1.5", "2001:db8::1", false)]
+    [InlineData("::ffff:10.0.0.5", "10.0.0.77", true)]
+    [InlineData("no-es-ip", "otra", false)]
+    public void MismaSubred_Casos_DevuelveLoEsperado(string a, string b, bool esperado)
+    {
+        // Act
+        bool resultado = GestorPinDispositivos.MismaSubred(a, b);
+
+        // Assert
+        resultado.Should().Be(esperado);
+    }
+
+    [Fact]
+    public async Task Pin_OrigenesDesconocidosAgotanSuCuota_PeroUnOrigenAutorizadoConservaLaReserva()
+    {
+        // Arrange: el dispositivo ya entro una vez desde 10.0.5.5 (origen autorizado).
+        GestorPinDispositivos gestor = Gestor();
+        (_, string pin) = await gestor.CrearAsync("Tablet");
+        (await gestor.ValidarAsync(pin, "10.0.5.5")).Estado.Should().Be(EstadoAccesoPin.Correcto);
+        _e.Reloj.Avanzar(TimeSpan.FromMinutes(2));
+
+        // Act: un atacante distribuido gasta la cuota de los desconocidos.
+        for (int i = 0; i < GestorPinDispositivos.IntentosGlobalesPorMinuto; i++)
+        {
+            await gestor.ValidarAsync("999999", "10.7.0." + i + "." + i);
+        }
+
+        ResultadoAccesoPin desconocido = await gestor.ValidarAsync(pin, "10.0.9.9");
+        ResultadoAccesoPin autorizado = await gestor.ValidarAsync(pin, "10.0.5.5");
+
+        // Assert
+        desconocido.Estado.Should().Be(EstadoAccesoPin.Bloqueado);
+        autorizado.Estado.Should().Be(EstadoAccesoPin.Correcto, "la cuota reservada permite entrar a un origen ya conocido");
+    }
+
+    [Fact]
+    public async Task Pin_ReincidenciaDelMismoOrigen_DuplicaLaEsperaDelBloqueo()
+    {
+        // Arrange
+        GestorPinDispositivos gestor = Gestor();
+        ResultadoAccesoPin primero = new(EstadoAccesoPin.Invalido, null, 0);
+        for (int i = 0; i < 5; i++)
+        {
+            primero = await gestor.ValidarAsync("999999", "10.4.4.4");
+        }
+
+        _e.Reloj.Avanzar(TimeSpan.FromMinutes(6));
+        ResultadoAccesoPin segundo = new(EstadoAccesoPin.Invalido, null, 0);
+        for (int i = 0; i < 5; i++)
+        {
+            segundo = await gestor.ValidarAsync("999999", "10.4.4.4");
+        }
+
+        // Assert
+        primero.Estado.Should().Be(EstadoAccesoPin.Bloqueado);
+        segundo.Estado.Should().Be(EstadoAccesoPin.Bloqueado);
+        segundo.EsperarSegundos.Should().BeGreaterThan(primero.EsperarSegundos, "el segundo bloqueo del mismo origen es mas largo");
+    }
 }

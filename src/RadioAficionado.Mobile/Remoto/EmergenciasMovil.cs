@@ -1,110 +1,131 @@
 using System.Text;
 using System.Text.Json;
+using RadioAficionado.Aplicacion.Emergencias;
+using RadioAficionado.Dominio.Emergencias;
 
 namespace RadioAficionado.Mobile.Remoto;
 
-/// <summary>Campo de un formulario de emergencia.</summary>
-/// <param name="Id">Identificador estable del campo (tambien clave del valor).</param>
-/// <param name="ClaveEtiqueta">Clave del texto traducido de la etiqueta.</param>
-/// <param name="Obligatorio">true si no puede quedar vacio.</param>
-/// <param name="Multilinea">true para texto largo.</param>
-/// <param name="Maximo">Longitud maxima.</param>
-/// <param name="Opciones">Valores permitidos si es de lista (null si es texto libre).</param>
-public sealed record CampoFormularioMovil(string Id, string ClaveEtiqueta, bool Obligatorio, bool Multilinea, int Maximo, IReadOnlyList<string>? Opciones = null);
+/// <summary>
+/// Campo de un formulario de emergencia del movil. Envuelve el <see cref="CampoFormulario"/> de la definicion de fabrica del Servicio
+/// (misma fuente: <see cref="FormulariosDeFabrica"/>), de modo que identificadores, tipos, obligatoriedad, opciones y limites son EXACTAMENTE
+/// los que la estacion de casa valida.
+/// </summary>
+/// <param name="Definicion">Campo de la definicion compartida.</param>
+public sealed record CampoFormularioMovil(CampoFormulario Definicion)
+{
+    /// <summary>Longitud por defecto de los campos sin limite propio (fecha, hora, numero, indicativo, telefono...).</summary>
+    public const int MaximoPorDefecto = 40;
 
-/// <summary>Formulario de emergencia de fabrica para el movil.</summary>
-/// <param name="Codigo">Codigo estable (el mismo que en el Servicio local cuando existe).</param>
-/// <param name="ClaveTitulo">Clave del titulo traducido.</param>
-/// <param name="ClaveDescripcion">Clave de la descripcion traducida.</param>
-/// <param name="Campos">Campos.</param>
-public sealed record FormularioEmergenciaMovil(string Codigo, string ClaveTitulo, string ClaveDescripcion, IReadOnlyList<CampoFormularioMovil> Campos);
+    /// <summary>Identificador estable del campo (tambien clave del valor).</summary>
+    public string Id => Definicion.Id;
 
-/// <summary>Catalogo de formularios de emergencia del movil (inmutable). Las opciones de lista son codigos estables que se traducen con <c>emerg.op.{valor}</c>.</summary>
+    /// <summary>Tipo de campo.</summary>
+    public TipoCampoFormulario Tipo => Definicion.Tipo;
+
+    /// <summary>true si no puede quedar vacio.</summary>
+    public bool Obligatorio => Definicion.Obligatorio;
+
+    /// <summary>true para texto largo.</summary>
+    public bool Multilinea => Definicion.Tipo == TipoCampoFormulario.TextoLargo;
+
+    /// <summary>Longitud maxima.</summary>
+    public int Maximo => Definicion.LongitudMaxima ?? MaximoPorDefecto;
+
+    /// <summary>Grupo visual (opcional).</summary>
+    public string? Grupo => Definicion.Grupo;
+
+    /// <summary>Valores permitidos si es de lista o casilla (null si es texto libre). La casilla admite <c>true</c> y <c>false</c>.</summary>
+    public IReadOnlyList<string>? Opciones => Definicion.Tipo switch
+    {
+        TipoCampoFormulario.Seleccion => Definicion.Opciones.Select(o => o.Valor).ToList(),
+        TipoCampoFormulario.Casilla => new[] { "true", "false" },
+        _ => null
+    };
+
+    /// <summary>Clave de la ayuda de formato del tipo (null si el tipo no necesita ayuda).</summary>
+    public string? ClaveSugerencia => Definicion.Tipo switch
+    {
+        TipoCampoFormulario.Numero => "emerg.hint.numero",
+        TipoCampoFormulario.Fecha => "emerg.hint.fecha",
+        TipoCampoFormulario.Hora => "emerg.hint.hora",
+        TipoCampoFormulario.FechaHora => "emerg.hint.fechahora",
+        TipoCampoFormulario.Indicativo => "emerg.hint.indicativo",
+        TipoCampoFormulario.Telefono => "emerg.hint.telefono",
+        _ => null
+    };
+
+    /// <summary>Etiqueta en un idioma (cae al espanol y, si falta, al identificador).</summary>
+    /// <param name="idioma">es o en.</param>
+    /// <returns>Texto.</returns>
+    public string Etiqueta(string idioma) => Traducir(Definicion.Etiqueta, idioma, Definicion.Id);
+
+    /// <summary>Texto de un valor de lista en un idioma.</summary>
+    /// <param name="valor">Valor estable.</param>
+    /// <param name="idioma">es o en.</param>
+    /// <returns>Texto traducido.</returns>
+    public string EtiquetaOpcion(string valor, string idioma)
+    {
+        if (Definicion.Tipo == TipoCampoFormulario.Casilla)
+        {
+            return TextosMovil.De(valor == "true" ? "emerg.op.si" : "emerg.op.no", idioma) ?? valor;
+        }
+
+        OpcionCampo? opcion = Definicion.Opciones.FirstOrDefault(o => string.Equals(o.Valor, valor, StringComparison.Ordinal));
+        return opcion is null ? valor : Traducir(opcion.Etiqueta, idioma, valor);
+    }
+
+    internal static string Traducir(IReadOnlyDictionary<string, string> textos, string idioma, string alternativa)
+    {
+        if (textos.TryGetValue(idioma, out string? t) && !string.IsNullOrWhiteSpace(t))
+        {
+            return t;
+        }
+
+        return textos.TryGetValue("es", out string? es) && !string.IsNullOrWhiteSpace(es) ? es : alternativa;
+    }
+}
+
+/// <summary>Formulario de emergencia del movil: envuelve la <see cref="DefinicionFormulario"/> de fabrica del Servicio.</summary>
+/// <param name="Definicion">Definicion compartida.</param>
+public sealed record FormularioEmergenciaMovil(DefinicionFormulario Definicion)
+{
+    /// <summary>Codigo estable (el mismo que en el Servicio local).</summary>
+    public string Codigo => Definicion.Codigo;
+
+    /// <summary>Campos, en el orden de la definicion.</summary>
+    public IReadOnlyList<CampoFormularioMovil> Campos { get; } = Definicion.Campos.Select(c => new CampoFormularioMovil(c)).ToList();
+
+    /// <summary>Titulo en un idioma.</summary>
+    /// <param name="idioma">es o en.</param>
+    /// <returns>Texto.</returns>
+    public string Titulo(string idioma) => CampoFormularioMovil.Traducir(Definicion.Titulo, idioma, Definicion.Codigo);
+
+    /// <summary>Descripcion en un idioma.</summary>
+    /// <param name="idioma">es o en.</param>
+    /// <returns>Texto.</returns>
+    public string Descripcion(string idioma) => CampoFormularioMovil.Traducir(Definicion.Descripcion, idioma, string.Empty);
+}
+
+/// <summary>
+/// Catalogo de formularios de emergencia del movil (inmutable). NO tiene definiciones propias: se deriva de <see cref="FormulariosDeFabrica"/>
+/// (la misma fuente que usa el Servicio), asi el movil nunca se desalinea de lo que la estacion de casa acepta.
+/// </summary>
 public static class FormulariosEmergenciaMovil
 {
-    private static readonly string[] _prioridades = { "rutina", "prioritario", "inmediato" };
-    private static readonly string[] _estadosCheckIn = { "operativo", "necesita-ayuda", "herido", "relevo" };
-    private static readonly string[] _estadosBienestar = { "ileso", "herido", "necesita-asistencia", "desconocido" };
-    private static readonly string[] _tiposDanos = { "vivienda", "via", "puente", "servicio", "otro" };
-    private static readonly string[] _gravedades = { "leve", "moderado", "grave", "destruido" };
-    private static readonly string[] _siNo = { "no", "si" };
-    private static readonly string[] _precedenciasRadiograma = { "emergencia", "prioritario", "bienestar", "rutina" };
+    /// <summary>Codigos de fabrica que ofrece el movil (ICS-309 lo genera el Servicio a partir de una red; no se escribe a mano).</summary>
+    public static readonly IReadOnlyList<string> CodigosOfrecidos = new[] { "ICS-213", "CHECKIN", "BIENESTAR", "DANOS", "ICS-213RR", "ICS-214", "ICS-205", "RADIOGRAMA" };
 
     /// <summary>Formularios disponibles.</summary>
-    public static IReadOnlyList<FormularioEmergenciaMovil> Todos { get; } = new[]
+    public static IReadOnlyList<FormularioEmergenciaMovil> Todos { get; } = Construir();
+
+    private static IReadOnlyList<FormularioEmergenciaMovil> Construir()
     {
-        new FormularioEmergenciaMovil("ICS-213", "emerg.f.ics213", "emerg.f.ics213.d", new[]
-        {
-            new CampoFormularioMovil("para", "emerg.c.para", true, false, 60),
-            new CampoFormularioMovil("de", "emerg.c.de", true, false, 60),
-            new CampoFormularioMovil("asunto", "emerg.c.asunto", true, false, 120),
-            new CampoFormularioMovil("prioridad", "emerg.c.prioridad", true, false, 20, _prioridades),
-            new CampoFormularioMovil("mensaje", "emerg.c.mensaje", true, true, 1000)
-        }),
-        new FormularioEmergenciaMovil("CHECKIN", "emerg.f.checkin", "emerg.f.checkin.d", new[]
-        {
-            new CampoFormularioMovil("indicativo", "emerg.c.indicativo", true, false, 20),
-            new CampoFormularioMovil("nombre", "emerg.c.nombre", false, false, 60),
-            new CampoFormularioMovil("lugar", "emerg.c.lugar", true, false, 120),
-            new CampoFormularioMovil("estado", "emerg.c.estado", true, false, 24, _estadosCheckIn),
-            new CampoFormularioMovil("traeTrafico", "emerg.c.traeTrafico", false, false, 4, _siNo),
-            new CampoFormularioMovil("notas", "emerg.c.notas", false, true, 300)
-        }),
-        new FormularioEmergenciaMovil("BIENESTAR", "emerg.f.bienestar", "emerg.f.bienestar.d", new[]
-        {
-            new CampoFormularioMovil("persona", "emerg.c.persona", true, false, 80),
-            new CampoFormularioMovil("ubicacion", "emerg.c.ubicacion", true, false, 120),
-            new CampoFormularioMovil("estado", "emerg.c.estado", true, false, 24, _estadosBienestar),
-            new CampoFormularioMovil("contacto", "emerg.c.contacto", false, false, 80),
-            new CampoFormularioMovil("notas", "emerg.c.notas", false, true, 300)
-        }),
-        new FormularioEmergenciaMovil("DANOS", "emerg.f.danos", "emerg.f.danos.d", new[]
-        {
-            new CampoFormularioMovil("ubicacion", "emerg.c.ubicacion", true, false, 120),
-            new CampoFormularioMovil("tipo", "emerg.c.tipoDano", true, false, 16, _tiposDanos),
-            new CampoFormularioMovil("gravedad", "emerg.c.gravedad", true, false, 16, _gravedades),
-            new CampoFormularioMovil("personas", "emerg.c.personas", false, false, 6),
-            new CampoFormularioMovil("descripcion", "emerg.c.descripcion", true, true, 600)
-        }),
-        new FormularioEmergenciaMovil("ICS-213RR", "emerg.f.ics213rr", "emerg.f.ics213rr.d", new[]
-        {
-            new CampoFormularioMovil("recurso", "emerg.c.recurso", true, false, 80),
-            new CampoFormularioMovil("cantidad", "emerg.c.cantidad", true, false, 10),
-            new CampoFormularioMovil("prioridad", "emerg.c.prioridad", true, false, 20, _prioridades),
-            new CampoFormularioMovil("lugarEntrega", "emerg.c.lugarEntrega", true, false, 120),
-            new CampoFormularioMovil("contacto", "emerg.c.contacto", false, false, 80),
-            new CampoFormularioMovil("justificacion", "emerg.c.justificacion", false, true, 400)
-        }),
-        // Mismos identificadores de campo que los formularios de fabrica del Servicio local (FormulariosDeFabrica), para que el servidor los reconozca.
-        new FormularioEmergenciaMovil("ICS-214", "emerg.f.ics214", "emerg.f.ics214.d", new[]
-        {
-            new CampoFormularioMovil("incidente", "emerg.c.incidente", true, false, 80),
-            new CampoFormularioMovil("periodo_desde", "emerg.c.periodoDesde", true, false, 40),
-            new CampoFormularioMovil("periodo_hasta", "emerg.c.periodoHasta", false, false, 40),
-            new CampoFormularioMovil("nombre", "emerg.c.nombre", true, false, 60),
-            new CampoFormularioMovil("cargo", "emerg.c.cargo", false, false, 60),
-            new CampoFormularioMovil("organizacion", "emerg.c.organizacion", false, false, 80),
-            new CampoFormularioMovil("recursos", "emerg.c.recursos", false, true, 400),
-            new CampoFormularioMovil("actividades", "emerg.c.actividades", true, true, 1500),
-            new CampoFormularioMovil("preparado_por", "emerg.c.preparadoPor", true, false, 60)
-        }),
-        new FormularioEmergenciaMovil("RADIOGRAMA", "emerg.f.radiograma", "emerg.f.radiograma.d", new[]
-        {
-            new CampoFormularioMovil("numero", "emerg.c.numero", false, false, 10),
-            new CampoFormularioMovil("precedencia", "emerg.c.precedencia", true, false, 16, _precedenciasRadiograma),
-            new CampoFormularioMovil("instrucciones", "emerg.c.instruccionesHx", false, false, 40),
-            new CampoFormularioMovil("estacion_origen", "emerg.c.estacionOrigen", true, false, 20),
-            new CampoFormularioMovil("palabras", "emerg.c.palabras", true, false, 4),
-            new CampoFormularioMovil("lugar_origen", "emerg.c.lugarOrigen", true, false, 80),
-            new CampoFormularioMovil("hora", "emerg.c.hora", true, false, 10),
-            new CampoFormularioMovil("fecha", "emerg.c.fecha", true, false, 12),
-            new CampoFormularioMovil("destinatario", "emerg.c.destinatario", true, false, 80),
-            new CampoFormularioMovil("direccion", "emerg.c.direccion", false, false, 120),
-            new CampoFormularioMovil("telefono", "emerg.c.telefono", false, false, 24),
-            new CampoFormularioMovil("texto", "emerg.c.textoRadiograma", true, true, 600),
-            new CampoFormularioMovil("firma", "emerg.c.firma", true, false, 60)
-        })
-    };
+        IReadOnlyList<DefinicionFormulario> fabrica = FormulariosDeFabrica.Crear();
+        return CodigosOfrecidos
+            .Select(codigo => fabrica.First(d => string.Equals(d.Codigo, codigo, StringComparison.Ordinal)))
+            .Select(d => new FormularioEmergenciaMovil(d))
+            .ToList();
+    }
 
     /// <summary>Busca un formulario por su codigo.</summary>
     /// <param name="codigo">Codigo.</param>
@@ -132,33 +153,41 @@ public static class FormulariosEmergenciaMovil
         return limpio.Length > maximo ? limpio[..maximo] : limpio;
     }
 
-    /// <summary>Valida y sanea los valores de un formulario.</summary>
+    /// <summary>
+    /// Valida y sanea los valores de un formulario con las MISMAS reglas que la estacion de casa (<see cref="ValidadorMensajeEmergencia"/>, modo completo):
+    /// obligatorios, formato de fecha, hora, numero, indicativo, telefono y casilla, rango y opciones de lista.
+    /// </summary>
     /// <param name="formulario">Formulario.</param>
     /// <param name="valores">Valores por identificador de campo.</param>
     /// <param name="saneados">Valores saneados (solo campos conocidos y no vacios).</param>
-    /// <returns>Identificadores de los campos con error (obligatorio vacio o valor fuera de la lista).</returns>
-    public static IReadOnlyList<string> Validar(FormularioEmergenciaMovil formulario, IReadOnlyDictionary<string, string> valores, out Dictionary<string, string> saneados)
+    /// <returns>Errores con el codigo estable del servidor (<c>obligatorio</c>, <c>formato_fecha</c>...); vacia si es valido.</returns>
+    public static IReadOnlyList<ErrorCampoMensaje> ValidarDetallado(FormularioEmergenciaMovil formulario, IReadOnlyDictionary<string, string> valores, out Dictionary<string, string> saneados)
     {
         ArgumentNullException.ThrowIfNull(formulario);
         ArgumentNullException.ThrowIfNull(valores);
         saneados = new Dictionary<string, string>(StringComparer.Ordinal);
-        List<string> errores = new();
         foreach (CampoFormularioMovil campo in formulario.Campos)
         {
             valores.TryGetValue(campo.Id, out string? crudo);
             string valor = Sanear(crudo, campo.Maximo, campo.Multilinea);
-            bool fueraDeLista = valor.Length > 0 && campo.Opciones is not null && !campo.Opciones.Contains(valor, StringComparer.Ordinal);
-            if ((campo.Obligatorio && valor.Length == 0) || fueraDeLista)
-            {
-                errores.Add(campo.Id);
-            }
-            else if (valor.Length > 0)
+            if (valor.Length > 0)
             {
                 saneados[campo.Id] = valor;
             }
         }
 
-        return errores;
+        return ValidadorMensajeEmergencia.Validar(formulario.Definicion, saneados, completo: true);
+    }
+
+    /// <summary>Valida y sanea los valores de un formulario (ver <see cref="ValidarDetallado"/>).</summary>
+    /// <param name="formulario">Formulario.</param>
+    /// <param name="valores">Valores por identificador de campo.</param>
+    /// <param name="saneados">Valores saneados (solo campos conocidos y no vacios).</param>
+    /// <returns>Identificadores de los campos con error.</returns>
+    public static IReadOnlyList<string> Validar(FormularioEmergenciaMovil formulario, IReadOnlyDictionary<string, string> valores, out Dictionary<string, string> saneados)
+    {
+        IReadOnlyList<ErrorCampoMensaje> errores = ValidarDetallado(formulario, valores, out saneados);
+        return errores.Select(e => e.CampoId).Where(id => !string.IsNullOrEmpty(id)).Distinct(StringComparer.Ordinal).ToList();
     }
 }
 

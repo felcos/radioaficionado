@@ -29,7 +29,10 @@
         <div class="col-md-3"><button type="submit" class="btn btn-ra-acento w-100">@LA["Admin_Usu_BotonBuscar"]</button></div>
     </form>
 
-    <p class="small text-ra-suave" role="status">@LA["Admin_Usu_Total", Model.Total]</p>
+    <p class="small text-ra-suave" role="status">
+        @LA["Admin_Usu_Total", Model.Total]
+        <a class="ms-2" asp-action="ExportarUsuarios" asp-route-busqueda="@Model.Busqueda" asp-route-filtro="@Model.Filtro">@LA["Admin_Usu_ExportarCsv"]</a>
+    </p>
 
     @if (Model.Filas.Count == 0)
     {
@@ -46,6 +49,7 @@
                         <th scope="col">@LA["Admin_Col_Email"]</th>
                         <th scope="col">@LA["Admin_Col_Verificado"]</th>
                         <th scope="col">@LA["Admin_Col_Registro"]</th>
+                        <th scope="col">@LA["Admin_Col_UltimoAcceso"]</th>
                         <th scope="col">@LA["Admin_Col_Estado"]</th>
                         <th scope="col">@LA["Admin_Col_Acciones"]</th>
                     </tr>
@@ -61,6 +65,13 @@
                                 else { <span class="ra-insignia ra-insignia--aviso">@LA["Admin_No"]</span> }
                             </td>
                             <td>@fila.FechaRegistro.ToString("yyyy-MM-dd")</td>
+                            <td>
+                                @if (fila.UltimoAcceso is DateTimeOffset acceso)
+                                {
+                                    <span>@acceso.ToString("yyyy-MM-dd HH:mm")</span> @if (!string.IsNullOrWhiteSpace(fila.UltimaIp)) { <span class="small text-ra-suave">@fila.UltimaIp</span> }
+                                }
+                                else { <span class="text-ra-suave">@LA["Admin_Usu_SinAcceso"]</span> }
+                            </td>
                             <td>
                                 @if (fila.Bloqueado) { <span class="ra-insignia ra-insignia--error">@LA["Admin_Usu_Bloqueado"]</span> }
                                 else { <span class="ra-insignia ra-insignia--correcto">@LA["Admin_Usu_Activo"]</span> }
@@ -82,6 +93,10 @@
                                     else if (!fila.EsYo && !fila.EsPropietario)
                                     {
                                         <form asp-action="Bloquear" method="post" data-confirmar="@LA["Admin_Usu_BloquearConfirmar", fila.Indicativo]"><input type="hidden" name="id" value="@fila.Id" /><button type="submit" class="btn btn-sm btn-outline-warning">@LA["Admin_Usu_Bloquear"]</button></form>
+                                    }
+                                    @if (!fila.EsYo)
+                                    {
+                                        <form asp-action="CerrarSesiones" method="post" data-confirmar="@LA["Admin_Usu_CerrarSesionesConfirmar", fila.Indicativo]"><input type="hidden" name="id" value="@fila.Id" /><button type="submit" class="btn btn-sm btn-outline-secondary">@LA["Admin_Usu_CerrarSesiones"]</button></form>
                                     }
                                     @if (!fila.EsYo && !fila.EsPropietario)
                                     {

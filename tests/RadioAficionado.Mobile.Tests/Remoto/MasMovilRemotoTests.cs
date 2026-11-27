@@ -318,23 +318,27 @@ public sealed class MasMovilRemotoTests
     // ------------------------------------------------------------------ Formularios de emergencia
 
     [Fact]
-    public void Formularios_Catalogo_TieneCodigosUnicosYOpcionesTraducibles()
+    public void Formularios_Catalogo_TieneCodigosUnicosYTextosEnEsYEn()
     {
         // Assert
         FormulariosEmergenciaMovil.Todos.Select(f => f.Codigo).Should().OnlyHaveUniqueItems();
         foreach (FormularioEmergenciaMovil f in FormulariosEmergenciaMovil.Todos)
         {
-            TextosMovil.De(f.ClaveTitulo, "es").Should().NotBeNull();
-            TextosMovil.De(f.ClaveTitulo, "en").Should().NotBeNull();
-            TextosMovil.De(f.ClaveDescripcion, "en").Should().NotBeNull();
+            f.Definicion.Titulo.Should().ContainKeys("es", "en");
+            f.Definicion.Descripcion.Should().ContainKeys("es", "en");
             foreach (CampoFormularioMovil c in f.Campos)
             {
-                TextosMovil.De(c.ClaveEtiqueta, "es").Should().NotBeNull(c.ClaveEtiqueta);
-                TextosMovil.De(c.ClaveEtiqueta, "en").Should().NotBeNull(c.ClaveEtiqueta);
+                c.Definicion.Etiqueta.Should().ContainKeys("es", "en");
                 foreach (string o in c.Opciones ?? Array.Empty<string>())
                 {
-                    TextosMovil.De("emerg.op." + o, "es").Should().NotBeNull(o);
-                    TextosMovil.De("emerg.op." + o, "en").Should().NotBeNull(o);
+                    c.EtiquetaOpcion(o, "es").Should().NotBeNullOrWhiteSpace(o);
+                    c.EtiquetaOpcion(o, "en").Should().NotBeNullOrWhiteSpace(o);
+                }
+
+                if (c.ClaveSugerencia is not null)
+                {
+                    TextosMovil.De(c.ClaveSugerencia, "es").Should().NotBeNull(c.ClaveSugerencia);
+                    TextosMovil.De(c.ClaveSugerencia, "en").Should().NotBeNull(c.ClaveSugerencia);
                 }
             }
         }
@@ -345,13 +349,13 @@ public sealed class MasMovilRemotoTests
     {
         // Arrange
         FormularioEmergenciaMovil f = FormulariosEmergenciaMovil.Buscar("CHECKIN")!;
-        Dictionary<string, string> valores = new() { ["indicativo"] = "EA4ABC", ["lugar"] = "  ", ["estado"] = "inventado" };
+        Dictionary<string, string> valores = new() { ["indicativo"] = "EA4ABC", ["estado"] = "inventado" };
 
         // Act
         IReadOnlyList<string> errores = FormulariosEmergenciaMovil.Validar(f, valores, out Dictionary<string, string> saneados);
 
         // Assert
-        errores.Should().BeEquivalentTo(new[] { "lugar", "estado" });
+        errores.Should().BeEquivalentTo(new[] { "estado", "hora" });
         saneados.Should().ContainKey("indicativo");
     }
 
@@ -362,10 +366,13 @@ public sealed class MasMovilRemotoTests
         FormularioEmergenciaMovil f = FormulariosEmergenciaMovil.Buscar("ICS-213")!;
         Dictionary<string, string> valores = new()
         {
+            ["incidente"] = "Incendio",
             ["para"] = "Jefe\u0007 de red",
             ["de"] = "EA4ABC",
             ["asunto"] = new string('x', 500),
-            ["prioridad"] = "rutina",
+            ["fecha"] = "2026-11-27",
+            ["hora"] = "10:30",
+            ["aprobado_por"] = "Ana",
             ["mensaje"] = "linea 1\nlinea 2\r\u0000"
         };
 
@@ -375,7 +382,7 @@ public sealed class MasMovilRemotoTests
         // Assert
         errores.Should().BeEmpty();
         saneados["para"].Should().Be("Jefe de red");
-        saneados["asunto"].Should().HaveLength(120);
+        saneados["asunto"].Should().HaveLength(300);
         saneados["mensaje"].Should().Be("linea 1\nlinea 2");
     }
 

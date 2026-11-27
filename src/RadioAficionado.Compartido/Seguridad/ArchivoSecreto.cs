@@ -24,7 +24,7 @@ public static class ArchivoSecreto
         string? carpeta = Path.GetDirectoryName(Path.GetFullPath(ruta));
         if (!string.IsNullOrWhiteSpace(carpeta))
         {
-            Directory.CreateDirectory(carpeta);
+            CrearCarpetaPrivada(carpeta);
         }
 
         string temporal = ruta + "." + Guid.NewGuid().ToString("N")[..8] + ".tmp";
@@ -132,13 +132,43 @@ public static class ArchivoSecreto
         SecurityIdentifier? usuario = WindowsIdentity.GetCurrent().User;
         foreach (FileSystemAccessRule regla in seguridad.GetAccessRules(true, true, typeof(SecurityIdentifier)))
         {
-            if (regla.AccessControlType == AccessControlType.Allow && !Equals(regla.IdentityReference, usuario))
+            if (regla.AccessControlType == AccessControlType.Allow
+                && !Equals(regla.IdentityReference, usuario)
+                && !EsIdentidadDeMantenimiento(regla.IdentityReference))
             {
                 return false;
             }
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// Crea la carpeta si no existe: en Linux y macOS con 0700 (solo se aplica a las carpetas que crea esta llamada; nunca cambia los permisos de una
+    /// carpeta existente, que puede ser compartida). L9 de la revision 2026-11-27.
+    /// </summary>
+    /// <param name="carpeta">Ruta de la carpeta.</param>
+    private static void CrearCarpetaPrivada(string carpeta)
+    {
+        if (Directory.Exists(carpeta))
+        {
+            return;
+        }
+
+        if (OperatingSystem.IsWindows())
+        {
+            Directory.CreateDirectory(carpeta);
+            return;
+        }
+
+        Directory.CreateDirectory(carpeta, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+    }
+
+    /// <summary>SYSTEM y el grupo Administradores: las copias de seguridad y el mantenimiento del equipo necesitan poder leer el fichero.</summary>
+    private static bool EsIdentidadDeMantenimiento(System.Security.Principal.IdentityReference identidad)
+    {
+        return identidad is SecurityIdentifier sid
+            && (sid.IsWellKnown(WellKnownSidType.LocalSystemSid) || sid.IsWellKnown(WellKnownSidType.BuiltinAdministratorsSid));
     }
 
     private static void RestringirAUsuarioActual(string ruta)
@@ -154,9 +184,20 @@ public static class ArchivoSecreto
             return;
         }
 
-        FileSecurity seguridad = new();
-        seguridad.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
-        seguridad.AddAccessRule(new FileSystemAccessRule(usuario, FileSystemRights.FullControl, AccessControlType.Allow));
-        new FileInfo(ruta).SetAccessControl(seguridad);
+        try
+        {
+            FileSecurity seguridad = new();
+            seguridad.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
+            seguridad.AddAccessRule(new FileSystemAccessRule(usuario, FileSystemRights.FullControl, AccessControlType.Allow));
+
+            // L9 (revision 2026-11-27): SYSTEM y Administradores conservan el acceso (copias de seguridad, mantenimiento del equipo).
+            seguridad.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null), FileSystemRights.FullControl, AccessControlType.Allow));
+            seguridad.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null), FileSystemRights.FullControl, AccessControlType.Allow));
+            new FileInfo(ruta).SetAccessControl(seguridad);
+        }
+        catch (Exception ex) when (ex is NotSupportedException or PlatformNotSupportedException)
+        {
+            // Sistema de ficheros sin ACL (FAT, algunas unidades de red): se escribe igualmente; guardar el secreto importa mas que la ACL.
+        }
     }
 }

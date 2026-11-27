@@ -160,6 +160,12 @@ public sealed partial class EstacionMovilController : ControllerBase
             return Ok(c.Estado);
         }
 
+        // L12 (revision 2026-11-27): como mucho una orden de estado por estacion cada pocos segundos; las demas consultas reciben lo ultimo conocido.
+        if (!_cache.ReservarPeticionFresca(a.PropietarioId))
+        {
+            return Ok(actual?.Estado ?? EstadoVacio());
+        }
+
         long previa = actual?.Version ?? 0;
         if (!await _emisor.EnviarAsync(a.PropietarioId, UsuarioId, a.EstacionId, DispositivoId(), TipoComandoRig.ObtenerEstadoEstacion, ct))
         {

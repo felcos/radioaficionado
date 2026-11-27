@@ -23,7 +23,47 @@ public static class ComprobadorOrigenHub
             return true;
         }
 
-        return Uri.TryCreate(origen, UriKind.Absolute, out Uri? uri)
-            && string.Equals(uri.Authority, http.Request.Host.Value, StringComparison.OrdinalIgnoreCase);
+        if (!Uri.TryCreate(origen, UriKind.Absolute, out Uri? uri))
+        {
+            return false;
+        }
+
+        if (string.Equals(uri.Authority, http.Request.Host.Value, StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        // L12 (revision 2026-11-27): si nginx no reenvia la cabecera Host, Request.Host es el de Kestrel (localhost:5700) y el origen real del navegador no
+        // coincidiria nunca. Se admite tambien un origen cuyo host figure de forma EXPLICITA en AllowedHosts (la propia lista de hosts del sitio); un "*" no cuenta.
+        return HostEnAllowedHosts(uri.Host, http.RequestServices?.GetService<IConfiguration>()?["AllowedHosts"]);
+    }
+
+    /// <summary>True si el host figura tal cual en la lista <c>AllowedHosts</c> (separada por punto y coma, sin comodines).</summary>
+    /// <param name="host">Host del origen (sin puerto).</param>
+    /// <param name="allowedHosts">Valor de <c>AllowedHosts</c>.</param>
+    /// <returns>True si esta listado.</returns>
+    public static bool HostEnAllowedHosts(string host, string? allowedHosts)
+    {
+        if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(allowedHosts))
+        {
+            return false;
+        }
+
+        foreach (string entrada in allowedHosts.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            if (entrada.Contains('*', StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            int puerto = entrada.LastIndexOf(':');
+            string nombre = puerto > 0 && entrada.IndexOf(']') < puerto ? entrada[..puerto] : entrada;
+            if (string.Equals(nombre, host, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using RadioAficionado.Aplicacion.Emergencias;
 using RadioAficionado.Mobile.Remoto;
 
 namespace RadioAficionado.Mobile.ViewModels;
@@ -28,12 +29,14 @@ public sealed partial class CampoItem : ObservableObject
     /// <param name="etiqueta">Etiqueta traducida.</param>
     /// <param name="obligatorioTexto">Texto traducido de "obligatorio" (vacio si no lo es).</param>
     /// <param name="opciones">Opciones traducidas (vacias si es texto libre).</param>
-    public CampoItem(CampoFormularioMovil definicion, string etiqueta, string obligatorioTexto, IReadOnlyList<OpcionCampo> opciones)
+    /// <param name="sugerencia">Ayuda de formato traducida (por ejemplo <c>AAAA-MM-DD</c>); vacia si el tipo no la necesita.</param>
+    public CampoItem(CampoFormularioMovil definicion, string etiqueta, string obligatorioTexto, IReadOnlyList<OpcionCampo> opciones, string sugerencia = "")
     {
         Definicion = definicion;
         Etiqueta = etiqueta;
         ObligatorioTexto = obligatorioTexto;
         Opciones = opciones;
+        Sugerencia = sugerencia;
     }
 
     /// <summary>Definicion.</summary>
@@ -47,6 +50,9 @@ public sealed partial class CampoItem : ObservableObject
 
     /// <summary>"Obligatorio" traducido o vacio.</summary>
     public string ObligatorioTexto { get; }
+
+    /// <summary>Ayuda de formato (marca de agua del campo); vacia si no hace falta.</summary>
+    public string Sugerencia { get; }
 
     /// <summary>Longitud maxima.</summary>
     public int Maximo => Definicion.Maximo;
@@ -94,7 +100,7 @@ public sealed class MensajeColaItem
     {
         Mensaje = mensaje;
         FormularioDef = FormulariosEmergenciaMovil.Buscar(mensaje.Formulario);
-        Titulo = FormularioDef is null ? mensaje.Formulario : textos[FormularioDef.ClaveTitulo];
+        Titulo = FormularioDef is null ? mensaje.Formulario : FormularioDef.Titulo(textos.Idioma);
         Resumen = Titulo + " · " + mensaje.CreadoUtc.ToString("yyyy-MM-dd HH:mm") + " UTC";
         EstadoTexto = textos["emerg.estado." + mensaje.Estado.ToString().ToLowerInvariant()];
         Icono = mensaje.Estado switch
@@ -200,6 +206,14 @@ public partial class PanelEmergenciasMobileViewModel : ViewModelBase
     [ObservableProperty]
     private bool _cifradoAviso;
 
+    /// <summary>true si la cola cifrada no se puede abrir: hay que avisar de que lo nuevo vive solo en memoria (icono y texto, no solo color).</summary>
+    [ObservableProperty]
+    private bool _datosIlegiblesAviso;
+
+    /// <summary>Texto del aviso de cola ilegible (vacio si no aplica).</summary>
+    [ObservableProperty]
+    private string _datosIlegiblesTexto = string.Empty;
+
     /// <summary>Resultado de la ultima accion.</summary>
     [ObservableProperty]
     private string _mensaje = string.Empty;
@@ -278,10 +292,17 @@ public partial class PanelEmergenciasMobileViewModel : ViewModelBase
         CifradoActivo = _cola.Cifrada;
         CifradoAviso = !_cola.Cifrada;
         CifradoTexto = _cola.Cifrada ? Textos["emerg.cifrado.activo"] : Textos["emerg.cifrado.noDisponible"];
+        ActualizarAvisoIlegible();
+    }
+
+    private void ActualizarAvisoIlegible()
+    {
+        DatosIlegiblesAviso = _cola.DatosIlegibles;
+        DatosIlegiblesTexto = _cola.DatosIlegibles ? Textos["emerg.ilegible.aviso"] : string.Empty;
     }
 
     private IReadOnlyList<FormularioItem> ConstruirFormularios()
-        => FormulariosEmergenciaMovil.Todos.Select(f => new FormularioItem(f, Textos[f.ClaveTitulo], Textos[f.ClaveDescripcion])).ToList();
+        => FormulariosEmergenciaMovil.Todos.Select(f => new FormularioItem(f, f.Titulo(Textos.Idioma), f.Descripcion(Textos.Idioma))).ToList();
 
     private void OnEstadoConexion(EstadoConexionRelay estado)
     {
@@ -329,8 +350,9 @@ public partial class PanelEmergenciasMobileViewModel : ViewModelBase
             {
                 List<OpcionCampo> opciones = def.Opciones is null
                     ? new List<OpcionCampo>()
-                    : def.Opciones.Select(o => new OpcionCampo(o, Textos["emerg.op." + o])).ToList();
-                CampoItem campo = new(def, Textos[def.ClaveEtiqueta], def.Obligatorio ? Textos["emerg.obligatorio"] : string.Empty, opciones);
+                    : def.Opciones.Select(o => new OpcionCampo(o, def.EtiquetaOpcion(o, Textos.Idioma))).ToList();
+                string sugerencia = def.ClaveSugerencia is null ? string.Empty : Textos[def.ClaveSugerencia];
+                CampoItem campo = new(def, def.Etiqueta(Textos.Idioma), def.Obligatorio ? Textos["emerg.obligatorio"] : string.Empty, opciones, sugerencia);
                 if (borrador.TryGetValue(def.Id, out string? valor))
                 {
                     campo.Valor = valor;
@@ -371,15 +393,16 @@ public partial class PanelEmergenciasMobileViewModel : ViewModelBase
         }
 
         Dictionary<string, string> valores = Campos.ToDictionary(c => c.Id, c => c.ValorFinal, StringComparer.Ordinal);
-        IReadOnlyList<string> errores = FormulariosEmergenciaMovil.Validar(formulario.Definicion, valores, out Dictionary<string, string> saneados);
+        IReadOnlyList<ErrorCampoMensaje> errores = FormulariosEmergenciaMovil.ValidarDetallado(formulario.Definicion, valores, out Dictionary<string, string> saneados);
         foreach (CampoItem campo in Campos)
         {
-            campo.Error = errores.Contains(campo.Id) ? Textos["emerg.error.campo"] : string.Empty;
+            ErrorCampoMensaje? error = errores.FirstOrDefault(e => e.CampoId == campo.Id);
+            campo.Error = error is null ? string.Empty : TextoError(error.Codigo);
         }
 
         if (errores.Count > 0)
         {
-            ErrorTexto = Textos.Formato("emerg.error.revisar", errores.Count);
+            ErrorTexto = Textos.Formato("emerg.error.revisar", errores.Select(e => e.CampoId).Distinct(StringComparer.Ordinal).Count());
             return;
         }
 
@@ -391,6 +414,13 @@ public partial class PanelEmergenciasMobileViewModel : ViewModelBase
         {
             await ProcesarColaAsync().ConfigureAwait(true);
         }
+    }
+
+    /// <summary>Texto traducido de un codigo de error del validador (cae al aviso generico si el codigo no tiene texto propio).</summary>
+    private string TextoError(string codigo)
+    {
+        string clave = "emerg.err." + codigo;
+        return TextosMovil.De(clave, Textos.Idioma) is null ? Textos["emerg.error.campo"] : Textos[clave];
     }
 
     private void LimpiarCampos()
@@ -477,6 +507,7 @@ public partial class PanelEmergenciasMobileViewModel : ViewModelBase
         }
 
         ColaVacia = Cola.Count == 0;
+        ActualizarAvisoIlegible();
         PendientesTexto = _cola.Pendientes == 0 ? string.Empty : Textos.Formato("emerg.pendientes", _cola.Pendientes);
     }
 }

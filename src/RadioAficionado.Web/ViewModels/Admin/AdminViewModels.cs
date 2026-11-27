@@ -57,7 +57,9 @@ public sealed class CorreoAdminViewModel
 /// <param name="Bloqueado">Bloqueado ahora.</param>
 /// <param name="EsYo">Es el propio administrador.</param>
 /// <param name="EsPropietario">Esta en la lista de propietarios.</param>
-public sealed record FilaUsuarioAdmin(string Id, string Indicativo, string? Email, bool EmailVerificado, DateTime FechaRegistro, bool Bloqueado, bool EsYo, bool EsPropietario);
+/// <param name="UltimoAcceso">Ultimo inicio de sesion conocido (de la auditoria del panel), o null.</param>
+/// <param name="UltimaIp">IP del ultimo inicio de sesion, o null.</param>
+public sealed record FilaUsuarioAdmin(string Id, string Indicativo, string? Email, bool EmailVerificado, DateTime FechaRegistro, bool Bloqueado, bool EsYo, bool EsPropietario, DateTimeOffset? UltimoAcceso = null, string? UltimaIp = null);
 
 /// <summary>Listado de usuarios con filtros y paginacion.</summary>
 public sealed class UsuariosAdminViewModel
@@ -139,6 +141,12 @@ public sealed class SeguridadAdminViewModel
 
     /// <summary>Acciones recientes del administrador.</summary>
     public IReadOnlyList<EventoPanelAdmin> Acciones { get; set; } = Array.Empty<EventoPanelAdmin>();
+
+    /// <summary>Ultimos inicios de sesion de usuarios (el actor es el identificador y el detalle "indicativo ip").</summary>
+    public IReadOnlyList<EventoPanelAdmin> Accesos { get; set; } = Array.Empty<EventoPanelAdmin>();
+
+    /// <summary>Fichero de auditoria persistente (vacio si solo hay memoria).</summary>
+    public string RutaAuditoria { get; set; } = string.Empty;
 
     /// <summary>Intentos denegados permitidos por IP.</summary>
     public int MaximoDenegados { get; set; }

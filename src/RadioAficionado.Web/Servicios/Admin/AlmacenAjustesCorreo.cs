@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.DataProtection;
+using RadioAficionado.Compartido.Seguridad;
 
 namespace RadioAficionado.Web.Servicios.Admin;
 
@@ -85,6 +86,17 @@ public sealed class AlmacenAjustesCorreo : IAlmacenAjustesCorreo
         ArgumentNullException.ThrowIfNull(entorno);
         _protector = proveedor.CreateProtector(Proposito);
         _logger = logger;
+        RutaFichero = Path.Combine(ResolverCarpeta(configuracion, entorno), NombreFichero);
+    }
+
+    /// <summary>Carpeta donde viven los ficheros del panel (ajustes y auditoria): <c>Sitio:RutaAjustes</c>, si no <c>DataProtection:RutaClaves</c>, si no <c>datos</c> junto a la aplicacion.</summary>
+    /// <param name="configuracion">Configuracion.</param>
+    /// <param name="entorno">Entorno de alojamiento.</param>
+    /// <returns>Ruta absoluta de la carpeta.</returns>
+    public static string ResolverCarpeta(IConfiguration configuracion, IWebHostEnvironment entorno)
+    {
+        ArgumentNullException.ThrowIfNull(configuracion);
+        ArgumentNullException.ThrowIfNull(entorno);
         string? carpeta = configuracion[ClaveRuta];
         if (string.IsNullOrWhiteSpace(carpeta))
         {
@@ -96,7 +108,7 @@ public sealed class AlmacenAjustesCorreo : IAlmacenAjustesCorreo
             carpeta = Path.Combine(entorno.ContentRootPath, "datos");
         }
 
-        RutaFichero = Path.Combine(Path.GetFullPath(carpeta), NombreFichero);
+        return Path.GetFullPath(carpeta);
     }
 
     /// <inheritdoc />
@@ -159,14 +171,8 @@ public sealed class AlmacenAjustesCorreo : IAlmacenAjustesCorreo
             }
 
             string protegido = _protector.Protect(JsonSerializer.Serialize(ajustes));
-            string temporal = RutaFichero + ".tmp";
-            File.WriteAllText(temporal, protegido);
-            if (!OperatingSystem.IsWindows())
-            {
-                File.SetUnixFileMode(temporal, UnixFileMode.UserRead | UnixFileMode.UserWrite);
-            }
-
-            File.Move(temporal, RutaFichero, overwrite: true);
+            // L8 (revision 2026-11-27): el fichero nace ya con permisos privados (0600 o ACL), sin la ventana de la escritura normal.
+            ArchivoSecreto.EscribirTexto(RutaFichero, protegido);
             _cache = Clonar(ajustes);
             FileInfo fichero = new(RutaFichero);
             _marcaCache = fichero.LastWriteTimeUtc;

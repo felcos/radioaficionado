@@ -413,7 +413,7 @@ public sealed class MasViewModelsTests
 
         // Assert
         e.Panel.ErrorTexto.Should().NotBeEmpty();
-        e.Panel.Campos.Single(c => c.Id == "lugar").Error.Should().NotBeEmpty();
+        e.Panel.Campos.Single(c => c.Id == "estado").Error.Should().NotBeEmpty();
         e.Panel.Campos.Single(c => c.Id == "indicativo").Error.Should().BeEmpty();
         e.Cola.Mensajes.Should().BeEmpty();
     }
@@ -423,7 +423,7 @@ public sealed class MasViewModelsTests
     {
         // Arrange
         EntornoEmergencias e = new();
-        e.Rellenar("CHECKIN", new Dictionary<string, string> { ["indicativo"] = "EA4ABC", ["lugar"] = "Plaza", ["estado"] = "operativo" });
+        e.Rellenar("CHECKIN", new Dictionary<string, string> { ["indicativo"] = "EA4ABC", ["lugar"] = "Plaza", ["estado"] = "ok", ["hora"] = "10:30" });
 
         // Act
         await e.Panel.EnviarAsync();
@@ -443,7 +443,7 @@ public sealed class MasViewModelsTests
         // Arrange
         EntornoEmergencias e = new();
         e.Relay.CambiarEstado(EstadoConexionRelay.Reconectando);
-        e.Rellenar("CHECKIN", new Dictionary<string, string> { ["indicativo"] = "EA4ABC", ["lugar"] = "Plaza", ["estado"] = "herido" });
+        e.Rellenar("CHECKIN", new Dictionary<string, string> { ["indicativo"] = "EA4ABC", ["lugar"] = "Plaza", ["estado"] = "prioridad", ["hora"] = "10:30" });
 
         // Act
         await e.Panel.EnviarAsync();
@@ -462,7 +462,7 @@ public sealed class MasViewModelsTests
         // Arrange
         EntornoEmergencias e = new();
         e.Relay.CambiarEstado(EstadoConexionRelay.Reconectando);
-        e.Rellenar("CHECKIN", new Dictionary<string, string> { ["indicativo"] = "EA4ABC", ["lugar"] = "Plaza", ["estado"] = "operativo" });
+        e.Rellenar("CHECKIN", new Dictionary<string, string> { ["indicativo"] = "EA4ABC", ["lugar"] = "Plaza", ["estado"] = "ok", ["hora"] = "10:30" });
         await e.Panel.EnviarAsync();
 
         // Act
@@ -481,7 +481,7 @@ public sealed class MasViewModelsTests
         // Arrange
         EntornoEmergencias e = new();
         e.Api.Responder = (_, _) => (EstadoApi.NoDisponible, null);
-        e.Rellenar("CHECKIN", new Dictionary<string, string> { ["indicativo"] = "EA4ABC", ["lugar"] = "Plaza", ["estado"] = "operativo" });
+        e.Rellenar("CHECKIN", new Dictionary<string, string> { ["indicativo"] = "EA4ABC", ["lugar"] = "Plaza", ["estado"] = "ok", ["hora"] = "10:30" });
 
         // Act
         await e.Panel.EnviarAsync();
@@ -512,7 +512,7 @@ public sealed class MasViewModelsTests
         // Arrange
         EntornoEmergencias e = new();
         e.Relay.CambiarEstado(EstadoConexionRelay.Reconectando);
-        e.Rellenar("CHECKIN", new Dictionary<string, string> { ["indicativo"] = "EA4ABC", ["lugar"] = "Plaza", ["estado"] = "operativo" });
+        e.Rellenar("CHECKIN", new Dictionary<string, string> { ["indicativo"] = "EA4ABC", ["lugar"] = "Plaza", ["estado"] = "ok", ["hora"] = "10:30" });
         await e.Panel.EnviarAsync();
 
         // Act
@@ -530,7 +530,7 @@ public sealed class MasViewModelsTests
         // Arrange
         EntornoEmergencias e = new();
         e.Api.Responder = (_, _) => (EstadoApi.SinPermiso, null);
-        e.Rellenar("CHECKIN", new Dictionary<string, string> { ["indicativo"] = "EA4ABC", ["lugar"] = "Plaza", ["estado"] = "operativo" });
+        e.Rellenar("CHECKIN", new Dictionary<string, string> { ["indicativo"] = "EA4ABC", ["lugar"] = "Plaza", ["estado"] = "ok", ["hora"] = "10:30" });
         await e.Panel.EnviarAsync();
         MensajeColaItem fallido = e.Panel.Cola.Single();
         fallido.Mensaje.Estado.Should().Be(EstadoMensajeCola.Fallido);
@@ -555,8 +555,8 @@ public sealed class MasViewModelsTests
         e.Textos.Idioma = "en";
 
         // Assert
-        antes.Should().Be("Para");
-        e.Panel.Campos[0].Etiqueta.Should().Be("To");
+        antes.Should().Be("Incidente");
+        e.Panel.Campos[0].Etiqueta.Should().Be("Incident");
         e.Panel.FormularioElegido!.Titulo.Should().Contain("General message");
     }
 

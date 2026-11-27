@@ -358,7 +358,7 @@ public sealed class RedRetencionYPinTests : IDisposable
 
         // Act
         Guid? mismaIp = await gestor.ValidarTokenAsync(token, default, "192.168.1.50");
-        Guid? otraIp = await gestor.ValidarTokenAsync(token, default, "192.168.1.99");
+        Guid? otraIp = await gestor.ValidarTokenAsync(token, default, "192.168.2.99");
 
         // Assert
         (mismaIp, otraIp).Should().Be((d.Id, (Guid?)null));

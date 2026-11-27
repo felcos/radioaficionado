@@ -8,6 +8,7 @@ using RadioAficionado.Compartido.Temas;
 using RadioAficionado.Dominio.Entidades;
 using RadioAficionado.Web.Autenticacion;
 using RadioAficionado.Web.Servicios;
+using RadioAficionado.Web.Servicios.Admin;
 using RadioAficionado.Web.Servicios.Mensajeria;
 using RadioAficionado.Web.ViewModels;
 
@@ -24,12 +25,22 @@ public class CuentaController(
     IServicioCorreosCuenta correos,
     ILimitadorEnviosCorreo limitador,
     IOptions<OpcionesCorreo> opcionesCorreo,
-    IEjecutorSegundoPlano ejecutor) : Controller
+    IEjecutorSegundoPlano ejecutor,
+    RegistroPanelAdmin? registroPanel = null) : Controller
 {
     private static readonly TimeSpan VentanaEnvios = TimeSpan.FromHours(1);
 
     /// <summary>Altas de cuenta permitidas por IP y hora.</summary>
     public const int MaximoRegistrosPorIpYHora = 5;
+
+    /// <summary>Intentos de inicio de sesion permitidos por IP en <see cref="VentanaLoginPorIp"/>, contando todas las cuentas (credential stuffing).</summary>
+    public const int MaximoLoginsPorIp = 30;
+
+    /// <summary>Ventana del limite de intentos de login por IP.</summary>
+    public static readonly TimeSpan VentanaLoginPorIp = TimeSpan.FromMinutes(15);
+
+    /// <summary>Multiplicador del tope por correo de restablecimiento que se aplica a todos los origenes juntos (tope de correo basura; el de cada origen es el normal).</summary>
+    public const int FactorTopeGlobalPorCorreo = 4;
 
     /// <summary>Hash de una contrasena que no pertenece a nadie, calculado una vez con el hasher de Identity para igualar el tiempo de un login de usuario inexistente.</summary>
     private static string? _hashFicticio;
@@ -102,6 +113,7 @@ public class CuentaController(
             // El indicativo es lo que el usuario dice ser: queda marcado como NO verificado hasta una comprobacion posterior (no condiciona el acceso).
             await _userManager.AddClaimAsync(usuario, new System.Security.Claims.Claim(ClaimsCuenta.IndicativoVerificado, ClaimsCuenta.ValorNo));
             await _signInManager.SignInAsync(usuario, isPersistent: false);
+            registroPanel?.AnotarAcceso(usuario.Id, usuario.Indicativo, HttpContext.Connection.RemoteIpAddress?.ToString() ?? "desconocida");
 
             // Envio opcional del enlace de verificacion: nunca bloquea el registro ni condiciona el acceso.
             if (_opcionesCorreo.EnviarVerificacionAlRegistrar && PermitirEnvio("verificar", null))
@@ -167,6 +179,17 @@ public class CuentaController(
             return View(modelo);
         }
 
+        // M2 (revision 2026-11-27): limite por IP entre TODAS las cuentas (el bloqueo de Identity es por cuenta y no frena el relleno masivo de credenciales).
+        // Pasado el limite se responde igual que con una credencial incorrecta, sin comprobar nada y con el mismo coste.
+        string ipLogin = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "desconocida";
+        if (!_limitador.Permitir("login:ip:" + ipLogin, MaximoLoginsPorIp, VentanaLoginPorIp))
+        {
+            IgualarTiempoDeLogin(modelo.Contrasena);
+            _logger.LogWarning("Demasiados intentos de inicio de sesion desde {Ip}.", ipLogin);
+            ModelState.AddModelError(string.Empty, this.Texto("Correo electrónico o contraseña incorrectos."));
+            return View(modelo);
+        }
+
         UsuarioRadio? usuario = await _userManager.FindByEmailAsync(modelo.Email);
 
         if (usuario is null)
@@ -186,6 +209,7 @@ public class CuentaController(
         if (resultado.Succeeded)
         {
             _logger.LogInformation("Inicio de sesión exitoso: {Indicativo}", usuario.Indicativo);
+            registroPanel?.AnotarAcceso(usuario.Id, usuario.Indicativo, ipLogin);
 
             await AplicarTemaGuardadoAsync(usuario.Id);
 
@@ -608,8 +632,21 @@ public class CuentaController(
             return false;
         }
 
-        return clavePersona is null
-            || _limitador.Permitir($"{tipo}:u:{clavePersona}", Math.Max(1, _opcionesCorreo.MaximoPorUsuarioYHora), VentanaEnvios);
+        if (clavePersona is null)
+        {
+            return true;
+        }
+
+        int maximoPersona = Math.Max(1, _opcionesCorreo.MaximoPorUsuarioYHora);
+        if (tipo == "restablecer")
+        {
+            // M2 (revision 2026-11-27): la cuota por correo se cuenta tambien por origen. Un tercero que escribe el correo de otra persona gasta SU cuota de
+            // origen, no la de la victima desde su propia IP; el tope global por correo es mayor y solo frena el correo basura.
+            return _limitador.Permitir($"{tipo}:u:{clavePersona}:ip:{ip}", maximoPersona, VentanaEnvios)
+                && _limitador.Permitir($"{tipo}:u:{clavePersona}", maximoPersona * FactorTopeGlobalPorCorreo, VentanaEnvios);
+        }
+
+        return _limitador.Permitir($"{tipo}:u:{clavePersona}", maximoPersona, VentanaEnvios);
     }
 
     /// <summary>Calcula una verificacion de contrasena contra un hash ficticio para que un login de cuenta inexistente cueste lo mismo que uno real.</summary>

@@ -184,6 +184,31 @@ public class RegistrarQsoValidadorTests
         resultado.Errors.Should().Contain(e => e.PropertyName == "FechaHoraInicio");
     }
 
+    /// <summary>Un QSO unos segundos "en el futuro" por desfase de reloj no se rechaza (L12, revision 2026-11-27); mas alla de la tolerancia, si.</summary>
+    [Theory]
+    [InlineData(30, true)]
+    [InlineData(240, true)]
+    [InlineData(600, false)]
+    public void Validar_FechaInicioConDesfaseDeReloj_ToleraSoloUnMargenPequeno(int segundosAdelantado, bool esperadoValido)
+    {
+        // Arrange
+        RegistrarQsoComando comando = new()
+        {
+            IndicativoPropio = "EA4ABC",
+            IndicativoContacto = "W1AW",
+            FechaHoraInicio = DateTimeOffset.UtcNow.AddSeconds(segundosAdelantado),
+            FrecuenciaHz = 14_074_000,
+            Modo = ModoOperacion.FT8,
+            SenalEnviada = "59"
+        };
+
+        // Act
+        ValidationResult resultado = _validador.Validate(comando);
+
+        // Assert
+        resultado.IsValid.Should().Be(esperadoValido);
+    }
+
     /// <summary>
     /// Verifica que un modo de operación inválido (fuera del enum) presenta error.
     /// </summary>

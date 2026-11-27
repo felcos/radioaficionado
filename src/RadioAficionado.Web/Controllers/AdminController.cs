@@ -27,6 +27,7 @@ public sealed class AdminController(
     IServicioCorreosCuenta correos,
     ILimitadorEnviosCorreo limitador,
     RegistroPanelAdmin registro,
+    IServicioEliminacionUsuarios eliminacion,
     VerificadorAnilloClaves anillo,
     IConfiguration configuracion,
     IWebHostEnvironment entorno,
@@ -36,6 +37,7 @@ public sealed class AdminController(
     RadioAficionado.Web.Hubs.RegistroConexionesHub? conexionesHub = null) : Controller
 {
     private const int TamanoPagina = 25;
+    private const int MaximoFilasCsv = 50_000;
     private static readonly TimeSpan VentanaEnvios = TimeSpan.FromHours(1);
     private const int MaximoEnviosPorHora = 20;
 
@@ -202,30 +204,8 @@ public sealed class AdminController(
     [HttpGet]
     public IActionResult Usuarios(string? busqueda, string? filtro, int pagina = 1)
     {
-        string texto = (busqueda ?? string.Empty).Trim();
-        if (texto.Length > 100)
-        {
-            texto = texto[..100];
-        }
-
-        string filtroNormalizado = filtro is "noverificados" or "bloqueados" ? filtro : "todos";
-        IQueryable<UsuarioRadio> consulta = usuarios.Users;
-        if (!string.IsNullOrWhiteSpace(texto))
-        {
-            string t = texto.ToUpperInvariant();
-            consulta = consulta.Where(u => u.Indicativo.ToUpper().Contains(t) || (u.Email != null && u.Email.ToUpper().Contains(t)) || (u.UserName != null && u.UserName.ToUpper().Contains(t)));
-        }
-
+        (string texto, string filtroNormalizado, IQueryable<UsuarioRadio> consulta) = ConsultaDeUsuarios(busqueda, filtro);
         DateTimeOffset ahora = reloj.GetUtcNow();
-        if (filtroNormalizado == "noverificados")
-        {
-            consulta = consulta.Where(u => !u.EmailConfirmed);
-        }
-        else if (filtroNormalizado == "bloqueados")
-        {
-            consulta = consulta.Where(u => u.LockoutEnd != null && u.LockoutEnd > ahora);
-        }
-
         int total = consulta.Count();
         int paginas = Math.Max(1, (int)Math.Ceiling(total / (double)TamanoPagina));
         int actual = Math.Clamp(pagina, 1, paginas);
@@ -236,9 +216,66 @@ public sealed class AdminController(
                 u.Id, u.Indicativo, u.Email, u.EmailConfirmed, u.FechaRegistro,
                 u.LockoutEnd.HasValue && u.LockoutEnd.Value > ahora,
                 string.Equals(u.Id, idYo, StringComparison.Ordinal),
-                EsPropietario(u)))
+                EsPropietario(u),
+                registro.UltimoAcceso(u.Id)?.Momento,
+                registro.UltimoAcceso(u.Id)?.Ip))
             .ToList();
         return View(new UsuariosAdminViewModel { Busqueda = texto, Filtro = filtroNormalizado, Pagina = actual, TamanoPagina = TamanoPagina, Total = total, Filas = filas });
+    }
+
+    /// <summary>
+    /// Exporta a CSV los usuarios que cumplen el buscador y el filtro del listado. Solo datos de gestion: nunca contrasenas, hashes, sellos de seguridad,
+    /// tokens ni telefono. Queda anotado en la auditoria.
+    /// </summary>
+    /// <param name="busqueda">Texto a buscar.</param>
+    /// <param name="filtro">todos, noverificados o bloqueados.</param>
+    /// <returns>Fichero CSV (UTF-8 con BOM, para que Excel respete los acentos).</returns>
+    [HttpGet]
+    public IActionResult ExportarUsuarios(string? busqueda, string? filtro)
+    {
+        (_, _, IQueryable<UsuarioRadio> consulta) = ConsultaDeUsuarios(busqueda, filtro);
+        DateTimeOffset ahora = reloj.GetUtcNow();
+        List<UsuarioRadio> lista = consulta.OrderBy(u => u.Indicativo).Take(MaximoFilasCsv).ToList();
+        string csv = GeneradorCsvUsuarios.Generar(lista.Select(u => new FilaCsvUsuario(
+            u.Id,
+            u.Indicativo,
+            u.UserName,
+            u.Email,
+            u.EmailConfirmed,
+            u.FechaRegistro,
+            u.LockoutEnd.HasValue && u.LockoutEnd.Value > ahora,
+            registro.UltimoAcceso(u.Id)?.Momento,
+            registro.UltimoAcceso(u.Id)?.Ip)));
+        Auditar($"usuarios: exportacion CSV ({lista.Count} filas, filtro {(string.IsNullOrWhiteSpace(filtro) ? "todos" : filtro)})");
+        Response.Headers.CacheControl = "no-store";
+        byte[] bytes = new System.Text.UTF8Encoding(encoderShouldEmitUTF8Identifier: true).GetPreamble().Concat(System.Text.Encoding.UTF8.GetBytes(csv)).ToArray();
+        return File(bytes, "text/csv; charset=utf-8", "usuarios-" + ahora.ToString("yyyyMMdd-HHmm", System.Globalization.CultureInfo.InvariantCulture) + ".csv");
+    }
+
+    /// <summary>Cierra todas las sesiones de un usuario (cookie web, token del movil y conexiones SignalR) sin bloquear la cuenta.</summary>
+    /// <param name="id">Identificador del usuario.</param>
+    /// <returns>Redireccion al listado.</returns>
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CerrarSesiones(string id)
+    {
+        UsuarioRadio? usuario = await BuscarAsync(id);
+        if (usuario is null)
+        {
+            return VolverAUsuarios(error: "Admin_Usu_NoExiste");
+        }
+
+        if (EsYo(usuario))
+        {
+            Auditar($"usuario {usuario.Indicativo}: cierre de sesiones rechazado (propio)");
+            return VolverAUsuarios(error: "Admin_Usu_NoCerrarseASiMismo");
+        }
+
+        // Cambiar el sello invalida la cookie y el token del movil en su siguiente peticion; las conexiones de hub abiertas se cortan al momento.
+        IdentityResult resultado = await usuarios.UpdateSecurityStampAsync(usuario);
+        int cortadas = conexionesHub?.Cortar(usuario.Id) ?? 0;
+        Auditar($"usuario {usuario.Indicativo}: sesiones cerradas a la fuerza ({(resultado.Succeeded ? "ok" : "error")}, conexiones de hub cortadas: {cortadas})");
+        return resultado.Succeeded ? VolverAUsuarios(ok: "Admin_Usu_SesionesCerradas") : VolverAUsuarios(error: "Admin_Usu_ErrorGenerico");
     }
 
     /// <summary>Marca el correo de un usuario como verificado.</summary>
@@ -399,9 +436,21 @@ public sealed class AdminController(
         string indicativo = usuario.Indicativo;
         try
         {
-            IdentityResult resultado = await usuarios.DeleteAsync(usuario);
-            Auditar($"usuario {indicativo}: ELIMINADO ({(resultado.Succeeded ? "ok" : "error")})");
-            return resultado.Succeeded ? VolverAUsuarios(ok: "Admin_Usu_Eliminado") : VolverAUsuarios(error: "Admin_Usu_ErrorGenerico");
+            // L7 (revision 2026-11-27): los mensajes del foro del usuario pasan a "usuario eliminado" y la cuenta se borra (antes fallaba por la FK Restrict).
+            ResultadoEliminacionUsuario resultado = await eliminacion.EliminarAsync(usuario, HttpContext.RequestAborted);
+            Auditar($"usuario {indicativo}: ELIMINADO ({(resultado.Correcto ? "ok" : "error")}, hilos reasignados: {resultado.HilosReasignados}, respuestas reasignadas: {resultado.RespuestasReasignadas})");
+            if (!resultado.Correcto)
+            {
+                return VolverAUsuarios(error: "Admin_Usu_ErrorGenerico");
+            }
+
+            if (resultado.HilosReasignados + resultado.RespuestasReasignadas > 0)
+            {
+                TempData["AdminOk"] = textos["Admin_Usu_EliminadoForo", resultado.HilosReasignados, resultado.RespuestasReasignadas].Value;
+                return RedirectToAction(nameof(Usuarios));
+            }
+
+            return VolverAUsuarios(ok: "Admin_Usu_Eliminado");
         }
         catch (Microsoft.EntityFrameworkCore.DbUpdateException ex)
         {
@@ -429,6 +478,8 @@ public sealed class AdminController(
         {
             Denegados = registro.Denegados(),
             Acciones = registro.Acciones(),
+            Accesos = registro.Accesos().Take(100).ToList(),
+            RutaAuditoria = registro.RutaAuditoria,
             MaximoDenegados = FiltroAccesoAdmin.MaximoDenegadosPorIp,
             VentanaMinutos = (int)FiltroAccesoAdmin.Ventana.TotalMinutes
         });
@@ -458,7 +509,37 @@ public sealed class AdminController(
 
     private async Task<UsuarioRadio?> BuscarAsync(string? id)
     {
-        return string.IsNullOrWhiteSpace(id) ? null : await usuarios.FindByIdAsync(id);
+        // La cuenta reservada "usuario eliminado" no se gestiona desde el panel.
+        return string.IsNullOrWhiteSpace(id) || ServicioEliminacionUsuarios.EsUsuarioEliminado(id) ? null : await usuarios.FindByIdAsync(id);
+    }
+
+    private (string Texto, string Filtro, IQueryable<UsuarioRadio> Consulta) ConsultaDeUsuarios(string? busqueda, string? filtro)
+    {
+        string texto = (busqueda ?? string.Empty).Trim();
+        if (texto.Length > 100)
+        {
+            texto = texto[..100];
+        }
+
+        string filtroNormalizado = filtro is "noverificados" or "bloqueados" ? filtro : "todos";
+        IQueryable<UsuarioRadio> consulta = usuarios.Users.Where(u => u.Id != ServicioEliminacionUsuarios.IdUsuarioEliminado);
+        if (!string.IsNullOrWhiteSpace(texto))
+        {
+            string t = texto.ToUpperInvariant();
+            consulta = consulta.Where(u => u.Indicativo.ToUpper().Contains(t) || (u.Email != null && u.Email.ToUpper().Contains(t)) || (u.UserName != null && u.UserName.ToUpper().Contains(t)));
+        }
+
+        DateTimeOffset ahora = reloj.GetUtcNow();
+        if (filtroNormalizado == "noverificados")
+        {
+            consulta = consulta.Where(u => !u.EmailConfirmed);
+        }
+        else if (filtroNormalizado == "bloqueados")
+        {
+            consulta = consulta.Where(u => u.LockoutEnd != null && u.LockoutEnd > ahora);
+        }
+
+        return (texto, filtroNormalizado, consulta);
     }
 
     private IReadOnlyList<string> Propietarios()

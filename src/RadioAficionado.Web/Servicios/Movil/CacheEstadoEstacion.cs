@@ -39,10 +39,60 @@ public sealed class CacheEstadoEstacion
 
         if (_estados.Count >= MaximoEstaciones && !_estados.ContainsKey(propietarioId))
         {
-            return;
+            // L12 (revision 2026-11-27): se expulsa la entrada mas antigua en vez de descartar la nueva (una estacion que se conecta despues del tope no se quedaba sin estado).
+            KeyValuePair<string, Entrada> masAntigua = _estados.MinBy(kv => kv.Value.Fecha);
+            if (masAntigua.Key is not null)
+            {
+                _estados.TryRemove(masAntigua.Key, out _);
+            }
         }
 
         _estados[propietarioId] = new Entrada(estado, _reloj.GetUtcNow(), Interlocked.Increment(ref _version));
+    }
+
+    /// <summary>Intervalo minimo entre dos peticiones de estado fresco a la misma estacion de casa (L12, revision 2026-11-27): varios telefonos o un bucle no la inundan de ordenes.</summary>
+    public static readonly TimeSpan IntervaloMinimoEntrePeticiones = TimeSpan.FromSeconds(2);
+
+    private readonly ConcurrentDictionary<string, DateTimeOffset> _ultimasPeticiones = new(StringComparer.Ordinal);
+
+    /// <summary>Reserva el derecho a pedir un estado fresco a la estacion: solo una peticion por <see cref="IntervaloMinimoEntrePeticiones"/>.</summary>
+    /// <param name="propietarioId">Propietario de la estacion.</param>
+    /// <returns>True si se puede enviar la orden ahora; false si hubo otra hace poco (se contesta con la cache).</returns>
+    public bool ReservarPeticionFresca(string propietarioId)
+    {
+        if (string.IsNullOrWhiteSpace(propietarioId))
+        {
+            return false;
+        }
+
+        DateTimeOffset ahora = _reloj.GetUtcNow();
+        if (_ultimasPeticiones.Count >= MaximoEstaciones && !_ultimasPeticiones.ContainsKey(propietarioId))
+        {
+            foreach (string vieja in _ultimasPeticiones.Where(kv => ahora - kv.Value >= IntervaloMinimoEntrePeticiones).Select(kv => kv.Key).ToList())
+            {
+                _ultimasPeticiones.TryRemove(vieja, out _);
+            }
+        }
+
+        bool reservado = false;
+        _ultimasPeticiones.AddOrUpdate(
+            propietarioId,
+            _ =>
+            {
+                reservado = true;
+                return ahora;
+            },
+            (_, anterior) =>
+            {
+                if (ahora - anterior >= IntervaloMinimoEntrePeticiones)
+                {
+                    reservado = true;
+                    return ahora;
+                }
+
+                return anterior;
+            });
+        return reservado;
     }
 
     /// <summary>Ultimo estado conocido.</summary>

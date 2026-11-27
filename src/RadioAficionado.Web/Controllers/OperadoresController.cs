@@ -40,7 +40,8 @@ public class OperadoresController(
 
         _logger.LogDebug("Cargando directorio de operadores - Página: {Pagina}, Búsqueda: {Busqueda}", pagina, busqueda);
 
-        IQueryable<UsuarioRadio> consulta = _userManager.Users.AsNoTracking();
+        // La cuenta reservada "usuario eliminado" (autor de los mensajes del foro de cuentas borradas) no es un operador.
+        IQueryable<UsuarioRadio> consulta = _userManager.Users.AsNoTracking().Where(u => u.Id != Servicios.Admin.ServicioEliminacionUsuarios.IdUsuarioEliminado);
 
         if (!string.IsNullOrWhiteSpace(busqueda))
         {
@@ -114,6 +115,7 @@ public class OperadoresController(
 
         UsuarioRadio? usuario = await _userManager.Users
             .AsNoTracking()
+            .Where(u => u.Id != Servicios.Admin.ServicioEliminacionUsuarios.IdUsuarioEliminado)
             .FirstOrDefaultAsync(u => u.Indicativo == indicativo.ToUpperInvariant(), ct);
 
         if (usuario is null)

@@ -11,7 +11,7 @@ namespace RadioAficionado.Web.Controllers;
 /// </summary>
 /// <remarks>
 /// Contrato de errores: 302 a inicio de sesion si no hay sesion. La pagina no valida la invitacion (la valida el Servicio de casa): muestra los
-/// estados vacio, carga, error, caducada, revocada y no disponible. El token se pasa por <c>?token=</c> o por el fragmento <c>#token=</c> (el
+/// estados vacio, carga, error, caducada, revocada y no disponible. El token se pasa SOLO por el fragmento <c>#token=</c> (el
 /// fragmento no llega al servidor ni a los registros de acceso); el navegador lo retira de la barra de direcciones.
 /// </remarks>
 [Authorize]

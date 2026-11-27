@@ -1,5 +1,35 @@
 # Changelog — RadioAficionado
 
+## [Web/Servicio/Infra] — 2026-11-27 — Revision 2026-11-27, segunda pasada (M2, M6, M8, L2-L12 y panel Admin)
+
+### Cambiado (seguridad)
+- M2: `CuentaController.IniciarSesion` limita por IP entre todas las cuentas (`MaximoLoginsPorIp` 30 por 15 min, respuesta identica a credencial incorrecta); el restablecimiento cuenta la cuota por correo tambien por origen (`restablecer:u:{correo}:ip:{ip}`) con tope global x4.
+- M6: `RegistroPanelAdmin` persiste en `AlmacenAuditoriaPanel` (`auditoria-panel.log`, rotado, cifrado con Data Protection, sin tablas) y se recarga al arrancar; capacidad en memoria 200; las denegaciones solo se anotan hasta el limite por IP; se quitan caracteres de formato Unicode.
+- M8: `GestorPinDispositivos`: token ligado a subred (`MismaSubred`), `CuotaReservadaAutorizados` (6 de 20), bloqueo con espera progresiva (x2 por reincidencia, tope 24 h).
+- L5: `EstacionCompartidaController` filtra los QSO por indicativo en BD. L6: `Proxy:Confiables` admite CIDR. L7: `ServicioEliminacionUsuarios` reasigna el foro a la cuenta reservada `usuario-eliminado` y borra en transaccion (sin migracion). L8: `AlmacenAjustesCorreo` usa `ArchivoSecreto`, `PrepararCarpeta` no cambia permisos de carpetas ajenas, anillo cifrable con certificado o DPAPI. L9: `ArchivoSecreto` (ACL con SYSTEM y Administradores, tolera sistemas sin ACL, carpeta 0700). L10: token SDR solo por `#token=`. L12: limite de ordenes de estado por estacion, cache de estado sin descartar nuevas, origen del hub por `AllowedHosts`, tolerancia de reloj de 5 min en `RegistrarQsoValidador`.
+
+### Anadido (panel Admin)
+- Cerrar sesiones de un usuario (`POST /Admin/CerrarSesiones`: sello de seguridad + corte de hubs), columna "ultimo acceso", lista de ultimos accesos en Seguridad y exportacion CSV (`GET /Admin/ExportarUsuarios`, sin hashes ni sellos, con escape anti formula). Textos es/en.
+- Tests: `Admin/AuditoriaPanelPersistenteTests`, `GeneradorCsvUsuariosTests`, `PanelAdminRevision20261127Tests`, `EliminacionUsuariosSqliteTests` (SQLite en memoria: la FK Restrict si se aplica), `Cuenta/CuentaLimitesRevision20261127Tests`, `BajosRevision20261127Tests`; `Infraestructura.Tests` (PIN) y `Compartido.Tests` (ACL), `Aplicacion.Tests` (tolerancia de reloj). El test de la FK anterior que usaba otra IP en la misma /24 pasa a otra subred.
+
+## [Mobile] — 2026-11-27 — Formularios de emergencia del movil alineados con los de fabrica del Servicio
+
+### Cambiado
+- `FormulariosEmergenciaMovil` ya no tiene definiciones propias: se deriva de `Aplicacion/Emergencias/FormulariosDeFabrica` (misma fuente que el Servicio). `CampoFormularioMovil` y `FormularioEmergenciaMovil` envuelven `CampoFormulario` y `DefinicionFormulario`; ids, tipos, obligatoriedad, opciones, longitudes y rangos son los de la estacion de casa. Corrige el rechazo `campos_invalidos` (estado `descartado`) de ICS-213, CHECKIN, BIENESTAR, DANOS e ICS-213RR.
+- `Validar` usa `ValidadorMensajeEmergencia` (modo completo): formato de fecha, hora, fecha y hora, numero, indicativo, telefono y casilla, rango y opciones. Nuevo `ValidarDetallado` con el codigo de error de cada campo; la UI muestra el motivo concreto (`emerg.err.*`) y una ayuda de formato (`emerg.hint.*`, `PlaceholderText`).
+- Las etiquetas, titulos, descripciones y opciones salen de la definicion (es/en); las casillas se ofrecen como lista Si/No con los valores `true`/`false` del Servicio.
+
+### Anadido
+- Formulario ICS-205 (plan de comunicaciones) en el movil (8 formularios).
+- Aviso en el panel de Emergencias cuando `ColaEmergenciasMovil.DatosIlegibles` es true (icono y texto, es/en): la cola cifrada no se puede abrir, lo nuevo vive solo en memoria y existe la copia `cola-emergencias.ilegible`.
+- Tests: `Mobile.Tests/Remoto/AlineacionFormulariosEmergenciaTests.cs` (comparacion campo a campo con la fabrica, equivalencia de validacion movil/Servicio, textos, aviso de cola ilegible).
+
+## [Docs] — 2026-11-27 — Guias de usuario, administrador, movil, emergencias, SDR y seguridad
+
+### Anadido
+- `docs/guias/`: `guia-usuario-web.md`, `guia-administrador-web.md`, `guia-app-movil.md`, `guia-emergencias.md`, `guia-sdr.md`, `guia-seguridad-operativa.md` e indice `README.md`.
+- `DESPLIEGUE.md` (fuera de git), seccion 12.6b: procedimiento real del despliegue 2026-11-26/27 y rollback.
+
 ## [Web/Mobile/Infra] — 2026-11-27 — Cierre de la revision 2026-11-27 (H2-H5 y MEDIUM/LOW)
 
 ### Cambiado (seguridad)

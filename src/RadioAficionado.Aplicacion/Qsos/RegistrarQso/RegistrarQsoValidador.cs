@@ -7,6 +7,9 @@ namespace RadioAficionado.Aplicacion.Qsos.RegistrarQso;
 /// </summary>
 public sealed class RegistrarQsoValidador : AbstractValidator<RegistrarQsoComando>
 {
+    /// <summary>Margen para el desfase entre el reloj del cliente y el del servidor (L12, revision 2026-11-27): un QSO "de dentro de unos segundos" no se rechaza.</summary>
+    public static readonly TimeSpan ToleranciaDeReloj = TimeSpan.FromMinutes(5);
+
     private readonly TimeProvider _reloj;
 
     /// <summary>
@@ -27,7 +30,7 @@ public sealed class RegistrarQsoValidador : AbstractValidator<RegistrarQsoComand
             .MaximumLength(10).WithMessage("El indicativo del contacto no puede exceder 10 caracteres.");
 
         RuleFor(x => x.FechaHoraInicio)
-            .LessThanOrEqualTo(_ => _reloj.GetUtcNow()).WithMessage("La fecha de inicio no puede ser futura.");
+            .LessThanOrEqualTo(_ => _reloj.GetUtcNow() + ToleranciaDeReloj).WithMessage("La fecha de inicio no puede ser futura.");
 
         RuleFor(x => x.FrecuenciaHz)
             .GreaterThan(0).WithMessage("La frecuencia debe ser positiva.");

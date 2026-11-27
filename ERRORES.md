@@ -23,3 +23,8 @@
 - **Sintoma:** `ProveedorInvitacionesSdrEstacionTests.Archivo_LaRevocacion...` fallaba desde el 26-11 (reloj de prueba fijo al 25-11).
 - **Causa raiz:** `AlmacenInvitacionesJson.Guardar` descartaba caducadas con `DateTimeOffset.UtcNow`, no con el reloj inyectado.
 - **Arreglo:** el almacen recibe un `TimeProvider` opcional; el test le pasa su reloj. Revisar otros usos de `UtcNow` en almacenes con tests de reloj fijo.
+
+## 2026-11-27 — Test intermitente solo en la suite completa de Web
+- **Sintoma:** `BuzonEmergenciasMovilIntegracionTests.Post_RafagaSuperiorAlLimite_Da429ConRetryAfter` falla en la suite completa de `Web.Tests` (visto en 3 tandas) y pasa siempre solo y en el grupo `Movil` (126/126, 3 de 3).
+- **Hipotesis (sin verificar):** estado compartido entre clases de test, probablemente el limitador global (`RateLimitingMiddleware`, estatico por IP, 20 peticiones por segundo en /api/) o el limitador de cuenta nuevo, que cuenta la misma IP de loopback en todo el proceso de test; la rafaga de 61 POST acaba en un 429 del limitador global sin `Retry-After`, o la ventana ya estaba consumida.
+- **Siguiente paso:** capturar el mensaje exacto del fallo en la suite completa (`--logger "console;verbosity=detailed"`), aislar el limitador por prueba (instancia por `WebApplicationFactory`) y eliminar el estado estatico.

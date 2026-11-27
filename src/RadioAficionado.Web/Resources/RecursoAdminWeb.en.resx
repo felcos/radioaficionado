@@ -92,7 +92,7 @@
   <data name="Admin_Seg_AccionesVacio" xml:space="preserve"><value>No actions yet since startup.</value></data>
   <data name="Admin_Seg_Denegados" xml:space="preserve"><value>Recent denied accesses</value></data>
   <data name="Admin_Seg_DenegadosVacio" xml:space="preserve"><value>No denied access since startup.</value></data>
-  <data name="Admin_Seg_Subtitulo" xml:space="preserve"><value>After {0} denied accesses from one IP in {1} minutes, the panel answers 429. Everything is logged.</value></data>
+  <data name="Admin_Seg_Subtitulo" xml:space="preserve"><value>After {0} denied accesses from one IP within {1} minutes no more are recorded (the panel keeps answering 404). Everything is saved in the log.</value></data>
   <data name="Admin_Seg_Titulo" xml:space="preserve"><value>Panel security</value></data>
   <data name="Admin_Si" xml:space="preserve"><value>Yes</value></data>
   <data name="Admin_Sitio_Anillo" xml:space="preserve"><value>Persistent key ring</value></data>
@@ -100,7 +100,7 @@
   <data name="Admin_Sitio_ClavesActivas" xml:space="preserve"><value>{0} active keys</value></data>
   <data name="Admin_Sitio_Entorno" xml:space="preserve"><value>Environment</value></data>
   <data name="Admin_Sitio_Envios" xml:space="preserve"><value>Recent emails</value></data>
-  <data name="Admin_Sitio_EnviosAyuda" xml:space="preserve"><value>Latest sends and errors since startup (in memory; lost on restart).</value></data>
+  <data name="Admin_Sitio_EnviosAyuda" xml:space="preserve"><value>Latest sends and errors (kept in the encrypted panel audit when a settings folder is configured).</value></data>
   <data name="Admin_Sitio_EnviosVacio" xml:space="preserve"><value>No email has been sent since startup.</value></data>
   <data name="Admin_Sitio_Hora" xml:space="preserve"><value>Server time</value></data>
   <data name="Admin_Sitio_Propietarios" xml:space="preserve"><value>Site owners</value></data>
@@ -159,4 +159,17 @@
   <data name="Admin_Val_Remitente" xml:space="preserve"><value>Enter a valid email address.</value></data>
   <data name="Admin_Val_UrlBase" xml:space="preserve"><value>Enter an absolute http(s) URL without parameters.</value></data>
   <data name="Admin_Val_Usuario" xml:space="preserve"><value>Invalid user (max 256 characters, no line breaks).</value></data>
+  <data name="Admin_Col_UltimoAcceso" xml:space="preserve"><value>Last sign-in</value></data>
+  <data name="Admin_Col_Usuario" xml:space="preserve"><value>User</value></data>
+  <data name="Admin_Usu_SinAcceso" xml:space="preserve"><value>No data</value></data>
+  <data name="Admin_Usu_CerrarSesiones" xml:space="preserve"><value>Sign out everywhere</value></data>
+  <data name="Admin_Usu_CerrarSesionesConfirmar" xml:space="preserve"><value>This will end every session of {0} (web, mobile and open connections). Continue?</value></data>
+  <data name="Admin_Usu_SesionesCerradas" xml:space="preserve"><value>Sessions ended. The user will have to sign in again.</value></data>
+  <data name="Admin_Usu_NoCerrarseASiMismo" xml:space="preserve"><value>To end your own session use Sign out.</value></data>
+  <data name="Admin_Usu_ExportarCsv" xml:space="preserve"><value>Export CSV (no password hashes)</value></data>
+  <data name="Admin_Usu_EliminadoForo" xml:space="preserve"><value>User deleted. {0} forum threads and {1} replies now show "deleted user".</value></data>
+  <data name="Admin_Seg_Accesos" xml:space="preserve"><value>Recent user sign-ins</value></data>
+  <data name="Admin_Seg_AccesosVacio" xml:space="preserve"><value>No sign-ins recorded yet.</value></data>
+  <data name="Admin_Seg_Persistencia" xml:space="preserve"><value>Audit saved in {0} (rotated, encrypted log: up to {1} files of {2} KB). It survives restarts.</value></data>
+  <data name="Admin_Seg_SoloMemoria" xml:space="preserve"><value>The audit is memory-only: set Sitio:RutaAjustes or DataProtection:RutaClaves to keep it across restarts.</value></data>
 </root>

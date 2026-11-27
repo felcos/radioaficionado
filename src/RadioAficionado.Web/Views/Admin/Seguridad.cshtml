@@ -13,6 +13,40 @@
     <partial name="_AdminNav" />
     <partial name="_Avisos" />
 
+    <p class="small text-ra-suave" role="status">
+        @if (string.IsNullOrWhiteSpace(Model.RutaAuditoria))
+        {
+            @LA["Admin_Seg_SoloMemoria"]
+        }
+        else
+        {
+            @LA["Admin_Seg_Persistencia", Model.RutaAuditoria, RadioAficionado.Web.Servicios.Admin.AlmacenAuditoriaPanel.FicherosRotados + 1, RadioAficionado.Web.Servicios.Admin.AlmacenAuditoriaPanel.TamanoMaximoBytes / 1024]
+        }
+    </p>
+
+    <section class="mb-4" aria-labelledby="titulo-accesos">
+        <h2 class="h5" id="titulo-accesos">@LA["Admin_Seg_Accesos"]</h2>
+        @if (Model.Accesos.Count == 0)
+        {
+            <div class="ra-vacio"><p class="ra-vacio__titulo">@LA["Admin_Seg_AccesosVacio"]</p></div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <caption class="visually-hidden">@LA["Admin_Seg_Accesos"]</caption>
+                    <thead><tr><th scope="col">@LA["Admin_Col_Fecha"]</th><th scope="col">@LA["Admin_Col_Usuario"]</th></tr></thead>
+                    <tbody>
+                        @foreach (EventoPanelAdmin e in Model.Accesos)
+                        {
+                            <tr><td>@e.Momento.ToString("yyyy-MM-dd HH:mm:ss")</td><td>@e.Detalle</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+
     <section class="mb-4" aria-labelledby="titulo-denegados">
         <h2 class="h5" id="titulo-denegados">@LA["Admin_Seg_Denegados"]</h2>
         @if (Model.Denegados.Count == 0)

@@ -331,19 +331,20 @@ public sealed class MejorasMovilTests
         foreach (string codigo in new[] { "ICS-214", "RADIOGRAMA" })
         {
             FormularioEmergenciaMovil f = FormulariosEmergenciaMovil.Buscar(codigo)!;
-            claves.Add(f.ClaveTitulo);
-            claves.Add(f.ClaveDescripcion);
+            claves.Add(f.Titulo("es"));
+            claves.Add(f.Titulo("en"));
+            claves.Add(f.Descripcion("es"));
+            claves.Add(f.Descripcion("en"));
             foreach (CampoFormularioMovil c in f.Campos)
             {
-                claves.Add(c.ClaveEtiqueta);
-                claves.AddRange((c.Opciones ?? Array.Empty<string>()).Select(o => "emerg.op." + o));
+                claves.Add(c.Etiqueta("es"));
+                claves.Add(c.Etiqueta("en"));
+                claves.AddRange((c.Opciones ?? Array.Empty<string>()).SelectMany(o => new[] { c.EtiquetaOpcion(o, "es"), c.EtiquetaOpcion(o, "en") }));
             }
         }
 
         // Act
-        List<string> sinTexto = claves
-            .Where(k => string.IsNullOrWhiteSpace(TextosMovil.De(k, "es")) || string.IsNullOrWhiteSpace(TextosMovil.De(k, "en")))
-            .ToList();
+        List<string> sinTexto = claves.Where(string.IsNullOrWhiteSpace).ToList();
 
         // Assert
         sinTexto.Should().BeEmpty();
@@ -383,8 +384,8 @@ public sealed class MejorasMovilTests
         ["estacion_origen"] = "EA4ABC",
         ["palabras"] = "12",
         ["lugar_origen"] = "Madrid",
-        ["hora"] = "1230",
-        ["fecha"] = "27 NOV",
+        ["hora"] = "12:30",
+        ["fecha"] = "2026-11-27",
         ["destinatario"] = "Proteccion Civil",
         ["texto"] = "Carretera cortada en el km 14",
         ["firma"] = "EA4ABC"

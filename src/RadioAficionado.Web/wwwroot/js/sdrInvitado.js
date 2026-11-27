@@ -4,7 +4,7 @@
  * Pagina de invitado del SDR compartido. Se une a /hubs/relay-sdr con la invitacion del propietario y SOLO ESCUCHA: no existe ningun
  * comando de transmision en esta pagina y la estacion de casa rechaza todo lo que no sea del receptor virtual del invitado.
  *
- * Seguridad: el token se lee de ?token= o de #token=, se guarda solo en sessionStorage (esta pestana) y se retira de la barra de
+ * Seguridad: el token se lee solo de #token= (un ?token= se ignora), se guarda solo en sessionStorage (esta pestana) y se retira de la barra de
  * direcciones; no se escribe en el HTML ni en los registros. Los textos salen del bloque JSON de la pagina (SdrPanadapter.t) y nunca se
  * inserta contenido del servidor como HTML. Audio: G.711 mu-law a 8 kHz por el relay (respaldo); WebRTC/Opus por oyente esta en DEUDA.md.
  */
@@ -62,18 +62,25 @@ const SdrInvitado = (function () {
 
     function claveAlmacen() { return 'sdrinv.token.' + propietario; }
 
-    /** Lee el token de la URL (consulta o fragmento), lo guarda en sessionStorage y lo quita de la barra de direcciones. */
+    /**
+     * Lee el token SOLO del fragmento (#token=...), que el navegador no envia al servidor y por tanto no queda en el registro de acceso de nginx
+     * (L10, revision 2026-11-27). Un ?token= en la consulta se ignora y se retira de la barra de direcciones: ya habria pasado por el servidor.
+     * El token se guarda en sessionStorage y se quita de la barra de direcciones.
+     */
     function leerToken() {
         let encontrado = '';
         try {
             const consulta = new URLSearchParams(window.location.search);
+            if (consulta.has('token')) {
+                consulta.delete('token');
+                const resto = consulta.toString();
+                window.history.replaceState(null, '', window.location.pathname + (resto ? '?' + resto : '') + window.location.hash);
+            }
+
             const fragmento = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-            encontrado = consulta.get('token') || fragmento.get('token') || '';
+            encontrado = fragmento.get('token') || '';
             if (encontrado) {
-                const limpia = new URLSearchParams(window.location.search);
-                limpia.delete('token');
-                const resto = limpia.toString();
-                window.history.replaceState(null, '', window.location.pathname + (resto ? '?' + resto : ''));
+                window.history.replaceState(null, '', window.location.pathname + window.location.search);
                 try { window.sessionStorage.setItem(claveAlmacen(), encontrado); } catch (e) { /* sin almacenamiento: no se podra recargar la pagina sin el enlace */ }
             } else {
                 try { encontrado = window.sessionStorage.getItem(claveAlmacen()) || ''; } catch (e) { encontrado = ''; }

@@ -92,7 +92,7 @@
   <data name="Admin_Seg_AccionesVacio" xml:space="preserve"><value>Aun no hay acciones desde el arranque.</value></data>
   <data name="Admin_Seg_Denegados" xml:space="preserve"><value>Accesos denegados recientes</value></data>
   <data name="Admin_Seg_DenegadosVacio" xml:space="preserve"><value>Ningun acceso denegado desde el arranque.</value></data>
-  <data name="Admin_Seg_Subtitulo" xml:space="preserve"><value>Tras {0} accesos denegados desde una IP en {1} minutos, el panel responde 429. Todo se registra en el log.</value></data>
+  <data name="Admin_Seg_Subtitulo" xml:space="preserve"><value>Tras {0} accesos denegados desde una IP en {1} minutos dejan de anotarse mas (el panel sigue respondiendo 404). Todo se guarda en el log.</value></data>
   <data name="Admin_Seg_Titulo" xml:space="preserve"><value>Seguridad del panel</value></data>
   <data name="Admin_Si" xml:space="preserve"><value>Si</value></data>
   <data name="Admin_Sitio_Anillo" xml:space="preserve"><value>Anillo de claves persistente</value></data>
@@ -100,7 +100,7 @@
   <data name="Admin_Sitio_ClavesActivas" xml:space="preserve"><value>{0} claves activas</value></data>
   <data name="Admin_Sitio_Entorno" xml:space="preserve"><value>Entorno</value></data>
   <data name="Admin_Sitio_Envios" xml:space="preserve"><value>Envios de correo recientes</value></data>
-  <data name="Admin_Sitio_EnviosAyuda" xml:space="preserve"><value>Ultimos envios y errores desde el arranque (en memoria; se pierden al reiniciar).</value></data>
+  <data name="Admin_Sitio_EnviosAyuda" xml:space="preserve"><value>Ultimos envios y errores (se conservan en la auditoria cifrada del panel cuando hay carpeta de ajustes).</value></data>
   <data name="Admin_Sitio_EnviosVacio" xml:space="preserve"><value>Aun no se ha enviado ningun correo desde el arranque.</value></data>
   <data name="Admin_Sitio_Hora" xml:space="preserve"><value>Hora del servidor</value></data>
   <data name="Admin_Sitio_Propietarios" xml:space="preserve"><value>Propietarios del sitio</value></data>
@@ -159,4 +159,17 @@
   <data name="Admin_Val_Remitente" xml:space="preserve"><value>Indica una direccion de correo valida.</value></data>
   <data name="Admin_Val_UrlBase" xml:space="preserve"><value>Indica una URL http(s) absoluta, sin parametros.</value></data>
   <data name="Admin_Val_Usuario" xml:space="preserve"><value>Usuario no valido (maximo 256 caracteres, sin saltos de linea).</value></data>
+  <data name="Admin_Col_UltimoAcceso" xml:space="preserve"><value>Ultimo acceso</value></data>
+  <data name="Admin_Col_Usuario" xml:space="preserve"><value>Usuario</value></data>
+  <data name="Admin_Usu_SinAcceso" xml:space="preserve"><value>Sin datos</value></data>
+  <data name="Admin_Usu_CerrarSesiones" xml:space="preserve"><value>Cerrar sesiones</value></data>
+  <data name="Admin_Usu_CerrarSesionesConfirmar" xml:space="preserve"><value>Se cerraran todas las sesiones de {0} (web, movil y conexiones abiertas). Continuar?</value></data>
+  <data name="Admin_Usu_SesionesCerradas" xml:space="preserve"><value>Sesiones cerradas. El usuario tendra que iniciar sesion de nuevo.</value></data>
+  <data name="Admin_Usu_NoCerrarseASiMismo" xml:space="preserve"><value>Para cerrar tu propia sesion usa Salir.</value></data>
+  <data name="Admin_Usu_ExportarCsv" xml:space="preserve"><value>Exportar CSV (sin contrasenas)</value></data>
+  <data name="Admin_Usu_EliminadoForo" xml:space="preserve"><value>Usuario eliminado. {0} hilos y {1} respuestas del foro pasan a "usuario eliminado".</value></data>
+  <data name="Admin_Seg_Accesos" xml:space="preserve"><value>Ultimos accesos de usuarios</value></data>
+  <data name="Admin_Seg_AccesosVacio" xml:space="preserve"><value>Aun no consta ningun acceso.</value></data>
+  <data name="Admin_Seg_Persistencia" xml:space="preserve"><value>Auditoria guardada en {0} (log rotado y cifrado: hasta {1} ficheros de {2} KB). Sobrevive a los reinicios.</value></data>
+  <data name="Admin_Seg_SoloMemoria" xml:space="preserve"><value>La auditoria solo esta en memoria: configura Sitio:RutaAjustes o DataProtection:RutaClaves para conservarla tras reiniciar.</value></data>
 </root>

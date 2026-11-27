@@ -24,6 +24,11 @@
             <TextBlock IsVisible="{Binding CifradoAviso}" Text="{Binding CifradoTexto, StringFormat='&#x26A0; {0}'}" FontSize="12"
                        Foreground="{DynamicResource TemaAvisoTexto}" TextWrapping="Wrap" />
 
+            <Border IsVisible="{Binding DatosIlegiblesAviso}" Background="{DynamicResource TemaAvisoFondo}" CornerRadius="8" Padding="12">
+                <TextBlock Text="{Binding DatosIlegiblesTexto, StringFormat='&#x26A0; {0}'}" Foreground="{DynamicResource TemaAvisoTexto}" TextWrapping="Wrap"
+                           AutomationProperties.LiveSetting="Assertive" />
+            </Border>
+
             <TextBlock IsVisible="{Binding ErrorTexto, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding ErrorTexto, StringFormat='&#x26A0; {0}'}"
                        Foreground="{DynamicResource TemaErrorTexto}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive" />
             <TextBlock IsVisible="{Binding Mensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding Mensaje, StringFormat='&#x2714; {0}'}"
@@ -52,7 +57,7 @@
                                         <TextBlock Text="{Binding ObligatorioTexto}" FontSize="12" Foreground="{DynamicResource TemaTextoTenue}" />
                                     </StackPanel>
                                     <TextBox IsVisible="{Binding EsTexto}" Text="{Binding Valor}" MaxLength="{Binding Maximo}" AcceptsReturn="{Binding Multilinea}"
-                                             TextWrapping="Wrap" MinHeight="48" AutomationProperties.Name="{Binding Etiqueta}" />
+                                             TextWrapping="Wrap" MinHeight="48" PlaceholderText="{Binding Sugerencia}" AutomationProperties.Name="{Binding Etiqueta}" />
                                     <ComboBox IsVisible="{Binding EsLista}" ItemsSource="{Binding Opciones}" SelectedItem="{Binding OpcionElegida}" HorizontalAlignment="Stretch" MinHeight="48"
                                               AutomationProperties.Name="{Binding Etiqueta}">
                                         <ComboBox.ItemTemplate>

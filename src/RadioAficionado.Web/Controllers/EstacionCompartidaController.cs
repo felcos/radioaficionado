@@ -459,7 +459,7 @@ public sealed class EstacionCompartidaController : Controller
         Dictionary<string, string> indicativos = miembros.ToDictionary(m => m.UsuarioId, m => m.Indicativo);
         IReadOnlyList<EntradaRegistroEstacion> registro = await _repositorio.ListarRegistroAsync(estacion.Id, null, null, null, null, ct);
         IReadOnlyList<TurnoLibro> turnos = LibroEstacion.ReconstruirTurnos(registro, indicativos);
-        IReadOnlyList<Qso> qsos = (await _repositorioQso.ObtenerTodosAsync(ct)).Where(q => string.Equals(q.IndicativoPropio.Valor, indicativoEstacion, StringComparison.OrdinalIgnoreCase)).ToList();
+        IReadOnlyList<Qso> qsos = await QsosPropiosDeLaEstacionAsync(indicativoEstacion, ct);
         IReadOnlyList<ContactoAtribuido> contactos = LibroEstacion.AtribuirContactos(qsos, turnos, indicativoEstacion);
         if (string.Equals(formato, "adif", StringComparison.OrdinalIgnoreCase))
         {
@@ -490,7 +490,7 @@ public sealed class EstacionCompartidaController : Controller
         DatosUsuarioEstacion? datos = await _usuarios.ObtenerAsync(propietario, ct);
         string indicativoEstacion = datos?.Indicativo ?? propietario;
         IReadOnlyList<TurnoLibro> turnos = LibroEstacion.ReconstruirTurnos(registro, indicativos);
-        IReadOnlyList<Qso> qsos = (await _repositorioQso.ObtenerTodosAsync(ct)).Where(q => string.Equals(q.IndicativoPropio.Valor, indicativoEstacion, StringComparison.OrdinalIgnoreCase)).ToList();
+        IReadOnlyList<Qso> qsos = await QsosPropiosDeLaEstacionAsync(indicativoEstacion, ct);
         IReadOnlyList<ContactoAtribuido> contactos = LibroEstacion.AtribuirContactos(qsos, turnos, indicativoEstacion);
         EstadisticasMiembro datosMiembro = LibroEstacion.Estadisticas(miembro.UsuarioId, registro, contactos, _reloj.GetUtcNow());
         return View(new EstadisticasVm { Miembro = miembro, Datos = datosMiembro, Cuotas = [] });
@@ -499,6 +499,26 @@ public sealed class EstacionCompartidaController : Controller
     // ================================================================
     // Privado
     // ================================================================
+
+    /// <summary>
+    /// Contactos hechos con el indicativo de la estacion como indicativo propio. L5 (revision 2026-11-27): el filtro por indicativo se hace en la base de datos
+    /// (antes se cargaba toda la tabla de QSO en memoria en cada peticion).
+    /// </summary>
+    private async Task<IReadOnlyList<Qso>> QsosPropiosDeLaEstacionAsync(string indicativoEstacion, CancellationToken ct)
+    {
+        Indicativo indicativo;
+        try
+        {
+            indicativo = new Indicativo(indicativoEstacion.Trim().ToUpperInvariant());
+        }
+        catch (ArgumentException)
+        {
+            return [];
+        }
+
+        IReadOnlyList<Qso> candidatos = await _repositorioQso.BuscarPorIndicativoAsync(indicativo, ct);
+        return candidatos.Where(q => string.Equals(q.IndicativoPropio.Valor, indicativoEstacion, StringComparison.OrdinalIgnoreCase)).ToList();
+    }
 
     private IActionResult Responder(ResultadoEstacion r)
     {

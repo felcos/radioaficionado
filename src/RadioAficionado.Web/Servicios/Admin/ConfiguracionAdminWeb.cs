@@ -19,7 +19,23 @@ public static class ConfiguracionAdminWeb
         servicios.TryAddSingleton(TimeProvider.System);
         servicios.AddSingleton<IAlmacenAjustesCorreo, AlmacenAjustesCorreo>();
         servicios.AddSingleton<IProveedorOpcionesCorreo, ProveedorOpcionesCorreo>();
-        servicios.AddSingleton<RegistroPanelAdmin>();
+        servicios.AddSingleton<RegistroPanelAdmin>(proveedor =>
+        {
+            // M6 (revision 2026-11-27): la auditoria se persiste (log rotado y cifrado) solo si hay una carpeta configurada de forma explicita
+            // (Sitio:RutaAjustes o DataProtection:RutaClaves, obligatoria en produccion); sin ella queda en memoria y no ensucia la carpeta de la app.
+            IConfiguration configuracion = proveedor.GetRequiredService<IConfiguration>();
+            bool carpetaExplicita = !string.IsNullOrWhiteSpace(configuracion[AlmacenAjustesCorreo.ClaveRuta])
+                || !string.IsNullOrWhiteSpace(configuracion["DataProtection:RutaClaves"]);
+            IAlmacenAuditoriaPanel? almacen = carpetaExplicita
+                ? new AlmacenAuditoriaPanel(
+                    proveedor.GetRequiredService<Microsoft.AspNetCore.DataProtection.IDataProtectionProvider>(),
+                    configuracion,
+                    proveedor.GetRequiredService<IWebHostEnvironment>(),
+                    proveedor.GetRequiredService<ILogger<AlmacenAuditoriaPanel>>())
+                : null;
+            return new RegistroPanelAdmin(proveedor.GetRequiredService<TimeProvider>(), almacen);
+        });
+        servicios.AddScoped<IServicioEliminacionUsuarios, ServicioEliminacionUsuarios>();
         servicios.AddScoped<IOptions<OpcionesCorreo>, OpcionesCorreoEnCaliente>();
         return servicios;
     }

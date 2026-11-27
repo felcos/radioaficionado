@@ -218,6 +218,8 @@ public sealed class GestorPinDispositivos
     private readonly Dictionary<string, (Guid Dispositivo, DateTimeOffset Caduca, string Origen)> _tokens = new(StringComparer.Ordinal);
     private readonly Queue<DateTimeOffset> _intentosGlobales = new();
     private readonly Dictionary<string, Queue<DateTimeOffset>> _intentosPorOrigen = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, (int Bloqueos, DateTimeOffset Ultimo)> _bloqueosPorOrigen = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, DateTimeOffset> _origenesConocidos = new(StringComparer.Ordinal);
 
     /// <summary>Longitud maxima de un PIN aceptado antes de calcular ninguna huella.</summary>
     public const int LongitudMaximaPin = 12;
@@ -231,6 +233,18 @@ public sealed class GestorPinDispositivos
     /// </summary>
     public const int IntentosPorOrigenPorMinuto = 6;
 
+    /// <summary>
+    /// Parte de la cuota global reservada a origenes ya autorizados (con un token vigente o un PIN correcto reciente; M8, auditoria 2026-11-27):
+    /// los origenes desconocidos solo pueden gastar <c>IntentosGlobalesPorMinuto - CuotaReservadaAutorizados</c>, asi un atacante distribuido no
+    /// deja sin entrada a los dispositivos que ya se conocen (por ejemplo al caducar su token en plena emergencia).
+    /// </summary>
+    public const int CuotaReservadaAutorizados = 6;
+
+    /// <summary>Tope de la duracion de un bloqueo con espera progresiva (cada reincidencia del mismo origen duplica la espera).</summary>
+    public static readonly TimeSpan BloqueoMaximo = TimeSpan.FromHours(24);
+
+    private static readonly TimeSpan MemoriaDeOrigenAutorizado = TimeSpan.FromHours(24);
+    private static readonly TimeSpan MemoriaDeReincidencia = TimeSpan.FromHours(24);
     private const int MaximoOrigenesRecordados = 1000;
     private const int MaximoTokens = 500;
 
@@ -318,7 +332,8 @@ public sealed class GestorPinDispositivos
                 _intentosGlobales.Dequeue();
             }
 
-            if (_intentosGlobales.Count >= IntentosGlobalesPorMinuto)
+            int cuotaDelOrigen = EsOrigenAutorizadoLocked(clave, ahora) ? IntentosGlobalesPorMinuto : IntentosGlobalesPorMinuto - CuotaReservadaAutorizados;
+            if (_intentosGlobales.Count >= cuotaDelOrigen)
             {
                 return new ResultadoAccesoPin(EstadoAccesoPin.Bloqueado, null, (int)Math.Max(1, 60 - (ahora - _intentosGlobales.Peek()).TotalSeconds));
             }
@@ -363,6 +378,8 @@ public sealed class GestorPinDispositivos
             if (coincidente is not null)
             {
                 _intentos.Remove(clave);
+                _bloqueosPorOrigen.Remove(clave);
+                MarcarOrigenAutorizadoLocked(clave, ahora);
                 return new ResultadoAccesoPin(EstadoAccesoPin.Correcto, coincidente, 0);
             }
 
@@ -410,6 +427,67 @@ public sealed class GestorPinDispositivos
         return true;
     }
 
+    private bool EsOrigenAutorizadoLocked(string clave, DateTimeOffset ahora)
+        => _origenesConocidos.TryGetValue(clave, out DateTimeOffset visto) && ahora - visto < MemoriaDeOrigenAutorizado;
+
+    private void MarcarOrigenAutorizadoLocked(string clave, DateTimeOffset ahora)
+    {
+        if (_origenesConocidos.Count >= MaximoOrigenesRecordados && !_origenesConocidos.ContainsKey(clave))
+        {
+            foreach (string viejo in _origenesConocidos.Where(kv => ahora - kv.Value >= MemoriaDeOrigenAutorizado).Select(kv => kv.Key).ToList())
+            {
+                _origenesConocidos.Remove(viejo);
+            }
+
+            if (_origenesConocidos.Count >= MaximoOrigenesRecordados)
+            {
+                return;
+            }
+        }
+
+        _origenesConocidos[clave] = ahora;
+    }
+
+    /// <summary>
+    /// True si las dos direcciones son iguales o estan en la misma subred (/24 en IPv4, /64 en IPv6): un telefono que cambia de IP dentro de su red
+    /// (DHCP, IPv6 con privacidad) conserva la sesion; el que cambia de red debe volver a introducir el PIN (M8, auditoria 2026-11-27).
+    /// </summary>
+    /// <param name="a">Direccion del token.</param>
+    /// <param name="b">Direccion de la peticion.</param>
+    /// <returns>True si se consideran el mismo origen.</returns>
+    public static bool MismaSubred(string? a, string? b)
+    {
+        if (string.Equals(a, b, StringComparison.Ordinal))
+        {
+            return true;
+        }
+
+        if (!System.Net.IPAddress.TryParse(a, out System.Net.IPAddress? ipA) || !System.Net.IPAddress.TryParse(b, out System.Net.IPAddress? ipB))
+        {
+            return false;
+        }
+
+        if (ipA.IsIPv4MappedToIPv6)
+        {
+            ipA = ipA.MapToIPv4();
+        }
+
+        if (ipB.IsIPv4MappedToIPv6)
+        {
+            ipB = ipB.MapToIPv4();
+        }
+
+        if (ipA.AddressFamily != ipB.AddressFamily)
+        {
+            return false;
+        }
+
+        byte[] bytesA = ipA.GetAddressBytes();
+        byte[] bytesB = ipB.GetAddressBytes();
+        int prefijo = bytesA.Length == 4 ? 3 : 8;
+        return bytesA.AsSpan(0, prefijo).SequenceEqual(bytesB.AsSpan(0, prefijo));
+    }
+
     /// <summary>Registra un fallo de PIN para un origen. Se llama bajo <c>_cerrojo</c>.</summary>
     private ResultadoAccesoPin RegistrarFalloLocked(string clave, DateTimeOffset ahora)
     {
@@ -426,7 +504,25 @@ public sealed class GestorPinDispositivos
         fallos++;
         if (fallos >= Math.Max(1, config.IntentosPinMaximos))
         {
-            DateTimeOffset hasta = ahora.AddMinutes(Math.Max(1, config.BloqueoPinMinutos));
+            // Espera progresiva por origen: cada bloqueo nuevo dentro de las 24 h siguientes duplica la espera (con tope).
+            int bloqueos = _bloqueosPorOrigen.TryGetValue(clave, out (int Bloqueos, DateTimeOffset Ultimo) anterior) && ahora - anterior.Ultimo < MemoriaDeReincidencia
+                ? anterior.Bloqueos + 1
+                : 1;
+            if (_bloqueosPorOrigen.Count >= MaximoOrigenesRecordados && !_bloqueosPorOrigen.ContainsKey(clave))
+            {
+                foreach (string vieja in _bloqueosPorOrigen.Where(kv => ahora - kv.Value.Ultimo >= MemoriaDeReincidencia).Select(kv => kv.Key).ToList())
+                {
+                    _bloqueosPorOrigen.Remove(vieja);
+                }
+            }
+
+            if (_bloqueosPorOrigen.Count < MaximoOrigenesRecordados || _bloqueosPorOrigen.ContainsKey(clave))
+            {
+                _bloqueosPorOrigen[clave] = (bloqueos, ahora);
+            }
+
+            double minutos = Math.Max(1, config.BloqueoPinMinutos) * Math.Pow(2, Math.Min(bloqueos - 1, 20));
+            DateTimeOffset hasta = ahora.AddMinutes(Math.Min(minutos, BloqueoMaximo.TotalMinutes));
             _intentos[clave] = (fallos, hasta);
             return new ResultadoAccesoPin(EstadoAccesoPin.Bloqueado, null, (int)Math.Ceiling((hasta - ahora).TotalSeconds));
         }
@@ -495,13 +591,26 @@ public sealed class GestorPinDispositivos
         }
 
         // IsNullOrEmpty intencionado: el valor puede ser legitimamente solo espacios (payload o dato literal); se rechaza solo vacio.
-        if (!string.IsNullOrEmpty(entrada.Origen) && !string.Equals(entrada.Origen, origen, StringComparison.Ordinal))
+        if (!string.IsNullOrEmpty(entrada.Origen) && !MismaSubred(entrada.Origen, origen))
         {
             return null;
         }
 
         DispositivoAutorizado? d = await _repositorio.ObtenerDispositivoAsync(entrada.Dispositivo, ct).ConfigureAwait(false);
-        return d is null || d.Revocado || d.Caduca <= _reloj.GetUtcNow() ? null : d.Id;
+        if (d is null || d.Revocado || d.Caduca <= _reloj.GetUtcNow())
+        {
+            return null;
+        }
+
+        if (!string.IsNullOrWhiteSpace(origen))
+        {
+            lock (_cerrojo)
+            {
+                MarcarOrigenAutorizadoLocked(origen, _reloj.GetUtcNow());
+            }
+        }
+
+        return d.Id;
     }
 
     /// <summary>Revoca un dispositivo: su PIN y sus tokens dejan de valer.</summary>

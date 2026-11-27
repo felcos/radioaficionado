@@ -26,6 +26,7 @@ public sealed class ControladorEstacionTests : IAsyncDisposable
     public ControladorEstacionTests()
     {
         _qsos.Setup(q => q.ObtenerTodosAsync(It.IsAny<CancellationToken>())).ReturnsAsync(new List<Qso>());
+        _qsos.Setup(q => q.BuscarPorIndicativoAsync(It.IsAny<Indicativo>(), It.IsAny<CancellationToken>())).ReturnsAsync(new List<Qso>());
     }
 
     public ValueTask DisposeAsync() => _e.DisposeAsync();
@@ -401,10 +402,12 @@ public sealed class ControladorEstacionTests : IAsyncDisposable
         await _e.Registro.AnotarAsync(id, new EventoActividad(TipoEventoEstacion.TurnoConcedido, "ana", t.AddMinutes(-10)));
         await _e.Registro.AnotarAsync(id, new EventoActividad(TipoEventoEstacion.TurnoTerminado, "ana", t.AddMinutes(10)));
         string indicativoDueno = (await new UsuariosEstacionFalsos().ObtenerAsync("dueno"))!.Indicativo;
-        _qsos.Setup(q => q.ObtenerTodosAsync(It.IsAny<CancellationToken>())).ReturnsAsync(new List<Qso>
+        List<Qso> delDueno = new()
         {
             Qso.Crear(new Indicativo(indicativoDueno), new Indicativo("EA2XYZ"), t, Frecuencia.DesdeMHz(14.074), ModoOperacion.FT8, "-10", 25)
-        });
+        };
+        _qsos.Setup(q => q.ObtenerTodosAsync(It.IsAny<CancellationToken>())).ReturnsAsync(delDueno);
+        _qsos.Setup(q => q.BuscarPorIndicativoAsync(It.IsAny<Indicativo>(), It.IsAny<CancellationToken>())).ReturnsAsync(delDueno);
 
         FileContentResult f = (FileContentResult)await Crear("dueno").ExportarLibro("adif", CancellationToken.None);
         string adif = System.Text.Encoding.UTF8.GetString(f.FileContents);

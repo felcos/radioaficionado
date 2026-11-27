@@ -37,6 +37,32 @@ public sealed class ArchivoSecretoTests : IDisposable
     }
 
     [Fact]
+    public void Escribir_FicheroPrivadoEnWindows_ConservaAccesoParaSystemYAdministradores()
+    {
+        // Arrange
+        if (!OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
+        string ruta = Path.Combine(_carpeta, "acl.bin");
+
+        // Act
+        ArchivoSecreto.Escribir(ruta, [9]);
+        System.Security.AccessControl.FileSecurity seguridad = new FileInfo(ruta).GetAccessControl();
+        List<System.Security.Principal.SecurityIdentifier> identidades = seguridad
+            .GetAccessRules(true, false, typeof(System.Security.Principal.SecurityIdentifier))
+            .Cast<System.Security.AccessControl.FileSystemAccessRule>()
+            .Select(r => (System.Security.Principal.SecurityIdentifier)r.IdentityReference)
+            .ToList();
+
+        // Assert
+        identidades.Should().Contain(i => i.IsWellKnown(System.Security.Principal.WellKnownSidType.LocalSystemSid));
+        identidades.Should().Contain(i => i.IsWellKnown(System.Security.Principal.WellKnownSidType.BuiltinAdministratorsSid));
+        ArchivoSecreto.EsPrivado(ruta).Should().BeTrue();
+    }
+
+    [Fact]
     public void Escribir_FicheroExistente_LoSustituyeSinDejarTemporales()
     {
         // Arrange
