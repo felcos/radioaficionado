@@ -22,3 +22,7 @@
 - Positivas: el log global no se puede alterar desde una cuenta cualquiera.
 - Negativas: hasta rellenar `Sitio:Propietarios` en el servidor, la sincronizacion del Servicio hacia la Web falla con 403. Ademas el cliente de sincronizacion del Servicio usa `Bearer` y no `X-Api-Key` (contrato roto ya registrado en `DEUDA.md`); al alinearlo, la clave de API debe pertenecer a un propietario.
 - Pendiente de comprobar en produccion: anadir el usuario a `Sitio:Propietarios` y probar `POST /api/qsos` (`PENDIENTES.md`).
+
+## Actualizacion 2026-11-27
+
+Revision 2026-11-27, H1: el nombre de usuario es editable y se registra sin verificar, por lo que **no** se usa para autorizar. La politica compara SOLO el Id de usuario (`NameIdentifier`) con `Sitio:Propietarios`. Lo anterior que menciona "nombre o indicativo" queda sustituido por esto.

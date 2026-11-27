@@ -1,6 +1,45 @@
 # Sesion — RadioAficionado
 
-## Ultima sesion: 2026-11-27 (puesta al dia de la documentacion viva)
+## Ultima sesion: 2026-11-27 (cierre de la jornada larga: marca, Web demo/cuenta/admin, seguridad y despliegues)
+
+### Lo que se hizo
+- **Commits en `feature/plataforma-completa` (subida, ultimo `04365cf`; `main` intacto, sin PR):** plataforma completa; tests; marca ETER + demo + cuenta + paneles; auditoria MEDIUM; pulido de paginas + SDR; panel Admin; arreglos de revision; formularios del movil alineados. 13 commits en total desde `a544ca3`.
+- **Produccion (`ham.felcos.es`):** migraciones Postgres aplicadas el 2026-11-26 (con `pg_dump` en `~/backups`), varios despliegues de la Web; ultimo desplegado = arbol de `99b6ec1`. Drop-ins de systemd: `dataprotection.conf` (claves persistentes en `/var/lib/radioaficionado-keys`) y `propietarios.conf` (`Sitio__Propietarios__0=<Id de EA4IPV>`, por Id, no por nombre).
+- **Web:** regla anonimo=demo / logado=datos propios; paginas Operacion, Logbook, Estadisticas, DXCC, Satelites, Contest, Activaciones, Roster; cambio/olvido de contrasena y verificacion de email (SMTP configurable); panel `/Admin` (SMTP cifrado sin BD, usuarios, seguridad, CSV, cierre de sesiones); 404 con marca; pagina de invitado SDR; Acerca de y privacidad.
+- **Seguridad:** C1 XSS, H1-H5 de la auditoria 2026-11-26 y H1-H5 de la revision 2026-11-27, MEDIUM M1-M14, CSP con nonce y `style-src 'self'`, SameSite Lax, limites de hubs/login/PIN, ArchivoSecreto, PTT con liberacion garantizada (CR-1), `PttConcedido`.
+- **Escritorio/Movil/Servicio:** paneles de 11 PRP en Escritorio, pestana "Mas" en movil (formularios alineados con `FormulariosDeFabrica`, cola cifrada AES-GCM), job object, modo portable, refresco de paneles, panadapter SDR interactivo.
+- **Docs:** ADR-019 a 044, SCHEMA/ARQUITECTURA/specs al dia, 6 guias nuevas, `DESPLIEGUE.md` 12.6b con el procedimiento real, `PENDIENTES-RESUMEN.md`, `COMMITS-PROPUESTOS.md`.
+- **Tests (ultima tanda completa serie):** Dominio 967, Compartido 632, Cli 42, IA 188, Aplicacion 1140, Mobile 504, Escritorio 433, Web 1134/1135, Servicio 2082, Hardware 257 (+7 omitidos), Infraestructura 2804 (+4 omitidos).
+
+### Lo que quedo pendiente
+- **Desplegar lo posterior a `99b6ec1`:** deuda de la revision (foro reasigna autor, login por IP, PIN por subred), panel Admin ampliado, movil/guias. Requiere VPN; procedimiento en `DESPLIEGUE.md` 12.6b.
+- **Descargas de la portada:** los 3 botones (`/descargas/RadioAficionado-*.tar.gz`) dan 404: nunca se generaron paquetes. Plan: script de empaquetado del Escritorio (win-x64, linux-x64, macOS) + SHA-256, subida fuera del repo, y boton activo solo si el fichero existe. Movil (APK) pendiente de decision (firma).
+- **Humano:** revisar la web en navegador en los 11 temas (mapas bajo CSP, SignalR bajo `connect-src 'self'`), SMTP desde `/Admin/Correo`, clave publica del actualizador (`ClavesPublicasActualizacion.Incrustadas`), textos legales (privacidad, novedades), rotar la contrasena de BD en claro en `DESPLIEGUE.md` 12.7 y la contrasena temporal de EA4IPV, hashes del manifiesto Hamlib y contacto en `NOTICES.md`, decision de privacidad antes de aplicar la migracion del buzon.
+- **Migracion preparada y NO aplicada:** `postgres-buzon-emergencias-movil` (`MensajesEmergenciaMovil`). Hasta entonces el endpoint da 503.
+- **Intermitente conocido:** `BuzonEmergenciasMovilIntegracionTests.Post_RafagaSuperiorAlLimite_Da429ConRetryAfter` falla solo en la suite completa de Web (ver `ERRORES.md`).
+- Pruebas con hardware real, WebRTC/Opus (Art. 22), QR en heads Android/iOS, mensajes ya encolados en moviles antiguos (ids viejos), `.snapshots_tmp_baseline.sql` en la raiz (no commiteado), `git rm --cached logs/*.log`, PR a `main`.
+
+### Lo que se vio / aprendio
+- Los agentes en paralelo se pisan: compilaciones rotas transitorias y tests rojos "ajenos" eran casi siempre trabajo en curso; la tanda completa en serie al final es la unica fuente de verdad. Memoria: la tanda con ~11 proyectos mato el shell una vez por falta de RAM; ejecutar en serie, un proyecto cada vez.
+- Un test que espera algo para siempre aparece como "Test host process crashed" si lo mata un `timeout`: usar `--blame-hang --blame-hang-timeout` para localizarlo (asi se encontro el test de `ColaMensajes` mal montado: canal sin activar y mensaje de ejercicio no confirmado).
+- `Task.Delay` fijo en tests es una bomba bajo carga; tests con reloj fijo + `DateTimeOffset.UtcNow` en el codigo son una bomba de fecha (almacen de invitaciones, `RegistrarQsoValidador`).
+- `UseStatusCodePagesWithReExecute` convierte cualquier 4xx en la pagina: la accion debe conservar el codigo original o solo actuar en 404 (rompio los 400 de antiforgery).
+- El nombre de usuario es editable y se registra sin verificar: nunca usarlo como identidad de autorizacion (H1). El panel y la API de QSO comparan solo por Id.
+- La herramienta Bash de este entorno colapsa las dobles barras invertidas; los scripts largos con comillas triples mejor a un fichero. `git add -A` recoge `TestResults/` (ya en `.gitignore`).
+- Catalogo DXCC estaba mal numerado en su mayoria (renumerado desde ADIF 3.1.4; contrastar una muestra con arrl.org).
+- `SmtpClient` no admite 465 implicito: usar 587 STARTTLS.
+
+### Problemas encontrados
+- SSH al servidor bloqueado mientras el usuario estaba en VPN (dos aplazamientos del despliegue); `scp` cortado a mitad sin efectos porque la cadena iba con `&&`.
+- Fallo propio de un literal de caracter C# y de `UseStatusCodePagesWithReExecute` que convertia 400 en 404 (ambos corregidos con test).
+
+### Siguiente paso sugerido
+1. Con VPN: desplegar el arbol actual (`04365cf`) siguiendo `DESPLIEGUE.md` 12.6b y comprobar CSP, mapas y SignalR en navegador.
+2. Empaquetar el Escritorio y arreglar los botones de descarga (404 hoy).
+3. Resolver el test intermitente del buzon (aislar el limitador por `WebApplicationFactory`).
+4. Revisar `PENDIENTES-RESUMEN.md` seccion 1 y decidir: SMTP real, privacidad del buzon, firma del APK.
+
+## Sesion anterior: 2026-11-27 (puesta al dia de la documentacion viva)
 
 - Documentacion alineada con lo construido desde el 2026-11-26: `SCHEMA.md` (migraciones Postgres aplicadas en produccion el 2026-11-26, historial `__ef_historial_radioaficionado`, permisos de `radioaficionado_app`, diagrama ER), `ARQUITECTURA.md` (Web con demostracion y cuenta, API movil, CSP y cabeceras, proxies reenviados, `ArchivoSecreto`, `PttConcedido` y `LiberacionPendiente`, invitado SDR), specs vivas (web-identidad, estacion-compartida, sdr, emergencias, plataforma, ptt, dxcc-diplomas, movil-control-remoto), ADR-037 a ADR-042, `ESTRUCTURA.md`, `CONTEXT.md`, `PENDIENTES-RESUMEN.md` y `docs/prp/ROADMAP.md`. `lint_specs.py`: 0 errores.
 - Construido en las jornadas del 2026-11-26 y 2026-11-27 (ver `CHANGELOG.md`): paridad Web/app con demostracion para anonimos, seguridad de cuenta, API movil de la Web, auditoria de seguridad (C1, H1 a H5, M1 a M14) y de codigo (CR-1, H-1 a H-5, M-1 a M-12), marca ETER en Web y Servicio, pulido de paginas, panadapter y pagina de invitado del SDR, paneles de Escritorio y Movil, catalogo DXCC con numeros oficiales, i18n restante.

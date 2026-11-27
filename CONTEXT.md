@@ -217,3 +217,13 @@ Dominio 967, Compartido 620, Cli 42, IA 188, Aplicacion 1135, Mobile 426, Escrit
 - TNC por KISS (TCP o serie) y AGW (`Nativo.Packet`), APRS por radio unificado con el de Internet (`ClienteAprsRf`, `ConcentradorAprs`), Mic-E, meteorologia, telemetria, mensajes con confirmacion y reintentos, baliza con ambiguedad, digipeater e iGate opcionales, Direwolf opcional como proceso aparte, monitor y registro rotativo y reproduccion de capturas. Pantalla "Packet y APRS" en el Servicio (`/es/Operacion/Packet`).
 - **Todo lo que transmite arranca desactivado** y solo pasa por `IControladorTransmision` (aviso legal, plan de bandas, PTT por `ICoordinadorPtt`, reserva, limite por minuto, registro auditado). Decision: ADR-018. Spec: `docs/specs/packet-aprs.md`.
 - Verificado solo con TNC, servidor APRS-IS y proceso simulados; lo que exige hardware o programas reales esta en `PENDIENTES.md` y `DEUDA.md`.
+
+## Estado al cierre de la sesion 2026-11-27
+
+- **Rama de trabajo:** `feature/plataforma-completa` (subida, ultimo `04365cf`), sin PR a `main`. Produccion (`ham.felcos.es`) ejecuta el arbol de `99b6ec1`; falta desplegar lo posterior (necesita VPN).
+- **Decisiones nuevas** (ADR-036 a 044): marca ETER sobre tokens (036), CSP con nonce (037) y sin estilos en linea + SameSite Lax + limites de invocacion (044), liberacion garantizada del PTT (038), regla anonimo=demo/logado=datos propios (039), catalogo DXCC renumerado desde ADIF 3.1.4 (040), politica `PropietarioDelSitio` (041), almacenes de secretos con permisos desde el primer byte (042), buzon de emergencias del movil en transito (043, migracion preparada y NO aplicada).
+- **Correccion a ADR-041:** el propietario se compara SOLO por Id de usuario (inmutable), no por nombre ni indicativo (revision 2026-11-27, H1). En produccion: `Sitio__Propietarios__0=<Id>` en un drop-in de systemd.
+- **Web publica:** 8 paginas con regla demo/logado, cuenta con verificacion de email y restablecimiento, panel `/Admin` (SMTP cifrado con Data Protection sin BD, usuarios, seguridad, CSV, auditoria cifrada y rotada), pagina de invitado SDR, 404/500 con marca.
+- **Operacion en produccion:** claves de Data Protection persistentes en `/var/lib/radioaficionado-keys`; nginx envia `X-Forwarded-For/Proto` desde localhost; migraciones Postgres del 2026-11-26 aplicadas (historial propio `__ef_historial_radioaficionado`).
+- **Tests (serie):** ~11 100 pasan en 11 proyectos; un intermitente conocido en la suite completa de Web (ver `ERRORES.md`).
+- **Abierto:** descargas de la portada dan 404 (sin paquetes), movil sin APK, revision visual en 11 temas, SMTP real, clave publica del actualizador, textos legales.

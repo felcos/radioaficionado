@@ -1,5 +1,20 @@
 # Changelog — RadioAficionado
 
+## [Cierre de jornada] — 2026-11-27 — Resumen de la rama `feature/plataforma-completa`
+
+### Anadido / Cambiado
+- Rama subida hasta `04365cf` (13 commits desde `a544ca3`, sin PR ni merge a `main`): plataforma completa (Hamlib, SDR, Winlink, emergencias, estacion compartida, servicios en linea, temas, i18n, accesibilidad, plataforma), marca ETER, Web con demo/cuenta/admin, API movil, paneles de Escritorio y Movil, auditorias y sus arreglos, buzon de emergencias del movil (migracion preparada, NO aplicada), formularios del movil alineados con el Servicio.
+- Produccion: migraciones Postgres del 2026-11-26 aplicadas; Web desplegada (arbol de `99b6ec1`); drop-ins de systemd para Data Protection y propietarios (por Id).
+
+### Corregido (al cierre)
+- `PoliticaPropietarioDelSitio` y el panel Admin comparan solo por Id (H1 de la revision).
+- `UseStatusCodePagesWithReExecute` solo muestra la pagina de marca en 404; el resto de codigos conserva su respuesta.
+- Test de `ColaMensajes` con la pasada en curso: canal activo y ejercicio confirmado (antes se quedaba esperando para siempre).
+- Textos `Emg_Err_cola_ocupada` (es/en); `TestResults/` ignorado en git.
+
+### Pendiente conocido
+- Descargas de la portada dan 404; test intermitente del buzon en la suite completa de Web; despliegue de lo posterior a `99b6ec1`. Ver `SESION.md`.
+
 ## [Web/Servicio/Infra] — 2026-11-27 — Revision 2026-11-27, segunda pasada (M2, M6, M8, L2-L12 y panel Admin)
 
 ### Cambiado (seguridad)

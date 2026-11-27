@@ -710,3 +710,9 @@
 - `Infraestructura/Plataforma/ModoPortable.cs`: modo portable y decision de carpeta de datos del arranque.
 - `Servicio/Sdr/ServicioSdr.cs`: `SdrException.CodigoMensaje` y `CodigosSdr` (codigos `sdr_*`).
 - `Escritorio/ServicioLocal/EscuchaEventosHub.cs`: escucha de eventos de hubs; `Escritorio/ViewModels/OpcionesRefrescoPaneles.cs`: intervalo de refresco compartido; refresco automatico en `PanelServicioBase`.
+
+## Anadidos al cierre de la sesion 2026-11-27 (faltaban en el mapa)
+
+- `src/RadioAficionado.Compartido/Temas/ColoresMarca.cs` — colores de marca ETER (marino, dorado, crema) emitidos como `--marca-*` por tema; derivados de tokens en alto contraste y sala nocturna.
+- `src/RadioAficionado.Web/Hubs/FiltroLimiteInvocacionesHub.cs` — `IHubFilter` con ventana deslizante por conexion (120 invocaciones en 10 s, configurable en `Hubs:LimiteInvocaciones`).
+- `docs/auditoria/{seguridad-2026-11-26,codigo-2026-11-26,revision-2026-11-27}.md` — auditorias de la jornada. `docs/guias/` — 21 guias (6 nuevas: usuario web, administrador, movil, emergencias, SDR, seguridad operativa). `COMMITS-PROPUESTOS.md` y `PENDIENTES-RESUMEN.md` en la raiz.
