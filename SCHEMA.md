@@ -412,7 +412,7 @@ Buzón en tránsito de los mensajes de emergencia que el móvil deja en la Web h
 | `usuario_id` | text NOT NULL, FK a `usuarios("Id")` `ON DELETE CASCADE` | Parte 1 de la clave primaria `pk_mensajes_emergencia_movil` |
 | `id` | uuid NOT NULL | Parte 2 de la clave; lo genera el teléfono (idempotencia por persona) |
 | `formulario` | text NOT NULL | 1 a 32 caracteres (**CHECK** `ck_mensajes_emergencia_movil_formulario`) |
-| `campos_json` | text NOT NULL | JSON saneado, **CHECK** `octet_length <= 16384` |
+| `campos_json` | text NOT NULL | JSON saneado, **CHECK** `octet_length <= 32768` (el contenido va cifrado, ocupa mas que el JSON) |
 | `estado` | integer NOT NULL | 0 Recibido, 1 Entregado, 2 Descartado (**CHECK** `estado IN (0, 1, 2)`) |
 | `creado_en_cliente` | timestamptz NOT NULL | Fecha declarada por el teléfono, acotada a -30 días/+5 min |
 | `recibido_en` | timestamptz NOT NULL DEFAULT NOW() | |

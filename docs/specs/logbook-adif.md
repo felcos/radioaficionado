@@ -137,7 +137,7 @@ El sistema DEBE interpretar el formato ADIF (etiquetas con longitud, encabezado 
 ### Escenario: Fichero truncado o longitud incorrecta
 - **CUANDO** hay campos despues del ultimo `<eor>` o la longitud declarada no coincide con el texto
 - **ENTONCES** se descartan los campos sueltos y se anade una advertencia al resultado, sin lanzar excepcion
-- **Test:** (sin test)
+- **Test:** tests/RadioAficionado.Infraestructura.Tests/Adif/ParserAdifTests.cs (Parsear_CamposSueltosTrasElUltimoEor_SeDescartanConAdvertenciaYSinExcepcion, Parsear_LongitudDeclaradaMayorQueElTexto_NoLanzaYAnadeAdvertencia)
 
 ---
 

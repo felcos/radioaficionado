@@ -29,7 +29,7 @@ RadioAficionado pretende resolver todo esto con una plataforma moderna, multipla
 | Validacion | FluentValidation | Validacion declarativa de comandos |
 | Logging | Serilog | Structured logging, multiples sinks |
 | DSP / FFT | FFTW3 (P/Invoke) | Estandar de la industria para FFT |
-| FT8 | ft8_lib (P/Invoke) | Libreria C ligera, decodificacion FT8 pura |
+| FT8 | ft8_lib portado a C# (Ft8Gestionado, 2026-12-01) | Libreria C ligera, decodificacion FT8 pura |
 | CW | FiltroGoertzel managed | Deteccion de tono liviana, sin FFT completa |
 | Waterfall | SkiaSharp | Renderizado 2D de alto rendimiento |
 | QSL | SkiaSharp | Generacion de tarjetas QSL en PNG/PDF/SVG |

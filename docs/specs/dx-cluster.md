@@ -60,7 +60,7 @@ El sistema DEBE conectarse al servidor por telnet, enviar el indicativo al detec
 ### Escenario: Validacion de parametros del cliente de infraestructura
 - **CUANDO** se llama a `ConectarAsync` con servidor vacio, puerto fuera de 1 a 65535 o indicativo vacio
 - **ENTONCES** se lanza `ArgumentException` o `ArgumentOutOfRangeException`; ademas enviar un spot sin conexion lanza `InvalidOperationException`
-- **Test:** (sin test)
+- **Test:** tests/RadioAficionado.Infraestructura.Tests/DxCluster/ClienteDxClusterConexionTests.cs (ConectarAsync_ServidorVacio_Lanza, ConectarAsync_PuertoFueraDeRango_Lanza, ConectarAsync_IndicativoVacio_Lanza, EnviarSpotAsync_SinConexion_Lanza)
 
 ### Escenario: Configuracion por defecto y servidores conocidos
 - **CUANDO** se crea `ConfiguracionDxCluster` sin valores
@@ -86,9 +86,9 @@ El sistema DEBE publicar cada spot valido a los clientes conectados y evaluarlo 
 ### Escenario: Cliente de infraestructura
 - **CUANDO** el cliente de infraestructura recibe un spot valido
 - **ENTONCES** dispara el evento `SpotRecibido` y, si se pierde la conexion, `ConexionPerdida` y, al volver, `Reconectado`
-- **Test:** (sin test)
+- **Test:** tests/RadioAficionado.Infraestructura.Tests/DxCluster/ClienteDxClusterConexionTests.cs (SpotValido_DisparaElEvento, ServidorCierra_DisparaConexionPerdida, TrasLaPerdida_ReconectaYDisparaReconectado)
 
 ### Escenario: Envio de spot propio
 - **CUANDO** se envia un spot con `EnviarSpotAsync`
 - **ENTONCES** se manda al cluster el comando `DX <frecuencia kHz con un decimal> <indicativo> <comentario>`
-- **Test:** (sin test)
+- **Test:** tests/RadioAficionado.Infraestructura.Tests/DxCluster/ClienteDxClusterConexionTests.cs (EnviarSpotAsync_ConConexion_MandaElComandoDx)

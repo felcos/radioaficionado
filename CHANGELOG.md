@@ -1,5 +1,21 @@
 # Changelog — RadioAficionado
 
+## [Modos digitales/Servicio/Web] — 2026-12-01 — Plan A0-A7 (sin commit)
+
+### Anadido
+- **FT8 gestionado** (`Nativo.ModosDigitales/Ft8Gestionado/`): porte a C# de ft8_lib (MIT) con demodulacion coherente y sustraccion de senales; 81,4 % de lo que WSJT-X decodifico en 250 periodos reales (86,2 % sin a priori). Sustituye en DI a `DecodificadorFt8` (se conserva sin registrar). 90 tests.
+- **PSK31/63/125/250 reescritos** sobre `DemoduladorBpsk` comun y **QPSK31/63/125** experimentales (Viterbi K=5); sin verificar contra fldigi.
+- **Proxy KISS protegido** (`ProxyKissProtegido`, sin cablear) y **H4**: `T 1` por el proxy rigctl requiere `PermitirPtt`.
+- **/Operacion en vivo**: waterfall y spots del DX Cluster por el relay (`SpotDxRemotoDto`, `RecibirSpotDx`); pellizco tactil en el panadapter SDR; `IRegistroDecodificadores.ObtenerPorNombre` (SDR por sub-modo).
+- Buzon de emergencias movil cifrado en reposo (`enc1:`), limite `campos_json` 32768.
+- Tests de specs: +9 escenarios con test (290/371, 78,2 %); `ClienteDxClusterConexionTests`.
+
+### Corregido
+- Waterfall de `/Operacion` usa la rampa del tema (el escaneo de colores fijos fallaba).
+
+### Pendiente
+- Ver `PENDIENTES.md` y `GUIA-REVISION-FINAL.md`.
+
 ## [Cierre de jornada] — 2026-11-27 — Resumen de la rama `feature/plataforma-completa`
 
 ### Anadido / Cambiado

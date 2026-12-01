@@ -300,7 +300,7 @@ Resumen: los elementos verificados contra el codigo estan marcados arriba como R
 
 ## Carencias y requisitos sin test detectados al redactar las specs base (saneamiento-tecnico, Fase 8, 2026-11-24)
 
-Las 15 specs base cubren 371 escenarios; 281 citan un test existente (76 %, por debajo del 80 % del PRP: no se forzaron citas). Detalle de lo que falta en cada `docs/specs/*.md` (marcado "(sin test)").
+Las 15 specs base cubren 371 escenarios; 290 citan un test existente (78,2 %; 2026-11-30: +3 en dx-cluster.md y +3 en compliance-bandas.md , +2 en configuracion-copias.md y +1 en logbook-adif.md con ClienteDxClusterConexionTests, por debajo del 80 % del PRP: no se forzaron citas). Detalle de lo que falta en cada `docs/specs/*.md` (marcado "(sin test)").
 
 | Fecha | Area | Donde | Problema | Fix propuesto |
 |---|---|---|---|---|
@@ -655,3 +655,13 @@ La fila "Textos hardcoded en espanol en wwwroot/js (Art. 1)" de la tabla de arri
 - ✅ **Winlink/procesos hijo sin huerfanos:** `Compartido/Procesos/ObjetoTrabajoProcesos` (objeto de trabajo de Windows con `KILL_ON_JOB_CLOSE`, `SafeHandle`, degradacion sin excepciones en Linux/Mac, `IApiObjetoTrabajo` para dobles) enchufado en `EjecutorProcesoExterno` (Pat, ARDOP y herramientas del correo), `FabricaProcesoRotctld` y `FuenteIqProcesoExterno`. rigctld y Direwolf conservan su objeto de trabajo propio (no se tocan). Queda: asignar tras `Start()` deja una ventana minima en la que un nieto ya creado no entraria al trabajo (el hijo directo si); aceptable y documentado.
 - ✅ **Emergencias:** `TiempoMaximoEnviandoSegundos` en `GET/PUT /api/emergencias/configuracion`, en la pantalla local (`emg-aj-enviando-max`) y en el panel de Escritorio (seccion "Ajustes de la cola"), con limites 60 a 86 400 s e i18n es/en.
 - ✅ **Tests de idioma intermitentes:** todas las clases de Escritorio que tocan los textos con idioma global estan en la coleccion secuencial `IdiomaEscritorio` y el ensamblado no paraleliza (`AssemblyInfo.cs`).
+
+## Modos digitales (2026-11-30, informe `docs/analisis/modos-digitales-vs-dm780.md`)
+- 🟠 **Registro de decodificadores:** `ObtenerPorModo` devuelve el primero con ese `ModoOperacion`; PSK250 (y los sub-modos de Olivia, MFSK, Thor, DominoEX, FSQ) solo se alcanzan con el nuevo `ObtenerPorSubModo` (2026-11-30). Falta que SDR (`ServicioSdr`), calidad y demo lo usen: hoy parsean `ModoOperacion` y no pueden pedir un sub-modo.
+- ✅ **PSK sin sincronismo ni AFC** (resuelto 2026-11-30 con `Psk/DemoduladorBpsk`; PSK31/63/125/250). Pendiente QPSK31/63/125 (Viterbi K=5) y contrastar con fldigi.
+- 🟠 **Olivia, Thor, DominoEX, FSQ, MFSK128 aproximados:** no interoperan con emisoras reales; marcar como experimentales en la interfaz y rehacer (PRP `prp-modos-teclado-clasicos`).
+- 🟡 **Faltan:** QPSK, Contestia, MT63, Hell, Throb, MFSK4-64 y la transmision de los modos de teclado.
+
+- 🟡 **Proxy rigctl: token por aplicacion (H4)** — el protocolo de rigctld no admite credenciales; para distinguir aplicaciones habria que abrir un puerto loopback por aplicacion con su propio permiso de PTT. Hoy solo hay el opt-in global `PermitirPtt`.
+- 🟡 **Proxy KISS protegido sin cablear (H5)** — `ProxyKissProtegido` esta hecho y probado pero no se arranca desde `ServicioPacket` ni hay opcion en la interfaz (ver PENDIENTES.md, A3).
+- 🟡 **QPSK sin verificar contra senal real** — ver PENDIENTES.md (A5, QPSK). Faltan el aviso de "experimental" en la interfaz de seleccion de modo y el transmisor en la aplicacion (solo existe `CodificadorQpsk` para pruebas).

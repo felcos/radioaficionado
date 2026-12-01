@@ -163,7 +163,7 @@ El sistema DEBE crear una carpeta `backup_<fecha UTC>` dentro de `%APPDATA%/Radi
 ### Escenario: Endpoint de copia
 - **CUANDO** se invoca `POST backup` en el servicio local y la copia es exitosa
 - **ENTONCES** se limpian las copias antiguas segun el maximo configurado y se devuelve el resultado
-- **Test:** (sin test)
+- **Test:** tests/RadioAficionado.Servicio.Tests/Controllers/ConfiguracionApiControllerCaracterizacionTests.cs (CrearBackup_Exitoso_LimpiaLasCopiasAntiguasSegunElMaximoConfigurado, CrearBackup_Fallido_NoLimpiaNada)
 
 ---
 
@@ -200,7 +200,7 @@ El sistema DEBE conservar el indicador `BackupAutomatico` y el maximo de copias 
 ### Escenario: Sin restauracion
 - **CUANDO** se busca una operacion para restaurar una copia
 - **ENTONCES** no existe en `IServicioBackup` ni en el servicio local (solo crear, limpiar y listar)
-- **Test:** (sin test)
+- **Test:** tests/RadioAficionado.Servicio.Tests/Controllers/ConfiguracionApiControllerCaracterizacionTests.cs (IServicioBackup_SoloOfreceCrearLimpiarYListar_SinRestaurar)
 
 ### Escenario: Indicador sin efecto
 - **CUANDO** `BackupAutomatico` esta activado

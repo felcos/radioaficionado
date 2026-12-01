@@ -44,7 +44,7 @@ El sistema DEBE verificar frecuencia, modo, nivel de licencia y potencia, y devo
 ### Escenario: Licencia nula
 - **CUANDO** se verifica con una licencia nula
 - **ENTONCES** se lanza `ArgumentNullException`
-- **Test:** (sin test)
+- **Test:** tests/RadioAficionado.Infraestructura.Tests/Compliance/ServicioComplianceTests.cs (Verificar_LicenciaNula_LanzaArgumentNullException)
 
 ---
 
@@ -65,7 +65,7 @@ El sistema DEBE ofrecer planes de banda para las regiones ITU 1, 2 y 3, con segm
 ### Escenario: Operar en bandas sin plan (carencia conocida)
 - **CUANDO** se verifica una frecuencia de una banda reconocida sin plan (30, 17, 12, 6 m, VHF y superiores)
 - **ENTONCES** el resultado es `FueraDeBanda` con el mensaje de que no hay plan definido, aunque la banda sea legal para el aficionado
-- **Test:** (sin test)
+- **Test:** tests/RadioAficionado.Infraestructura.Tests/Compliance/ServicioComplianceTests.cs (Verificar_BandaReconocidaSinPlan_EsFueraDeBandaAunqueSeaLegal)
 
 ### Escenario: Segmentos permitidos por licencia
 - **CUANDO** se piden los segmentos permitidos de una licencia
@@ -75,7 +75,7 @@ El sistema DEBE ofrecer planes de banda para las regiones ITU 1, 2 y 3, con segm
 ### Escenario: Reglas por pais (carencia conocida)
 - **CUANDO** se verifica una operacion
 - **ENTONCES** solo se aplica el plan ITU de la region; no hay reglas propias por pais, aunque la licencia lleve el pais, y los datos regulatorios requieren mantenimiento manual (ADR-003)
-- **Test:** (sin test)
+- **Test:** tests/RadioAficionado.Infraestructura.Tests/Compliance/ServicioComplianceTests.cs (Verificar_LicenciaDeOtroPais_AplicaElPlanDeLaRegionNoReglasPropias)
 
 ---
 

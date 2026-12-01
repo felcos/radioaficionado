@@ -716,3 +716,8 @@
 - `src/RadioAficionado.Compartido/Temas/ColoresMarca.cs` — colores de marca ETER (marino, dorado, crema) emitidos como `--marca-*` por tema; derivados de tokens en alto contraste y sala nocturna.
 - `src/RadioAficionado.Web/Hubs/FiltroLimiteInvocacionesHub.cs` — `IHubFilter` con ventana deslizante por conexion (120 invocaciones en 10 s, configurable en `Hubs:LimiteInvocaciones`).
 - `docs/auditoria/{seguridad-2026-11-26,codigo-2026-11-26,revision-2026-11-27}.md` — auditorias de la jornada. `docs/guias/` — 21 guias (6 nuevas: usuario web, administrador, movil, emergencias, SDR, seguridad operativa). `COMMITS-PROPUESTOS.md` y `PENDIENTES-RESUMEN.md` en la raiz.
+
+## Anadido 2026-12-01 (Nativo.ModosDigitales y Nativo.Packet)
+- `Ft8Gestionado/`: `DecodificadorFt8Gestionado`, `Ldpc174_91`, `Crc14`, `DesempaquetadorMensajeFt8`, `BuscadorCandidatosFt8`, `ExtractorLlrFt8`, `EspectrogramaFt8`, `DemoduladorCoherenteFt8`, `SustractorSenalFt8`, `CodificadorFt8`, `FftMixto`, `TablasLdpc174_91` (registrado en DI para FT8).
+- `Psk/`: `DemoduladorBpsk`, `DemoduladorQpsk`, `ViterbiPsk`, `CodificadorQpsk`, `IFuenteBitsPsk`, `ExtractorVaricode`; `Qpsk31/`, `Qpsk63/`, `Qpsk125/`.
+- `Nativo.Packet/ProxyKissProtegido.cs` (sin cablear). `Web/wwwroot/js/operacionVivo.js`.

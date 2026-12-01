@@ -1,5 +1,11 @@
 # Sesion — RadioAficionado
 
+## Sesion 2026-11-30/12-01 (plan A0-A7, sin commits)
+
+- Hecho: FT8 gestionado (81 % vs WSJT-X real), PSK/QPSK sobre nucleo comun, proxy KISS y H4, /Operacion en vivo, pellizco SDR, SDR por sub-modo, buzon cifrado, +9 specs con test, `GUIA-REVISION-FINAL.md`.
+- Suite completa en verde tras el ultimo arreglo (Infraestructura 2990, Servicio 2095, Web 1144, Compartido 632...).
+- Pendiente: revision humana (`GUIA-REVISION-FINAL.md`), FT4/JT65/JT9/Q65/WSPR (licencia), WebRTC/Opus, DTO unificados, ~81 escenarios de spec sin test, borrar `C:\c\edfadioaficionado\src\` (vacia). Sin commit/push/deploy hasta orden.
+
 ## Ultima sesion: 2026-11-27 (cierre de la jornada larga: marca, Web demo/cuenta/admin, seguridad y despliegues)
 
 ### Lo que se hizo
