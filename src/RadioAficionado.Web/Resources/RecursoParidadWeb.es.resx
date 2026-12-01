@@ -183,4 +183,15 @@
   <data name="Sec_ApiKeys" xml:space="preserve"><value>Claves para conectar otras aplicaciones.</value></data>
   <data name="Sec_Moviles" xml:space="preserve"><value>Dispositivos móviles vinculados.</value></data>
   <data name="Sec_Admin" xml:space="preserve"><value>Ajustes del sitio y usuarios.</value></data>
+  <data name="Desc_Texto" xml:space="preserve"><value>Instaladores con asistente para Windows y Linux. Interfaz nativa, sin dependencias externas. Cada fichero lleva su huella SHA-256 para que compruebes la descarga.</value></data>
+  <data name="Desc_ProximamenteTitulo" xml:space="preserve"><value>Los instaladores estarán disponibles muy pronto.</value></data>
+  <data name="Desc_ProximamenteTexto" xml:space="preserve"><value>Mientras tanto puedes probar la aplicación en modo demo desde la web.</value></data>
+  <data name="Desc_Descargar" xml:space="preserve"><value>Descargar</value></data>
+  <data name="Desc_Version" xml:space="preserve"><value>Versión</value></data>
+  <data name="Desc_Recomendado" xml:space="preserve"><value>recomendado para tu sistema</value></data>
+  <data name="Desc_Sis_windows" xml:space="preserve"><value>Windows (instalador)</value></data>
+  <data name="Desc_Sis_linux-appimage" xml:space="preserve"><value>Linux (AppImage, cualquier distribución)</value></data>
+  <data name="Desc_Sis_linux-deb" xml:space="preserve"><value>Ubuntu y Debian (.deb)</value></data>
+  <data name="Desc_Sis_macos" xml:space="preserve"><value>macOS</value></data>
+  <data name="Desc_Wsjtx" xml:space="preserve"><value>FT8 y PSK funcionan sin nada más. Para FT4, JT65, JT9, Q65 y WSPR el asistente te ayuda a instalar WSJT-X, un programa libre aparte.</value></data>
 </root>

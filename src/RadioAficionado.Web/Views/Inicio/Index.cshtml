@@ -1,4 +1,6 @@
 @inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoDemoWeb> LD
+@inject Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoParidadWeb> LDescargas
+@inject RadioAficionado.Web.Servicios.ServicioDescargas ServicioDescargasVista
 @{
     ViewData["Title"] = L["Inicio_Index_SoftwareDeRadioAmateurTodo"].Value;
     ViewData["SinContainer"] = true;
@@ -239,25 +241,44 @@
     </div>
 </section>
 
-<!-- Descarga -->
+<!-- Descarga: solo se ofrece lo que existe en disco (ServicioDescargas); el recomendado depende del navegador -->
+@{
+    IReadOnlyList<RadioAficionado.Web.Servicios.DescargaDisponible> descargas = ServicioDescargasVista.Listar();
+    string? sistemaNavegador = RadioAficionado.Web.Servicios.ServicioDescargas.SistemaDelNavegador(Context.Request.Headers.UserAgent.ToString());
+    bool EsRecomendada(RadioAficionado.Web.Servicios.DescargaDisponible d) =>
+        sistemaNavegador is not null && (d.Sistema == sistemaNavegador || (sistemaNavegador == "linux" && d.Sistema == "linux-appimage"));
+    string Tamano(long bytes) => (bytes / 1048576.0).ToString("0", System.Globalization.CultureInfo.CurrentCulture) + " MB";
+}
 <section class="ra-seccion landing-descarga-section" id="descarga">
-    <div class="container text-center">
-        <h2 class="ra-seccion__titulo">@L["Inicio_Index_DescargaLaAppDeEscritorio"]</h2>
-        <p class="ra-seccion__texto mx-auto mb-4 ra-prosa">
-            @L["Inicio_Index_DisponibleParaWindowsLinuxY"]
-        </p>
-        <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="~/descargas/RadioAficionado-Windows-x64.tar.gz" class="btn btn-landing-verde btn-lg px-4">
-                @L["Inicio_Index_WindowsX64"]
-            </a>
-            <a href="~/descargas/RadioAficionado-Linux-x64.tar.gz" class="btn btn-outline-landing-verde btn-lg px-4">
-                @L["Inicio_Index_LinuxX64"]
-            </a>
-            <a href="~/descargas/RadioAficionado-macOS-x64.tar.gz" class="btn btn-outline-landing-verde btn-lg px-4">
-                @L["Inicio_Index_MacosArm64"]
-            </a>
+    <div class="container">
+        <div class="ra-seccion__cabecera text-center">
+            <h2 class="ra-seccion__titulo">@L["Inicio_Index_DescargaLaAppDeEscritorio"]</h2>
+            <p class="ra-seccion__texto mx-auto mb-4 ra-prosa">@LDescargas["Desc_Texto"]</p>
         </div>
-        <p class="text-ra-suave small mt-3">@L["Inicio_Index_RequiereNet8Runtime"]</p>
+        @if (descargas.Count == 0)
+        {
+            <p class="text-center ra-prosa mx-auto"><strong>@LDescargas["Desc_ProximamenteTitulo"]</strong><br />@LDescargas["Desc_ProximamenteTexto"]</p>
+        }
+        else
+        {
+            <ul class="ra-secciones__rejilla">
+                @foreach (RadioAficionado.Web.Servicios.DescargaDisponible d in descargas.OrderByDescending(EsRecomendada).ThenBy(x => x.Sistema))
+                {
+                    <li>
+                        <div class="ra-tarjeta-seccion ra-tarjeta-descarga@(EsRecomendada(d) ? " ra-tarjeta-descarga--recomendada" : "")">
+                            <span class="ra-tarjeta-seccion__cuerpo">
+                                <span class="ra-tarjeta-seccion__nombre">@LDescargas["Desc_Sis_" + d.Sistema]@(EsRecomendada(d) ? " · " + LDescargas["Desc_Recomendado"].Value : "")</span>
+                                <span class="ra-tarjeta-seccion__texto">@LDescargas["Desc_Version"] @d.Version · @Tamano(d.Tamano)</span>
+                                <a class="btn btn-landing-verde mt-2" href="~/descargas/@d.Archivo" download>@LDescargas["Desc_Descargar"]</a>
+                                <span class="ra-tarjeta-seccion__texto mt-2">SHA-256</span>
+                                <code class="ra-tarjeta-descarga__hash">@d.Sha256</code>
+                            </span>
+                        </div>
+                    </li>
+                }
+            </ul>
+        }
+        <p class="text-ra-suave small mt-3 text-center">@LDescargas["Desc_Wsjtx"]</p>
     </div>
 </section>
 

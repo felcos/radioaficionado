@@ -14,6 +14,10 @@
 - [ ] **Tarjetas de seccion y menu superior reducido** - Se asume que Inicio, Operacion, Logbook y Secciones bastan arriba. *Comprobar:* en movil real y en los 11 temas.
 - [ ] **Propagacion solar** - La CSP bloqueaba NOAA desde el navegador; ahora pasa por `/Utilidades/DatosSolares`. *Comprobar:* que la pagina carga los datos en el sitio.
 - [ ] **Drivers USB-serie en el instalador** - No incluidos hasta confirmar licencia de redistribucion (CP210x, FTDI, CH340).
+- [ ] **AppImage y .deb sin ejecutar en un Linux con pantalla** - Se construyeron en WSL y el .deb se inspecciono (control, ficheros, enlace), pero no se arrancaron. *Comprobar:* instalar el .deb en Ubuntu 24.04 y lanzar el AppImage. *Si falla:* revisar dependencias del `.deb` o el `AppRun`.
+- [ ] **Asistente de primer arranque sin ver en pantalla** - Tests de ViewModel y validacion pasan, pero la ventana no se ha visto. *Comprobar:* borrar `%LOCALAPPDATA%\RadioAficionado\primer-arranque.completado` y abrir la app.
+- [ ] **Instalador de Windows: pantallas del asistente** - La instalacion silenciosa y la desinstalacion funcionan; las paginas (tema, WSJT-X, descarga) no se han visto ni probado con descarga real.
+- [ ] **Descargas publicadas con hash propio** - `manifiesto.json` lleva los SHA-256 calculados por `scripts/publicar-descargas.ps1`; el instalador de Windows sin firma dara aviso de SmartScreen.
 
 ## Panel de administracion de la Web (2026-11-27)
 - [ ] **Propietario del sitio** — Se asume que el administrador entra con un usuario cuyo indicativo/nombre de usuario figura en `Sitio:Propietarios` (p. ej. variable de entorno `Sitio__Propietarios__0=EA1XXX` o `appsettings.Production.json`, que NO se ha tocado). *Comprobar:* definirlo en el servidor, iniciar sesion y abrir `/Admin`; un usuario normal debe recibir 404. *Si no:* ajustar la lista.

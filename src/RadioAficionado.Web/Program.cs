@@ -45,6 +45,10 @@ try
 
     // Registrar Serilog.ILogger para componentes que lo inyectan directamente
     builder.Services.AddSingleton(Log.Logger);
+    builder.Services.AddSingleton(proveedor => new ServicioDescargas(
+        builder.Configuration["Sitio:RutaDescargas"] is { Length: > 0 } rutaDescargas
+            ? rutaDescargas
+            : Path.Combine(builder.Environment.ContentRootPath, "descargas")));
 
     // CORS — permitir que la app de escritorio se comunique con la API
     builder.Services.AddCors(opciones =>
@@ -222,6 +226,17 @@ try
             && !Path.HasExtension(contexto.Request.Path.Value),
         rama => rama.UseStatusCodePagesWithReExecute("/Inicio/NoEncontrado"));
     app.UseHttpsRedirection();
+    // Descargas de instaladores: carpeta fuera de wwwroot (Sitio:RutaDescargas), solo lectura y siempre como adjunto.
+    ServicioDescargas servicioDescargas = app.Services.GetRequiredService<ServicioDescargas>();
+    Directory.CreateDirectory(servicioDescargas.Carpeta);
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        FileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(Path.GetFullPath(servicioDescargas.Carpeta)),
+        RequestPath = "/descargas",
+        ServeUnknownFileTypes = true,
+        DefaultContentType = "application/octet-stream",
+        OnPrepareResponse = contexto => contexto.Context.Response.Headers.ContentDisposition = "attachment"
+    });
     app.UseStaticFiles();
     app.UseRouting();
     app.UsarLocalizacionWeb();

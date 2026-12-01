@@ -183,4 +183,15 @@
   <data name="Sec_ApiKeys" xml:space="preserve"><value>Keys to connect other applications.</value></data>
   <data name="Sec_Moviles" xml:space="preserve"><value>Linked mobile devices.</value></data>
   <data name="Sec_Admin" xml:space="preserve"><value>Site settings and users.</value></data>
+  <data name="Desc_Texto" xml:space="preserve"><value>Installers with a setup wizard for Windows and Linux. Native interface, no external dependencies. Every file carries its SHA-256 so you can verify the download.</value></data>
+  <data name="Desc_ProximamenteTitulo" xml:space="preserve"><value>Installers will be available very soon.</value></data>
+  <data name="Desc_ProximamenteTexto" xml:space="preserve"><value>Meanwhile you can try the application in demo mode from the web.</value></data>
+  <data name="Desc_Descargar" xml:space="preserve"><value>Download</value></data>
+  <data name="Desc_Version" xml:space="preserve"><value>Version</value></data>
+  <data name="Desc_Recomendado" xml:space="preserve"><value>recommended for your system</value></data>
+  <data name="Desc_Sis_windows" xml:space="preserve"><value>Windows (installer)</value></data>
+  <data name="Desc_Sis_linux-appimage" xml:space="preserve"><value>Linux (AppImage, any distribution)</value></data>
+  <data name="Desc_Sis_linux-deb" xml:space="preserve"><value>Ubuntu and Debian (.deb)</value></data>
+  <data name="Desc_Sis_macos" xml:space="preserve"><value>macOS</value></data>
+  <data name="Desc_Wsjtx" xml:space="preserve"><value>FT8 and PSK work with nothing else. For FT4, JT65, JT9, Q65 and WSPR the wizard helps you install WSJT-X, a separate free program.</value></data>
 </root>

@@ -799,3 +799,8 @@ label {
     .ra-tarjeta-seccion:hover, .ra-tarjeta-seccion:focus-visible { transform: none; }
 }
 .ra-nav-secciones-boton { font-weight: 700; }
+
+/* ---------- Tarjetas de descarga ---------- */
+.ra-tarjeta-descarga { align-items: flex-start; }
+.ra-tarjeta-descarga--recomendada { border-color: var(--marca-acento, var(--bs-primary, currentColor)); border-width: 2px; }
+.ra-tarjeta-descarga__hash { font-size: 0.72rem; word-break: break-all; user-select: all; }
