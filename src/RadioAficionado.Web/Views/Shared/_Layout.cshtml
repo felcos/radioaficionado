@@ -87,57 +87,8 @@
                             <a class="nav-link" asp-controller="Logbook" asp-action="Index">@L["Inicio_Index_Logbook"]</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Operadores" asp-action="Index">@L["Operadores_Index_Operadores"]</a>
+                            <a class="nav-link ra-nav-secciones-boton" asp-controller="Inicio" asp-action="Secciones">@L["Shared_Layout_Secciones"]</a>
                         </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="@L["Shared_Layout_DescargarAplicacionDeEscritorio"]">
-                                @L["Shared_Layout_DescargarApp"]
-                            </a>
-                            <ul class="dropdown-menu dropdown-menu-dark">
-                                <li><a class="dropdown-item" href="~/descargas/RadioAficionado-Windows-x64.tar.gz">@L["Inicio_Index_WindowsX64"]</a></li>
-                                <li><a class="dropdown-item" href="~/descargas/RadioAficionado-Linux-x64.tar.gz">@L["Inicio_Index_LinuxX64"]</a></li>
-                                <li><a class="dropdown-item" href="~/descargas/RadioAficionado-macOS-x64.tar.gz">@L["Shared_Layout_MacosX64"]</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Logbook" asp-action="Mapa">@L["Shared_Layout_Mapa"]</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Estadisticas" asp-action="Index">@L["Estadisticas_Index_Estadisticas"]</a>
-                        </li>
-                        @{
-                            Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoParidadWeb> lParidadNav =
-                                Context.RequestServices.GetRequiredService<Microsoft.Extensions.Localization.IStringLocalizer<RadioAficionado.Web.Resources.RecursoParidadWeb>>();
-                        }
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">@lParidadNav["Par_Nav_Analisis"]</a>
-                            <ul class="dropdown-menu dropdown-menu-dark">
-                                <li><a class="dropdown-item" asp-controller="Dxcc" asp-action="Index">@lParidadNav["Par_Nav_Dxcc"]</a></li>
-                                <li><a class="dropdown-item" asp-controller="Satelites" asp-action="Index">@lParidadNav["Par_Nav_Satelites"]</a></li>
-                                <li><a class="dropdown-item" asp-controller="Contest" asp-action="Index">@lParidadNav["Par_Nav_Contest"]</a></li>
-                                <li><a class="dropdown-item" asp-controller="Activaciones" asp-action="Index">@lParidadNav["Par_Nav_Activaciones"]</a></li>
-                                <li><a class="dropdown-item" asp-controller="Roster" asp-action="Index">@lParidadNav["Par_Nav_Roster"]</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Foro" asp-action="Index">@L["Foro_CrearHilo_Foro"]</a>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">@L["Shared_Layout_Utilidades"]</a>
-                            <ul class="dropdown-menu dropdown-menu-dark">
-                                <li><a class="dropdown-item" asp-controller="Utilidades" asp-action="Herramientas">@L["Inicio_Index_Herramientas"]</a></li>
-                                <li><a class="dropdown-item" asp-controller="Utilidades" asp-action="Calculadoras">@L["HX_Nav_Calculadoras"]</a></li>
-                                <li><a class="dropdown-item" asp-controller="Utilidades" asp-action="Espectro">@L["Shared_Layout_EspectroRadio"]</a></li>
-                                <li><a class="dropdown-item" asp-controller="Utilidades" asp-action="Propagacion">@L["Inicio_Index_PropagacionSolar"]</a></li>
-                                <li><a class="dropdown-item" asp-controller="Utilidades" asp-action="Satelites">@L["Shared_Layout_Satelites"]</a></li>
-                            </ul>
-                        </li>
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="ControlRemoto" asp-action="Index">@L["Shared_Layout_ControlRemoto"]</a>
-                            </li>
-                        }
                     </ul>
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
                         <li class="nav-item me-lg-2">
@@ -145,18 +96,6 @@
                         </li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="LogbookPrivado" asp-action="Index">@L["LogbookPrivado_Crear_MiLogbook"]</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="ApiKeys" asp-action="Index">@L["Shared_Layout_ApiKeys"]</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="DispositivosMovil" asp-action="Index">@L["Movil_Dispositivos_Nav"]</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="EstacionCompartida" asp-action="Index">@L["Shared_Layout_EstacionCompartida"]</a>
-                            </li>
                             @* Panel de administracion: el enlace solo existe para el propietario del sitio (Sitio:Propietarios). *@
                             Microsoft.AspNetCore.Authorization.AuthorizationResult resultadoAdmin = await Microsoft.AspNetCore.Authorization.AuthorizationServiceExtensions.AuthorizeAsync(
                                 Context.RequestServices.GetRequiredService<Microsoft.AspNetCore.Authorization.IAuthorizationService>(), User, RadioAficionado.Web.Autenticacion.PoliticasWeb.PropietarioDelSitio);

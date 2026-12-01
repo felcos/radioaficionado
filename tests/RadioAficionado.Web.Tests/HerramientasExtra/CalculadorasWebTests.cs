@@ -149,13 +149,13 @@ public sealed class CalculadorasWebTests : IClassFixture<WebApplicationFactory<P
     }
 
     [Fact]
-    public async Task Navegacion_IncluyeElEnlaceALasCalculadoras()
+    public async Task Navegacion_LasTarjetasDeSeccionIncluyenElEnlaceALasCalculadoras()
     {
         // Arrange
         using HttpClient cliente = Crear();
 
         // Act
-        string html = await (await cliente.GetAsync("/Utilidades/Herramientas")).Content.ReadAsStringAsync();
+        string html = await (await cliente.GetAsync("/Inicio/Secciones")).Content.ReadAsStringAsync();
 
         // Assert
         html.Should().Contain("/Utilidades/Calculadoras");

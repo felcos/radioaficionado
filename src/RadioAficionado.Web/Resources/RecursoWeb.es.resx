@@ -1263,4 +1263,5 @@ Caduca en {2} horas y solo sirve una vez. Si no lo has pedido, ignora este mensa
   <data name="Pul_Privacidad_AnaliticaTitulo" xml:space="preserve"><value>Analitica</value></data>
   <data name="Pul_Privacidad_AnaliticaTexto" xml:space="preserve"><value>Esta web no incluye analitica ni rastreo de terceros. El servidor guarda registros tecnicos (ruta, codigo de respuesta y direccion de red) solo para seguridad y diagnostico.</value></data>
   <data name="Pul_Privacidad_RevisionLegal" xml:space="preserve"><value>Este texto es informativo y esta pendiente de revision legal. No sustituye al aviso legal ni a la normativa de proteccion de datos aplicable.</value></data>
+  <data name="Shared_Layout_Secciones" xml:space="preserve"><value>Secciones</value></data>
 </root>

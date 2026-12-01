@@ -154,4 +154,33 @@
   <data name="Par_Roster_Desconocida" xml:space="preserve"><value>Unidentified</value></data>
   <data name="Par_Roster_Estaciones" xml:space="preserve"><value>Stations</value></data>
   <data name="Par_Roster_Ayuda" xml:space="preserve"><value>Signals and spots are simulated by demo mode; what each station adds is calculated against the contacts shown.</value></data>
+  <data name="Sec_Etiqueta" xml:space="preserve"><value>Site sections</value></data>
+  <data name="Sec_Titulo" xml:space="preserve"><value>All sections</value></data>
+  <data name="Sec_Subtitulo" xml:space="preserve"><value>Pick where to go. Everything is here, no menus that do not fit.</value></data>
+  <data name="Sec_Grupo_Estacion" xml:space="preserve"><value>Your station</value></data>
+  <data name="Sec_Grupo_MiEstacion" xml:space="preserve"><value>My account and station</value></data>
+  <data name="Sec_Grupo_Comunidad" xml:space="preserve"><value>Community and app</value></data>
+  <data name="Sec_Operacion" xml:space="preserve"><value>Operating panel with radio, waterfall and decodes.</value></data>
+  <data name="Sec_Logbook" xml:space="preserve"><value>Your contacts, filters and ADIF export.</value></data>
+  <data name="Sec_Mapa" xml:space="preserve"><value>Contacts and stations on the map.</value></data>
+  <data name="Sec_Estadisticas" xml:space="preserve"><value>Bands, modes and your activity over time.</value></data>
+  <data name="Sec_Dxcc" xml:space="preserve"><value>Confirmed entities and award progress.</value></data>
+  <data name="Sec_SatelitesPases" xml:space="preserve"><value>Upcoming satellite passes over your location.</value></data>
+  <data name="Sec_Contest" xml:space="preserve"><value>Contests, score and multipliers.</value></data>
+  <data name="Sec_Activaciones" xml:space="preserve"><value>POTA and SOTA activations.</value></data>
+  <data name="Sec_Roster" xml:space="preserve"><value>Who is on the air and what each station adds.</value></data>
+  <data name="Sec_Herramientas" xml:space="preserve"><value>Ham radio utilities.</value></data>
+  <data name="Sec_Calculadoras" xml:space="preserve"><value>Antennas, cables, decibels and more.</value></data>
+  <data name="Sec_Espectro" xml:space="preserve"><value>Band plan and spectrum uses.</value></data>
+  <data name="Sec_Propagacion" xml:space="preserve"><value>Solar index and band conditions.</value></data>
+  <data name="Sec_SatelitesTiempoReal" xml:space="preserve"><value>Real-time satellite tracking.</value></data>
+  <data name="Sec_Operadores" xml:space="preserve"><value>Directory of radio amateurs.</value></data>
+  <data name="Sec_Foro" xml:space="preserve"><value>Questions, ideas and discussion.</value></data>
+  <data name="Sec_Descargas" xml:space="preserve"><value>Desktop application installers.</value></data>
+  <data name="Sec_ControlRemoto" xml:space="preserve"><value>Run your radio from anywhere.</value></data>
+  <data name="Sec_EstacionCompartida" xml:space="preserve"><value>Invite others to listen or operate.</value></data>
+  <data name="Sec_MiLogbook" xml:space="preserve"><value>Your private cloud logbook.</value></data>
+  <data name="Sec_ApiKeys" xml:space="preserve"><value>Keys to connect other applications.</value></data>
+  <data name="Sec_Moviles" xml:space="preserve"><value>Linked mobile devices.</value></data>
+  <data name="Sec_Admin" xml:space="preserve"><value>Site settings and users.</value></data>
 </root>

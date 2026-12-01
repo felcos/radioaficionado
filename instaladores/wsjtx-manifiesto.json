@@ -1,0 +1,15 @@
+{
+  "formato": "radioaficionado-wsjtx-manifiesto",
+  "version": 1,
+  "wsjtx": {
+    "version": "2.7.0",
+    "windows-x64": {
+      "url": "https://downloads.sourceforge.net/project/wsjt/wsjtx-2.7.0/wsjtx-2.7.0-win64.exe",
+      "sha256": "a79c062926f2898891cd40365071ade31243fa0ff59c60bb4b2b4f1c317bd517",
+      "tamano": 34208584
+    },
+    "paginaOficial": "https://wsjt.sourceforge.io/wsjtx.html",
+    "licencia": "GPL-3.0 (se instala como programa aparte; no se redistribuye, ADR-017)"
+  },
+  "_nota": "El SHA-256 se calculo el 2026-12-01 descargando el fichero de SourceForge; no se contrasto con una huella publicada por el proyecto WSJT-X. Anotado en PENDIENTES.md."
+}

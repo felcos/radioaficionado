@@ -1,0 +1,93 @@
+@using Microsoft.Extensions.Localization
+@using RadioAficionado.Web.Resources
+@inject IStringLocalizer<RecursoParidadWeb> LSec
+@inject IStringLocalizer<RecursoDemoWeb> LSecDemo
+@inject IStringLocalizer<RecursoAdminWeb> LSecAdmin
+@inject Microsoft.AspNetCore.Authorization.IAuthorizationService ServicioAutorizacionSec
+@*
+    Tarjetas de seccion: sustituye al menu superior largo (no cabia y en el movil se veia peor).
+    Cuadricula adaptable: 1 columna en movil, 2 en tablet, 3-4 en escritorio. Estilos en diseno.css (tokens, sin colores fijos).
+    Cada tarjeta es un enlace completo con icono decorativo, titulo y una linea de explicacion.
+*@
+@{
+    bool sesion = User.Identity?.IsAuthenticated == true;
+    bool esAdmin = false;
+    if (sesion)
+    {
+        Microsoft.AspNetCore.Authorization.AuthorizationResult res = await Microsoft.AspNetCore.Authorization.AuthorizationServiceExtensions.AuthorizeAsync(ServicioAutorizacionSec, User, RadioAficionado.Web.Autenticacion.PoliticasWeb.PropietarioDelSitio);
+        esAdmin = res.Succeeded;
+    }
+
+    // (controlador, accion, icono, titulo, descripcion)
+    List<(string Grupo, List<(string C, string A, string Icono, string Titulo, string Texto)> Items)> grupos = new()
+    {
+        (LSec["Sec_Grupo_Estacion"].Value, new()
+        {
+            ("Operacion", "Index", "◉", LSecDemo["Demo_Nav_Operacion"].Value, LSec["Sec_Operacion"].Value),
+            ("Logbook", "Index", "☰", L["Inicio_Index_Logbook"].Value, LSec["Sec_Logbook"].Value),
+            ("Logbook", "Mapa", "◍", L["Shared_Layout_Mapa"].Value, LSec["Sec_Mapa"].Value),
+            ("Estadisticas", "Index", "▥", L["Estadisticas_Index_Estadisticas"].Value, LSec["Sec_Estadisticas"].Value)
+        }),
+        (LSec["Par_Nav_Analisis"].Value, new()
+        {
+            ("Dxcc", "Index", "✦", LSec["Par_Nav_Dxcc"].Value, LSec["Sec_Dxcc"].Value),
+            ("Satelites", "Index", "☄", LSec["Par_Nav_Satelites"].Value, LSec["Sec_SatelitesPases"].Value),
+            ("Contest", "Index", "⚑", LSec["Par_Nav_Contest"].Value, LSec["Sec_Contest"].Value),
+            ("Activaciones", "Index", "⛰", LSec["Par_Nav_Activaciones"].Value, LSec["Sec_Activaciones"].Value),
+            ("Roster", "Index", "☷", LSec["Par_Nav_Roster"].Value, LSec["Sec_Roster"].Value)
+        }),
+        (L["Shared_Layout_Utilidades"].Value, new()
+        {
+            ("Utilidades", "Herramientas", "⚒", L["Inicio_Index_Herramientas"].Value, LSec["Sec_Herramientas"].Value),
+            ("Utilidades", "Calculadoras", "∑", L["HX_Nav_Calculadoras"].Value, LSec["Sec_Calculadoras"].Value),
+            ("Utilidades", "Espectro", "≋", L["Shared_Layout_EspectroRadio"].Value, LSec["Sec_Espectro"].Value),
+            ("Utilidades", "Propagacion", "☀", L["Inicio_Index_PropagacionSolar"].Value, LSec["Sec_Propagacion"].Value),
+            ("Utilidades", "Satelites", "◌", L["Shared_Layout_Satelites"].Value, LSec["Sec_SatelitesTiempoReal"].Value)
+        }),
+        (LSec["Sec_Grupo_Comunidad"].Value, new()
+        {
+            ("Operadores", "Index", "☺", L["Operadores_Index_Operadores"].Value, LSec["Sec_Operadores"].Value),
+            ("Foro", "Index", "✎", L["Foro_CrearHilo_Foro"].Value, LSec["Sec_Foro"].Value),
+            ("Inicio", "Index", "⇩", L["Shared_Layout_DescargarApp"].Value, LSec["Sec_Descargas"].Value)
+        })
+    };
+
+    if (sesion)
+    {
+        List<(string C, string A, string Icono, string Titulo, string Texto)> cuenta = new()
+        {
+            ("ControlRemoto", "Index", "⌁", L["Shared_Layout_ControlRemoto"].Value, LSec["Sec_ControlRemoto"].Value),
+            ("EstacionCompartida", "Index", "⚯", L["Shared_Layout_EstacionCompartida"].Value, LSec["Sec_EstacionCompartida"].Value),
+            ("LogbookPrivado", "Index", "✓", L["LogbookPrivado_Crear_MiLogbook"].Value, LSec["Sec_MiLogbook"].Value),
+            ("ApiKeys", "Index", "⚿", L["Shared_Layout_ApiKeys"].Value, LSec["Sec_ApiKeys"].Value),
+            ("DispositivosMovil", "Index", "▯", L["Movil_Dispositivos_Nav"].Value, LSec["Sec_Moviles"].Value)
+        };
+        if (esAdmin)
+        {
+            cuenta.Add(("Admin", "Index", "⚙", LSecAdmin["Admin_Nav_Enlace"].Value, LSec["Sec_Admin"].Value));
+        }
+        grupos.Insert(1, (LSec["Sec_Grupo_MiEstacion"].Value, cuenta));
+    }
+}
+<nav class="ra-secciones" aria-label="@LSec["Sec_Etiqueta"]">
+    @foreach (var grupo in grupos)
+    {
+        <section class="ra-secciones__grupo">
+            <h2 class="ra-secciones__titulo">@grupo.Grupo</h2>
+            <ul class="ra-secciones__rejilla">
+                @foreach (var it in grupo.Items)
+                {
+                    <li>
+                        <a class="ra-tarjeta-seccion" asp-controller="@it.C" asp-action="@it.A" asp-fragment="@(it.C == "Inicio" ? "descarga" : null)">
+                            <span class="ra-tarjeta-seccion__icono" aria-hidden="true">@it.Icono</span>
+                            <span class="ra-tarjeta-seccion__cuerpo">
+                                <span class="ra-tarjeta-seccion__nombre">@it.Titulo</span>
+                                <span class="ra-tarjeta-seccion__texto">@it.Texto</span>
+                            </span>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+</nav>

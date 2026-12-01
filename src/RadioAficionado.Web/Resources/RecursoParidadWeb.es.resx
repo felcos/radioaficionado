@@ -154,4 +154,33 @@
   <data name="Par_Roster_Desconocida" xml:space="preserve"><value>Sin identificar</value></data>
   <data name="Par_Roster_Estaciones" xml:space="preserve"><value>Estaciones</value></data>
   <data name="Par_Roster_Ayuda" xml:space="preserve"><value>Las señales y spots son simulados con el motor del modo demostración; las necesidades se calculan contra los contactos mostrados.</value></data>
+  <data name="Sec_Etiqueta" xml:space="preserve"><value>Secciones del sitio</value></data>
+  <data name="Sec_Titulo" xml:space="preserve"><value>Todas las secciones</value></data>
+  <data name="Sec_Subtitulo" xml:space="preserve"><value>Elige a dónde ir. Todo está aquí, sin menús que no caben.</value></data>
+  <data name="Sec_Grupo_Estacion" xml:space="preserve"><value>Tu estación</value></data>
+  <data name="Sec_Grupo_MiEstacion" xml:space="preserve"><value>Mi cuenta y mi estación</value></data>
+  <data name="Sec_Grupo_Comunidad" xml:space="preserve"><value>Comunidad y app</value></data>
+  <data name="Sec_Operacion" xml:space="preserve"><value>Panel de operación con radio, waterfall y decodificaciones.</value></data>
+  <data name="Sec_Logbook" xml:space="preserve"><value>Tus contactos, filtros y exportación ADIF.</value></data>
+  <data name="Sec_Mapa" xml:space="preserve"><value>Contactos y estaciones sobre el mapa.</value></data>
+  <data name="Sec_Estadisticas" xml:space="preserve"><value>Bandas, modos y evolución de tu actividad.</value></data>
+  <data name="Sec_Dxcc" xml:space="preserve"><value>Entidades confirmadas y progreso de premios.</value></data>
+  <data name="Sec_SatelitesPases" xml:space="preserve"><value>Próximos pases de satélites sobre tu ubicación.</value></data>
+  <data name="Sec_Contest" xml:space="preserve"><value>Concursos, puntuación y multiplicadores.</value></data>
+  <data name="Sec_Activaciones" xml:space="preserve"><value>Activaciones POTA y SOTA.</value></data>
+  <data name="Sec_Roster" xml:space="preserve"><value>Quién está en el aire y qué te aporta cada estación.</value></data>
+  <data name="Sec_Herramientas" xml:space="preserve"><value>Utilidades de radioaficionado.</value></data>
+  <data name="Sec_Calculadoras" xml:space="preserve"><value>Antenas, cables, decibelios y más.</value></data>
+  <data name="Sec_Espectro" xml:space="preserve"><value>Plan de bandas y usos del espectro.</value></data>
+  <data name="Sec_Propagacion" xml:space="preserve"><value>Índice solar y estado de las bandas.</value></data>
+  <data name="Sec_SatelitesTiempoReal" xml:space="preserve"><value>Seguimiento de satélites en tiempo real.</value></data>
+  <data name="Sec_Operadores" xml:space="preserve"><value>Directorio de radioaficionados.</value></data>
+  <data name="Sec_Foro" xml:space="preserve"><value>Preguntas, ideas y debates.</value></data>
+  <data name="Sec_Descargas" xml:space="preserve"><value>Instaladores de la aplicación de escritorio.</value></data>
+  <data name="Sec_ControlRemoto" xml:space="preserve"><value>Maneja tu radio desde cualquier sitio.</value></data>
+  <data name="Sec_EstacionCompartida" xml:space="preserve"><value>Invita a otros a escuchar u operar.</value></data>
+  <data name="Sec_MiLogbook" xml:space="preserve"><value>Tu logbook privado en la nube.</value></data>
+  <data name="Sec_ApiKeys" xml:space="preserve"><value>Claves para conectar otras aplicaciones.</value></data>
+  <data name="Sec_Moviles" xml:space="preserve"><value>Dispositivos móviles vinculados.</value></data>
+  <data name="Sec_Admin" xml:space="preserve"><value>Ajustes del sitio y usuarios.</value></data>
 </root>

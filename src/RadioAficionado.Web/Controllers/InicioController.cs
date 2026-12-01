@@ -23,6 +23,16 @@ public class InicioController(ILogger<InicioController> logger) : Controller
     }
 
     /// <summary>
+    /// Muestra todas las secciones del sitio como tarjetas (sustituye al menu largo de la cabecera).
+    /// </summary>
+    /// <returns>Vista con la cuadricula de secciones.</returns>
+    [HttpGet]
+    public IActionResult Secciones()
+    {
+        return View();
+    }
+
+    /// <summary>
     /// Muestra la página de política de privacidad del sitio.
     /// </summary>
     /// <returns>Vista de privacidad.</returns>

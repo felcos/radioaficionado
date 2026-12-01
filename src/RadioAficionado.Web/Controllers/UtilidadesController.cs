@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using RadioAficionado.Web.Servicios;
 
 namespace RadioAficionado.Web.Controllers;
 
@@ -53,5 +54,24 @@ public class UtilidadesController(ILogger<UtilidadesController> logger) : Contro
     {
         _logger.LogDebug("Accediendo a Utilidades/Satelites");
         return View();
+    }
+
+    /// <summary>
+    /// Pasarela JSON hacia NOAA SWPC para el panel de propagacion (la CSP impide llamar a NOAA desde el navegador).
+    /// </summary>
+    /// <param name="fuente">Nombre de una fuente de la lista cerrada.</param>
+    /// <param name="cancelacion">Token de cancelacion.</param>
+    /// <returns>El JSON de NOAA, 400 si la fuente no existe o 503 si no hay datos.</returns>
+    [HttpGet]
+    [ResponseCache(Duration = 120, Location = ResponseCacheLocation.Any)]
+    public async Task<IActionResult> DatosSolares(string? fuente, CancellationToken cancelacion)
+    {
+        if (!ProxyDatosSolares.EsFuenteValida(fuente))
+        {
+            return BadRequest();
+        }
+
+        string? cuerpo = await ProxyDatosSolares.ObtenerAsync(fuente!, cancelacion);
+        return cuerpo is null ? StatusCode(StatusCodes.Status503ServiceUnavailable) : Content(cuerpo, "application/json");
     }
 }

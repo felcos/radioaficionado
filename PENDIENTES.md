@@ -5,6 +5,16 @@
 > Formato: `[ ] PRP / fase — Que se asumio — Como comprobarlo — Si no es cierto`
 > Creado: 2026-11-23
 
+## Instaladores, insignia, tarjetas y propagacion (2026-12-01)
+- [ ] **Hash de WSJT-X 2.7.0** - El SHA-256 de `instaladores/wsjtx-manifiesto.json` se calculo descargando de SourceForge, no se contrasto con una huella publicada por el proyecto. *Comprobar:* compararlo con la huella oficial. *Si no coincide:* corregir el manifiesto y el `.iss`.
+- [ ] **Instalador de Windows sin probar en ejecucion** - Compila (86 MB) pero no se ha ejecutado el asistente. *Comprobar:* instalarlo en Windows 10 y 11, claro y oscuro, con y sin WSJT-X. *Si falla:* reabrir la fase 1 del PRP.
+- [ ] **Firma de codigo (Authenticode) y SmartScreen** - Sin certificado, Windows avisara. *Hacer:* certificado OV/EV o Azure Trusted Signing.
+- [ ] **macOS: cuenta Apple Developer y notarizacion** - Requiere un Mac y 99 USD al ano.
+- [ ] **Insignia nueva** - Se regenero `insignia.png` con el logo ETER en lugar de la torre. *Comprobar:* que te gusta; el original esta en `%TEMP%\insignia-original-backup.png`.
+- [ ] **Tarjetas de seccion y menu superior reducido** - Se asume que Inicio, Operacion, Logbook y Secciones bastan arriba. *Comprobar:* en movil real y en los 11 temas.
+- [ ] **Propagacion solar** - La CSP bloqueaba NOAA desde el navegador; ahora pasa por `/Utilidades/DatosSolares`. *Comprobar:* que la pagina carga los datos en el sitio.
+- [ ] **Drivers USB-serie en el instalador** - No incluidos hasta confirmar licencia de redistribucion (CP210x, FTDI, CH340).
+
 ## Panel de administracion de la Web (2026-11-27)
 - [ ] **Propietario del sitio** — Se asume que el administrador entra con un usuario cuyo indicativo/nombre de usuario figura en `Sitio:Propietarios` (p. ej. variable de entorno `Sitio__Propietarios__0=EA1XXX` o `appsettings.Production.json`, que NO se ha tocado). *Comprobar:* definirlo en el servidor, iniciar sesion y abrir `/Admin`; un usuario normal debe recibir 404. *Si no:* ajustar la lista.
 - [ ] **Carpeta de ajustes** — Se asume que `ajustes-correo.protegido` se guarda en `Sitio:RutaAjustes`, si no en la carpeta de `DataProtection:RutaClaves` (`/var/lib/radioaficionado-keys`), si no en `./datos`. *Comprobar:* que el usuario del servicio puede escribir ahi y que el fichero no se versiona. *Si no:* fijar `Sitio__RutaAjustes`.

@@ -8,16 +8,16 @@ const SolarDashboard = (function () {
     let graficoHistorico = null;
     let graficoBandas = null;
 
-    // URLs de las APIs publicas de NOAA
-    const URL_SOLAR_WIND = 'https://services.swpc.noaa.gov/products/summary/solar-wind-mag-field.json';
-    const URL_SOLAR_WIND_SPEED = 'https://services.swpc.noaa.gov/products/summary/solar-wind-speed.json';
-    const URL_10CM_FLUX = 'https://services.swpc.noaa.gov/products/summary/10cm-flux.json';
-    const URL_SUNSPOT = 'https://services.swpc.noaa.gov/json/solar-cycle/sunspots.json';
-    const URL_KP_1MIN = 'https://services.swpc.noaa.gov/products/noaa-estimated-planetary-k-index-1-minute.json';
-    const URL_XRAY = 'https://services.swpc.noaa.gov/json/goes/primary/xray-flares-latest.json';
-    const URL_AP = 'https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json';
-    const URL_SFI_HISTORICO = 'https://services.swpc.noaa.gov/json/f107_cm_flux.json';
-    const URL_ALERTS = 'https://services.swpc.noaa.gov/products/alerts.json';
+    // Datos de NOAA a traves de la pasarela del servidor (la CSP solo permite connect-src self)
+    const URL_SOLAR_WIND = '/Utilidades/DatosSolares?fuente=campo';
+    const URL_SOLAR_WIND_SPEED = '/Utilidades/DatosSolares?fuente=viento';
+    const URL_10CM_FLUX = '/Utilidades/DatosSolares?fuente=flujo10';
+    const URL_SUNSPOT = '/Utilidades/DatosSolares?fuente=manchas';
+    const URL_KP_1MIN = '/Utilidades/DatosSolares?fuente=kp1min';
+    const URL_XRAY = '/Utilidades/DatosSolares?fuente=rayosx';
+    const URL_AP = '/Utilidades/DatosSolares?fuente=kp';
+    const URL_SFI_HISTORICO = '/Utilidades/DatosSolares?fuente=sfi';
+    const URL_ALERTS = '/Utilidades/DatosSolares?fuente=alertas';
 
     // Bandas HF y sus frecuencias criticas aproximadas para condiciones
     const bandasHf = [

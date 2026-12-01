@@ -1263,4 +1263,5 @@ It expires in {2} hours and works only once. If you did not request it, ignore t
   <data name="Pul_Privacidad_AnaliticaTitulo" xml:space="preserve"><value>Analytics</value></data>
   <data name="Pul_Privacidad_AnaliticaTexto" xml:space="preserve"><value>This website includes no analytics or third-party tracking. The server keeps technical logs (path, response code and network address) only for security and diagnostics.</value></data>
   <data name="Pul_Privacidad_RevisionLegal" xml:space="preserve"><value>This text is informational and pending legal review. It does not replace the legal notice or the applicable data protection rules.</value></data>
+  <data name="Shared_Layout_Secciones" xml:space="preserve"><value>Sections</value></data>
 </root>
