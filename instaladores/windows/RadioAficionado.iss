@@ -231,8 +231,8 @@ var
 begin
   if CurStep = ssPostInstall then
   begin
-    Temas[0] := 'azul-claro'; Temas[1] := 'oscuro'; Temas[2] := 'suave';
-    Temas[3] := 'alto-contraste'; Temas[4] := 'daltonismo';
+    Temas[0] := 'azul-claro'; Temas[1] := 'oscuro'; Temas[2] := 'suave-calido';
+    Temas[3] := 'contraste-oscuro'; Temas[4] := 'daltonismo-claro';
     Ruta := RutaWsjtx;
     StringChangeEx(Ruta, '\', '\\', True);
     Json := '{"tema":"' + Temas[PaginaTema.SelectedValueIndex] + '","idioma":"' + ActiveLanguage +

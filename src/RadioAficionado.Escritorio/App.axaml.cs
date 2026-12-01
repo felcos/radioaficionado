@@ -74,13 +74,52 @@ public class App : Application
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime escritorio)
         {
-            escritorio.MainWindow = new VentanaPrincipal();
+            MostrarAsistenteOVentanaPrincipal(escritorio, Servicios, servicioTemas);
         }
 
         _ = InicializarTemasAsync(servicioTemas);
         IniciarAutomatizacionConfirmaciones(Servicios);
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    /// <summary>
+    /// Muestra el asistente de primer arranque si aun no se completo y, al cerrarlo, abre la ventana principal.
+    /// Si el asistente falla por cualquier motivo se abre la ventana principal directamente (Art. 19).
+    /// </summary>
+    /// <param name="escritorio">Ciclo de vida de escritorio.</param>
+    /// <param name="proveedor">Proveedor de servicios.</param>
+    /// <param name="servicioTemas">Servicio de temas.</param>
+    private static void MostrarAsistenteOVentanaPrincipal(IClassicDesktopStyleApplicationLifetime escritorio, ServiceProvider proveedor, IServicioTemas servicioTemas)
+    {
+        try
+        {
+            string carpetaDatos = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RadioAficionado");
+            RadioAficionado.Escritorio.PrimerArranque.ServicioPrimerArranque primerArranque = new(carpetaDatos);
+            if (primerArranque.DebeMostrarse())
+            {
+                RadioAficionado.Escritorio.PrimerArranque.DatosInstalacion datos = RadioAficionado.Escritorio.PrimerArranque.DatosInstalacion.Leer(AppContext.BaseDirectory);
+                RadioAficionado.Infraestructura.Calidad.DetectorInstalacionWsjtx detector = new(new RadioAficionado.Infraestructura.Calidad.EjecutorProcesos(), () => datos.CarpetaBinWsjtx);
+                AsistentePrimerArranqueViewModel vm = new(proveedor.GetRequiredService<IServicioConfiguracion>(), servicioTemas, primerArranque, detector.DetectarAsync, datos);
+                AsistentePrimerArranque ventana = new() { DataContext = vm };
+                escritorio.ShutdownMode = Avalonia.Controls.ShutdownMode.OnExplicitShutdown;
+                escritorio.MainWindow = ventana;
+                ventana.Closed += (_, _) =>
+                {
+                    VentanaPrincipal principal = new();
+                    escritorio.MainWindow = principal;
+                    escritorio.ShutdownMode = Avalonia.Controls.ShutdownMode.OnMainWindowClose;
+                    principal.Show();
+                };
+                return;
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "No se pudo mostrar el asistente de primer arranque; se abre la ventana principal.");
+        }
+
+        escritorio.MainWindow = new VentanaPrincipal();
     }
 
     /// <summary>

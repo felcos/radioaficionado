@@ -1,0 +1,95 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:txt="using:RadioAficionado.Escritorio.ViewModels"
+        xmlns:vm="using:RadioAficionado.Escritorio.ViewModels"
+        xmlns:tem="using:RadioAficionado.Compartido.Temas"
+        x:Class="RadioAficionado.Escritorio.Vistas.AsistentePrimerArranque"
+        x:DataType="vm:AsistentePrimerArranqueViewModel"
+        Title="{Binding [Esc_PA_Titulo], Source={x:Static txt:TextosEscritorio.Instancia}}"
+        Width="680" Height="560" MinWidth="520" MinHeight="460"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource TemaFondo}">
+
+    <DockPanel Margin="28">
+        <!-- Cabecera: marca y progreso -->
+        <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,16">
+            <TextBlock Text="{Binding [Esc_PA_Titulo], Source={x:Static txt:TextosEscritorio.Instancia}}"
+                       Foreground="{DynamicResource TemaAcento}" FontSize="24" FontWeight="Bold" />
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <TextBlock Text="{Binding [Esc_PA_Paso], Source={x:Static txt:TextosEscritorio.Instancia}}" Foreground="{DynamicResource TemaTextoTenue}" />
+                <TextBlock Text="{Binding ValorProgreso}" Foreground="{DynamicResource TemaTextoTenue}" />
+                <TextBlock Text="/ 4" Foreground="{DynamicResource TemaTextoTenue}" />
+            </StackPanel>
+            <ProgressBar Minimum="0" Maximum="4" Value="{Binding ValorProgreso}" Height="6" Margin="0,6,0,0" />
+        </StackPanel>
+
+        <!-- Botones -->
+        <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,16,0,0">
+            <Button Grid.Column="0" Command="{Binding OmitirCommand}"
+                    Content="{Binding [Esc_PA_Omitir], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+            <Button Grid.Column="2" Margin="0,0,8,0" Command="{Binding AtrasCommand}" IsVisible="{Binding !EsPrimerPaso}"
+                    Content="{Binding [Esc_PA_Atras], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+            <Button Grid.Column="3" Classes="accent" Command="{Binding SiguienteCommand}" IsVisible="{Binding !EsUltimoPaso}" IsEnabled="{Binding PuedeAvanzar}"
+                    Content="{Binding [Esc_PA_Siguiente], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+            <Button Grid.Column="3" Classes="accent" Command="{Binding TerminarCommand}" IsVisible="{Binding EsUltimoPaso}"
+                    Content="{Binding [Esc_PA_Terminar], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+        </Grid>
+
+        <!-- Paso 0: idioma y tema -->
+        <StackPanel IsVisible="{Binding EsPaso0}" Spacing="12">
+            <TextBlock Text="{Binding [Esc_PA_BienvenidaTitulo], Source={x:Static txt:TextosEscritorio.Instancia}}" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock TextWrapping="Wrap" Text="{Binding [Esc_PA_BienvenidaTexto], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+            <TextBlock Text="{Binding [Esc_PA_Idioma], Source={x:Static txt:TextosEscritorio.Instancia}}" Margin="0,8,0,0" />
+            <ComboBox ItemsSource="{Binding Idiomas}" SelectedItem="{Binding IdiomaSeleccionado}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:OpcionIdioma"><TextBlock Text="{Binding Nombre}" /></DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBlock Text="{Binding [Esc_PA_Tema], Source={x:Static txt:TextosEscritorio.Instancia}}" Margin="0,8,0,0" />
+            <ComboBox ItemsSource="{Binding Temas}" SelectedItem="{Binding TemaSeleccionado}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="tem:OpcionTema"><TextBlock Text="{Binding Nombre}" /></DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Paso 1: estacion -->
+        <StackPanel IsVisible="{Binding EsPaso1}" Spacing="10">
+            <TextBlock Text="{Binding [Esc_PA_EstacionTitulo], Source={x:Static txt:TextosEscritorio.Instancia}}" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock TextWrapping="Wrap" Text="{Binding [Esc_PA_EstacionTexto], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+            <TextBox Text="{Binding Indicativo}" Watermark="{Binding [Esc_PA_Indicativo], Source={x:Static txt:TextosEscritorio.Instancia}}" MaxLength="14" />
+            <TextBlock IsVisible="{Binding !IndicativoEsValido}" Foreground="{DynamicResource TemaError}"
+                       Text="{Binding [Esc_PA_IndicativoInvalido], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+            <TextBox Text="{Binding Localizador}" Watermark="{Binding [Esc_PA_Localizador], Source={x:Static txt:TextosEscritorio.Instancia}}" MaxLength="8" />
+            <TextBlock IsVisible="{Binding !LocalizadorEsValido}" Foreground="{DynamicResource TemaError}" TextWrapping="Wrap"
+                       Text="{Binding [Esc_PA_LocalizadorInvalido], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+        </StackPanel>
+
+        <!-- Paso 2: WSJT-X -->
+        <StackPanel IsVisible="{Binding EsPaso2}" Spacing="10">
+            <TextBlock Text="{Binding [Esc_PA_WsjtxTitulo], Source={x:Static txt:TextosEscritorio.Instancia}}" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock TextWrapping="Wrap" Text="{Binding [Esc_PA_WsjtxTexto], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+            <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding WsjtxEncontrado}">
+                <TextBlock FontWeight="SemiBold" Foreground="{DynamicResource TemaCorrecto}" Text="{Binding [Esc_PA_WsjtxEncontrado], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+                <TextBlock TextWrapping="Wrap" Text="{Binding CarpetaWsjtx}" />
+            </StackPanel>
+            <TextBlock TextWrapping="Wrap" FontWeight="SemiBold" IsVisible="{Binding !WsjtxEncontrado}"
+                       Text="{Binding [Esc_PA_WsjtxNoEncontrado], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+            <TextBlock TextWrapping="Wrap" Text="{Binding EstadoWsjtx}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Command="{Binding AbrirPaginaWsjtxCommand}" IsVisible="{Binding !WsjtxEncontrado}"
+                        Content="{Binding [Esc_PA_WsjtxAbrirPagina], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+                <Button Command="{Binding DetectarWsjtxCommand}"
+                        Content="{Binding [Esc_PA_WsjtxBuscar], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Paso 3: listo -->
+        <StackPanel IsVisible="{Binding EsPaso3}" Spacing="12">
+            <TextBlock Text="{Binding [Esc_PA_ListoTitulo], Source={x:Static txt:TextosEscritorio.Instancia}}" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock TextWrapping="Wrap" Text="{Binding [Esc_PA_ListoTexto], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+            <CheckBox IsChecked="{Binding AbrirModoDemo}"
+                      Content="{Binding [Esc_PA_ModoDemo], Source={x:Static txt:TextosEscritorio.Instancia}}" />
+        </StackPanel>
+    </DockPanel>
+</Window>

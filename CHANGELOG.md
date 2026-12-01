@@ -2,6 +2,10 @@
 
 ## [Modos digitales/Servicio/Web] — 2026-12-01 — Plan A0-A7 (sin commit)
 
+- feat(escritorio): asistente de primer arranque (idioma, tema, estacion, deteccion de WSJT-X, modo demo), lee `instalacion.json` del instalador y se repite borrando `primer-arranque.completado`.
+- feat(instaladores): instalador de Windows con Inno Setup (es/en, tema, deteccion y descarga verificada de WSJT-X con consentimiento).
+- feat(web): tarjetas de seccion, pasarela `/Utilidades/DatosSolares` (la CSP bloqueaba NOAA) e insignia con logo ETER.
+
 ### Anadido
 - **FT8 gestionado** (`Nativo.ModosDigitales/Ft8Gestionado/`): porte a C# de ft8_lib (MIT) con demodulacion coherente y sustraccion de senales; 81,4 % de lo que WSJT-X decodifico en 250 periodos reales (86,2 % sin a priori). Sustituye en DI a `DecodificadorFt8` (se conserva sin registrar). 90 tests.
 - **PSK31/63/125/250 reescritos** sobre `DemoduladorBpsk` comun y **QPSK31/63/125** experimentales (Viterbi K=5); sin verificar contra fldigi.
