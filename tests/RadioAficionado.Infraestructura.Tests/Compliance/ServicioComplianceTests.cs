@@ -525,4 +525,48 @@ public class ServicioComplianceTests
             debeSerPermitido,
             $"Frecuencia {frecuenciaMhz} MHz, modo {modoTexto}, región {region}, nivel {nivel}");
     }
+
+    [Fact]
+    public void Verificar_LicenciaNula_LanzaArgumentNullException()
+    {
+        // Act
+        Action accion = () => _servicio.Verificar(Frecuencia.DesdeMHz(14.025), ModoOperacion.CW, null!);
+
+        // Assert
+        accion.Should().Throw<ArgumentNullException>();
+    }
+
+    [Theory]
+    [InlineData(10.120)]
+    [InlineData(18.100)]
+    [InlineData(24.900)]
+    [InlineData(50.200)]
+    [InlineData(144.300)]
+    public void Verificar_BandaReconocidaSinPlan_EsFueraDeBandaAunqueSeaLegal(double mhz)
+    {
+        // Arrange: carencia conocida (spec compliance-bandas): 30, 17, 12, 6 m y VHF no tienen plan definido.
+        LicenciaOperador licencia = CrearLicencia(NivelLicencia.Avanzado, RegionItu.Region1);
+
+        // Act
+        ResultadoCompliance resultado = _servicio.Verificar(Frecuencia.DesdeMHz(mhz), ModoOperacion.CW, licencia);
+
+        // Assert
+        resultado.Violacion.Should().Be(TipoViolacion.FueraDeBanda);
+    }
+
+    [Fact]
+    public void Verificar_LicenciaDeOtroPais_AplicaElPlanDeLaRegionNoReglasPropias()
+    {
+        // Arrange: carencia conocida: el pais de la licencia no cambia el resultado, solo la region.
+        Frecuencia frecuencia = Frecuencia.DesdeMHz(14.025);
+        LicenciaOperador espana = CrearLicencia(NivelLicencia.Avanzado, RegionItu.Region1, "EA4ABC", "ES");
+        LicenciaOperador alemania = CrearLicencia(NivelLicencia.Avanzado, RegionItu.Region1, "DL1ABC", "DE");
+
+        // Act
+        ResultadoCompliance a = _servicio.Verificar(frecuencia, ModoOperacion.CW, espana);
+        ResultadoCompliance b = _servicio.Verificar(frecuencia, ModoOperacion.CW, alemania);
+
+        // Assert
+        (a.EsPermitido, a.Violacion).Should().Be((b.EsPermitido, b.Violacion));
+    }
 }

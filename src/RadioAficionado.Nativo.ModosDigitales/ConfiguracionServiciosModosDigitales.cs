@@ -14,6 +14,11 @@ using RadioAficionado.Nativo.ModosDigitales.Wspr;
 using RadioAficionado.Nativo.ModosDigitales.Ft2;
 using RadioAficionado.Nativo.ModosDigitales.Q65;
 using RadioAficionado.Nativo.ModosDigitales.Psk250;
+using RadioAficionado.Nativo.ModosDigitales.Psk63;
+using RadioAficionado.Nativo.ModosDigitales.Psk125;
+using RadioAficionado.Nativo.ModosDigitales.Qpsk125;
+using RadioAficionado.Nativo.ModosDigitales.Qpsk31;
+using RadioAficionado.Nativo.ModosDigitales.Qpsk63;
 using RadioAficionado.Nativo.ModosDigitales.Mfsk128;
 using RadioAficionado.Nativo.ModosDigitales.Thor;
 using RadioAficionado.Nativo.ModosDigitales.DominoEx;
@@ -81,7 +86,8 @@ public static class ConfiguracionServiciosModosDigitales
         servicios.AddSingleton(new ConfiguracionFsq());
 
         // Decodificadores
-        servicios.AddSingleton<IDecodificadorDigital, DecodificadorFt8>();
+        // FT8: el gestionado (porte de ft8_lib, 81 % de lo que decodifica WSJT-X en WAV reales) sustituye al anterior, que se conserva sin registrar.
+        servicios.AddSingleton<IDecodificadorDigital, RadioAficionado.Nativo.ModosDigitales.Ft8Gestionado.DecodificadorFt8Gestionado>();
         servicios.AddSingleton<IDecodificadorDigital, DecodificadorFt4>();
         servicios.AddSingleton<IDecodificadorDigital, DecodificadorRtty>();
         servicios.AddSingleton<IDecodificadorDigital, DecodificadorPsk31>();
@@ -95,6 +101,11 @@ public static class ConfiguracionServiciosModosDigitales
         servicios.AddSingleton<IDecodificadorDigital, DecodificadorFt2>();
         servicios.AddSingleton<IDecodificadorDigital, DecodificadorQ65>();
         servicios.AddSingleton<IDecodificadorDigital, DecodificadorPsk250>();
+        servicios.AddSingleton<IDecodificadorDigital, DecodificadorPsk63>();
+        servicios.AddSingleton<IDecodificadorDigital, DecodificadorPsk125>();
+        servicios.AddSingleton<IDecodificadorDigital, DecodificadorQpsk31>();
+        servicios.AddSingleton<IDecodificadorDigital, DecodificadorQpsk63>();
+        servicios.AddSingleton<IDecodificadorDigital, DecodificadorQpsk125>();
         servicios.AddSingleton<IDecodificadorDigital, DecodificadorMfsk128>();
         servicios.AddSingleton<IDecodificadorDigital, DecodificadorThor>();
         servicios.AddSingleton<IDecodificadorDigital, DecodificadorDominoEx>();

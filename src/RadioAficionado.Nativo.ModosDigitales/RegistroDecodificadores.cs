@@ -67,7 +67,8 @@ public sealed class RegistroDecodificadores : IRegistroDecodificadores
     }
 
     /// <summary>
-    /// Obtiene un decodificador por modo de operacion.
+    /// Obtiene un decodificador por modo de operacion. Si ningun decodificador declara ese modo como suyo pero el modo
+    /// coincide por nombre con un sub-modo que alguno soporta (por ejemplo PSK250, que cuelga de <c>PSK</c>), devuelve ese.
     /// </summary>
     /// <param name="modo">Modo de operacion a buscar.</param>
     /// <returns>El decodificador para el modo especificado, o null si no existe.</returns>
@@ -83,12 +84,38 @@ public sealed class RegistroDecodificadores : IRegistroDecodificadores
                 }
             }
 
-            return null;
+            return Enum.TryParse(modo.ToString(), out SubModoOperacion subModo) ? BuscarPorSubModo(subModo) : null;
         }
     }
 
     /// <summary>
-    /// Obtiene los modos de operacion actualmente disponibles.
+    /// Obtiene el decodificador que soporta un sub-modo concreto (por ejemplo PSK250 u OLIVIA_16_500).
+    /// </summary>
+    /// <param name="subModo">Sub-modo a buscar.</param>
+    /// <returns>El decodificador, o null si ninguno lo soporta.</returns>
+    public IDecodificadorDigital? ObtenerPorSubModo(SubModoOperacion subModo)
+    {
+        lock (_lock)
+        {
+            return BuscarPorSubModo(subModo);
+        }
+    }
+
+    private IDecodificadorDigital? BuscarPorSubModo(SubModoOperacion subModo)
+    {
+        foreach (IDecodificadorDigital decodificador in _decodificadores)
+        {
+            if (decodificador.SubModosSoportados?.Contains(subModo) == true)
+            {
+                return decodificador;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Obtiene los modos de operacion actualmente disponibles, incluidos los que se alcanzan por sub-modo.
     /// </summary>
     /// <returns>Lista de modos para los cuales hay decodificadores registrados.</returns>
     public IReadOnlyList<ModoOperacion> ObtenerModosDisponibles()
@@ -102,6 +129,19 @@ public sealed class RegistroDecodificadores : IRegistroDecodificadores
                 if (!modos.Contains(decodificador.Modo))
                 {
                     modos.Add(decodificador.Modo);
+                }
+
+                if (decodificador.SubModosSoportados is null)
+                {
+                    continue;
+                }
+
+                foreach (SubModoOperacion subModo in decodificador.SubModosSoportados)
+                {
+                    if (Enum.TryParse(subModo.ToString(), out ModoOperacion modoDeSubModo) && !modos.Contains(modoDeSubModo))
+                    {
+                        modos.Add(modoDeSubModo);
+                    }
                 }
             }
 

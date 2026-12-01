@@ -176,6 +176,31 @@ public interface IRegistroDecodificadores
     IDecodificadorDigital? ObtenerPorModo(ModoOperacion modo);
 
     /// <summary>
+    /// Obtiene un decodificador por el nombre de un modo (<see cref="ModoOperacion"/>) o de un sub-modo (<see cref="SubModoOperacion"/>,
+    /// por ejemplo PSK63 o QPSK31). Sin distinguir mayusculas. Por defecto busca en <see cref="ObtenerTodos"/>.
+    /// </summary>
+    /// <param name="nombre">Nombre del modo o del sub-modo.</param>
+    /// <returns>El decodificador, o null si no hay ninguno.</returns>
+    IDecodificadorDigital? ObtenerPorNombre(string nombre)
+    {
+        if (string.IsNullOrWhiteSpace(nombre))
+        {
+            return null;
+        }
+
+        if (Enum.TryParse(nombre, true, out ModoOperacion modo) && Enum.IsDefined(modo))
+        {
+            IDecodificadorDigital? porModo = ObtenerPorModo(modo);
+            if (porModo is not null)
+            {
+                return porModo;
+            }
+        }
+
+        return ObtenerTodos().FirstOrDefault(d => d.SubModosSoportados.Any(s => string.Equals(s.ToString(), nombre.Trim(), StringComparison.OrdinalIgnoreCase)));
+    }
+
+    /// <summary>
     /// Registra un nuevo decodificador.
     /// </summary>
     void Registrar(IDecodificadorDigital decodificador);

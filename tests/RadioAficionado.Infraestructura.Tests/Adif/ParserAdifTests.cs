@@ -236,4 +236,33 @@ public class ParserAdifTests
         resultado.Registros[0].HoraInicio.Should().Be("143015");
         resultado.Registros[0].HoraFin.Should().Be("143115");
     }
+
+    [Fact]
+    public void Parsear_CamposSueltosTrasElUltimoEor_SeDescartanConAdvertenciaYSinExcepcion()
+    {
+        // Arrange: fichero truncado: tras el ultimo <eor> queda un campo sin cerrar.
+        string adif = "<call:5>EA4AB<band:3>20m<eor><call:5>K1ABC<band:3>40m";
+
+        // Act
+        ResultadoParserAdif resultado = ParserAdif.Parsear(adif);
+
+        // Assert
+        resultado.Registros.Should().HaveCount(1);
+        resultado.Advertencias.Should().NotBeEmpty();
+    }
+
+    [Fact]
+    public void Parsear_LongitudDeclaradaMayorQueElTexto_NoLanzaYAnadeAdvertencia()
+    {
+        // Arrange: <call:9> pero solo quedan 5 caracteres antes del fin.
+        string adif = "<call:9>EA4AB<eor>";
+
+        // Act
+        Action accion = () => ParserAdif.Parsear(adif);
+        ResultadoParserAdif resultado = ParserAdif.Parsear(adif);
+
+        // Assert
+        accion.Should().NotThrow();
+        resultado.Advertencias.Should().NotBeEmpty();
+    }
 }

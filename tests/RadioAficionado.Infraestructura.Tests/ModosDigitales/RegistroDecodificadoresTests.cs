@@ -192,4 +192,89 @@ public class RegistroDecodificadoresTests
         resultado.Should().NotBeNull();
         resultado.Should().BeSameAs(mock1.Object);
     }
+
+    [Fact]
+    public void ObtenerPorSubModo_PskCompartenModo_CadaUnoSeAlcanzaPorSuSubModo()
+    {
+        // Arrange: PSK31 y PSK250 comparten Modo = PSK; por modo solo se ve el primero.
+        RegistroDecodificadores registro = new();
+        registro.Registrar(new RadioAficionado.Nativo.ModosDigitales.Psk31.DecodificadorPsk31());
+        registro.Registrar(new RadioAficionado.Nativo.ModosDigitales.Psk250.DecodificadorPsk250());
+
+        // Act
+        IDecodificadorDigital? psk250 = registro.ObtenerPorSubModo(SubModoOperacion.PSK250);
+        IDecodificadorDigital? psk = registro.ObtenerPorModo(ModoOperacion.PSK);
+
+        // Assert
+        psk250.Should().BeOfType<RadioAficionado.Nativo.ModosDigitales.Psk250.DecodificadorPsk250>();
+        psk.Should().BeOfType<RadioAficionado.Nativo.ModosDigitales.Psk31.DecodificadorPsk31>();
+    }
+
+    [Fact]
+    public void ObtenerPorSubModo_SubModoSoportado_DevuelveSuDecodificador()
+    {
+        // Arrange
+        RegistroDecodificadores registro = new();
+        registro.Registrar(new RadioAficionado.Nativo.ModosDigitales.Olivia.DecodificadorOlivia());
+
+        // Act
+        IDecodificadorDigital? resultado = registro.ObtenerPorSubModo(SubModoOperacion.OLIVIA_16_500);
+
+        // Assert
+        resultado.Should().NotBeNull();
+    }
+
+    [Theory]
+    [InlineData("PSK63")]
+    [InlineData("psk125")]
+    [InlineData("Qpsk31")]
+    [InlineData("PSK")]
+    public void ObtenerPorNombre_ModoOSubModo_DevuelveUnDecodificador(string nombre)
+    {
+        // Arrange
+        RegistroDecodificadores registro = new();
+        registro.Registrar(new RadioAficionado.Nativo.ModosDigitales.Psk31.DecodificadorPsk31());
+        registro.Registrar(new RadioAficionado.Nativo.ModosDigitales.Psk63.DecodificadorPsk63());
+        registro.Registrar(new RadioAficionado.Nativo.ModosDigitales.Psk125.DecodificadorPsk125());
+        registro.Registrar(new RadioAficionado.Nativo.ModosDigitales.Qpsk31.DecodificadorQpsk31());
+        IRegistroDecodificadores interfaz = registro;
+
+        // Act
+        IDecodificadorDigital? resultado = interfaz.ObtenerPorNombre(nombre);
+
+        // Assert
+        resultado.Should().NotBeNull();
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("NoExiste")]
+    [InlineData("999")]
+    public void ObtenerPorNombre_Invalido_DevuelveNull(string nombre)
+    {
+        // Arrange
+        IRegistroDecodificadores registro = new RegistroDecodificadores();
+
+        // Act
+        IDecodificadorDigital? resultado = registro.ObtenerPorNombre(nombre);
+
+        // Assert
+        resultado.Should().BeNull();
+    }
+
+    [Fact]
+    public void ObtenerPorNombre_Psk63_DevuelveElDecodificadorDePsk63()
+    {
+        // Arrange
+        RegistroDecodificadores registro = new();
+        registro.Registrar(new RadioAficionado.Nativo.ModosDigitales.Psk31.DecodificadorPsk31());
+        registro.Registrar(new RadioAficionado.Nativo.ModosDigitales.Psk63.DecodificadorPsk63());
+        IRegistroDecodificadores interfaz = registro;
+
+        // Act
+        IDecodificadorDigital? resultado = interfaz.ObtenerPorNombre("PSK63");
+
+        // Assert
+        resultado!.SubModosSoportados.Should().ContainSingle().Which.Should().Be(SubModoOperacion.PSK63);
+    }
 }
