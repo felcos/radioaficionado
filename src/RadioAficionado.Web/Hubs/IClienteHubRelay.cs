@@ -39,6 +39,12 @@ public interface IClienteHubRelay
     Task RecibirMensajeDecodificado(MensajeDecodificadoRemotoDto mensaje);
 
     /// <summary>
+    /// Envia al navegador del propietario un spot del DX Cluster de su Servicio local (solo lectura).
+    /// </summary>
+    /// <param name="spot">Spot.</param>
+    Task RecibirSpotDx(SpotDxRemotoDto spot);
+
+    /// <summary>
     /// Envia señalizacion WebRTC al browser (SDP offer/answer o candidato ICE).
     /// </summary>
     /// <param name="senalizacion">Mensaje de señalizacion.</param>

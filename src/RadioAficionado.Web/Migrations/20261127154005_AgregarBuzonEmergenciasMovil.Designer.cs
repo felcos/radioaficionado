@@ -445,7 +445,7 @@ namespace RadioAficionado.Web.Migrations
 
                     b.ToTable("mensajes_emergencia_movil", null, t =>
                         {
-                            t.HasCheckConstraint("ck_mensajes_emergencia_movil_cuerpo", "octet_length(campos_json) <= 16384");
+                            t.HasCheckConstraint("ck_mensajes_emergencia_movil_cuerpo", "octet_length(campos_json) <= 32768");
 
                             t.HasCheckConstraint("ck_mensajes_emergencia_movil_estado", "estado IN (0, 1, 2)");
 

@@ -28,7 +28,7 @@ public sealed class ServidorProxyRigctlTests : IAsyncDisposable
     {
         _coordinador = new CoordinadorPtt(_reloj);
         _coordinador.Vincular(_radio);
-        _proxy = Crear(new AjustesProxyRigctl(false, 0));
+        _proxy = Crear(new AjustesProxyRigctl(false, 0, true));
     }
 
     private ServidorProxyRigctl Crear(AjustesProxyRigctl ajustes, string? rutaAjustes = null)
@@ -44,6 +44,57 @@ public sealed class ServidorProxyRigctlTests : IAsyncDisposable
         {
             File.Delete(_rutaAjustes);
         }
+    }
+
+    // ---------------------------------------------------------------- opt-in de PTT (H4)
+
+    [Fact]
+    public async Task ProcesarLineaAsync_PttSinOptIn_SeRechazaYNoTransmite()
+    {
+        // Arrange
+        _proxy.EstablecerPermitirPtt(false);
+
+        // Act
+        string? respuesta = await _proxy.ProcesarLineaAsync("T 1", "proxy:1");
+
+        // Assert
+        respuesta.Should().Be("RPRT -9\n");
+        _radio.Llamadas.Should().NotContain("PTT 1");
+    }
+
+    [Fact]
+    public async Task ProcesarLineaAsync_SoltarPttSinOptIn_SigueSiendoSeguro()
+    {
+        // Arrange
+        _proxy.EstablecerPermitirPtt(false);
+
+        // Act
+        string? respuesta = await _proxy.ProcesarLineaAsync("T 0", "proxy:1");
+
+        // Assert
+        respuesta.Should().Be("RPRT 0\n");
+    }
+
+    [Fact]
+    public void AjustesPorDefecto_NoPermitenPtt()
+    {
+        // Assert
+        AjustesProxyRigctl.PorDefecto.PermitirPtt.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task EstablecerPermitirPtt_SeGuardaYSeConservaAlCambiarElPuerto()
+    {
+        // Arrange
+        _rutaAjustes = Path.Combine(Path.GetTempPath(), "ra-proxy-" + Guid.NewGuid().ToString("N") + ".json");
+        await using ServidorProxyRigctl proxy = Crear(AjustesProxyRigctl.PorDefecto with { Puerto = 0 }, _rutaAjustes);
+
+        // Act
+        proxy.EstablecerPermitirPtt(true);
+        await proxy.EstablecerAsync(false, 0);
+
+        // Assert
+        AjustesProxyRigctl.Leer(_rutaAjustes).PermitirPtt.Should().BeTrue();
     }
 
     // ---------------------------------------------------------------- ordenes permitidas

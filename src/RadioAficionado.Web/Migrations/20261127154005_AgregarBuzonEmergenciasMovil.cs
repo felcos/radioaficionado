@@ -30,7 +30,7 @@ namespace RadioAficionado.Web.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_mensajes_emergencia_movil", x => new { x.usuario_id, x.id });
-                    table.CheckConstraint("ck_mensajes_emergencia_movil_cuerpo", "octet_length(campos_json) <= 16384");
+                    table.CheckConstraint("ck_mensajes_emergencia_movil_cuerpo", "octet_length(campos_json) <= 32768");
                     table.CheckConstraint("ck_mensajes_emergencia_movil_estado", "estado IN (0, 1, 2)");
                     table.CheckConstraint("ck_mensajes_emergencia_movil_formulario", "char_length(formulario) BETWEEN 1 AND 32");
                     table.ForeignKey(

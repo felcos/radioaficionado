@@ -18,7 +18,11 @@ namespace RadioAficionado.Servicio.ControlRig;
 /// </summary>
 /// <param name="Habilitado">True si el proxy esta activo ("compartir radio").</param>
 /// <param name="Puerto">Puerto TCP local (4533 por defecto; el de rigctld estandar es 4532).</param>
-public sealed record AjustesProxyRigctl(bool Habilitado, int Puerto)
+/// <param name="PermitirPtt">
+/// True para que las aplicaciones locales puedan accionar el PTT por el proxy (opt-in, H4 de la auditoria 2026-11-26). Por defecto false:
+/// cualquier proceso del equipo puede abrir el puerto loopback, asi que transmitir exige haberlo permitido de forma explicita.
+/// </param>
+public sealed record AjustesProxyRigctl(bool Habilitado, int Puerto, bool PermitirPtt = false)
 {
     /// <summary>Puerto por defecto del proxy.</summary>
     public const int PuertoPorDefecto = 4533;
@@ -183,7 +187,7 @@ public sealed class ServidorProxyRigctl : IHostedService, IAsyncDisposable
             return false;
         }
 
-        _ajustes = new AjustesProxyRigctl(habilitado, nuevoPuerto);
+        _ajustes = new AjustesProxyRigctl(habilitado, nuevoPuerto, _ajustes.PermitirPtt);
         bool arrancado = !habilitado || Iniciar();
         if (!arrancado)
         {
@@ -203,6 +207,25 @@ public sealed class ServidorProxyRigctl : IHostedService, IAsyncDisposable
         }
 
         return arrancado;
+    }
+
+    /// <summary>Permite o impide que las aplicaciones locales accionen el PTT por el proxy, y guarda el ajuste.</summary>
+    /// <param name="permitir">True para permitirlo.</param>
+    public void EstablecerPermitirPtt(bool permitir)
+    {
+        _ajustes = _ajustes with { PermitirPtt = permitir };
+        _auditoria?.Registrar("proxy", "PermitirPtt", permitir ? "activado" : "desactivado", 200, string.Empty);
+        if (_rutaAjustes is not null)
+        {
+            try
+            {
+                _ajustes.Guardar(_rutaAjustes);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                _logger?.LogWarning(ex, "No se pudieron guardar los ajustes del radio compartido.");
+            }
+        }
     }
 
     /// <summary>Arranca la escucha en loopback.</summary>
@@ -603,6 +626,12 @@ public sealed class ServidorProxyRigctl : IHostedService, IAsyncDisposable
         if (partes.Length < 2 || partes[1] is not ("0" or "1"))
         {
             return "RPRT -1\n";
+        }
+
+        if (partes[1] == "1" && !_ajustes.PermitirPtt)
+        {
+            _auditoria?.Registrar("proxy", "Ptt", "rechazado", 403, "PTT por el radio compartido no permitido (opt-in)");
+            return "RPRT -9\n";
         }
 
         RespuestaPtt respuesta = partes[1] == "1"

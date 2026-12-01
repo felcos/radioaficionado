@@ -135,4 +135,43 @@ public sealed class ConfiguracionApiControllerCaracterizacionTests
         _configuracion.General.FormatoFecha.Should().Be("dd/MM/yyyy");
         _configuracion.General.BackupAutomatico.Should().BeTrue();
     }
+
+    [Fact]
+    public async Task CrearBackup_Exitoso_LimpiaLasCopiasAntiguasSegunElMaximoConfigurado()
+    {
+        // Arrange
+        _configuracion.General.MaxBackups = 7;
+        _mockBackup.Setup(b => b.CrearBackupAsync(It.IsAny<CancellationToken>())).ReturnsAsync(new ResultadoBackup(true, "x.zip", "ok"));
+        _mockBackup.Setup(b => b.LimpiarBackupsAntiguosAsync(It.IsAny<int>(), It.IsAny<CancellationToken>())).ReturnsAsync(2);
+
+        // Act
+        IActionResult resultado = await _controlador.CrearBackup(CancellationToken.None);
+
+        // Assert
+        _mockBackup.Verify(b => b.LimpiarBackupsAntiguosAsync(7, It.IsAny<CancellationToken>()), Times.Once);
+        resultado.Should().BeOfType<OkObjectResult>();
+    }
+
+    [Fact]
+    public async Task CrearBackup_Fallido_NoLimpiaNada()
+    {
+        // Arrange
+        _mockBackup.Setup(b => b.CrearBackupAsync(It.IsAny<CancellationToken>())).ReturnsAsync(new ResultadoBackup(false, string.Empty, "sin espacio"));
+
+        // Act
+        await _controlador.CrearBackup(CancellationToken.None);
+
+        // Assert
+        _mockBackup.Verify(b => b.LimpiarBackupsAntiguosAsync(It.IsAny<int>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public void IServicioBackup_SoloOfreceCrearLimpiarYListar_SinRestaurar()
+    {
+        // Act: carencia conocida (spec configuracion-copias): no hay operacion de restauracion.
+        string[] metodos = typeof(IServicioBackup).GetMethods().Select(m => m.Name).OrderBy(n => n).ToArray();
+
+        // Assert
+        metodos.Should().Equal("CrearBackupAsync", "LimpiarBackupsAntiguosAsync", "ObtenerBackupsDisponibles");
+    }
 }

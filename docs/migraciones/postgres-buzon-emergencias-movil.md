@@ -8,7 +8,7 @@ Una tabla nueva en el contexto de identidad (nada del contexto principal compart
 
 | Tabla | Para que |
 |---|---|
-| `mensajes_emergencia_movil` | Buzon en TRANSITO de los mensajes de emergencia que el movil deja en la Web hasta que la estacion de casa del propietario los confirma. Clave primaria compuesta `(usuario_id, id)` (el `id` lo genera el telefono: la clave compuesta da idempotencia por persona y evita colisiones entre personas). Columnas: `formulario` (1 a 32 caracteres), `campos_json` (JSON saneado, CHECK `octet_length <= 16384`), `estado` (0 recibido, 1 entregado, 2 descartado; CHECK), `creado_en_cliente`, `recibido_en`, `actualizado_en`, `entregado_en`, `motivo_descarte` (codigo estable, sin contenido), `intentos`. Todas las fechas son `timestamptz` |
+| `mensajes_emergencia_movil` | Buzon en TRANSITO de los mensajes de emergencia que el movil deja en la Web hasta que la estacion de casa del propietario los confirma. Clave primaria compuesta `(usuario_id, id)` (el `id` lo genera el telefono: la clave compuesta da idempotencia por persona y evita colisiones entre personas). Columnas: `formulario` (1 a 32 caracteres), `campos_json` (JSON saneado, CHECK `octet_length <= 32768`, el contenido se guarda CIFRADO con Data Protection (prefijo `enc1:`)), `estado` (0 recibido, 1 entregado, 2 descartado; CHECK), `creado_en_cliente`, `recibido_en`, `actualizado_en`, `entregado_en`, `motivo_descarte` (codigo estable, sin contenido), `intentos`. Todas las fechas son `timestamptz` |
 
 FK `usuario_id` a `usuarios("Id")` con `ON DELETE CASCADE` (al borrar la cuenta se borra su buzon). Indice `ix_mensajes_emergencia_movil_usuario_estado (usuario_id, estado, recibido_en)` para la cuota de pendientes y el reenvio al conectarse la estacion.
 

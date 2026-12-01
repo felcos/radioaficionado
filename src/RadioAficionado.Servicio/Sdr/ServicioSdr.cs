@@ -1065,24 +1065,38 @@ public sealed class ServicioSdr : IHostedService, IAsyncDisposable
         return g?.Detener();
     }
 
-    private void ComprobarDecodificador(ConfiguracionCanalReceptor c)
+    private string NombreCanalDecodificacion(ConfiguracionCanalReceptor c)
     {
-        if (_decodificadores is null || !Enum.TryParse(c.ModoDecodificador, true, out ModoOperacion modo) || _decodificadores.ObtenerPorModo(modo) is null)
+        // Mantiene el nombre historico (sdr-Ft8) cuando el texto es un ModoOperacion, y usa el del sub-modo en el resto (sdr-PSK63).
+        if (Enum.TryParse(c.ModoDecodificador, true, out ModoOperacion modo) && Enum.IsDefined(modo))
         {
-            throw new SdrException(400, "ModoDecodificador: indique un modo digital disponible (por ejemplo Ft8).");
+            return $"sdr-{modo}";
         }
 
-        if (_canalesDecodificacion.Values.Any(cd => cd.Id == $"sdr-{modo}"))
+        IDecodificadorDigital? d = _decodificadores?.ObtenerPorNombre(c.ModoDecodificador ?? string.Empty);
+        SubModoOperacion? sub = d?.SubModosSoportados.FirstOrDefault(s => string.Equals(s.ToString(), c.ModoDecodificador?.Trim(), StringComparison.OrdinalIgnoreCase));
+        return $"sdr-{sub?.ToString() ?? c.ModoDecodificador}";
+    }
+
+    private void ComprobarDecodificador(ConfiguracionCanalReceptor c)
+    {
+        IDecodificadorDigital? existente = _decodificadores?.ObtenerPorNombre(c.ModoDecodificador ?? string.Empty);
+        if (existente is null)
         {
-            throw new SdrException(409, $"Ya hay un receptor virtual enviando audio al decodificador {modo}.");
+            throw new SdrException(400, "ModoDecodificador: indique un modo digital disponible (por ejemplo Ft8, Psk63 o Qpsk31).");
+        }
+
+        string nombreCanal = NombreCanalDecodificacion(c);
+        if (_canalesDecodificacion.Values.Any(cd => cd.Id == nombreCanal))
+        {
+            throw new SdrException(409, $"Ya hay un receptor virtual enviando audio al decodificador {c.ModoDecodificador}.");
         }
     }
 
     private async Task PrepararDecodificadorAsync(int canalId, ConfiguracionCanalReceptor c)
     {
-        Enum.TryParse(c.ModoDecodificador, true, out ModoOperacion modo);
-        IDecodificadorDigital decodificador = _decodificadores!.ObtenerPorModo(modo)!;
-        CanalDecodificacion canal = new($"sdr-{modo}", decodificador, 5);
+        IDecodificadorDigital decodificador = _decodificadores!.ObtenerPorNombre(c.ModoDecodificador ?? string.Empty)!;
+        CanalDecodificacion canal = new(NombreCanalDecodificacion(c), decodificador, 5);
         canal.MensajeRecibido += (_, m) =>
         {
             MensajeDecodificado?.Invoke(canalId, m);

@@ -46,6 +46,8 @@ public sealed class ClienteRelayGrabador : IClienteHubRelay
 
     public Task RecibirMensajeDecodificado(MensajeDecodificadoRemotoDto mensaje) => Anotar(nameof(RecibirMensajeDecodificado), mensaje);
 
+    public Task RecibirSpotDx(SpotDxRemotoDto spot) => Anotar(nameof(RecibirSpotDx), spot);
+
     public Task RecibirSenalizacion(SenalizacionWebRtc senalizacion) => Anotar(nameof(RecibirSenalizacion), senalizacion);
 
     public Task RecibirEstadoSeguimiento(EstadoSeguimientoRemotoDto estado) => Anotar(nameof(RecibirEstadoSeguimiento), estado);
@@ -648,6 +650,27 @@ public sealed class HubTunelEstacionTests : IAsyncDisposable
 
         _h.Relay.Should().Contain(x => x.Destino == "group:estacion:dueno:decodificaciones");
         _h.Relay.Should().NotContain(x => x.Destino.Contains("otrodueno"));
+    }
+
+    [Fact]
+    public async Task SpotDx_VaSoloAlPropietario()
+    {
+        await PrepararAsync();
+
+        await Tunel().ReportarSpotDx(new SpotDxRemotoDto("EA1XYZ", "K1ABC", 14_074_000, "FT8", DateTime.UtcNow));
+
+        _h.Relay.Select(x => x.Destino).Should().BeEquivalentTo("user:dueno");
+    }
+
+    [Fact]
+    public async Task SpotDx_ConDatosFueraDeRango_SeDescarta()
+    {
+        await PrepararAsync();
+
+        await Tunel().ReportarSpotDx(new SpotDxRemotoDto("EA1XYZ", new string('X', 50), 14_074_000, "FT8", DateTime.UtcNow));
+        await Tunel().ReportarSpotDx(new SpotDxRemotoDto("EA1XYZ", "K1ABC", 0, "FT8", DateTime.UtcNow));
+
+        _h.Relay.Should().NotContain(x => x.Metodo == "RecibirSpotDx");
     }
 
     [Fact]

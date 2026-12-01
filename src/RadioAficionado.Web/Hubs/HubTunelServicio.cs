@@ -275,6 +275,24 @@ public class HubTunelServicio(
     }
 
     /// <summary>
+    /// Recibe un spot del DX Cluster del servicio local y lo reenvia solo al propietario (relay de solo lectura).
+    /// </summary>
+    /// <param name="spot">Spot del cluster.</param>
+    public async Task ReportarSpotDx(SpotDxRemotoDto spot)
+    {
+        string? usuarioId = Context.User?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (string.IsNullOrWhiteSpace(usuarioId) || spot is null) { return; }
+
+        if (spot.Dx is not { Length: > 0 and <= 20 } || spot.Spotteador is not { Length: <= 20 }
+            || (spot.Comentario?.Length ?? 0) > 120 || spot.FrecuenciaHz is < 1 or > 1_000_000_000_000)
+        {
+            return;
+        }
+
+        await _hubRelay.Clients.User(usuarioId).RecibirSpotDx(spot);
+    }
+
+    /// <summary>
     /// Recibe señalizacion WebRTC desde el servicio local y la reenvia al browser.
     /// </summary>
     /// <param name="senalizacion">Mensaje de señalizacion WebRTC.</param>

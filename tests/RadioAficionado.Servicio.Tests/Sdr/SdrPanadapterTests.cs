@@ -80,6 +80,38 @@ public sealed class SdrPanadapterTests
         salida.Should().Be("{\"desde\":7000000,\"hasta\":7050000}");
     }
 
+    [Theory]
+    [InlineData(100, 150, "1.5")]
+    [InlineData(100, 50, "0.5")]
+    [InlineData(100, 1000, "2")]
+    [InlineData(100, 1, "0.5")]
+    [InlineData(0, 100, "1")]
+    public void Calculos_FactorDePellizco_RazonLimitadaYSeguraConDistanciaCero(double anterior, double nueva, string esperado)
+    {
+        // Act
+        string? salida = EjecutarNode(string.Create(System.Globalization.CultureInfo.InvariantCulture, $"c.factorDePellizco({anterior}, {nueva})"));
+
+        // Assert
+        if (salida is null)
+        {
+            return;
+        }
+
+        salida.Should().Be(esperado);
+    }
+
+    [Fact]
+    public void ComponenteJs_TienePellizcoDeDosDedosQueCancelaLaSintonizacion()
+    {
+        // Arrange
+        string js = Servicio("wwwroot", "js", "sdrPanadapter.js");
+        string web = File.ReadAllText(Path.Combine(Raiz(), "src", "RadioAficionado.Web", "wwwroot", "js", "sdrPanadapter.js"));
+
+        // Assert
+        js.Should().Contain("est.pellizco").And.Contain("punteros.size === 2").And.Contain("factorDePellizco");
+        web.Should().Be(js, "las dos copias del panadapter deben ser identicas");
+    }
+
     [Fact]
     public void Calculos_BordesDelFiltro_SegunElModo()
     {

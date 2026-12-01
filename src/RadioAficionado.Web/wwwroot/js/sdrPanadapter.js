@@ -504,6 +504,20 @@ const SdrPanadapter = (function () {
 
         // -------------------------------------------------------------- raton, tactil y teclado
 
+        // Pellizco tactil (dos dedos): zoom alrededor del punto medio. Los punteros activos se siguen por su identificador.
+        const punteros = new Map();
+
+        function distanciaDedos() {
+            const p = Array.from(punteros.values());
+            return p.length < 2 ? 0 : Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+        }
+
+        function puntoMedioX(lienzo) {
+            const p = Array.from(punteros.values());
+            const rect = lienzo.getBoundingClientRect();
+            return ((p[0].x + p[1].x) / 2 - rect.left) / Math.max(1, rect.width) * lienzo.width;
+        }
+
         function xLocal(evento, lienzo) {
             const rect = lienzo.getBoundingClientRect();
             return (evento.clientX - rect.left) / Math.max(1, rect.width) * lienzo.width;
@@ -536,6 +550,15 @@ const SdrPanadapter = (function () {
         function alPulsar(evento, lienzo, conAsas) {
             const v = ventana();
             if (!v || evento.button !== 0) { return; }
+            punteros.set(evento.pointerId, { x: evento.clientX, y: evento.clientY });
+            if (punteros.size === 2) {
+                // Segundo dedo: empieza el pellizco y se cancela cualquier arrastre o sintonizacion pendiente.
+                est.arrastre = null;
+                est.pellizco = { distancia: distanciaDedos() };
+                try { lienzo.setPointerCapture(evento.pointerId); } catch (e) { /* sin captura */ }
+                return;
+            }
+            if (punteros.size > 2) { return; }
             const x = xLocal(evento, lienzo);
             const asa = conAsas ? asaBajoElPuntero(x, v, lienzo.width) : null;
             est.arrastre = asa
@@ -548,6 +571,17 @@ const SdrPanadapter = (function () {
         function alMover(evento, lienzo, conAsas) {
             const v = ventana();
             if (!v) { return; }
+            if (punteros.has(evento.pointerId)) { punteros.set(evento.pointerId, { x: evento.clientX, y: evento.clientY }); }
+            if (est.pellizco && punteros.size === 2) {
+                const nueva = distanciaDedos();
+                const factor = factorDePellizco(est.pellizco.distancia, nueva);
+                if (factor !== 1) {
+                    zoomEn(factor, frecuenciaDeX(puntoMedioX(lienzo), lienzo.width, v));
+                    est.pellizco.distancia = nueva;
+                    describirVista();
+                }
+                return;
+            }
             const x = xLocal(evento, lienzo);
             est.cursorX = x;
             const f = frecuenciaDeX(x, lienzo.width, v);
@@ -573,6 +607,13 @@ const SdrPanadapter = (function () {
         }
 
         function alSoltar(evento, lienzo) {
+            punteros.delete(evento.pointerId);
+            if (est.pellizco) {
+                // Al levantar un dedo termina el pellizco y no se sintoniza (el dedo restante no es un toque).
+                if (punteros.size < 2) { est.pellizco = null; est.arrastre = null; }
+                try { lienzo.releasePointerCapture(evento.pointerId); } catch (e) { /* sin captura */ }
+                return;
+            }
             const a = est.arrastre;
             est.arrastre = null;
             lienzo.style.cursor = 'crosshair';
@@ -661,7 +702,7 @@ const SdrPanadapter = (function () {
             lienzo.addEventListener('pointerdown', function (e) { alPulsar(e, lienzo, conAsas); });
             lienzo.addEventListener('pointermove', function (e) { alMover(e, lienzo, conAsas); });
             lienzo.addEventListener('pointerup', function (e) { alSoltar(e, lienzo); });
-            lienzo.addEventListener('pointercancel', function () { est.arrastre = null; });
+            lienzo.addEventListener('pointercancel', function (e) { punteros.delete(e.pointerId); est.arrastre = null; if (punteros.size < 2) { est.pellizco = null; } });
             lienzo.addEventListener('pointerleave', function () {
                 if (!est.arrastre) { est.cursorX = null; if (o.alCursor) { o.alCursor(null, 0); } pedirDibujo(); }
             });
@@ -700,10 +741,17 @@ const SdrPanadapter = (function () {
         };
     }
 
+    // Factor de zoom de un pellizco: razon entre la distancia nueva y la anterior, limitada a [0,5 ; 2] por evento.
+    function factorDePellizco(anterior, nueva) {
+        if (!(anterior > 0) || !(nueva > 0)) { return 1; }
+        return Math.min(2, Math.max(0.5, nueva / anterior));
+    }
+
     return {
         crear: crear,
         t: t,
         calculos: {
+            factorDePellizco: factorDePellizco,
             rangoCompleto: rangoCompleto,
             ventanaDe: ventanaDe,
             frecuenciaDeX: frecuenciaDeX,

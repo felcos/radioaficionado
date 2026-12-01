@@ -36,7 +36,12 @@ public static class ConfiguracionServiciosMovil
         servicios.AddScoped<IServicioDispositivosMovil>(p => p.GetRequiredService<ServicioDispositivosMovil>());
         servicios.AddScoped<IServicioSesionMovil>(p => p.GetRequiredService<ServicioDispositivosMovil>());
         // Buzon minimo de emergencias del movil (ADR-043): transito hacia la estacion de casa, no almacen.
-        servicios.AddScoped<RadioAficionado.Dominio.Movil.IRepositorioBuzonEmergenciasMovil, RepositorioBuzonEmergenciasMovilEf>();
+        servicios.AddScoped<RepositorioBuzonEmergenciasMovilEf>();
+        // El contenido se cifra en reposo con Data Protection (decorador); hacia fuera siempre en claro.
+        servicios.AddScoped<RadioAficionado.Dominio.Movil.IRepositorioBuzonEmergenciasMovil>(p => new RepositorioBuzonEmergenciasMovilCifrado(
+            p.GetRequiredService<RepositorioBuzonEmergenciasMovilEf>(),
+            p.GetRequiredService<Microsoft.AspNetCore.DataProtection.IDataProtectionProvider>(),
+            p.GetRequiredService<Microsoft.Extensions.Logging.ILogger<RepositorioBuzonEmergenciasMovilCifrado>>()));
         servicios.AddScoped<ServicioBuzonEmergenciasMovil>();
         return servicios;
     }

@@ -149,6 +149,33 @@ else
         }
     </section>
 
+    @if (!Model.SinIndicativo && Model.EstacionConectada)
+    {
+        <section class="mb-3" aria-labelledby="opv-h" id="opv-raiz"
+                 data-estado-conectando="@LD["Demo_Op_Vivo_Estado_Conectando"]"
+                 data-estado-conectado="@LD["Demo_Op_Vivo_Estado_Conectado"]"
+                 data-estado-desconectado="@LD["Demo_Op_Vivo_Estado_Desconectado"]">
+            <h2 class="h5 text-ra-suave" id="opv-h">@LD["Demo_Op_Vivo_Titulo"] <span id="opv-estado" class="ra-insignia ra-insignia--info" role="status">@LD["Demo_Op_Vivo_Estado_Conectando"]</span></h2>
+            <p class="text-ra-suave small">@LD["Demo_Op_Vivo_Ayuda"]</p>
+            <canvas id="opv-waterfall" class="opd-waterfall" width="640" height="160" role="img" aria-label="@LD["Demo_Op_Vivo_WaterfallEtiqueta"]"></canvas>
+            <h3 class="h6 text-ra-suave mt-3">@LD["Demo_Op_DxCluster"]</h3>
+            <p id="opv-sin-spots" class="text-ra-suave">@LD["Demo_Op_Vivo_SinSpots"]</p>
+            <div class="opd-panel opd-tabla-contenedor" id="opv-spots-caja" hidden>
+                <table class="opd-tabla">
+                    <thead>
+                        <tr>
+                            <th scope="col">@LD["Demo_Col_Hora"]</th>
+                            <th scope="col">@LD["Demo_Col_Dx"]</th>
+                            <th scope="col">@LD["Demo_Col_FrecuenciaKhz"]</th>
+                            <th scope="col">@LD["Demo_Col_Spotter"]</th>
+                        </tr>
+                    </thead>
+                    <tbody id="opv-spots"></tbody>
+                </table>
+            </div>
+        </section>
+    }
+
     @if (!Model.SinIndicativo)
     {
         <section class="mb-3" aria-labelledby="opd-h-qsos">
@@ -192,5 +219,10 @@ else
     @if (Model.EsDemo)
     {
         <script src="~/js/operacionDemo.js" asp-append-version="true"></script>
+    }
+    else if (!Model.SinIndicativo && Model.EstacionConectada)
+    {
+        <script src="~/lib/signalr/signalr.min.js"></script>
+        <script src="~/js/operacionVivo.js" asp-append-version="true"></script>
     }
 }

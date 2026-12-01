@@ -88,4 +88,11 @@
   <data name="Demo_Estadisticas_TituloDemo" xml:space="preserve"><value>Demonstration statistics</value></data>
   <data name="Demo_Mapa_TituloDemo" xml:space="preserve"><value>Demonstration contact map</value></data>
   <data name="Demo_Nav_Operacion" xml:space="preserve"><value>Operation</value></data>
+  <data name="Demo_Op_Vivo_Titulo" xml:space="preserve"><value>Live from your station</value></data>
+  <data name="Demo_Op_Vivo_Ayuda" xml:space="preserve"><value>Read only: the spectrum and spots come from your local service. Use the remote control to transmit.</value></data>
+  <data name="Demo_Op_Vivo_WaterfallEtiqueta" xml:space="preserve"><value>Live waterfall from your radio</value></data>
+  <data name="Demo_Op_Vivo_SinSpots" xml:space="preserve"><value>No DX Cluster spot has arrived from your local service yet.</value></data>
+  <data name="Demo_Op_Vivo_Estado_Conectando" xml:space="preserve"><value>Connecting…</value></data>
+  <data name="Demo_Op_Vivo_Estado_Conectado" xml:space="preserve"><value>Connected</value></data>
+  <data name="Demo_Op_Vivo_Estado_Desconectado" xml:space="preserve"><value>Disconnected</value></data>
 </root>

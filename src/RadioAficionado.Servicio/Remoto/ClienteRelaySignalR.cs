@@ -66,9 +66,15 @@ public sealed class ClienteRelaySignalR : IHostedService, IAsyncDisposable
         ServicioComandosRemotosRig? comandos = null,
         IAlmacenCredenciales? almacenCredenciales = null,
         RadioAficionado.Dominio.Satelites.IServicioSeguimientoSatelite? seguimiento = null,
-        RadioAficionado.Dominio.Demo.IServicioModoDemo? demo = null)
+        RadioAficionado.Dominio.Demo.IServicioModoDemo? demo = null,
+        RadioAficionado.Servicio.Servicios.ClienteDxClusterTelnet? dxCluster = null)
     {
         _demo = demo;
+        if (dxCluster is not null)
+        {
+            dxCluster.SpotRecibido += AlRecibirSpot;
+        }
+
         _seguimiento = seguimiento;
         if (_seguimiento is not null)
         {
@@ -335,6 +341,14 @@ public sealed class ClienteRelaySignalR : IHostedService, IAsyncDisposable
             _logger.LogInformation("Suscrito a {Cantidad} decodificadores para retransmision remota",
                 _registroDecodificadores.ObtenerTodos().Count);
         }
+    }
+
+    private void AlRecibirSpot(RadioAficionado.Servicio.Dtos.SpotDxDto spot)
+    {
+        if (_conexion?.State != HubConnectionState.Connected) { return; }
+
+        SpotDxRemotoDto dto = new(spot.Spotteador, spot.Dx, spot.FrecuenciaHz, spot.Comentario, spot.HoraUtc);
+        _ = EnviarSinBloquearAsync("ReportarSpotDx", dto);
     }
 
     /// <summary>

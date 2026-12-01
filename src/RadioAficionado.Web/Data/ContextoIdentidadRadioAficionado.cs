@@ -281,7 +281,7 @@ public class ContextoIdentidadRadioAficionado : IdentityDbContext<UsuarioRadio>
             {
                 t.HasCheckConstraint("ck_mensajes_emergencia_movil_estado", "estado IN (0, 1, 2)");
                 t.HasCheckConstraint("ck_mensajes_emergencia_movil_formulario", "char_length(formulario) BETWEEN 1 AND 32");
-                t.HasCheckConstraint("ck_mensajes_emergencia_movil_cuerpo", "octet_length(campos_json) <= 16384");
+                t.HasCheckConstraint("ck_mensajes_emergencia_movil_cuerpo", "octet_length(campos_json) <= 32768");
             });
             entidad.HasKey(m => new { m.UsuarioId, m.Id }).HasName("pk_mensajes_emergencia_movil");
             entidad.Property(m => m.Id).HasColumnName("id");

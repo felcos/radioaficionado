@@ -39,6 +39,9 @@ public sealed class ClienteDxClusterTelnet : BackgroundService
     /// <summary>True mientras hay una sesion abierta y con login hecho en el DX Cluster (para las comprobaciones de salud).</summary>
     public bool EstaConectado => _estaConectado;
 
+    /// <summary>Se dispara por cada spot valido (lo usa el relay hacia la Web del propietario).</summary>
+    public event Action<SpotDxDto>? SpotRecibido;
+
     /// <summary>True si hay indicativo configurado (si no, el cliente no arranca y no cuenta como fallo).</summary>
     public bool EstaConfigurado => !string.IsNullOrWhiteSpace(_indicativoPropio);
 
@@ -250,6 +253,7 @@ public sealed class ClienteDxClusterTelnet : BackgroundService
             if (spot is not null)
             {
                 await _contextoHub.Clients.All.RecibirSpotDx(spot);
+                SpotRecibido?.Invoke(spot);
 
                 // Lista unificada de spots (PRP servicios-en-linea): no cambia el comportamiento del cluster
                 _spotsUnificados?.IngestarCluster(spot.Dx, spot.FrecuenciaHz, spot.Comentario, new DateTimeOffset(DateTime.SpecifyKind(spot.HoraUtc, DateTimeKind.Utc)));

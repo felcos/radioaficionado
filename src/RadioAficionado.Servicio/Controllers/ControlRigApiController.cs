@@ -71,7 +71,7 @@ public sealed class RequiereTokenLocalAttribute : ActionFilterAttribute
 /// <summary>Ajustes del radio compartido que recibe y devuelve la API.</summary>
 /// <param name="Habilitado">True para activarlo.</param>
 /// <param name="Puerto">Puerto local.</param>
-public sealed record AjustesCompartirDto(bool Habilitado, int Puerto);
+public sealed record AjustesCompartirDto(bool Habilitado, int Puerto, bool? PermitirPtt = null);
 
 /// <summary>Cuerpo para proponer un perfil a partir de un modelo.</summary>
 /// <param name="IdHamlib">Identificador del modelo.</param>
@@ -436,6 +436,11 @@ public sealed class ControlRigApiController : ControllerBase
                 return Json(new { mensaje = "El puerto debe estar entre 1024 y 65535.", codigoMensaje = "peticion_invalida", error = "El puerto debe estar entre 1024 y 65535." }, StatusCodes.Status400BadRequest);
             }
 
+            if (datos.PermitirPtt.HasValue)
+            {
+                _proxy.EstablecerPermitirPtt(datos.PermitirPtt.Value);
+            }
+
             bool conseguido = await _proxy.EstablecerAsync(datos.Habilitado, datos.Puerto).ConfigureAwait(false);
             _auditoria.Registrar("local", "CompartirRadio", conseguido ? "ok" : "rechazado", conseguido ? 200 : 409,
                 datos.Habilitado ? "activar" : "desactivar");
@@ -445,6 +450,6 @@ public sealed class ControlRigApiController : ControllerBase
 
     private object DescribirProxy()
     {
-        return new { activo = _proxy.Activo, puerto = _proxy.Ajustes.Puerto, puertoEscucha = _proxy.PuertoEscucha, error = _proxy.UltimoError };
+        return new { activo = _proxy.Activo, puerto = _proxy.Ajustes.Puerto, puertoEscucha = _proxy.PuertoEscucha, permitirPtt = _proxy.Ajustes.PermitirPtt, error = _proxy.UltimoError };
     }
 }
