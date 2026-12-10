@@ -40,13 +40,13 @@
             <TextBlock Text="{Binding [Esc_PA_BienvenidaTitulo], Source={x:Static txt:TextosEscritorio.Instancia}}" FontSize="20" FontWeight="SemiBold" />
             <TextBlock TextWrapping="Wrap" Text="{Binding [Esc_PA_BienvenidaTexto], Source={x:Static txt:TextosEscritorio.Instancia}}" />
             <TextBlock Text="{Binding [Esc_PA_Idioma], Source={x:Static txt:TextosEscritorio.Instancia}}" Margin="0,8,0,0" />
-            <ComboBox ItemsSource="{Binding Idiomas}" SelectedItem="{Binding IdiomaSeleccionado}" HorizontalAlignment="Stretch">
+            <ComboBox AutomationProperties.Name="{Binding [Esc_PA_Idioma], Source={x:Static txt:TextosEscritorio.Instancia}}" ItemsSource="{Binding Idiomas}" SelectedItem="{Binding IdiomaSeleccionado}" HorizontalAlignment="Stretch">
                 <ComboBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:OpcionIdioma"><TextBlock Text="{Binding Nombre}" /></DataTemplate>
                 </ComboBox.ItemTemplate>
             </ComboBox>
             <TextBlock Text="{Binding [Esc_PA_Tema], Source={x:Static txt:TextosEscritorio.Instancia}}" Margin="0,8,0,0" />
-            <ComboBox ItemsSource="{Binding Temas}" SelectedItem="{Binding TemaSeleccionado}" HorizontalAlignment="Stretch">
+            <ComboBox AutomationProperties.Name="{Binding [Esc_PA_Tema], Source={x:Static txt:TextosEscritorio.Instancia}}" ItemsSource="{Binding Temas}" SelectedItem="{Binding TemaSeleccionado}" HorizontalAlignment="Stretch">
                 <ComboBox.ItemTemplate>
                     <DataTemplate x:DataType="tem:OpcionTema"><TextBlock Text="{Binding Nombre}" /></DataTemplate>
                 </ComboBox.ItemTemplate>
