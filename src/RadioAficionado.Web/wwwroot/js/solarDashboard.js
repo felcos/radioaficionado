@@ -46,14 +46,89 @@ const SolarDashboard = (function () {
         cargarAlertas();
     }
 
+    // Lectura de las respuestas de NOAA. NOAA ha cambiado el formato varias veces (objeto con
+    // Flux/Bt/WindSpeed, tabla de arrays con cabecera y, desde 2026, array de objetos con
+    // flux/bt/bz_gsm/proton_speed/Kp): estas funciones aceptan los tres y devuelven null si no hay dato.
+
+    function primerRegistro(datos) {
+        if (Array.isArray(datos)) { return datos.length > 0 ? datos[0] : null; }
+        return datos || null;
+    }
+
+    function leerNumero(registro, claves) {
+        if (!registro) { return null; }
+        for (let i = 0; i < claves.length; i++) {
+            const valor = registro[claves[i]];
+            if (valor !== undefined && valor !== null && valor !== '') {
+                const numero = parseFloat(valor);
+                if (!isNaN(numero)) { return numero; }
+            }
+        }
+        return null;
+    }
+
+    function esCabeceraTabla(fila) {
+        return Array.isArray(fila) && typeof fila[0] === 'string' && fila[0].toLowerCase() === 'time_tag';
+    }
+
+    function interpretarFlujo(datos) {
+        const registro = primerRegistro(datos);
+        return {
+            sfi: leerNumero(registro, ['flux', 'Flux']),
+            fecha: registro ? (registro.time_tag || registro.TimeStamp || '') : ''
+        };
+    }
+
+    function interpretarViento(datosCampo, datosVelocidad) {
+        const campo = primerRegistro(datosCampo);
+        const velocidad = primerRegistro(datosVelocidad);
+        return {
+            bt: leerNumero(campo, ['bt', 'Bt']),
+            bz: leerNumero(campo, ['bz_gsm', 'Bz']),
+            velocidad: leerNumero(velocidad, ['proton_speed', 'WindSpeed'])
+        };
+    }
+
+    function interpretarKp(datos) {
+        if (!Array.isArray(datos) || datos.length === 0) { return { kp: null, a: null }; }
+        const ultimo = datos[datos.length - 1];
+        if (esCabeceraTabla(ultimo)) { return { kp: null, a: null }; }
+        if (Array.isArray(ultimo)) {
+            // Formato tabla: [time_tag, Kp, a_running, station_count]
+            return { kp: leerNumero(ultimo, [1]), a: leerNumero(ultimo, [2]) };
+        }
+        return { kp: leerNumero(ultimo, ['Kp', 'kp_index']), a: leerNumero(ultimo, ['a_running']) };
+    }
+
+    function interpretarHistorico(datos, maximo) {
+        if (!Array.isArray(datos)) { return []; }
+        const puntos = [];
+        for (let i = 0; i < datos.length; i++) {
+            const d = datos[i];
+            if (esCabeceraTabla(d)) { continue; }
+            const fecha = Array.isArray(d) ? String(d[0] || '') : (d.time_tag || d.fecha || '');
+            const valor = Array.isArray(d) ? leerNumero(d, [1]) : leerNumero(d, ['flux', 'sfi']);
+            if (fecha && valor !== null) { puntos.push({ fecha: fecha, valor: Math.round(valor) }); }
+        }
+        // Del mas antiguo al mas reciente, sea cual sea el orden en que llegue
+        puntos.sort(function (a, b) { return a.fecha < b.fecha ? -1 : (a.fecha > b.fecha ? 1 : 0); });
+        return puntos.slice(-maximo);
+    }
+
+    function formatearNumero(valor, decimales) {
+        if (valor === null || valor === undefined) { return '--'; }
+        const factor = Math.pow(10, decimales);
+        return String(Math.round(valor * factor) / factor);
+    }
+
     function cargarFlujySfi() {
         fetch(URL_10CM_FLUX)
             .then(function (resp) { return resp.json(); })
             .then(function (datos) {
-                const sfi = datos.Flux || '--';
-                setValorConClase('solar-sfi', sfi, { bueno: 150, regular: 90, invertido: false });
-                setTexto('solar-actualizacion', datos.TimeStamp ? RA.i18n.t('js.solar.actualizado', { fecha: datos.TimeStamp }) : '');
-                estimarCondicionesBandas(parseFloat(sfi));
+                const flujo = interpretarFlujo(datos);
+                setValorConClase('solar-sfi', formatearNumero(flujo.sfi, 0), { bueno: 150, regular: 90, invertido: false });
+                setTexto('solar-actualizacion', flujo.fecha ? RA.i18n.t('js.solar.actualizado', { fecha: flujo.fecha }) : '');
+                if (flujo.sfi !== null) { estimarCondicionesBandas(flujo.sfi); }
             })
             .catch(function () {
                 setTexto('solar-sfi', '--');
@@ -65,26 +140,24 @@ const SolarDashboard = (function () {
             fetch(URL_SOLAR_WIND).then(function (r) { return r.json(); }),
             fetch(URL_SOLAR_WIND_SPEED).then(function (r) { return r.json(); })
         ]).then(function (resultados) {
-            const mag = resultados[0];
-            const vel = resultados[1];
+            const viento = interpretarViento(resultados[0], resultados[1]);
+            const bt = viento.bt;
+            const bz = viento.bz;
+            const velocidad = viento.velocidad;
 
-            const bt = parseFloat(mag.Bt) || 0;
-            const bz = parseFloat(mag.Bz) || 0;
-            const velocidad = parseFloat(vel.WindSpeed) || 0;
-
-            setTexto('solar-viento-vel', Math.round(velocidad) + ' km/s');
+            setTexto('solar-viento-vel', velocidad === null ? '--' : Math.round(velocidad) + ' km/s');
             const elemVel = document.getElementById('solar-viento-vel');
-            if (elemVel) {
+            if (elemVel && velocidad !== null) {
                 elemVel.classList.remove('text-success', 'text-warning', 'text-danger');
                 if (velocidad < 400) { elemVel.classList.add('text-success'); }
                 else if (velocidad < 600) { elemVel.classList.add('text-warning'); }
                 else { elemVel.classList.add('text-danger'); }
             }
 
-            setTexto('solar-bt', bt.toFixed(1) + ' nT');
-            setTexto('solar-bz', bz.toFixed(1) + ' nT');
+            setTexto('solar-bt', bt === null ? '--' : bt.toFixed(1) + ' nT');
+            setTexto('solar-bz', bz === null ? '--' : bz.toFixed(1) + ' nT');
             const elemBz = document.getElementById('solar-bz');
-            if (elemBz) {
+            if (elemBz && bz !== null) {
                 elemBz.classList.remove('text-success', 'text-warning', 'text-danger');
                 if (bz <= -5) { elemBz.classList.add('text-danger'); }
                 else if (bz < 0) { elemBz.classList.add('text-warning'); }
@@ -101,13 +174,9 @@ const SolarDashboard = (function () {
         fetch(URL_AP)
             .then(function (resp) { return resp.json(); })
             .then(function (datos) {
-                if (datos.length > 1) {
-                    const ultimo = datos[datos.length - 1];
-                    const kp = ultimo[1] || '--';
-                    const ap = ultimo[2] || '--';
-                    setValorConClase('solar-kp', kp, { bueno: 2, regular: 4, invertido: true });
-                    setValorConClase('solar-a', ap, { bueno: 10, regular: 30, invertido: true });
-                }
+                const indices = interpretarKp(datos);
+                setValorConClase('solar-kp', formatearNumero(indices.kp, 2), { bueno: 2, regular: 4, invertido: true });
+                setValorConClase('solar-a', formatearNumero(indices.a, 0), { bueno: 10, regular: 30, invertido: true });
             })
             .catch(function () {
                 setTexto('solar-kp', '--');
@@ -234,9 +303,8 @@ const SolarDashboard = (function () {
         fetch(URL_SFI_HISTORICO)
             .then(function (resp) { return resp.json(); })
             .then(function (datos) {
-                // Tomar los ultimos 30 registros
-                const ultimos = datos.slice(-30);
-                renderizarGraficoHistorico(ultimos);
+                // Los 30 registros mas recientes, en orden cronologico
+                renderizarGraficoHistorico(interpretarHistorico(datos, 30));
             })
             .catch(function () {
                 console.error('Error cargando historico SFI');
@@ -255,10 +323,9 @@ const SolarDashboard = (function () {
         const etiquetas = [];
         const valores = [];
         for (let i = 0; i < datos.length; i++) {
-            const d = datos[i];
-            const fecha = d.time_tag || d.fecha || '';
+            const fecha = datos[i].fecha;
             etiquetas.push(fecha.length >= 10 ? fecha.substring(5, 10) : fecha);
-            valores.push(d.flux || d.sfi || 0);
+            valores.push(datos[i].valor);
         }
 
         const contexto = canvas.getContext('2d');
@@ -384,8 +451,17 @@ const SolarDashboard = (function () {
 
     return {
         init: init,
-        cargar: cargarTodo
+        cargar: cargarTodo,
+        // Funciones puras de lectura de NOAA, expuestas para las pruebas
+        interpretar: {
+            flujo: interpretarFlujo,
+            viento: interpretarViento,
+            kp: interpretarKp,
+            historico: interpretarHistorico
+        }
     };
 })();
 
-document.addEventListener('DOMContentLoaded', SolarDashboard.init);
+if (typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', SolarDashboard.init);
+}

@@ -19,10 +19,12 @@ public static class ProxyDatosSolares
         ["viento"] = "https://services.swpc.noaa.gov/products/summary/solar-wind-speed.json",
         ["flujo10"] = "https://services.swpc.noaa.gov/products/summary/10cm-flux.json",
         ["manchas"] = "https://services.swpc.noaa.gov/json/solar-cycle/sunspots.json",
-        ["kp1min"] = "https://services.swpc.noaa.gov/products/noaa-estimated-planetary-k-index-1-minute.json",
+        // NOAA retiro products/noaa-estimated-planetary-k-index-1-minute.json (404 desde 2026-12)
+        ["kp1min"] = "https://services.swpc.noaa.gov/json/planetary_k_index_1m.json",
         ["rayosx"] = "https://services.swpc.noaa.gov/json/goes/primary/xray-flares-latest.json",
         ["kp"] = "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
-        ["sfi"] = "https://services.swpc.noaa.gov/json/f107_cm_flux.json",
+        // Un valor por dia, en orden ascendente (f107_cm_flux.json trae varios por dia y del mas nuevo al mas viejo)
+        ["sfi"] = "https://services.swpc.noaa.gov/products/10cm-flux-30-day.json",
         ["alertas"] = "https://services.swpc.noaa.gov/products/alerts.json",
     };
 

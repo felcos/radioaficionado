@@ -361,10 +361,10 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
         using JsonDocument doc = JsonDocument.Parse(json);
         JsonElement raiz = doc.RootElement;
 
-        if (raiz.ValueKind == JsonValueKind.Array && raiz.GetArrayLength() > 1)
+        if (raiz.ValueKind == JsonValueKind.Array && raiz.GetArrayLength() > 0)
         {
-            // El primer elemento es el header, los datos empiezan desde el índice 1
-            // Tomamos el último elemento (más reciente)
+            // Formato tabla: el primer elemento es la cabecera; formato objetos (actual): no hay cabecera.
+            // En ambos se toma el último elemento (más reciente); si solo esta la cabecera, el Kp no se puede leer y vale 0.
             JsonElement ultimo = raiz[raiz.GetArrayLength() - 1];
 
             if (ultimo.ValueKind == JsonValueKind.Array && ultimo.GetArrayLength() > 1)
@@ -395,9 +395,19 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
         using JsonDocument doc = JsonDocument.Parse(json);
         JsonElement raiz = doc.RootElement;
 
+        // NOAA ha publicado tres formatos: array con un objeto, objeto con R/S/G en la raiz y,
+        // desde 2026, objeto con claves "0" (actual), "1", "2"... (previsiones). Se usa siempre la actual.
         JsonElement objetivo = raiz.ValueKind == JsonValueKind.Array && raiz.GetArrayLength() > 0
             ? raiz[0]
             : raiz;
+
+        if (objetivo.ValueKind == JsonValueKind.Object
+            && !objetivo.TryGetProperty("R", out _)
+            && objetivo.TryGetProperty("0", out JsonElement actual)
+            && actual.ValueKind == JsonValueKind.Object)
+        {
+            objetivo = actual;
+        }
 
         string escalaR = "0";
         string escalaS = "0";
@@ -474,13 +484,12 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
             return puntos.AsReadOnly();
         }
 
-        // Saltamos el header (primer elemento)
-        bool esHeader = true;
+        // NOAA ha usado dos formatos: tabla (array de arrays con cabecera) y array de objetos sin cabecera.
+        // Solo se salta lo que de verdad es cabecera; en el formato de objetos no se pierde el primer punto.
         foreach (JsonElement elemento in raiz.EnumerateArray())
         {
-            if (esHeader)
+            if (EsCabeceraNoaa(elemento))
             {
-                esHeader = false;
                 continue;
             }
 
@@ -490,11 +499,7 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
                 DateTime fecha = DateTime.TryParse(fechaTexto, CultureInfo.InvariantCulture,
                     DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out DateTime f) ? f : DateTime.UtcNow;
 
-                int sfi = elemento[1].ValueKind == JsonValueKind.Number
-                    ? elemento[1].GetInt32()
-                    : int.TryParse(elemento[1].GetString(), NumberStyles.Any, CultureInfo.InvariantCulture, out int v) ? v : 0;
-
-                puntos.Add(new PuntoHistoricoSfi(fecha, sfi));
+                puntos.Add(new PuntoHistoricoSfi(fecha, LeerEnteroFlexible(elemento[1])));
             }
             else if (elemento.ValueKind == JsonValueKind.Object)
             {
@@ -502,13 +507,7 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
                 DateTime fecha = DateTime.TryParse(fechaTexto, CultureInfo.InvariantCulture,
                     DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out DateTime f) ? f : DateTime.UtcNow;
 
-                int sfi = 0;
-                if (elemento.TryGetProperty("flux", out JsonElement flujo))
-                {
-                    sfi = flujo.ValueKind == JsonValueKind.Number
-                        ? flujo.GetInt32()
-                        : int.TryParse(flujo.GetString(), NumberStyles.Any, CultureInfo.InvariantCulture, out int v) ? v : 0;
-                }
+                int sfi = elemento.TryGetProperty("flux", out JsonElement flujo) ? LeerEnteroFlexible(flujo) : 0;
 
                 puntos.Add(new PuntoHistoricoSfi(fecha, sfi));
             }
@@ -532,12 +531,10 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
             return puntos.AsReadOnly();
         }
 
-        bool esHeader = true;
         foreach (JsonElement elemento in raiz.EnumerateArray())
         {
-            if (esHeader)
+            if (EsCabeceraNoaa(elemento))
             {
-                esHeader = false;
                 continue;
             }
 
@@ -752,6 +749,37 @@ public sealed class ClienteDatosSolares : IClienteDatosSolares
     }
 
     // ─── Utilidades ─────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Indica si un elemento de un array de NOAA es la fila de cabecera (formato tabla: <c>["time_tag", ...]</c>)
+    /// o un objeto sin <c>time_tag</c>; los datos reales en formato objeto siempre lo traen.
+    /// </summary>
+    private static bool EsCabeceraNoaa(JsonElement elemento)
+    {
+        if (elemento.ValueKind == JsonValueKind.Array)
+        {
+            return elemento.GetArrayLength() > 0
+                && elemento[0].ValueKind == JsonValueKind.String
+                && string.Equals(elemento[0].GetString(), "time_tag", StringComparison.OrdinalIgnoreCase);
+        }
+
+        return elemento.ValueKind == JsonValueKind.Object && !elemento.TryGetProperty("time_tag", out _);
+    }
+
+    /// <summary>
+    /// Lee un entero aunque NOAA lo envie como texto o en notacion cientifica (<c>1.19e+002</c>); redondea.
+    /// </summary>
+    private static int LeerEnteroFlexible(JsonElement valor)
+    {
+        if (valor.ValueKind == JsonValueKind.Number)
+        {
+            return valor.TryGetInt32(out int entero) ? entero : (int)Math.Round(valor.GetDouble());
+        }
+
+        return double.TryParse(valor.GetString(), NumberStyles.Any, CultureInfo.InvariantCulture, out double numero)
+            ? (int)Math.Round(numero)
+            : 0;
+    }
 
     private static string? ObtenerValorTexto(JsonElement elemento, string propiedad)
     {

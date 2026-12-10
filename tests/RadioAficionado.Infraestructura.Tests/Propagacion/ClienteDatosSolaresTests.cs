@@ -391,6 +391,84 @@ public class ClienteDatosSolaresTests
         resultado[2].Kp.Should().Be(3.00);
     }
 
+    // ─── Formatos de NOAA vigentes desde 2026 (muestras reales del 2026-12-10) ───
+
+    [Fact]
+    public void ParsearEscalas_ConFormatoDeClavesNumeradas_UsaLaEscalaActual()
+    {
+        // Arrange
+        string json = """
+        {"0": {"DateStamp": "2026-12-10", "TimeStamp": "15:53:00", "R": {"Scale": "1", "Text": "minor", "MinorProb": "25", "MajorProb": "5"}, "S": {"Scale": "0", "Text": "none", "Prob": "1"}, "G": {"Scale": "2", "Text": "moderate"}},
+         "1": {"DateStamp": "2026-12-11", "R": {"Scale": null, "MinorProb": "20", "MajorProb": "5"}, "S": {"Scale": null, "Prob": "1"}, "G": {"Scale": "0"}}}
+        """;
+
+        // Act
+        EscalasEspaciales resultado = ClienteDatosSolares.ParsearEscalas(json);
+
+        // Assert
+        resultado.Should().Be(new EscalasEspaciales("1", "0", "2", 25, 5, 1));
+    }
+
+    [Fact]
+    public void ParsearHistoricoSfi_ConArrayDeObjetosSinCabecera_NoPierdeElPrimerPunto()
+    {
+        // Arrange
+        string json = """
+        [{"time_tag":"2026-11-10T20:00:00","flux":132},{"time_tag":"2026-11-11T20:00:00","flux":131},{"time_tag":"2026-11-12T20:00:00","flux":116}]
+        """;
+
+        // Act
+        IReadOnlyList<PuntoHistoricoSfi> resultado = ClienteDatosSolares.ParsearHistoricoSfi(json);
+
+        // Assert
+        resultado.Select(p => p.Sfi).Should().Equal(132, 131, 116);
+    }
+
+    [Fact]
+    public void ParsearHistoricoSfi_ConFlujoEnNotacionCientifica_LoRedondea()
+    {
+        // Arrange
+        string json = """
+        [{"time_tag":"2026-12-09T22:00:00","frequency":2800,"flux":1.190000000000000e+002}]
+        """;
+
+        // Act
+        IReadOnlyList<PuntoHistoricoSfi> resultado = ClienteDatosSolares.ParsearHistoricoSfi(json);
+
+        // Assert
+        resultado.Single().Sfi.Should().Be(119);
+    }
+
+    [Fact]
+    public void ParsearHistoricoKp_ConArrayDeObjetosSinCabecera_NoPierdeElPrimerPunto()
+    {
+        // Arrange
+        string json = """
+        [{"time_tag":"2026-12-03T00:00:00","Kp":1.00,"a_running":4,"station_count":8},{"time_tag":"2026-12-03T03:00:00","Kp":1.33,"a_running":5,"station_count":8}]
+        """;
+
+        // Act
+        IReadOnlyList<PuntoHistoricoKp> resultado = ClienteDatosSolares.ParsearHistoricoKp(json);
+
+        // Assert
+        resultado.Select(p => p.Kp).Should().Equal(1.00, 1.33);
+    }
+
+    [Fact]
+    public void ParsearUltimoKp_ConArrayDeObjetos_DevuelveElMasReciente()
+    {
+        // Arrange
+        string json = """
+        [{"time_tag":"2026-12-10T09:00:00","Kp":2.00,"a_running":7,"station_count":8},{"time_tag":"2026-12-10T12:00:00","Kp":1.33,"a_running":4,"station_count":8}]
+        """;
+
+        // Act
+        double resultado = ClienteDatosSolares.ParsearUltimoKp(json);
+
+        // Assert
+        resultado.Should().Be(1.33);
+    }
+
     // ─── Caché ───────────────────────────────────────────────────────
 
     [Fact]
