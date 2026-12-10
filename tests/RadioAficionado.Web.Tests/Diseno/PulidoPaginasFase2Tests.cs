@@ -242,6 +242,30 @@ public class PulidoPaginasFase2Tests
         es["Pul_Privacidad_RevisionLegal"].Should().Contain("revision legal");
     }
 
+    [Theory]
+    [InlineData("es", "cifrado")]
+    [InlineData("en", "encrypted")]
+    public void Privacidad_BuzonDeEmergencias_DiceQueSeCifraYUsaLosPlazosDelCodigo(string idioma, string palabraCifrado)
+    {
+        // Arrange
+        string vista = Leer("Views", "Inicio", "Privacy.cshtml");
+        string texto = Recursos(idioma)["Pul_Privacidad_BuzonTexto"];
+        string[] cifras =
+        [
+            RadioAficionado.Web.Servicios.Movil.ServicioBuzonEmergenciasMovil.DiasCaducidadPendiente.ToString(),
+            RadioAficionado.Web.Servicios.Movil.ServicioBuzonEmergenciasMovil.DiasRetencionFinal.ToString(),
+            RadioAficionado.Web.Servicios.Movil.ServicioBuzonEmergenciasMovil.MaximoPendientes.ToString()
+        ];
+
+        // Act
+        string[] cifrasQueFaltan = cifras.Where(c => !Regex.IsMatch(texto, $@"\b{c}\b")).ToArray();
+
+        // Assert
+        vista.Should().Contain("Pul_Privacidad_BuzonTexto");
+        texto.Should().Contain(palabraCifrado);
+        cifrasQueFaltan.Should().BeEmpty("el texto de privacidad debe coincidir con la retencion real del buzon");
+    }
+
     [Fact]
     public void Layout_EnlazaLaPaginaAcercaYNoElFragmentoDeLaPortada()
     {

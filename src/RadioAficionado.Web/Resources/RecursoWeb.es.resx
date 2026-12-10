@@ -228,7 +228,7 @@
   <data name="Inicio_Index_VisualizacionDeEspectroEnTiempo" xml:space="preserve"><value>Visualizacion de espectro en tiempo real con FFT de alta resolucion.</value></data>
   <data name="Inicio_Index_WindowsX64" xml:space="preserve"><value>Windows (x64)</value></data>
   <data name="Inicio_Index_YaTienesCuenta" xml:space="preserve"><value>Ya tienes cuenta?</value></data>
-  <data name="Inicio_Privacy_EstaPaginaDescribeLaPolitica" xml:space="preserve"><value>Esta página describe la política de privacidad del sitio. Aquí se detallará cómo se recopilan, almacenan y protegen los datos personales de los usuarios.</value></data>
+  <data name="Inicio_Privacy_EstaPaginaDescribeLaPolitica" xml:space="preserve"><value>Esta página explica qué datos personales guarda este sitio, para qué los usa, cuánto tiempo los conserva y cómo se protegen.</value></data>
   <data name="Inicio_Privacy_PoliticaDePrivacidad" xml:space="preserve"><value>Política de Privacidad</value></data>
   <data name="Introduce un correo electrónico válido." xml:space="preserve"><value>Introduce un correo electrónico válido.</value></data>
   <data name="js.comun.cargando" xml:space="preserve"><value>Cargando…</value></data>
@@ -1159,6 +1159,8 @@ Caduca en {2} horas y solo sirve una vez. Si no lo has pedido, ignora este mensa
   <data name="Pul_Privacidad_ControlTexto" xml:space="preserve"><value>Puedes editar tu perfil, desactivar claves de API, revocar dispositivos moviles y decidir que contactos son publicos o privados.</value></data>
   <data name="Pul_Privacidad_SeguridadTitulo" xml:space="preserve"><value>Seguridad</value></data>
   <data name="Pul_Privacidad_SeguridadTexto" xml:space="preserve"><value>Las contrasenas no se guardan en claro, solo su resumen criptografico (hash). Las conexiones usan HTTPS, las cookies de sesion no son accesibles desde scripts y todos los recursos de la web se sirven desde este mismo sitio, sin CDN ni servicios de terceros.</value></data>
+  <data name="Pul_Privacidad_BuzonTitulo" xml:space="preserve"><value>Mensajes de emergencia desde el movil</value></data>
+  <data name="Pul_Privacidad_BuzonTexto" xml:space="preserve"><value>Si envias un formulario de emergencia desde la app movil y tu estacion de casa no esta conectada, el mensaje espera en este servidor hasta que la estacion lo recoge. Puede contener datos sensibles (estado de salud, ubicacion de personas), por eso su contenido se guarda cifrado y solo lo puede leer este servicio para entregarlo a tu estacion. Un mensaje sin entregar caduca a los 14 dias; los entregados o caducados se borran definitivamente 30 dias despues. Se admiten como maximo 200 mensajes pendientes por cuenta y todos se borran si eliminas la cuenta.</value></data>
   <data name="Pul_Ini_Funciones_Sobretitulo" xml:space="preserve"><value>Funciones</value></data>
   <data name="Pul_Ini_QueEs_Sobretitulo" xml:space="preserve"><value>Que es ETER</value></data>
   <data name="Pul_Ini_QueEs_Titulo" xml:space="preserve"><value>Tu estacion de radioaficion, en un solo sitio</value></data>

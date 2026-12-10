@@ -228,7 +228,7 @@
   <data name="Inicio_Index_VisualizacionDeEspectroEnTiempo" xml:space="preserve"><value>Real-time spectrum display with high-resolution FFT.</value></data>
   <data name="Inicio_Index_WindowsX64" xml:space="preserve"><value>Windows (x64)</value></data>
   <data name="Inicio_Index_YaTienesCuenta" xml:space="preserve"><value>Already have an account?</value></data>
-  <data name="Inicio_Privacy_EstaPaginaDescribeLaPolitica" xml:space="preserve"><value>This page describes the privacy policy of the site. It will detail how users' personal data is collected, stored and protected.</value></data>
+  <data name="Inicio_Privacy_EstaPaginaDescribeLaPolitica" xml:space="preserve"><value>This page explains what personal data this site keeps, what it is used for, how long it is kept and how it is protected.</value></data>
   <data name="Inicio_Privacy_PoliticaDePrivacidad" xml:space="preserve"><value>Privacy policy</value></data>
   <data name="Introduce un correo electrónico válido." xml:space="preserve"><value>Enter a valid email address.</value></data>
   <data name="js.comun.cargando" xml:space="preserve"><value>Loading…</value></data>
@@ -1159,6 +1159,8 @@ It expires in {2} hours and works only once. If you did not request it, ignore t
   <data name="Pul_Privacidad_ControlTexto" xml:space="preserve"><value>You can edit your profile, deactivate API keys, revoke mobile devices and choose which contacts are public or private.</value></data>
   <data name="Pul_Privacidad_SeguridadTitulo" xml:space="preserve"><value>Security</value></data>
   <data name="Pul_Privacidad_SeguridadTexto" xml:space="preserve"><value>Passwords are not stored in clear text, only a cryptographic digest (hash). Connections use HTTPS, session cookies are not readable by scripts and every web resource is served from this same site, with no CDN or third-party services.</value></data>
+  <data name="Pul_Privacidad_BuzonTitulo" xml:space="preserve"><value>Emergency messages from the mobile app</value></data>
+  <data name="Pul_Privacidad_BuzonTexto" xml:space="preserve"><value>If you send an emergency form from the mobile app while your home station is offline, the message waits on this server until the station collects it. It may contain sensitive data (health status, people's locations), so its content is stored encrypted and only this service can read it to deliver it to your station. An undelivered message expires after 14 days; delivered or expired messages are permanently deleted 30 days later. Each account can have at most 200 pending messages, and all of them are deleted if you delete your account.</value></data>
   <data name="Pul_Ini_Funciones_Sobretitulo" xml:space="preserve"><value>Features</value></data>
   <data name="Pul_Ini_QueEs_Sobretitulo" xml:space="preserve"><value>What ETER is</value></data>
   <data name="Pul_Ini_QueEs_Titulo" xml:space="preserve"><value>Your amateur radio station, in one place</value></data>
