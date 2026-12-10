@@ -1,5 +1,5 @@
 -- ============================================================================
--- postgres-fechas-timestamptz.sql         ESTADO: PREPARADO, NO EJECUTADO EN PRODUCCION
+-- postgres-fechas-timestamptz.sql         ESTADO: APLICADO EN PRODUCCION (verificado 2026-12-10: columnas timestamptz y migracion 20261124195815_FechasATimestamptz en el historial)
 -- PRP saneamiento-tecnico, Fase 3. Ver docs/migraciones/postgres-fechas-timestamptz.md
 -- REQUIERE que la linea base (postgres-baseline-ef-registrar.sql) este registrada.
 --

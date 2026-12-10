@@ -28,3 +28,15 @@
 - **Sintoma:** `BuzonEmergenciasMovilIntegracionTests.Post_RafagaSuperiorAlLimite_Da429ConRetryAfter` falla en la suite completa de `Web.Tests` (visto en 3 tandas) y pasa siempre solo y en el grupo `Movil` (126/126, 3 de 3).
 - **Hipotesis (sin verificar):** estado compartido entre clases de test, probablemente el limitador global (`RateLimitingMiddleware`, estatico por IP, 20 peticiones por segundo en /api/) o el limitador de cuenta nuevo, que cuenta la misma IP de loopback en todo el proceso de test; la rafaga de 61 POST acaba en un 429 del limitador global sin `Retry-After`, o la ventana ya estaba consumida.
 - **Siguiente paso:** capturar el mensaje exacto del fallo en la suite completa (`--logger "console;verbosity=detailed"`), aislar el limitador por prueba (instancia por `WebApplicationFactory`) y eliminar el estado estatico.
+
+## 2026-12-10 — Copia huerfana del proyecto en `C:\c\edf\radioaficionado`
+- **Sintoma:** aparecio la carpeta `C:\c\edf\radioaficionado\src\...` con parte del proyecto; al moverla al repo salian ficheros repetidos.
+- **Causa raiz (deducida por marcas de tiempo, no reproducida):** el 30-11 a las 23:04:55 se escribio `Ft8Gestionado/TablasLdpc174_91.cs` con una ruta estilo Git Bash (`/c/edf/...`) pasada a un programa nativo de Windows (Python, .NET, PowerShell), que la interpreta como relativa a la raiz de la unidad: `C:\c\edf\...`. 30 s despues se reescribio en la ruta correcta y la copia erronea quedo huerfana.
+- **Comprobacion:** el fichero restante era identico byte a byte (SHA-256 `21D4881D...F6FF4A`) al del repo, ya commiteado en `5e8ddf5`; `git status` limpio, nada pisado ni perdido. La carpeta `C:\c` se puede borrar.
+- **Prevencion:** en scripts y herramientas usar siempre rutas Windows (`C:\edf\...` o `C:/edf/...`), nunca `/c/edf/...` fuera de comandos internos de bash. Si vuelve a aparecer `C:\c\`, comparar por hash con el repo antes de mover nada.
+
+## 2026-12-10 — Propagacion solar vacia en la Web
+- **Sintoma:** `/Utilidades/Propagacion` cargaba (200) pero SFI, Kp, A, viento, Bt y Bz salian `--` o 0; la pasarela `DatosSolares` respondia 200 en todas las fuentes salvo `kp1min` (503).
+- **Causa raiz:** NOAA SWPC cambio el formato de sus JSON (arrays de objetos con claves en minusculas en lugar de objetos `Flux`/`Bt`/`WindSpeed` o tablas con cabecera; escalas como `{"0": {...}}`) y retiro `noaa-estimated-planetary-k-index-1-minute.json`. El JS leia las claves antiguas. Los tests no lo vieron porque usaban muestras escritas a mano con el formato viejo.
+- **Arreglo:** lectura tolerante a los tres formatos en `solarDashboard.js` y `ClienteDatosSolares`, URLs actualizadas en `ProxyDatosSolares`; tests con muestras reales del 2026-12-10.
+- **Prevencion:** ante cualquier panel de datos externos que sale vacio, mirar primero la respuesta cruda de la fuente (`curl`) antes que el codigo. Las muestras de test deben copiarse de una respuesta real con su fecha.

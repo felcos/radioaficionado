@@ -1,6 +1,6 @@
 # Migracion Postgres: buzon de emergencias del movil `mensajes_emergencia_movil` (ADR-043)
 
-**Estado:** PREPARADA y **NO APLICADA** en produccion. Aplicar solo con orden expresa del usuario, tras `pg_dump` (Art. 15, ADR-012). La Web no llama a `Migrate()`.
+**Estado:** APLICADA en produccion (verificado 2026-12-10 en `radioaficionado_db`: tabla con 11 columnas, 5 restricciones con el CHECK de 32768 bytes, `20261127154005_AgregarBuzonEmergenciasMovil` en `__EFMigrationsHistory`, permisos de `radioaficionado_app`, 0 filas). La Web desplegada el 2026-12-01 ya incluye `RepositorioBuzonEmergenciasMovilCifrado` (prefijo `enc1:`).
 
 ## Que crea
 

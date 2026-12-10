@@ -1,5 +1,13 @@
 # Sesion — RadioAficionado
 
+## Sesion 2026-12-10 (estado y produccion)
+
+- Carpeta huerfana `C:\c\edf\radioaficionado`: copia identica (SHA-256) de `TablasLdpc174_91.cs`, ya commiteado; nada perdido, se puede borrar. Causa en `ERRORES.md`.
+- Tests (en serie): 10.453 pasan, 3 fallan: accesibilidad `AsistentePrimerArranque.axaml:43` (ComboBox sin nombre, regresion real), tiempo de FT8 gestionado bajo carga (7,1 s > 6 s) y el intermitente conocido del buzon en Web. 39 warnings, incluido NU1903 de `SQLitePCLRaw.lib.e_sqlite3` 2.1.11 en Web.Tests.
+- Produccion verificada (solo lectura): todas las migraciones aplicadas (identidad hasta `AgregarBuzonEmergenciasMovil`, principal hasta `FechasATimestamptz`); Web desplegada el 2026-12-01 14:17 UTC con buzon cifrado y pasarela de datos solares. Los docs que decian "NO aplicada" / "desplegado 99b6ec1" estaban desfasados (corregidos los de migraciones).
+
+- Propagacion solar arreglada (NOAA cambio de formato), contrasena temporal para EA4IPV (verificado login y `/Admin/Correo` 200), accesibilidad del asistente corregida. Web DESPLEGADA 16:36 y verificada por hash (ver `DESPLIEGUE.md` 12.6a). Sin commit.
+
 ## Sesion 2026-11-30/12-01 (plan A0-A7, sin commits)
 
 - Hecho: FT8 gestionado (81 % vs WSJT-X real), PSK/QPSK sobre nucleo comun, proxy KISS y H4, /Operacion en vivo, pellizco SDR, SDR por sub-modo, buzon cifrado, +9 specs con test, `GUIA-REVISION-FINAL.md`.

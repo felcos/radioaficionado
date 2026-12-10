@@ -1,5 +1,15 @@
 # Changelog — RadioAficionado
 
+## [Web/Infraestructura] — 2026-12-10 — Propagacion solar con el formato actual de NOAA (sin commit; Web DESPLEGADA y verificada el 2026-12-10)
+
+- docs(web): `/Inicio/Privacy` explica el buzon de emergencias del movil (cifrado, caducidad 14 dias, borrado a los 30, maximo 200 pendientes, borrado con la cuenta) y la introduccion deja de ser un texto provisional (es/en). Test que ata las cifras del texto a las constantes de `ServicioBuzonEmergenciasMovil`. Desplegado y verificado el 2026-12-10 17:00.
+- fix(escritorio): los dos `ComboBox` (idioma y tema) del asistente de primer arranque sin nombre accesible (fallaba `Vistas_Avalonia_NoTienenErroresDeAccesibilidad`).
+
+### Corregido
+- fix(web): la pagina `/Utilidades/Propagacion` mostraba SFI, viento, Bt, Bz, Kp y A vacios o a 0: NOAA paso de objetos con `Flux`/`Bt`/`WindSpeed` y tablas con cabecera a arrays de objetos (`flux`, `bt`, `bz_gsm`, `proton_speed`, `Kp`, `a_running`). `solarDashboard.js` lee los tres formatos con funciones puras (`SolarDashboard.interpretar`) y muestra `--` si falta el dato.
+- fix(web): el historico de SFI usa `10cm-flux-30-day.json` (un valor por dia, ascendente); con `f107_cm_flux.json` (varios por dia, descendente) la grafica mostraba los registros mas antiguos. La fuente `kp1min` pasa a `json/planetary_k_index_1m.json` (la anterior da 404).
+- fix(infraestructura): `ClienteDatosSolares` lee las escalas R/S/G del formato `{"0": {...}}` (antes siempre 0), no descarta el primer punto de los historicos en formato objeto y acepta el flujo en notacion cientifica. 5 tests nuevos con muestras reales.
+
 ## [Modos digitales/Servicio/Web] — 2026-12-01 — Plan A0-A7 (sin commit)
 
 - feat(escritorio): asistente de primer arranque (idioma, tema, estacion, deteccion de WSJT-X, modo demo), lee `instalacion.json` del instalador y se repite borrando `primer-arranque.completado`.

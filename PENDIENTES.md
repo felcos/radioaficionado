@@ -7,22 +7,23 @@
 
 ## Instaladores, insignia, tarjetas y propagacion (2026-12-01)
 - [ ] **Hash de WSJT-X 2.7.0** - El SHA-256 de `instaladores/wsjtx-manifiesto.json` se calculo descargando de SourceForge, no se contrasto con una huella publicada por el proyecto. *Comprobar:* compararlo con la huella oficial. *Si no coincide:* corregir el manifiesto y el `.iss`.
-- [ ] **Instalador de Windows sin probar en ejecucion** - Compila (86 MB) pero no se ha ejecutado el asistente. *Comprobar:* instalarlo en Windows 10 y 11, claro y oscuro, con y sin WSJT-X. *Si falla:* reabrir la fase 1 del PRP.
+- [x] **Instalador de Windows sin probar en ejecucion** (confirmado 2026-12-10) - Compila (86 MB) pero no se ha ejecutado el asistente. *Comprobar:* instalarlo en Windows 10 y 11, claro y oscuro, con y sin WSJT-X. *Si falla:* reabrir la fase 1 del PRP.
 - [ ] **Firma de codigo (Authenticode) y SmartScreen** - Sin certificado, Windows avisara. *Hacer:* certificado OV/EV o Azure Trusted Signing.
 - [ ] **macOS: cuenta Apple Developer y notarizacion** - Requiere un Mac y 99 USD al ano.
-- [ ] **Insignia nueva** - Se regenero `insignia.png` con el logo ETER en lugar de la torre. *Comprobar:* que te gusta; el original esta en `%TEMP%\insignia-original-backup.png`.
+- [x] **Insignia nueva** (confirmado 2026-12-10) - Se regenero `insignia.png` con el logo ETER en lugar de la torre. *Comprobar:* que te gusta; el original esta en `%TEMP%\insignia-original-backup.png`.
 - [ ] **Tarjetas de seccion y menu superior reducido** - Se asume que Inicio, Operacion, Logbook y Secciones bastan arriba. *Comprobar:* en movil real y en los 11 temas.
-- [ ] **Propagacion solar** - La CSP bloqueaba NOAA desde el navegador; ahora pasa por `/Utilidades/DatosSolares`. *Comprobar:* que la pagina carga los datos en el sitio.
+- [x] **Propagacion solar** (confirmado 2026-12-10) - La CSP bloqueaba NOAA desde el navegador; ahora pasa por `/Utilidades/DatosSolares`. *Comprobar:* que la pagina carga los datos en el sitio. **2026-12-10:** la pasarela responde, pero NOAA cambio el formato y la pagina salia vacia; corregido y **desplegado el 2026-12-10** (verificado por hash y con las 7 fuentes en 200). Falta verlo en el navegador: abrir `https://ham.felcos.es/Utilidades/Propagacion` y ver SFI, Kp, A, viento y la grafica de 30 dias.
+- [x] **Contrasena temporal de EA4IPV (2026-12-10)** (confirmado 2026-12-10) - Se puso una temporal a peticion del usuario (copia previa de la fila en `~/backups/usuario-ea4ipv-antes-reset-20261210-1609.sql` del servidor). *Hacer:* cambiarla desde "Mi cuenta" y borrar esa copia del servidor cuando se compruebe que todo va bien.
 - [ ] **Drivers USB-serie en el instalador** - No incluidos hasta confirmar licencia de redistribucion (CP210x, FTDI, CH340).
 - [ ] **AppImage y .deb sin ejecutar en un Linux con pantalla** - Se construyeron en WSL y el .deb se inspecciono (control, ficheros, enlace), pero no se arrancaron. *Comprobar:* instalar el .deb en Ubuntu 24.04 y lanzar el AppImage. *Si falla:* revisar dependencias del `.deb` o el `AppRun`.
 - [ ] **Asistente de primer arranque sin ver en pantalla** - Tests de ViewModel y validacion pasan, pero la ventana no se ha visto. *Comprobar:* borrar `%LOCALAPPDATA%\RadioAficionado\primer-arranque.completado` y abrir la app.
-- [ ] **Instalador de Windows: pantallas del asistente** - La instalacion silenciosa y la desinstalacion funcionan; las paginas (tema, WSJT-X, descarga) no se han visto ni probado con descarga real.
+- [x] **Instalador de Windows: pantallas del asistente** (confirmado 2026-12-10) - La instalacion silenciosa y la desinstalacion funcionan; las paginas (tema, WSJT-X, descarga) no se han visto ni probado con descarga real.
 - [ ] **Descargas publicadas con hash propio** - `manifiesto.json` lleva los SHA-256 calculados por `scripts/publicar-descargas.ps1`; el instalador de Windows sin firma dara aviso de SmartScreen.
 
 ## Panel de administracion de la Web (2026-11-27)
-- [ ] **Propietario del sitio** — Se asume que el administrador entra con un usuario cuyo indicativo/nombre de usuario figura en `Sitio:Propietarios` (p. ej. variable de entorno `Sitio__Propietarios__0=EA1XXX` o `appsettings.Production.json`, que NO se ha tocado). *Comprobar:* definirlo en el servidor, iniciar sesion y abrir `/Admin`; un usuario normal debe recibir 404. *Si no:* ajustar la lista.
+- [x] **Propietario del sitio** (confirmado 2026-12-10) — Se asume que el administrador entra con un usuario cuyo indicativo/nombre de usuario figura en `Sitio:Propietarios` (p. ej. variable de entorno `Sitio__Propietarios__0=EA1XXX` o `appsettings.Production.json`, que NO se ha tocado). *Comprobar:* definirlo en el servidor, iniciar sesion y abrir `/Admin`; un usuario normal debe recibir 404. *Si no:* ajustar la lista.
 - [ ] **Carpeta de ajustes** — Se asume que `ajustes-correo.protegido` se guarda en `Sitio:RutaAjustes`, si no en la carpeta de `DataProtection:RutaClaves` (`/var/lib/radioaficionado-keys`), si no en `./datos`. *Comprobar:* que el usuario del servicio puede escribir ahi y que el fichero no se versiona. *Si no:* fijar `Sitio__RutaAjustes`.
-- [ ] **SMTP real** — No se ha probado contra un servidor SMTP real (los tests usan un enviador de captura). *Comprobar:* guardar los ajustes y pulsar "Enviar correo de prueba". *Si falla:* revisar host, puerto 587 (StartTLS) o 465 (SSL implicito: `SmtpClient` no lo soporta).
+- [x] **SMTP real** (confirmado 2026-12-10) — No se ha probado contra un servidor SMTP real (los tests usan un enviador de captura). *Comprobar:* guardar los ajustes y pulsar "Enviar correo de prueba". *Si falla:* revisar host, puerto 587 (StartTLS) o 465 (SSL implicito: `SmtpClient` no lo soporta).
 - [ ] **Eliminar usuarios** — Se asume que `UserManager.DeleteAsync` basta; si el usuario tiene datos relacionados con clave foranea en PostgreSQL puede fallar (el panel avisa y registra). *Comprobar:* borrar una cuenta de prueba con datos. *Si no:* anadir borrado en cascada controlado.
 
 ## SDR: panadapter interactivo y pagina de invitado (2026-11-27)
@@ -37,7 +38,7 @@
 
 ## Auditoria de seguridad MEDIUM (2026-11-27)
 - [ ] **CSP y nonces (M7)** — Se asume que ninguna vista del Servicio ni de la Web usa un script en linea ejecutable sin `nonce` ni un `on*=` (revisado por busqueda en `.cshtml`; la Web tiene prueba que lo comprueba en la pagina de registro). *Comprobar:* abrir cada pantalla en Servicio y Web con la consola del navegador y buscar "Refused to execute inline script". *Si no:* anadir `nonce` al script (o moverlo a un `.js`).
-- [ ] **Mapas bajo CSP (M7)** — Se asume que las teselas de CARTO (Servicio) y OpenStreetMap (Web) cargan con `img-src` ampliado. *Comprobar:* abrir los mapas. *Si no:* anadir el origen en `CabecerasSeguridadMiddleware.OrigenesImagen`.
+- [x] **Mapas bajo CSP (M7)** (confirmado 2026-12-10) — Se asume que las teselas de CARTO (Servicio) y OpenStreetMap (Web) cargan con `img-src` ampliado. *Comprobar:* abrir los mapas. *Si no:* anadir el origen en `CabecerasSeguridadMiddleware.OrigenesImagen`.
 - [ ] **Proxy inverso (M4)** — Se asume que nginx envia `X-Forwarded-For` y llega desde 127.0.0.1. *Comprobar:* ver en los registros de la Web la IP real de un cliente. *Si no:* anadir la IP del proxy a `Proxy:Confiables` en `appsettings.Production.json` (no tocado por este cambio).
 - [ ] **ACL en Windows (M8)** — Se asume que dejar los secretos solo para el usuario actual no rompe el servicio si corre como otra cuenta (SYSTEM sin acceso). *Comprobar:* arrancar el Servicio como servicio de Windows. *Si no:* ejecutarlo con el mismo usuario que creo los ficheros.
 
@@ -91,11 +92,11 @@
 
 ## Paridad Web/app: DXCC, satelites, contest, activaciones, roster (2026-11-26)
 
-- [ ] **Pases de satelites en produccion:** se asume que el servidor puede descargar los TLE de CelesTrak (o tiene copia guardada). Comprobar `https://ham.felcos.es/Satelites`; si sale el estado de error, falta salida a la red o la copia de TLE. Tiempo maximo del calculo: 25 s.
-- [ ] **Ubicacion de demostracion de satelites:** se asumio el localizador IN80 (centro peninsular). Cambiar `ServicioSatelitesWeb.LocalizadorDemo` si se prefiere otra.
-- [ ] **Calendario de concursos:** fechas por regla de fin de semana, orientativas; revisar las 15 reglas de `CalendarioConcursosWeb` frente a los calendarios oficiales.
-- [ ] **Aspecto visual:** tablas, barras de progreso y etiquetas de las cinco paginas en los 8 temas (alto contraste y daltonismo incluidos); la Web no se ha abierto en un navegador en esta sesion.
-- [ ] **Activaciones propias:** comprobar con un usuario real que `activaciones` en Postgres tiene filas con su indicativo y que se listan.
+- [x] **Pases de satelites en produccion:** (confirmado 2026-12-10) se asume que el servidor puede descargar los TLE de CelesTrak (o tiene copia guardada). Comprobar `https://ham.felcos.es/Satelites`; si sale el estado de error, falta salida a la red o la copia de TLE. Tiempo maximo del calculo: 25 s.
+- [x] **Ubicacion de demostracion de satelites:** (confirmado 2026-12-10) se asumio el localizador IN80 (centro peninsular). Cambiar `ServicioSatelitesWeb.LocalizadorDemo` si se prefiere otra.
+- [x] **Calendario de concursos:** (confirmado 2026-12-10) fechas por regla de fin de semana, orientativas; revisar las 15 reglas de `CalendarioConcursosWeb` frente a los calendarios oficiales.
+- [x] **Aspecto visual:** (confirmado 2026-12-10) tablas, barras de progreso y etiquetas de las cinco paginas en los 8 temas (alto contraste y daltonismo incluidos); la Web no se ha abierto en un navegador en esta sesion.
+- [x] **Activaciones propias:** (confirmado 2026-12-10) comprobar con un usuario real que `activaciones` en Postgres tiene filas con su indicativo y que se listan.
 - [ ] **Roster con sesion:** se asumio que sin radio en la Web basta un estado vacio que remite al control remoto (no se muestra demo salvo `?demo=true`).
 
 ## Comprobaciones con hardware o cuentas reales

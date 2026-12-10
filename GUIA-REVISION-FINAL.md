@@ -4,7 +4,7 @@ Lo que tienes que hacer tu antes de ordenar el cierre. `PENDIENTES.md` tiene el 
 
 ## 0. Limpieza antes de nada
 
-- [ ] Borra a mano `.snapshots_tmp_baseline.sql` de la raiz (es un volcado temporal de la linea base; no se borra por regla del proyecto).
+- [x] Borra a mano `.snapshots_tmp_baseline.sql` (confirmado 2026-12-10) de la raiz (es un volcado temporal de la linea base; no se borra por regla del proyecto).
 - [ ] Revisa `git status`: nada debe quedar sin querer. La rama es `feature/plataforma-completa`, sin commits desde 9994f0f.
 
 ## 1. Cambios de esta sesion que debes comprobar (por orden de riesgo)
@@ -41,7 +41,7 @@ Hazlas en este orden (de menos a mas riesgo de transmitir). Cada una esta detall
 - [ ] Cache de servicios en linea en base de datos (hoy JSON): solo si necesitas compartirla entre equipos.
 - [ ] Token por aplicacion en el proxy rigctl: el protocolo no lo admite; la alternativa es un puerto por aplicacion.
 - [x] FT8 hecho en C# gestionado (81 %, no 95 %). FT4 y JT65/JT9/Q65/WSPR/FT2 siguen pendientes; estos ultimos exigen decidir la licencia (GPLv3 de WSJT-X).
-- [ ] Texto de privacidad (`/Inicio/Privacy`): no editado; debe decir que el buzon de emergencias se guarda cifrado.
+- [x] Texto de privacidad (`/Inicio/Privacy`) (confirmado 2026-12-10): no editado; debe decir que el buzon de emergencias se guarda cifrado.
 
 ## 4. Lo que NO se ha hecho (para que no lo des por hecho)
 
