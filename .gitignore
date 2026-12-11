@@ -66,8 +66,6 @@ publish-escritorio-mac/
 ## Deployment artifacts
 *.tar.gz
 
-## Libman
-libman.json
 
 ## Claude
 .claude/
