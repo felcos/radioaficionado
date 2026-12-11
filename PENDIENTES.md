@@ -198,8 +198,8 @@
 
 ### Propuestas de borrado (Art. 5, NO ejecutadas)
 
-- [ ] `.snapshots_tmp_baseline.sql` (raiz del repositorio): fichero temporal creado por error durante este trabajo; la herramienta bloqueo el borrado. Borralo a mano.
-- [ ] `logs/radioaficionado-20260323.log` y `logs/radioaficionado-20260411.log`: estan versionados en git; propuesta de `git rm --cached` y entrada en `.gitignore`.
+- [x] `.snapshots_tmp_baseline.sql` (raiz del repositorio): movido a `.snapshots/tmp_baseline-20261124.sql` (carpeta ignorada) el 2026-12-11; no se borro nada.
+- [x] `logs/radioaficionado-20260323.log` y `logs/radioaficionado-20260411.log`: los 5 `.log` versionados salieron del indice con `git rm --cached` (commit 8a6aa46, 2026-12-11; siguen en disco). `libman.json` sale del `.gitignore` y sigue versionado. Git hooks EDF activados en este repo (`core.hooksPath` local a `~/.claude/githooks`).
 - [ ] `Servicio/Dtos/EstadoRigDto.cs`, `LineaEspectroDto.cs`, `MensajeDecodificadoDto.cs`: solo cuando se unifiquen los contratos (no se marcaron obsoletos porque siguen siendo el contrato local activo).
 - [ ] `Nativo.ModosDigitales/ConfiguracionServiciosModosDigitales.AgregarModosDigitales`: sigue en uso por Servicio, Escritorio y Mobile; sin propuesta de borrado.
 - [ ] Codigo de `Infraestructura.Postgres` sin uso: ninguno.
